@@ -24,18 +24,18 @@ Write down exact quotes. Count how many people describe the "separate spreadshee
 
 ## Part 2: usability, 15 minutes, timed
 
-Open `bess_dashboard.html` on its home page. Say only: "This checks a battery module design. Please think aloud." Then hand over these tasks one at a time and time each. Do not help.
+Open the Studio (`rahulkumar200410.github.io/BESS-Twin/`, or `bess_studio.html` offline) on a laptop. Say only: "This checks a battery module design. Please think aloud." Hand over these tasks one at a time and time each. Do not help.
 
 | # | Task | Success when | Time |
 |---|---|---|---|
-| 0 | From the home page, say in one sentence what this tool does, then open the checker. | a correct one-sentence summary; the checker is open | |
-| 1 | Find out whether the Baseline design survives the default mission at 25 °C. | they say it fails, stopped by the hot-cell limit | |
-| 2 | Change design B so it meets all requirements. | the B pill shows ALL REQUIREMENTS MET | |
-| 3 | What happens to your design on a 40 °C day? | they open the 40 °C curves or read R4 | |
-| 4 | Which assumption is your design's hot-day result most sensitive to? | they change the coolant offset or the current factor | |
-| 5 | Copy your design so the Python engine can run it. | the copy button was used | |
+| 0 | Look at the first screen for 30 seconds. In one sentence, what does this tool tell you? | they say how many designs meet the 40 °C target (zero) and that R-B is closest | |
+| 1 | Rotate the 3D module and find the part whose assumption decides the hot-day result. | they select the cold plate and read the coolant assumption | |
+| 2 | What happens to R-B when its cells are old, on a 40 °C day? | they open Compare battery age and read the cutoff at about 315 s | |
+| 3 | Change the mission so that R-B passes. | they use a what-if (reduced current) and read the new result | |
+| 4 | Switch to the e-scooter pack. How many designs meet its target? | they switch product and read the new count | |
+| 5 | Save the result so a teammate can check it. | they download the JSON | |
 
-**Decision rule: continue if the median user reaches task 2 in under 15 minutes without help.**
+**Decision rule: continue if the median user finishes task 2 in under 5 minutes without help.**
 
 Afterwards, ask: "What confused you? What would make you use this on your next project?"
 
