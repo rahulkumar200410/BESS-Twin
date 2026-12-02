@@ -46,7 +46,7 @@
 ## Setup guide
 
 ```bash
-git clone https://github.com/Arthav23/BESS-Twin.git
+git clone https://github.com/rahulkumar200410/BESS-Twin.git
 cd BESS-Twin
 python3 bess_platform.py                        # run the engine with defaults
 python3 bess_platform.py --config configs/recommended.json --tables

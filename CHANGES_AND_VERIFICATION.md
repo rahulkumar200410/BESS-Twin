@@ -203,9 +203,9 @@ The browser check covers:
 
 | Link | Result |
 |---|---|
-| `https://arthav23.github.io/BESS-Twin/` | **200** (the cover QR code decodes to this URL) |
-| `https://arthav23.github.io/BESS-Twin/studio.html` | **404**: the Studio is not published yet. Team action: publish `docs/studio.html` |
-| `https://github.com/Arthav23/BESS-Twin` | 403 from this sandbox's proxy: inconclusive, not confirmed either way |
+| `https://rahulkumar200410.github.io/BESS-Twin/` | **200** (the cover QR code decodes to this URL) |
+| `https://rahulkumar200410.github.io/BESS-Twin/studio.html` | **404**: the Studio is not published yet. Team action: publish `docs/studio.html` |
+| `https://github.com/rahulkumar200410/BESS-Twin` | 403 from this sandbox's proxy: inconclusive, not confirmed either way |
 
 ## 4b. Studio redesign (design review), verified 2 Dec 2026
 
@@ -256,7 +256,7 @@ The browser check covers:
 | `bess_studio.html` and `docs/studio.html` | byte-identical (`cmp`) |
 | pytest, parity (1,003 values) | 89 passed; 0 mismatches |
 
-**Not tested here:** a real touch device (only emulated pointer events), screen-reader output (only labels and keyboard paths checked), and the hosted Pages copy (not yet published).
+**Not tested here:** a real touch device (only emulated pointer events), screen-reader output (only labels and keyboard paths checked), and, at the time, the hosted Pages copy. (Published 2 Dec 2026 at https://rahulkumar200410.github.io/BESS-Twin/; the home page, `checker.html` and `studio.html` were then checked to load.)
 
 **Deck and appendix.** Slide 5 now uses the redesigned opening view (dark-blue / teal / green theme). The deck and appendix palette was then changed from the template's purple and pink to Tata-style blues: header bars #0B3C7D, accent text and active navigation #0077B6, table rules #C9D8EA, body text #0F1E33. Purple series in our own charts and screenshots were shifted to blue; the TELIPORT and Tata Elxsi logos, the cover artwork and the newspaper and event photos were left unchanged. The website was not changed. In the appendix, A6 and the A9 panels were replaced with light-theme screenshots of the working interface. Both PDFs were re-exported, and the package validator passes. New screenshots are in `docs/screenshots/15`–`20`.
 

@@ -785,7 +785,7 @@ a{color:var(--rose)}
         <li>The BPAN itself is <b>not</b> issued here: the producer assigns it at manufacture. Carbon footprint stays blank until a supplier LCA exists.</li>
       </ul>
       <div class="row2" style="margin-top:16px"><button type="button" class="btn pri" id="ppjson">Download JSON</button><button type="button" class="btn" id="pplink">Copy passport link</button></div>
-      <p class="note"><b>Needs internet:</b> the QR code and "Copy passport link" point to the hosted copy of the Studio (arthav23.github.io/BESS-Twin). Scanning opens that copy, which must be this updated version to restore the design. Everything else on this page, including "Download JSON", works offline.</p>
+      <p class="note"><b>Needs internet:</b> the QR code and "Copy passport link" point to the hosted copy of the Studio (rahulkumar200410.github.io/BESS-Twin). Scanning opens that copy, which must be this updated version to restore the design. Everything else on this page, including "Download JSON", works offline.</p>
     </div>
   </div>
 </div></section>
@@ -4640,7 +4640,7 @@ $("mygo").onclick = () => { const T = parseFloat($("mytemp").value), n = $("myci
     (r.k3 >= 1 ? "Full power keeps the 3 °C margin." : `Run at ${fx(r.k3 * 100)} % power to keep the 3 °C margin.`) + (r.charge_ok ? "" : " Charging is outside the cell's window here."); };
 
 // ---------- battery passport ----------
-const SITE = "https://arthav23.github.io/BESS-Twin/studio.html"; // online only: the QR and "Copy passport link" point to the hosted copy
+const SITE = "https://rahulkumar200410.github.io/BESS-Twin/studio.html"; // online only: the QR and "Copy passport link" point to the hosted copy
 const ppLink = () => SITE + "#p=" + btoa(JSON.stringify({c: cfg, m: mission, p: product})).replace(/=+$/, "");
 let PP = null;
 function renderPassport() {
@@ -4823,7 +4823,7 @@ function renderHeroFind() {
   const el = $("herofind"); if (!el) return;
   const i = tgInputs();
   el.classList.remove("stale");
-  if (!TG || TG.product !== product) { el.innerHTML = `<div class="state pend" role="status">Searching every ${PRODUCTS[product].name.toLowerCase()} design for ${isNominal(product, i) ? "the nominal target" : "the selected target"}…</div>`; return; }
+  if (!TG || TG.product !== product) { el.innerHTML = `<div class="state pend" role="status">Searching every ${PRODUCTS[product].name.replace(/^./, ch => ch.toLowerCase())} design for ${isNominal(product, i) ? "the nominal target" : "the selected target"}…</div>`; return; }
   const stale = TG.k !== tgKey(product, i);
   if (stale) el.classList.add("stale");
   const r = TG.res, t = TG.inp, x = r.winner || r.nearest || r.cheapestHard, z = r.nQual === 0;
@@ -5152,7 +5152,7 @@ $("cmpday").onclick = e => { const b = e.target.closest("button"); if (!b) retur
 function renderCompare() {
   const lab = cmpLabel(); $("cmpbtn").textContent = lab; $("cmpgo").textContent = lab;
   const [A0, V0] = cmpPair(), dk = Object.keys(A0.cfg).filter(k => A0.cfg[k] !== V0.cfg[k]);
-  $("cmplede").textContent = `${cap(A0.s)} and ${V0.s} differ in ${dk.length ? dk.map(k => `${NMF[k] || k} (${VAL(k, A0.cfg[k])} against ${VAL(k, V0.cfg[k])})`).join(", ") : "nothing"}. The comparison replays the same ${PRODUCTS[product].name.toLowerCase()} mission for both and overlays the hottest-cell temperature against the ceiling.`;
+  $("cmplede").textContent = `${cap(A0.s)} and ${V0.s} differ in ${dk.length ? dk.map(k => `${NMF[k] || k} (${VAL(k, A0.cfg[k])} against ${VAL(k, V0.cfg[k])})`).join(", ") : "nothing"}. The comparison replays the same ${PRODUCTS[product].name.replace(/^./, ch => ch.toLowerCase())} mission for both and overlays the hottest-cell temperature against the ceiling.`;
   const box = $("cmpbody"); box.hidden = !cmpOpen; if (!cmpOpen) return;
   const d = cmpData(), A = d.A, V = d.V, a = d.a, b = d.b, T = a.T_MAX, K = B.MARGIN_K, run = cmpDay === "40" ? "mission40" : "mission25";
   $("cmptake").classList.remove("busy");
