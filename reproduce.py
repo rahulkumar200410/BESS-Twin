@@ -1,0 +1,118 @@
+#!/usr/bin/env python3
+"""
+Re-run every published result and compare it with the committed file.
+
+    python3 reproduce.py            all studies listed in STUDIES and SCRIPTS below (about 4 minutes)
+    python3 reproduce.py --quick    skip the slow ones (640-design search, uncertainty studies, LFP and reuse studies)
+
+Coverage, stated precisely: every committed results_*.json file EXCEPT results_test_value_RB.json (the test-value ranking,
+regenerated only by hand with bess_platform.test_value_ranking) is regenerated and compared, plus the three
+browser-against-Python parity tests. results_tables.md / tables_*.md are written but not compared, and numbers typed into
+the deck, README and docs are checked by the test suite only where a test names them.
+
+Each study is run into a temporary folder. Strings, booleans and integers must match exactly; floats must
+agree to a relative 1e-9 (the last digits can differ between machines because the maths library differs).
+The Monte Carlo and uncertainty studies use a fixed seed, so they repeat. Exit code 0 = everything reproduced.
+Also runs the browser-against-Python parity test when node is installed.
+"""
+import json, math, os, shutil, subprocess, sys, tempfile, time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+STUDIES = [  # (what, committed file, engine arguments, slow?)
+    ("five reference designs (section 5.2-5.4)", "results.json", [], False),
+    ("design-space exploration (5.5)", "results_design_space.json", ["--config", "configs/design_space.json"], False),
+    ("recommended candidates (5.6, 5.7)", "results_recommended.json", ["--config", "configs/recommended.json"], False),
+    ("model against published P28A data (9.5)", "results_evidence.json", ["--evidence"], False),
+    ("640-design search (5.8)", "results_search.json", ["--search"], True),
+    ("uncertainty study, R-B, 300 samples (5.9)", "results_uq_RB.json",
+     ["--config", "configs/recommended.json", "--uq", "R-B 4S5P low-loss"], True),
+    ("AI co-pilot, R-B cooling region meeting the 57 C target, validated on 441 runs (5.13)", "results_ai_RB.json",
+     ["--config", "configs/recommended.json", "--ai", "R-B 4S5P low-loss"], False),
+    ("India climate check + BPAN-ready passport, R-B, 17 cities (5.14)", "results_climate_RB.json",
+     ["--climate", "R-B 4S5P low-loss"], False),
+    ("uncertainty, R-B, wider literature coolant range", "results_uq_RB_lit_conservative.json",
+     ["--config", "configs/recommended.json", "--uq-lit-conservative", "R-B 4S5P low-loss"], True),
+    ("uncertainty study, R-C, 300 samples", "results_uq_RC.json", ["--config", "configs/recommended.json", "--uq", "R-C 4S5P Ni low-loss"], True),
+    ("uncertainty study, 2a, 300 samples", "results_uq_2a.json", ["--config", "configs/recommended.json", "--uq", "2a 4S4P (v2 pick)"], True),
+]
+SCRIPTS = [  # (what, script, file it writes, slow?) -- run in a temporary folder that links the committed inputs
+    ("paired McNemar / Holm comparison", "paired_study.py", "results_paired.json", False),
+    ("scenario study: finder, new vs end-of-life, what-ifs, cost boundary", "scenario_study.py", "results_scenarios.json", False),
+    ("equal-budget AI comparison (21 runs each, 441 reference)", "ai_baseline_study.py", "results_ai_baseline.json", False),
+    ("LFP as data, home backup", "lfp_study.py", "results_lfp.json", True),
+    ("one engine, three products", "reuse_study.py", "results_reuse.json", True),
+]
+NODE_TESTS = ["test_parity.js", "test_parity_lfp.js", "test_parity_finder.js"]
+
+WALL_CLOCK = {"seconds"}   # run-time stamps some scripts record; not a result
+
+def same(a, b, path="", tol=1e-9):
+    """Return the first difference between two parsed JSON values, or None."""
+    if isinstance(a, dict) and isinstance(b, dict):
+        if a.keys() != b.keys(): return f"{path}: keys differ"
+        for k in a:
+            if k in WALL_CLOCK: continue
+            d = same(a[k], b[k], f"{path}/{k}", tol)
+            if d: return d
+        return None
+    if isinstance(a, list) and isinstance(b, list):
+        if len(a) != len(b): return f"{path}: length {len(a)} vs {len(b)}"
+        for i, (x, y) in enumerate(zip(a, b)):
+            d = same(x, y, f"{path}[{i}]", tol)
+            if d: return d
+        return None
+    if isinstance(a, float) or isinstance(b, float):
+        if isinstance(a, (int, float)) and isinstance(b, (int, float)):
+            if math.isnan(a) and math.isnan(b): return None
+            return None if abs(a - b) <= tol * max(1.0, abs(a), abs(b)) else f"{path}: {a} vs {b}"
+        return f"{path}: type differs"
+    return None if a == b else f"{path}: {a!r} vs {b!r}"
+
+def main():
+    quick = "--quick" in sys.argv
+    tmp = tempfile.mkdtemp(prefix="bess-repro-")
+    ok_all, t_all = True, time.time()
+    try:
+        for what, committed, args, slow in STUDIES:
+            if quick and slow:
+                print(f"SKIP   {what}"); continue
+            out = os.path.join(tmp, committed)
+            t0 = time.time()
+            r = subprocess.run([sys.executable, os.path.join(HERE, "bess_platform.py"), *args, "--out", out,
+                                "--tables", os.path.join(tmp, "tables.md")], cwd=HERE, capture_output=True, text=True)
+            if r.returncode:
+                print(f"ERROR  {what}\n{r.stderr[-400:]}"); ok_all = False; continue
+            diff = same(json.load(open(out)), json.load(open(os.path.join(HERE, committed))))
+            print(f"{'PASS ' if not diff else 'FAIL '}  {what}  [{time.time()-t0:.1f} s]" + (f"\n         first difference {diff}" if diff else ""))
+            ok_all &= diff is None
+        for what, script, committed, slow in SCRIPTS:
+            if quick and slow:
+                print(f"SKIP   {what}"); continue
+            work = tempfile.mkdtemp(dir=tmp)
+            os.symlink(os.path.join(HERE, "configs"), os.path.join(work, "configs"))
+            for f in os.listdir(HERE):   # committed inputs a script may read (never the file it writes)
+                if f.startswith("results_") and f.endswith(".json") and f != committed:
+                    os.symlink(os.path.join(HERE, f), os.path.join(work, f))
+            t0 = time.time()
+            env = dict(os.environ, PYTHONPATH=HERE)
+            r = subprocess.run([sys.executable, os.path.join(HERE, script)], cwd=work, capture_output=True, text=True, env=env)
+            if r.returncode or not os.path.exists(os.path.join(work, committed)):
+                print(f"ERROR  {what}\n{r.stderr[-400:]}"); ok_all = False; continue
+            diff = same(json.load(open(os.path.join(work, committed))), json.load(open(os.path.join(HERE, committed))))
+            print(f"{'PASS ' if not diff else 'FAIL '}  {what}  [{time.time()-t0:.1f} s]" + (f"\n         first difference {diff}" if diff else ""))
+            ok_all &= diff is None
+        node = shutil.which("node")
+        for t in NODE_TESTS:
+            if not node:
+                print(f"SKIP   {t} (node not installed)"); continue
+            r = subprocess.run([node, os.path.join(HERE, "web", t)], cwd=HERE, capture_output=True, text=True)
+            last = (r.stdout.strip().splitlines() or ["(no output)"])[-1]
+            print(f"{'PASS ' if r.returncode == 0 else 'FAIL '}  {t}\n         " + last)
+            ok_all &= r.returncode == 0
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    print(f"\n{'ALL RESULTS REPRODUCED' if ok_all else 'SOMETHING DID NOT REPRODUCE'} in {time.time()-t_all:.0f} s")
+    sys.exit(0 if ok_all else 1)
+
+if __name__ == "__main__":
+    main()
