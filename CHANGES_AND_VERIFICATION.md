@@ -1,4 +1,19 @@
-# BESS-Twin: final upgrade, change and verification report (2 Dec 2026)
+# BESS-Twin: final release, change and verification report (3 Dec 2026, engine v3.1)
+
+**Latest release:** see [`RELEASE_VERIFICATION.md`](RELEASE_VERIFICATION.md) for the full test record. Summary of what changed on top of the 2 Dec release below:
+
+- One duration / energy / temperature verdict contract in both engines (strict 480 s; the finder's 1 s tolerance removed); historical results unchanged.
+- Two horizons ("First 480 s", "Full run to cutoff") in both engines, the Studio, the checker scope note and every export.
+- Studio *Decide* section: current range (aged R-B, first 480 s: 79.5–83.3 %), Break my design (R-C → R-B), smallest change with locks and a cost cap, which assumption would change the verdict (coolant 3.63 °C), cost boundary (module / dedicated loop / host loop), one-page decision record with JSON from the same state.
+- Versioned scenario payload (v2) and scenario ID shared by Studio, checker, export/import and `decision_study.py`; Studio ↔ checker round trip; old passport links and exports still open with disclosed defaults.
+- Quick Checker: corrected "7 vs 0" wording, "Check this design" entry, rule detail with actual, threshold, unit, signed margin, component and evidence; C10 never counted twice.
+- Wording: R-B is the "closest design", "proposed for prototyping"; Annexure 2 counts 22/22 and slide 13 gains P4; Annexure 3 "fully-passing" removed.
+- Tests: 112 pytest (23 new), 139 new parity comparisons, 32 browser checks offline and on a local server; reproduce.py 21 checks in 450 s.
+- Fix: the 2D plan fallback now appears (SVG `hidden` attribute).
+
+---
+
+# Earlier: final upgrade, change and verification report (2 Dec 2026)
 
 Scope: software only. Nothing in this release was measured on hardware. Every temperature is a simulation output of the BESS-Twin engine.
 

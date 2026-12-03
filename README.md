@@ -12,11 +12,29 @@
 
 **Start here (2 minutes):** open the Studio → read the verdict beside the 3D module → click **Cold plates** → click **Compare battery age** → **Jump to the aged cutoff**.
 
-**Our recommendation:** prototype **R-B** (4S5P Molicel P28A, Cu-Ni busbar, liquid cold plates, low-loss BMS), on condition that the coolant-loop test shows the coolant stays within 3.6 °C of ambient. As simulated today it is 1.19 °C short of the 3 °C target.
+**Proposed next step:** prototype **R-B**, the closest design (4S5P Molicel P28A, Cu-Ni busbar, liquid cold plates, low-loss BMS), on condition that the coolant-loop test shows the coolant stays within 3.6 °C of ambient. R-B is not an approved design: as simulated today it is 1.19 °C short of the 3 °C target over the full run (0.70 °C short over the first 480 s).
 
 ## Round 2 final, in one paragraph
 
 For the nominal drone target (40 °C ambient, ₹19,000 module budget, 3 °C preferred headroom, original 140 A / 60 A mission, new cells): **of 640 designs searched, seven meet the module budget and avoid hard failures. Zero meet every selected target. R-B comes closest, with a simulated peak of 58.19 °C and 1.81 °C headroom. It misses the requested margin by 1.19 °C.** With end-of-life cells (80 % capacity, 1.5× resistance) on the same 40 °C day, R-B stops at the hot-cell ceiling at 314.75 s, before 480 s and 100 Wh; reducing current to 81.3 % completes the mission (a revised mission), and no supported coolant temperature does. All of this is simulation (`python3 scenario_study.py`, `results_scenarios.json`); nothing has been measured on hardware.
+
+## Final release (3 Dec 2026): one decision, two linked pages
+
+Everything below is software-only simulation (engine v3.1). Screenshots `docs/screenshots/23`–`30`; full test report in [`RELEASE_VERIFICATION.md`](RELEASE_VERIFICATION.md).
+
+- **One verdict contract in both engines** (`verdictContract` / `verdict_contract`). Thresholds are inclusive with a 1e-9 guard only: 479.75 s fails the 480 s floor, 480.00 s meets the duration check alone. Reaching the 60 °C ceiling at any step fails and wins a same-step tie. Early stops keep their actual time and Wh. The finder's old 1 s tolerance is gone; every committed historical result is unchanged.
+- **Two horizons, shown side by side:** *First 480 s* (task window) and *Full run to cutoff* (historical). Nominal counts are the same in both (640 / 440 / 8 / 7 / 7 / **0**); R-B is 1.19 °C short over the full run and 0.70 °C short over the first 480 s.
+- **Current range** (Studio → Decide). Aged R-B at 40 °C, first 480 s: **79.5 % to 83.3 %** passes. At 75 % it delivers 95.16 Wh at 54.85 °C (misses the energy floor); at 80 %, 100.50 Wh at 56.13 °C (meets); at 85 %, 105.72 Wh at 57.47 °C (misses the headroom). Any current other than 100 % is labelled a revised mission; aircraft feasibility stays unknown unless the owner enters a minimum current.
+- **Break my design:** R-C → R-B switches only the busbar: +₹1,068, −1.06 °C peak, no requirement changes status, so the verdict stays MARGINAL. The money buys margin, not approval.
+- **Smallest change that meets the original mission:** one-component swaps, then the least-cost qualifying design, with locked inputs and an extra-cost cap (module or installed). Nominal: none qualifies; two nearest alternatives with shortfall, plus a separately labelled revised mission (95.6 %).
+- **Which assumption would change this decision?** Coolant rise above ambient: new R-B, full run, crosses at 3.63 °C (model assumes 5 °C); first 480 s at 4.19 °C; aged R-B has no supported solution in 2–15 °C.
+- **Cost boundary:** module ₹18,216 / 1.434 kg; with a dedicated loop ₹21,541 / 1.744 kg (pump ₹1,425 / 60 g + radiator ₹1,900 / 250 g); host-supplied loop: incremental cost and parasitic power unknown. R7 stays module-only.
+- **Decision record:** *Print / Save PDF* (one page) and *Download review (JSON)* come from the same evaluated scenario. A versioned scenario (v2) and its ID (e.g. `S2-f0ccd769` for the nominal case) are identical in the Studio, the Quick Checker and `python3 decision_study.py`. The Studio opens the same scenario in the checker (`checker.html#s=…`), which shows the limiting rule with actual value, threshold, unit, signed margin, component and evidence, and links back. Old `#p=` passport links and older exports still open, with every filled default disclosed.
+- **Evidence:** `results_decision.json`; `node web/test_parity_decision.js` (139 comparisons, 0 mismatches); `tests/test_decision.py` (23 tests). Sample review and its printed sheet: `docs/prep/sample_review_S2-f0ccd769.json`, `docs/prep/sample_review_S2-f0ccd769.pdf`.
+
+![Decision card beside the 3D module](docs/screenshots/23-decision-hero.png)
+
+![Current range, aged R-B, first 480 s](docs/screenshots/25-current-range-aged-480s.png)
 
 **Temperatures, kept apart.** *Ambient* is the air around the module. *Coolant* is the liquid loop, assumed 5 °C above ambient (ASM). The *estimated hottest cell* is screened against a **60 °C ceiling chosen by the team (DES)**: the P28A data sheet's 60 °C is an *ambient* discharge limit, not a cell-temperature limit. The 3 °C headroom is the project's preferred screening margin, and the 55 °C derate indicator is an estimated hottest-cell temperature 5 °C below that ceiling. Each cell's data-sheet basis is recorded in `TDIS_BASIS` (bess_platform.py, web/engine.js).
 
@@ -176,11 +194,11 @@ Only the hot-day verdict is genuinely uncertain. It is driven by the coolant off
 #### Repeatable: how to check it yourself
 
 ```
-python3 reproduce.py            # about 6.5 min (393 s here): regenerates and compares every committed results_*.json except results_test_value_RB.json, then 3 parity tests
+python3 reproduce.py            # about 7.5 min (450 s here): regenerates and compares every committed results_*.json except results_test_value_RB.json, then 4 parity tests
 python3 reproduce.py --quick    # skips the slow studies (640-design search, uncertainty, LFP, reuse)
 ```
 
-Output on a clean run (verified, 2 Dec 2026):
+Output on a clean run (verified, 3 Dec 2026; per-study times from the 2 Dec run except where updated):
 
 ```
 PASS   five reference designs (section 5.2-5.4)  [2.5 s]
@@ -198,22 +216,25 @@ PASS   paired McNemar / Holm comparison  [45.2 s]
 PASS   scenario study: finder, new vs end-of-life, what-ifs, cost boundary  [24.0 s]
 PASS   equal-budget AI comparison (21 runs each, 441 reference)  [2.6 s]
 PASS   LFP as data, home backup  [41.0 s]
-PASS   one engine, three products  [105.8 s]
+PASS   one engine, three products  [103.4 s]
+PASS   decision study: horizons, current range, coolant crossing, smallest change, scenario IDs  [54.9 s]
 PASS   test_parity.js
          10 designs, 1003 numeric comparisons, largest relative difference 4.38e-4, verdict mismatches 0
 PASS   test_parity_lfp.js
          LFP parity: 2 designs, 31 numeric comparisons, largest relative difference 2.79e-4, verdict mismatches 0
 PASS   test_parity_finder.js
          finder / scenario parity: 35 comparisons, 0 mismatches
+PASS   test_parity_decision.js
+         decision parity: 139 comparisons, 0 mismatches
 
-ALL RESULTS REPRODUCED in 393 s
+ALL RESULTS REPRODUCED in 450 s
 ```
 
 | Why the results repeat | Evidence |
 |---|---|
 | Deterministic engine | Two consecutive runs write byte-identical `results.json` (and tables) |
 | Seeded randomness | Monte Carlo seed 1 (20,000 draws per design), uncertainty seed 7 (300 samples). The same generator is implemented in Python and JavaScript, so both give the same numbers |
-| Two independent implementations agree | Python and browser engines: 1,003 core values (largest relative difference 4.4e-4), 31 LFP values and 35 finder / scenario values; every verdict identical, and the search, uncertainty study and finder identical |
+| Two independent implementations agree | Python and browser engines: 1,003 core values (largest relative difference 4.4e-4), 31 LFP values, 35 finder / scenario values and 139 decision values; every verdict identical, and the search, uncertainty study and finder identical |
 | Built-in physics checks | Thermal node against its closed-form solution: 41.7432 °C against 41.7424 °C (0.001 K). Time step 0.25 s against 0.05 s: 143.42 Wh against 143.41 Wh. Energy balance: 0.12 Wh residual on 19.05 Wh of losses. 4S8P against 4S4P: 308 Wh against 143 Wh, 36.6 °C against 51.7 °C, as it must be |
 | Checked against published data | At 0.56 A the model gives 2.800 Ah; an independent test of four P28A cells measured 2.745–2.787 Ah. With every cell at the manufacturer's **minimum guaranteed** 2.50 Ah, R-B still meets R5 and R11 (167 Wh; 128 Wh at end of life) |
 | Calibration method checked | On synthetic bench logs (labelled synthetic, not measurements), `calibrate.py` recovers hidden values: capacity 0.0 %, R25 +1.1 %, R_p −0.5 %, τ −0.7 %, heat capacity +0.1 %, soc_gain −3.7 % |
@@ -284,12 +305,14 @@ python3 reproduce.py                                       # re-run everything a
 node web/test_parity.js                                    # browser engine against Python engine
 node web/test_parity_lfp.js                                # same check on two LFP designs (31 values)
 node web/test_parity_finder.js                             # finder, four new/aged cases, what-ifs: browser vs Python (35 values)
+node web/test_parity_decision.js                           # horizons, current range, smallest change, coolant crossing, scenario IDs (139 values)
+python3 decision_study.py                                  # -> results_decision.json
 python3 scenario_study.py                                  # finder (new / end-of-life), four cases, what-ifs, cost boundary -> results_scenarios.json
 python3 ai_baseline_study.py                               # equal-budget AI: 21 runs each, 441 reference -> results_ai_baseline.json
 python3 web/build_dashboard.py                             # rebuild the dashboard after editing web/
 python3 web/build_studio.py                                # rebuild BESS-Twin Studio (inlines web/engine.js)
 python3 -m pip install pytest hypothesis                   # once
-python3 -m pytest tests/                                   # 89 tests (a few minutes)
+python3 -m pytest tests/                                   # 112 tests (a few minutes)
 python3 reuse_study.py                                     # three products, reduced spaces (160 / 240 / 280 designs) -> results_reuse.json
 python3 lfp_study.py                                       # LFP (A123 ANR26650M1-B) on the home-backup mission, 88 designs -> results_lfp.json
 python3 paired_study.py                                    # R-B vs R-C vs the 4S4P candidate on the same 300 draws (exact McNemar, Holm) -> results_paired.json

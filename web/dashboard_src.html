@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BESS-Twin Quick Module Checker</title>
 
@@ -194,6 +195,17 @@ button, select, input { color: var(--ink); }
 a { color: #7FD8A4; }
 .chk-banner { background: #10273F; border: 1px solid #25496C; border-left: 4px solid #7FD8A4; border-radius: 8px; padding: 10px 14px; margin: 14px 0 0; font-size: 14.5px; }
 .chk-banner a { font-weight: 600; }
+
+/* Round-2 final: scenario bar, rule detail */
+.scnbar{border:1px solid var(--rule);border-left:4px solid #EDAE2F;border-radius:8px;padding:10px 14px;margin:10px 0 4px;background:var(--sheet);font-size:14px;line-height:1.5}
+.scnbar b{font-weight:600}.scnbar .mono{font-family:var(--mono)}.scnbar ul{margin:4px 0 4px 18px;padding:0}.scnbar a.btnl{display:inline-block;margin:6px 8px 0 0;padding:6px 12px;border-radius:6px;border:1px solid var(--rule);color:var(--ink);text-decoration:none;font-weight:600}
+.scnbar.err{border-left-color:#EF5B5E}
+button.rbtn{font:600 13px var(--mono);background:transparent;border:1px solid var(--rule);color:var(--ink);border-radius:6px;padding:3px 7px;cursor:pointer;white-space:nowrap}
+tr.sel td{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.ruledetail{margin-top:12px}.ruledetail:empty{display:none}
+.ruledetail table{width:100%;border-collapse:collapse;font-size:14px}.ruledetail th,.ruledetail td{border-bottom:1px solid var(--rule);padding:6px 8px;text-align:left;vertical-align:top}.ruledetail th{width:13em;color:var(--muted);font-weight:600}
+.ruledetail h3{margin:0 0 6px;font-size:16px}
+@media(max-width:700px){.ruledetail th{width:auto;display:block;border:0;padding-bottom:0}.ruledetail td{display:block}.ruledetail tr{display:block;border-bottom:1px solid var(--rule)}}
 </style>
 </head>
 <body>
@@ -207,7 +219,7 @@ a { color: #7FD8A4; }
     <div>
       <h1>Check a battery module <em>before</em> you build it.</h1>
       <p class="lead">Choose the cell, the series and parallel count, busbar, cooling, balancing and BMS. BESS-Twin runs the duty cycle at 25&nbsp;°C, on a 40&nbsp;°C day and at end of life. It checks 12 requirements and 12 interface rules, and links each result to the bench test that would confirm it.</p>
-      <div class="ctas"><a class="cta primary" href="#checker">Open the module checker</a><a class="cta" href="#how" id="to-how">How it works</a></div>
+      <div class="ctas"><a class="cta primary" href="#check">Check this design (R-B)</a><a class="cta" href="#checker">Open the module checker</a><a class="cta" href="#how" id="to-how">How it works</a></div>
       <p class="chk-banner">This is the <b>quick module checker</b>: one or two designs at a time. The 640-design search, the 40&nbsp;°C battery-age comparison, the what-ifs and the AI co-pilot are in the <a href="studio.html">full BESS-Twin Studio</a>.</p>
       <p class="meta">TELIPORT Season 4 · Case Study 2<br>Worked example: a 14.4&nbsp;V burst-power module for a heavy-lift drone or a hybrid-vehicle auxiliary supply. Duty cycle M1: 140&nbsp;A for 20&nbsp;s every 300&nbsp;s on a 60&nbsp;A base load.</p>
     </div>
@@ -220,7 +232,7 @@ a { color: #7FD8A4; }
         <div><span>time</span><b id="ro-t">0</b> s</div>
         <div><span>hot cell</span><b id="ro-T">40.0</b> °C</div>
         <div><span>module voltage</span><b id="ro-V">–</b> V</div>
-        <div><span>cell limit</span><b>60.0</b> °C</div>
+        <div><span>hottest-cell ceiling (DES)</span><b>60.0</b> °C</div>
         <div class="track"><span id="ro-bar"></span></div>
       </div>
     </figure>
@@ -236,12 +248,13 @@ a { color: #7FD8A4; }
       <table class="spec"><tbody>
         <tr class="grp"><th colspan="2">Every combination at 4S</th></tr>
         <tr><th>Designs checked</th><td>640</td></tr>
-        <tr><th>Meet every requirement</th><td>7, all 4S5P P28A with liquid cooling</td></tr>
-        <tr><th>Also free of warnings</th><td>3</td></tr>
+        <tr><th>Within the ₹19,000 budget, no hard failure</th><td>7, all 4S5P P28A with liquid cooling</td></tr>
+        <tr><th>Of those, also free of warnings</th><td>3 (all still thermally MARGINAL)</td></tr>
+        <tr><th>Meet every selected target (40 °C, 3 °C headroom)</th><td><b>0</b> · closest is R-B, 1.19 °C short over the full run (0.70 °C over the first 480 s)</td></tr>
         <tr><th>On the cost, mass and margin front</th><td>2: R-B and R-C</td></tr>
         <tr class="grp"><th colspan="2">300 random draws of every assumption</th></tr>
         <tr><th>R-B meets R3, R5 and R11</th><td>100 %</td></tr>
-        <tr><th>R-B finishes the 40 °C mission</th><td>79 % (33 % under a literature-conservative check)</td></tr>
+        <tr><th>R-B stays under the 60 °C ceiling, 40 °C mission</th><td>78.7 % of simulated draws (32.7 % with the wider 3–15 °C coolant range)</td></tr>
         <tr><th>R-C, nickel busbar, ₹1,068 cheaper</th><td>64 %</td></tr>
         <tr><th>v2 pick meets all four</th><td>0.7 %</td></tr>
         <tr class="grp"><th colspan="2">Cycle life — one real anchor per cell, §5.11</th></tr>
@@ -305,10 +318,11 @@ a { color: #7FD8A4; }
   <header>
     <div>
       <h1>Module checker <small>two designs, one mission, every requirement</small></h1>
-      <div class="sub">Pick two designs, change the mission, and see temperature, energy, end of life, mass, cost, size and every rule check update. Same equations as <span class="mono">bess_platform.py</span> v3.0 (parity-tested).</div>
+      <div class="sub">Pick two designs, change the mission, and see temperature, energy, end of life, mass, cost, size and every rule check update. Same equations as <span class="mono">bess_platform.py</span> v3.1 (parity-tested).</div>
     </div>
     <div class="status" id="status" role="status" aria-live="polite"></div>
   </header>
+  <section class="scnbar" id="scnbar" hidden aria-live="polite"></section>
 
   <section class="panel" aria-labelledby="mission-h">
     <div class="panel-head"><h2 id="mission-h"><span class="n">1</span>Mission and conditions</h2>
@@ -349,7 +363,9 @@ a { color: #7FD8A4; }
       <span class="sub">FAIL breaks a requirement or hard limit. MARGINAL passes with less than 3 K margin, which is inside model uncertainty. WARN is an interface risk that needs evidence.</span></div>
     <div id="review-box" hidden><p class="note">Copying was blocked by the browser. Select the text below and copy it.</p>
       <textarea id="review-out" rows="10" style="width:100%;font:12px var(--mono);border:1px solid var(--rule);background:var(--field);color:var(--ink);padding:8px" aria-label="Design review text"></textarea></div>
+    <p class="note">Select a rule (click, or Tab then Enter) to see its requirement, actual value, threshold, signed margin, component and evidence. C10 is the aggregate "all hard rules met"; it is never counted as an extra failure.</p>
     <div class="tablewrap"><table id="checks"><thead><tr><th scope="col">Rule</th><th scope="col">What is checked</th><th scope="col">Design A</th><th scope="col">Design B</th></tr></thead><tbody></tbody></table></div>
+    <div class="ruledetail" id="ruledetail" role="region" aria-live="polite" aria-label="Selected rule"></div>
   </section>
 
 
@@ -487,7 +503,7 @@ function schedule() { clearTimeout(timer); setStatus("Recomputing…"); timer = 
 function run() {
   applyUiParams();
   const m = mission(), t0 = performance.now();
-  for (const k of ["A", "B"]) state.res[k] = B.evaluate(state[k], m, null, {traceEol: true});
+  for (const k of ["A", "B"]) state.res[k] = B.evaluate(state[k], m, state.req, {traceEol: true});
   setStatus(`Computed both designs in ${fmt(performance.now() - t0)} ms` + (state.calibName ? ` · calibrated from ${state.calibName}` : " · assumptions only, no bench data loaded"));
   render();
 }
@@ -496,7 +512,7 @@ function run() {
 function pill(level, text) { const s = document.createElement("span"); s.className = "pill " + (level || "NA"); s.textContent = text || level || "n/a"; return s; }
 function render() {
   for (const k of ["A", "B"]) renderCard(k);
-  renderChecks(); renderTrace(); renderBom(); renderParams(); drawCharts();
+  renderChecks(); renderTrace(); renderBom(); renderParams(); drawCharts(); if (typeof renderRuleDetail === "function") { renderRuleDetail(); if (state.scn) showScenario(); }
 }
 function renderCard(k) {
   const r = state.res[k], node = $("#design-" + k), d = r.verdicts;
@@ -536,7 +552,9 @@ function renderChecks() {
   for (const id of ids) {
     const tr = document.createElement("tr");
     const va = state.res.A.verdicts.find(v => v[0] === id), vb = state.res.B.verdicts.find(v => v[0] === id);
-    const td0 = document.createElement("td"); td0.className = "rid"; td0.textContent = id;
+    const td0 = document.createElement("td"); td0.className = "rid"; tr.dataset.rule = id; if (id === state.selRule) tr.classList.add("sel");
+    const rb = document.createElement("button"); rb.type = "button"; rb.className = "rbtn"; rb.dataset.rule = id; rb.textContent = id; rb.setAttribute("aria-label", `Show details of rule ${id}`); td0.appendChild(rb);
+    if (id === "C10") { const n = document.createElement("span"); n.className = "why"; n.textContent = " aggregate, not counted"; td0.appendChild(n); }
     const td1 = document.createElement("td"); td1.textContent = units((va || vb)[1]);
     tr.append(td0, td1);
     for (const v of [va, vb]) { const td = document.createElement("td");
@@ -925,15 +943,21 @@ function heroTick(ts) {
 
 // ---- routing: #home (default) and #checker ----
 let checkerStarted = false;
+let lastScn = "";
 function route() {
-  const v = location.hash === "#checker" ? "checker" : "home";
+  const h = location.hash, sm = h.match(/^#s=([A-Za-z0-9_-]+)/), isCheck = h === "#check";
+  if (sm && sm[1] !== lastScn) { lastScn = sm[1]; importScenario(sm[1]); if (checkerStarted) schedule(); }
+  const v = (h === "#checker" || isCheck || sm) ? "checker" : "home";
   $("#view-home").hidden = v !== "home"; $("#view-checker").hidden = v !== "checker";
   $("#nav-home").toggleAttribute("aria-current", v === "home"); if (v === "home") $("#nav-home").setAttribute("aria-current", "page");
   $("#nav-checker").toggleAttribute("aria-current", v === "checker"); if (v === "checker") $("#nav-checker").setAttribute("aria-current", "page");
   if (v === "checker") {
     if (!checkerStarted) { checkerStarted = true; run(); setTimeout(() => { runSearch(); setTimeout(runUQ, 200); }, 100); }
     else { drawCharts(); renderSearch(); }
-    window.scrollTo(0, 0);
+    if (isCheck || sm) {   // direct entry: open the rule table on design A's first non-PASS rule
+      setTimeout(() => { const r = state.res.A; if (!r) return; const v0 = r.verdicts.find(v => v[0] !== "C10" && v[2] !== "PASS") || r.verdicts[0]; selectRule(v0[0]);
+        $("#checks-h").scrollIntoView({block: "start"}); }, 120);
+    } else window.scrollTo(0, 0);
   } else heroDraw();
 }
 $("#to-how").addEventListener("click", ev => { ev.preventDefault(); const t = $("#how"); t.scrollIntoView({behavior: "smooth", block: "start"}); t.focus({preventScroll: true}); });
@@ -958,7 +982,7 @@ function reviewText() {
     L.push(`| ${id} | ${units((a || b)[1])} | ${a ? a[2] + ": " + units(a[3]) : "n/a"} | ${b ? b[2] + ": " + units(b[3]) : "n/a"} |`); }
   L.push(``, `## Traceability, design A`, ``, `| Req. | Component | Assumption | Result | Evidence needed | Status |`, `|---|---|---|---|---|---|`);
   for (const t of A.trace) L.push(`| ${t[0]} | ${t[1]} | ${t[2]} | ${units(t[4])} | ${t[5]} | ${t[6]} |`);
-  L.push(``, `Generated by bess_dashboard.html (engine v3.0, same equations as bess_platform.py).`);
+  L.push(``, `Generated by the BESS-Twin quick checker (engine v${B.ENGINE_VERSION}, same equations as bess_platform.py).`);
   return L.join("\n");
 }
 $("#copy-review").addEventListener("click", async () => {
@@ -966,6 +990,90 @@ $("#copy-review").addEventListener("click", async () => {
   try { await navigator.clipboard.writeText(txt); $("#review-box").hidden = true; setStatus("Design review copied as Markdown."); }
   catch (e) { $("#review-out").value = txt; $("#review-box").hidden = false; $("#review-out").focus(); $("#review-out").select(); setStatus("Copy was blocked; the review text is shown under the button."); }
 });
+
+
+// ---- Round-2 final: rule detail (requirement, actual, threshold, unit, signed margin, component, evidence) ----
+state.req = Object.assign({}, B.DEFAULT_REQ); state.selRule = null; state.scn = null;
+const f1 = (x, n) => (x >= 0 ? "+" : "−") + Math.abs(x).toFixed(n);
+function ruleFacts(id, r, req, m) {
+  const c = r.config, cell = B.CELLS[c.cell], T = r.T_MAX, d = r.verdicts.find(v => v[0] === id);
+  const tr = r.trace.find(t => t[0] === id.split(" ")[0] || t[0].split(" / ").includes(id.split(" ")[0]) || (id === "C2" && t[0] === "R2 / C2"));
+  const th = (a, t, u, mg, md) => ({actual: a, threshold: t, unit: u, margin: mg, margin_digits: md});
+  let x = null;
+  if (id === "R3 / C1") x = th(r.mission25.Thot_max.toFixed(1), "< " + T.toFixed(0) + " (preferred ≤ " + (T - B.MARGIN_K).toFixed(0) + ")", "°C est. hottest cell, 25 °C", T - r.mission25.Thot_max, 2);
+  else if (id === "R4 / C1") x = th(r.mission40.Thot_max.toFixed(1), "< " + T.toFixed(0) + " (preferred ≤ " + (T - B.MARGIN_K).toFixed(0) + ")", "°C est. hottest cell, 40 °C", T - r.mission40.Thot_max, 2);
+  else if (id === "R5") x = th(`${r.mission25.t.toFixed(2)} s · ${r.mission25.Wh.toFixed(1)} Wh`, `≥ ${req.R5_s} s and ≥ ${req.R5_Wh} Wh`, "s · Wh, 25 °C", Math.min(r.mission25.t - req.R5_s, r.mission25.Wh - req.R5_Wh), 1);
+  else if (id === "R11") x = th(`${r.mission25_eol.t.toFixed(2)} s · ${r.mission25_eol.Wh.toFixed(1)} Wh`, `≥ ${req.R5_s} s and ≥ ${req.R5_Wh} Wh at end of life`, "s · Wh, 25 °C, aged", Math.min(r.mission25_eol.t - req.R5_s, r.mission25_eol.Wh - req.R5_Wh), 1);
+  else if (id === "R6") x = th(r.bom.mass_module, "≤ " + req.R6_kg * 1000, "g (module)", req.R6_kg * 1000 - r.bom.mass_module, 0);
+  else if (id === "R7") x = th("₹" + B.inr(r.bom.inr_module), "≤ ₹" + B.inr(req.R7_inr), "INR (module; loop +₹" + B.inr(r.bom.inr_system - r.bom.inr_module) + ")", req.R7_inr - r.bom.inr_module, 0);
+  else if (id === "R8") x = th(r.charge1c.hours.toFixed(2), "≤ " + req.R8_h, "h at 1C", req.R8_h - r.charge1c.hours, 2);
+  else if (id === "R12") x = th(r.geom.volume_L.toFixed(2), "≤ " + req.R12_L, "L envelope", req.R12_L - r.geom.volume_L, 2);
+  else if (id === "C2") { const w = m.burst / c.NP * r.current_factor; x = th(w.toFixed(1), "≤ " + cell.Imax, "A worst parallel branch", cell.Imax - w, 1); }
+  return {id, requirement: units(d[1]), verdict: d[2], detail: units(d[3]), facts: x,
+          component: tr ? tr[1] : "see the rule text", assumption: tr ? tr[2] : "—", model: tr ? tr[3] : "checker rule on the simulated mission",
+          evidence: tr ? `${tr[5]} (status: ${tr[6]})` : "fixed rule on a data-sheet or calculated value"};
+}
+function renderRuleDetail() {
+  const el = $("#ruledetail"); if (!state.selRule || !state.res.A) { el.replaceChildren(); return; }
+  const m = mission(), rows = [];
+  for (const k of ["A", "B"]) { const r = state.res[k]; if (!r.verdicts.find(v => v[0] === state.selRule)) continue; rows.push([k, ruleFacts(state.selRule, r, state.req, m)]); }
+  if (!rows.length) { el.replaceChildren(); return; }
+  const esc = s => String(s).replace(/[&<>"]/g, ch => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[ch]));
+  const one = ([k, f]) => `<div class="panel" style="margin-top:8px"><h3>${esc(f.id)} · design ${k} · <span class="pill ${f.verdict}">${f.verdict === "PASS" ? "✓ " : f.verdict === "FAIL" ? "✕ " : "! "}${f.verdict}</span></h3><table>
+    <tr><th>Requirement</th><td>${esc(f.requirement)}</td></tr>
+    ${f.facts ? `<tr><th>Actual value</th><td class="mono">${esc(f.facts.actual)}</td></tr><tr><th>Threshold</th><td class="mono">${esc(f.facts.threshold)}</td></tr><tr><th>Unit</th><td>${esc(f.facts.unit)}</td></tr>
+      <tr><th>Signed margin</th><td class="mono">${f1(f.facts.margin, f.facts.margin_digits)} ${f.facts.margin < 0 ? "(violates)" : ""}</td></tr>` : `<tr><th>Actual / reason</th><td>${esc(f.detail)}</td></tr>`}
+    <tr><th>Checker detail</th><td>${esc(f.detail)}</td></tr>
+    <tr><th>Relevant component</th><td>${esc(f.component)}</td></tr><tr><th>Assumption behind it</th><td>${esc(f.assumption)}</td></tr><tr><th>Model</th><td>${esc(f.model)}</td></tr>
+    <tr><th>Evidence source</th><td>${esc(f.evidence)}</td></tr></table></div>`;
+  el.innerHTML = `<p class="note">Simulated values from the same engine as the Studio. Rule conditions are fixed: R3 at 25 °C, R4 at 40 °C, R11 end of life at 25 °C, new cells unless stated, the mission in section 1.</p>` + rows.map(one).join("");
+}
+function selectRule(id, scroll) { state.selRule = id; document.querySelectorAll("#checks tbody tr").forEach(tr => tr.classList.toggle("sel", tr.dataset.rule === id)); renderRuleDetail(); if (scroll) $("#ruledetail").scrollIntoView({block: "nearest"}); }
+$("#checks").addEventListener("click", e => { const b = e.target.closest("button.rbtn"); if (b) selectRule(b.dataset.rule, true); });
+
+// ---- Round-2 final: open a Studio scenario here, and return to it ----
+const STUDIO_BASE = () => ($("#nav-studio").getAttribute("href") || "studio.html").split("#")[0];
+const scnDefaults = () => ({drone: {cfg: B.REFERENCE["R-B 4S5P low-loss"], mission: B.DEFAULT_MISSION, req: B.DEFAULT_REQ}});
+function currentScenario() {
+  const s = state.scn ? Object.assign({}, state.scn.s) : {v: B.SCENARIO_VERSION, product: "drone", amb: 40, age: "new", horizon: "endurance", k: 1, head: B.MARGIN_K, scope: "module", req: Object.assign({}, state.req), mission: mission()};
+  s.cfg = Object.assign({}, state.A);
+  const m = mission(), sm = state.scn ? state.scn.applied : null;
+  if (!sm || ["burst", "base", "burst_s", "period_s"].some(k => Math.abs(m[k] - sm[k]) > 1e-9)) { s.mission = m; s.k = 1; }   // edited here: the edited mission is the new original
+  return s;
+}
+function studioLink() { return STUDIO_BASE() + "#s=" + B.encodeScenario(currentScenario()); }
+function showScenario() {
+  const el = $("#scnbar"), z = state.scn; if (!z) { el.hidden = true; return; }
+  const s = z.s, esc = t => String(t).replace(/[&<>"]/g, ch => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[ch]));
+  const off = [];
+  if (s.amb !== 40) off.push(`ambient ${s.amb} °C (the checker's rules use 25 °C and 40 °C)`);
+  if (s.age === "eol") off.push("end-of-life cells at the selected ambient (here: R11 at 25 °C, and the End-of-life curve view)");
+  if (s.horizon === "task") off.push(`the first-${s.req.R5_s}-s horizon (rules here judge the full run)`);
+  if (Math.abs(s.head - B.MARGIN_K) > 1e-9) off.push(`${s.head} °C required headroom (MARGINAL here means under ${B.MARGIN_K} °C)`);
+  if (s.scope !== "module") off.push(`the ${s.scope === "installed" ? "dedicated-loop installed" : "host-loop"} cost boundary (R7 here is module-only; the loop is shown beside it)`);
+  el.className = "scnbar"; el.hidden = false;
+  el.innerHTML = `<b>Opened from BESS-Twin Studio</b> · scenario <span class="mono">${esc(z.id)}</span>${z.legacy ? " (legacy link)" : ""} · ${esc(s.product)} · design A = ${esc(B.label(s.cfg))}<br>
+    Applied here: design, duty cycle${s.k !== 1 ? ` <b>scaled to ${(s.k * 100).toFixed(1)} % (a revised mission)</b>` : ""}, and the product's limits (${s.req.R5_s} s, ${s.req.R5_Wh} Wh, ₹${B.inr(s.req.R7_inr)} budget).
+    ${off.length ? `<br>Not represented on this page, so <b>not evaluated here</b>:<ul>${off.map(x => `<li>${esc(x)}</li>`).join("")}</ul>Those verdicts stay in the Studio.` : "<br>Every scenario setting is represented on this page."}
+    ${z.notes.length ? `<br><span class="note">Filled defaults: ${esc(z.notes.join(" "))}</span>` : ""}
+    <br><a class="btnl" id="scnback" href="${esc(studioLink())}">← Return to the Studio with this scenario</a><a class="btnl" href="#checker" id="scnclear">Use the checker's own defaults</a>`;
+  $("#scnback").addEventListener("click", ev => { ev.currentTarget.href = studioLink(); });
+  $("#scnclear").addEventListener("click", () => { state.scn = null; state.req = Object.assign({}, B.DEFAULT_REQ); showScenario(); schedule(); });
+}
+function importScenario(text) {
+  const v = B.validateScenario(text, scnDefaults());
+  const el = $("#scnbar");
+  if (!v.ok) { el.hidden = false; el.className = "scnbar err"; el.innerHTML = `<b>This scenario link could not be opened:</b> ${v.error} <a class="btnl" href="#checker" id="scnreset">Reset to the checker's defaults</a>`;
+    $("#scnreset").addEventListener("click", () => { el.hidden = true; }); return false; }
+  const s = v.scenario, applied = {burst: s.mission.burst * s.k, base: s.mission.base * s.k, burst_s: s.mission.burst_s, period_s: s.mission.period_s};
+  state.scn = {s, id: v.id, notes: v.notes, legacy: v.legacy, applied};
+  state.A = Object.assign({}, s.cfg); state.presetA = Object.keys(B.REFERENCE).find(n => JSON.stringify(Object.assign({bms: "standard"}, B.REFERENCE[n])) === JSON.stringify(state.A)) || "Custom";
+  state.req = Object.assign({}, s.req);
+  $("#m-burst").value = +applied.burst.toFixed(4); $("#m-base").value = +applied.base.toFixed(4); $("#m-bs").value = applied.burst_s; $("#m-ps").value = applied.period_s;
+  if (s.age === "eol") { state.view = "eol"; document.querySelectorAll("#view button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.v === "eol"))); }
+  else if (s.amb >= 32.5) { state.view = "40"; document.querySelectorAll("#view button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.v === "40"))); }
+  syncCard("A"); showScenario(); return true;
+}
 
 // ---- wiring ----
 buildCard("A"); buildCard("B"); syncCard("A"); syncCard("B");

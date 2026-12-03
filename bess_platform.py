@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-BESS-Twin engine, v3.0
+BESS-Twin engine, v3.1
 Configurable cell-to-module design checker: coupled electro-thermal model, cell-variation
 Monte Carlo, end-of-life scenario, geometry and volume, BOM roll-up, requirement / conflict
 checker, traceability table and sensitivity sweeps.
@@ -315,7 +315,7 @@ def hot(Tc, Tsink, f):
     heat; its extra rise is (f^2-1) times the module's rise above the sink it rejects heat to."""
     return Tc + (f * f - 1.0) * max(0.0, Tc - Tsink)
 
-def sim(d, profile, Tamb=25.0, t_limit=7200.0, dt=0.25, trace=False, eol=False, temp_stop=True, trace_wh=False):
+def sim(d, profile, Tamb=25.0, t_limit=7200.0, dt=0.25, trace=False, eol=False, temp_stop=True, trace_wh=False, peak_time=False):
     th = Thermal(d, Tamb)
     c = d["cell"]; NS, NP, N, f = d["NS"], d["NP"], d["N"], d["f"]
     Q = c["Q"] * (P["eol_cap"] if eol else 1.0)
@@ -326,6 +326,7 @@ def sim(d, profile, Tamb=25.0, t_limit=7200.0, dt=0.25, trace=False, eol=False, 
     Ah = Wh = Qloss = Tint = I2 = Eoc = 0.0
     Tmax = Thmax = Tamb
     Vmin = 99.0
+    t_peak = 0.0
     t55 = t60 = None
     reason = "profile complete"
     curve = []
@@ -349,7 +350,8 @@ def sim(d, profile, Tamb=25.0, t_limit=7200.0, dt=0.25, trace=False, eol=False, 
         Vmin = min(Vmin, NS * Vc)
         t += dt
         Th = hot(th.Tc, th.Tsink, f)
-        Tmax = max(Tmax, th.Tc); Thmax = max(Thmax, Th)
+        Tmax = max(Tmax, th.Tc)
+        if Th > Thmax: Thmax = Th; t_peak = t
         if trace and int(round(t / dt)) % 4 == 0:
             curve.append((round(t, 2), round(Th, 2), round(NS * Vc, 3)) + ((round(Wh, 3), I) if trace_wh else ()))
         if t55 is None and Th >= T_DER: t55 = t
@@ -360,6 +362,7 @@ def sim(d, profile, Tamb=25.0, t_limit=7200.0, dt=0.25, trace=False, eol=False, 
                Thot_max=Thmax, t55=t55, t60=t60, Vmin=Vmin,
                Tmean=Tint / max(t, 1e-9), Irms=math.sqrt(I2 / max(t, 1e-9)))
     if trace: out["curve"] = curve
+    if peak_time: out["t_peak"] = t_peak
     return out
 
 def mission_profile(m, k=1.0):
@@ -1170,21 +1173,52 @@ def condition_run(cfg, mission, amb, age, k=1.0, dt=0.25, trace=False):
     d = build(cfg, mission)
     return sim(d, mission_profile(d["mission"], k), amb, dt=dt, trace=trace, eol=(age == "eol"))
 
-def mission_outcome(run, REQ, T_MAX, head=MARGIN_K):
+# ---- ONE duration / energy / temperature verdict contract (twin of verdictContract in web/engine.js) ----
+# Thresholds inclusive (t >= R5_s, Wh >= R5_Wh, headroom >= head) with a 1e-9 guard only; reaching the ceiling at any step
+# fails, and wins over a floor reached in the same step; early stops keep their actual time and energy.
+# horizon "endurance" = full run to cutoff (historical verdict); "task" = the first R5_s seconds.
+ENGINE_VERSION = "3.1.0"
+HORIZONS = {"task": "First R5_s seconds (task window)", "endurance": "Full run to cutoff (endurance)"}
+TOL = 1e-9
+
+def verdict_contract(run, REQ, T_MAX, head=MARGIN_K, horizon="endurance"):
     REQ = REQ or DEFAULT_REQ
-    rt, re_ = run["t"] >= REQ["R5_s"] - 1e-9, run["Wh"] >= REQ["R5_Wh"] - 1e-9
-    h = T_MAX - run["Thot_max"]
+    dur_ok, en_ok, ceil_ok = run["t"] >= REQ["R5_s"] - TOL, run["Wh"] >= REQ["R5_Wh"] - TOL, run["t60"] is None
+    h = T_MAX - run["Thot_max"]; head_ok = h >= head - TOL
+    complete = dur_ok and en_ok and ceil_ok; meets = complete and head_ok
+    limiting = ("thermal ceiling" if not ceil_ok else "duration" if not dur_ok else "energy" if not en_ok
+                else "thermal headroom" if not head_ok else None)
     stop = {"hot-cell limit": "Thermal cutoff", "undervoltage cutoff": "Voltage cutoff",
-            "capacity exhausted": "Capacity exhausted"}.get(run["reason"], "Profile ended")
+            "capacity exhausted": "Capacity exhausted"}.get(run["reason"], "Task window ended" if horizon == "task" else "Profile ended")
     need = f"{REQ['R5_s']} s and {_num(REQ['R5_Wh'])} Wh"
-    if run["t60"] is not None:
-        return dict(code="thermal_cutoff", complete=False, headroom=h,
-                    text=(f"Thermal cutoff after {need}; the hot cell reached the ceiling, so the mission does not qualify"
-                          if rt and re_ else f"Thermal cutoff before {need}"))
-    if not (rt and re_): return dict(code="short", complete=False, headroom=h, text=f"{stop} before {need}")
-    if h < head - 1e-9: return dict(code="marginal", complete=True, headroom=h,
-                                    text="Meets minimum duration and energy, misses preferred thermal margin")
-    return dict(code="met", complete=True, headroom=h, text=f"{stop} after meeting the minimum mission")
+    if not ceil_ok:
+        code = "thermal_cutoff"
+        text = (f"Thermal cutoff after {need}; the hot cell reached the ceiling, so the mission does not qualify"
+                if dur_ok and en_ok else f"Thermal cutoff before {need}")
+    elif not (dur_ok and en_ok): code, text = "short", f"{stop} before {need}"
+    elif not head_ok: code, text = "marginal", "Meets minimum duration and energy, misses preferred thermal margin"
+    else:
+        code = "met"
+        text = (f"Meets {need} with the preferred thermal margin in the task window" if horizon == "task"
+                else f"{stop} after meeting the minimum mission")
+    return dict(horizon=horizon, deadline_s=REQ["R5_s"], t=run["t"], Wh=run["Wh"], peak=run["Thot_max"], t_peak=run.get("t_peak"),
+                Vmin=run["Vmin"], headroom=h, reason=run["reason"], duration_ok=dur_ok, energy_ok=en_ok, ceiling_ok=ceil_ok,
+                headroom_ok=head_ok, complete=complete, meets=meets, limiting=limiting, code=code, text=text)
+
+def mission_outcome(run, REQ, T_MAX, head=MARGIN_K):
+    """Historical name and shape: the same contract, endurance horizon."""
+    v = verdict_contract(run, REQ, T_MAX, head, "endurance")
+    return dict(code=v["code"], complete=v["complete"], headroom=v["headroom"], text=v["text"])
+
+def horizon_run(cfg, mission, amb, age, k=1.0, horizon="endurance", REQ=None, dt=0.25):
+    REQ = REQ or DEFAULT_REQ; d = build(cfg, mission)
+    kw = dict(dt=dt, eol=(age == "eol"), peak_time=True)
+    if horizon == "task": kw["t_limit"] = REQ["R5_s"]
+    return sim(d, mission_profile(d["mission"], k), amb, **kw)
+
+def horizon_verdict(cfg, mission, REQ, amb, age, head=MARGIN_K, k=1.0, horizon="endurance"):
+    REQ = REQ or DEFAULT_REQ; d = build(cfg, mission)
+    return verdict_contract(horizon_run(cfg, mission, amb, age, k, horizon, REQ), REQ, d["T_MAX"], head, horizon)
 
 def _num(x):
     return str(int(x)) if float(x).is_integer() else str(x)
@@ -1222,11 +1256,12 @@ def what_if_coolant(cfg, mission, REQ, amb, age, head=MARGIN_K):
     if ok(LO): return dict(s=bis(LO, min(cur, HI)), cur=cur, supported=True)
     return dict(s=None, cur=cur, supported=False, extrapolated_s=bis(-30.0, LO) if ok(-30.0) else None)
 
-def target_finder(NS, NPs, mission=None, REQ=None, amb=40.0, head=MARGIN_K, age="new"):
+def target_finder(NS, NPs, mission=None, REQ=None, amb=40.0, head=MARGIN_K, age="new", horizon="endurance"):
     """Python twin of targetFinder() in web/engine.js (the Studio's 'Find a design that meets my target')."""
     import itertools
     REQ = dict(REQ or DEFAULT_REQ); S = SEARCH_SPACE; eol = age == "eol"; rows = []; fail_count = {}
-    complete = lambda run: run["t60"] is None and run["t"] >= REQ["R5_s"] - 1 and run["Wh"] >= REQ["R5_Wh"] - 1e-9
+    task = horizon == "task"; lim = dict(t_limit=REQ["R5_s"]) if task else {}
+    complete = lambda run: verdict_contract(run, REQ, 0.0, float("-inf"), horizon)["complete"]   # duration, energy, ceiling
     hard_of = lambda vs: [v[0] for v in vs if v[2] == "FAIL" and v[0] != "C10"]
     for cell, NP, bus, cool, bal, bms in itertools.product(SEARCH_CELLS, NPs, S["busbar"], S["cooling"], S["bal"], S["bms"]):
         cfg = dict(cell=cell, NS=NS, NP=NP, busbar=bus, cooling=cool, bal=bal, bms=bms)
@@ -1236,12 +1271,12 @@ def target_finder(NS, NPs, mission=None, REQ=None, amb=40.0, head=MARGIN_K, age=
         for x in hard: fail_count[x] = fail_count.get(x, 0) + 1
         if not hard:
             d = build(cfg, mission)
-            run = q["mission40"] if (amb == 40 and not eol) else sim(d, mission_profile(d["mission"]), amb, dt=0.5, eol=eol)
+            run = q["mission40"] if (amb == 40 and not eol and not task) else sim(d, mission_profile(d["mission"]), amb, dt=0.5, eol=eol, **lim)
             row["head"] = d["T_MAX"] - run["Thot_max"]; row["done"] = complete(run); row["t"] = run["t"]
         rows.append(row)
     def verify(row):
         r = evaluate("", row["cfg"], mission, REQ); d = build(row["cfg"], mission)
-        run = sim(d, mission_profile(d["mission"]), amb, dt=0.25, eol=eol)
+        run = sim(d, mission_profile(d["mission"]), amb, dt=0.25, eol=eol, **lim)
         return dict(r=r, d=d, run=run, fails=hard_of(r["verdicts"]), head=d["T_MAX"] - run["Thot_max"], done=complete(run))
     def apply(row, v):
         row.update(fails=v["fails"], hard=[x for x in v["fails"] if x != "R7"], over="R7" in v["fails"], head=v["head"], done=v["done"], t=v["run"]["t"])
@@ -1252,7 +1287,7 @@ def target_finder(NS, NPs, mission=None, REQ=None, amb=40.0, head=MARGIN_K, age=
         cnt = dict(PASS=0, MARGINAL=0, WARN=0, FAIL=0)
         for x in v["r"]["verdicts"]:
             if x[0] != "C10": cnt[x[2]] += 1
-        oc = mission_outcome(v["run"], REQ, v["d"]["T_MAX"], head)
+        oc = verdict_contract(v["run"], REQ, v["d"]["T_MAX"], head, horizon)
         b = v["r"]["bom"]
         return dict(cfg=row["cfg"], label=label(row["cfg"]), inr=b["inr_module"], inr_system=b["inr_system"], mass_g=b["mass_module"],
                     mass_system_g=b["mass_system"], vol=v["r"]["geom"]["volume_L"], peak=v["run"]["Thot_max"], head=v["head"], t=v["run"]["t"],
@@ -1282,11 +1317,221 @@ def target_finder(NS, NPs, mission=None, REQ=None, amb=40.0, head=MARGIN_K, age=
             if few: v = verify(few[0]); nearest = pack(few[0], v); nearest["fewest"] = True
         hp = sorted([r for r in rows if not r["hard"]], key=lambda a: a["inr"])
         if hp: v = verify(hp[0]); cheapest_hard = pack(hp[0], v)
-    return dict(age=age, amb=amb, head=head, n=len(rows), nBudget=sum(1 for r in rows if not r["over"]),
+    return dict(age=age, amb=amb, head=head, horizon=horizon, n=len(rows), nBudget=sum(1 for r in rows if not r["over"]),
                 nHardOk=sum(1 for r in rows if not r["hard"]), nBoth=sum(1 for r in rows if not r["fails"]),
                 nComplete=sum(1 for r in rows if not r["fails"] and r["done"]), nQual=sum(1 for r in rows if ok(r)),
                 winner=winner, nearest=nearest, cheapestHard=cheapest_hard, failCount=fail_count,
                 nHardFail=sum(1 for r in rows if r["hard"]))
+
+# ---- Round-2 final: current range, cost boundary, smallest change, assumption crossing, design delta, scenario payload ----
+# Python twins of the same-named functions in web/engine.js (web/test_parity_decision.js compares them).
+import functools as _ft
+
+def _kr(x): return math.floor(x * 1e6 + 0.5) / 1e6
+
+def current_range(cfg, mission, REQ, amb, age, head=MARGIN_K, horizon="task", lo=0.30, hi=1.00, step=0.01, tol=0.0005, dt=0.25, app_min=None):
+    """Mission-current scales (k x burst and base) that meet the battery-model targets. Scan, then bisect every edge.
+    Zero, one or several intervals; each edge names the constraint that binds there. k != 1 is a revised mission."""
+    REQ = REQ or DEFAULT_REQ
+    d = build(cfg, mission); T = d["T_MAX"]; m = d["mission"]; eol = age == "eol"; cache = {}
+    def ev(k):
+        k = _kr(k)
+        if k in cache: return cache[k]
+        kw = dict(dt=dt, eol=eol, peak_time=True)
+        if horizon == "task": kw["t_limit"] = REQ["R5_s"]
+        v = verdict_contract(sim(d, mission_profile(m, k), amb, **kw), REQ, T, head, horizon)
+        p = dict(k=k, burst_A=_kr(k * m["burst"]), base_A=_kr(k * m["base"]), t=v["t"], Wh=v["Wh"], peak=v["peak"], t_peak=v["t_peak"],
+                 headroom=v["headroom"], reason=v["reason"], ok=v["meets"], limiting=v["limiting"], code=v["code"])
+        cache[k] = p; return p
+    n = int(math.floor((hi - lo) / step + 0.5)); pts = [ev(lo + i * step) for i in range(n + 1)]
+    def edge(a, b):
+        x, y = a["k"], b["k"]
+        while y - x > tol:
+            mid = (x + y) / 2
+            if ev(mid)["ok"] == a["ok"]: x = mid
+            else: y = mid
+        return (_kr(x), ev(y)) if a["ok"] else (_kr(y), ev(x))
+    intervals = []; cur = None
+    for i, p in enumerate(pts):
+        prev = pts[i - 1] if i else None
+        if p["ok"] and cur is None:
+            if prev is not None: k0, bad = edge(prev, p); cur = dict(lo=k0, lo_binding=bad["limiting"])
+            else: cur = dict(lo=p["k"], lo_binding="scan limit")
+        if not p["ok"] and cur is not None:
+            k1, bad = edge(prev, p); cur["hi"] = k1; cur["hi_binding"] = bad["limiting"]; intervals.append(cur); cur = None
+    if cur is not None: cur["hi"] = pts[-1]["k"]; cur["hi_binding"] = "scan limit"; intervals.append(cur)
+    for iv in intervals: iv["at_lo"] = ev(iv["lo"]); iv["at_hi"] = ev(iv["hi"]); iv["width"] = _kr(iv["hi"] - iv["lo"])
+    orig = ev(1.0)
+    return dict(horizon=horizon, deadline_s=REQ["R5_s"], amb=amb, age=age, head=head, T_MAX=T, energy_floor_Wh=REQ["R5_Wh"],
+                headroom_ceiling_C=T - head, mission=dict(m), scan=dict(lo=lo, hi=hi, step=step, refine_tol=tol, dt=dt), points=pts,
+                intervals=intervals, n_intervals=len(intervals), original=orig, original_ok=orig["ok"], binding_at_original=orig["limiting"],
+                application_min_current=app_min,
+                note="Any current other than 100 % is a revised mission. The minimum current the application needs is not known to the model unless the owner supplies it.")
+
+def cost_scope(cfg, mission=None):
+    b = bom(build(cfg, mission)); loop = [x for x in b["items"] if x["vehicle_side"]]
+    return dict(module=dict(inr=b["inr_module"], g=b["mass_module"]), installed=dict(inr=b["inr_system"], g=b["mass_system"]),
+                loop=dict(inr=b["inr_system"] - b["inr_module"], g=b["mass_system"] - b["mass_module"],
+                          items=[dict(item=x["item"], inr=x["inr"], g=x["g"]) for x in loop]),
+                has_loop=bool(loop),
+                host=dict(inr=b["inr_module"], g=b["mass_module"], assumed_capability="coolant held at the modelled offset above ambient (ASM, 5 C nominal)",
+                          incremental_cost="unknown", parasitic_power="unknown"))
+
+def _alt_cmp(a, b):
+    for x in (a["extra"] - b["extra"], b["head"] - a["head"], a["mass"] - b["mass"]):
+        if x: return -1 if x < 0 else 1
+    return -1 if a["label"] < b["label"] else (1 if a["label"] > b["label"] else 0)
+CFG_KEYS = ["cell", "NP", "busbar", "cooling", "bal", "bms"]
+def _cfg_key(c): return "|".join(str(c[k]) for k in CFG_KEYS) + "|" + str(c["NS"])
+
+def smallest_change(anchor, mission, REQ, amb, age, head=MARGIN_K, locks=(), scope="module", max_extra=None, horizon="endurance", space=None):
+    """'What is the smallest change that meets my original mission?' Twin of smallestChange() in web/engine.js."""
+    REQ = REQ or DEFAULT_REQ; locks = list(locks)
+    S = dict(SEARCH_SPACE, cell=list(SEARCH_CELLS)); S.update(space or {})
+    eol = age == "eol"; lim = dict(t_limit=REQ["R5_s"]) if horizon == "task" else {}
+    cost_of = lambda b: b["inr_system"] if scope == "installed" else b["inr_module"]
+    A = dict(dict(bms="standard"), **anchor); a_cost = cost_of(bom(build(A, mission))); memo = {}
+    def screen(cfg):
+        key = _cfg_key(cfg)
+        if key in memo: return memo[key]
+        q = quick_eval(cfg, mission, REQ); d = build(cfg, mission)
+        fails = [v[0] for v in q["verdicts"] if v[2] == "FAIL" and v[0] != "C10"]
+        v = verdict_contract(sim(d, mission_profile(d["mission"]), amb, dt=0.5, eol=eol, **lim), REQ, d["T_MAX"], head, horizon)
+        x = dict(cfg=cfg, label=label(cfg), inr=q["bom"]["inr_module"], inr_system=q["bom"]["inr_system"], mass=q["bom"]["mass_module"],
+                 extra=cost_of(q["bom"]) - a_cost, fails=fails, nw=sum(1 for y in q["verdicts"] if y[2] == "WARN"), head=v["headroom"], v=v, fine=False)
+        memo[key] = x; return x
+    def verify(x):
+        if x["fine"]: return x
+        r = evaluate("", x["cfg"], mission, REQ); d = build(x["cfg"], mission)
+        run = sim(d, mission_profile(d["mission"]), amb, dt=0.25, eol=eol, peak_time=True, **lim)
+        x["fails"] = [v[0] for v in r["verdicts"] if v[2] == "FAIL" and v[0] != "C10"]
+        x["v"] = verdict_contract(run, REQ, d["T_MAX"], head, horizon); x["head"] = x["v"]["headroom"]; x["fine"] = True; return x
+    cap_ok = lambda x: max_extra is None or x["extra"] <= max_extra + TOL
+    qual = lambda x: not x["fails"] and x["v"]["meets"] and cap_ok(x)
+    def shortfall(x):
+        if x["fails"] == ["R7"]: return dict(what="module budget (R7)", value=x["inr"] - REQ["R7_inr"], unit="INR")
+        if x["fails"]: return dict(what="rule FAIL", value=", ".join(x["fails"]))
+        if not cap_ok(x): return dict(what="incremental cost over cap", value=x["extra"] - max_extra, unit="INR")
+        v = x["v"]
+        if not v["ceiling_ok"]: return dict(what="reaches the hot-cell ceiling", value=v["t"], unit="s")
+        if not v["duration_ok"]: return dict(what="duration", value=REQ["R5_s"] - v["t"], unit="s")
+        if not v["energy_ok"]: return dict(what="energy", value=REQ["R5_Wh"] - v["Wh"], unit="Wh")
+        if not v["headroom_ok"]: return dict(what="thermal headroom", value=head - v["headroom"], unit="C")
+        return None
+    def pub(x):
+        return dict(cfg=x["cfg"], label=x["label"], changed=[dict(input=k, **{"from": A[k]}, to=x["cfg"][k]) for k in CFG_KEYS if x["cfg"][k] != A[k]],
+                    inr=x["inr"], inr_system=x["inr_system"], mass_g=x["mass"], extra_inr=x["extra"], scope=scope, fails=x["fails"],
+                    peak=x["v"]["peak"], headroom=x["head"], t=x["v"]["t"], Wh=x["v"]["Wh"], outcome=x["v"]["code"], outcome_text=x["v"]["text"],
+                    limiting=", ".join(x["fails"]) if x["fails"] else x["v"]["limiting"], warnings=x["nw"], within_cap=cap_ok(x), shortfall=shortfall(x))
+    anchor_x = verify(screen(A))
+    singles = []
+    for k in CFG_KEYS:
+        if k in locks: continue
+        for val in S[k]:
+            if val == A[k]: continue
+            singles.append(screen(dict(A, **{k: val})))
+    for x in singles:
+        if not x["fails"] and x["v"]["complete"] and abs(x["head"] - head) <= 0.15: verify(x)
+    single_q = sorted([x for x in [verify(y) for y in singles if qual(y)] if qual(x)], key=_ft.cmp_to_key(_alt_cmp))
+    allx = []
+    for cell in S["cell"]:
+        for NP in S["NP"]:
+            for bus in S["busbar"]:
+                for cool in S["cooling"]:
+                    for bal in S["bal"]:
+                        for bms in S["bms"]:
+                            c = dict(cell=cell, NS=A["NS"], NP=NP, busbar=bus, cooling=cool, bal=bal, bms=bms)
+                            if any(c[k] != A[k] for k in locks): continue
+                            allx.append(screen(c))
+    for x in allx:
+        if not x["fails"] and x["v"]["complete"] and abs(x["head"] - head) <= 0.15: verify(x)
+    best = None
+    for x in sorted([y for y in allx if qual(y)], key=_ft.cmp_to_key(_alt_cmp)):
+        verify(x)
+        if qual(x): best = x; break
+    nearest = []
+    if best is None:
+        def cmp_near(a, b):
+            c = int(bool(a["fails"])) - int(bool(b["fails"]))   # within budget (no FAIL at all) first, as in the finder
+            if c: return c
+            c = int(b["v"]["complete"]) - int(a["v"]["complete"])
+            if c: return c
+            if not a["v"]["complete"] and abs(b["v"]["t"] - a["v"]["t"]) > 0.5: return -1 if b["v"]["t"] - a["v"]["t"] < 0 else 1
+            if abs(b["head"] - a["head"]) > 0.005: return -1 if b["head"] - a["head"] < 0 else 1
+            if a["nw"] != b["nw"]: return -1 if a["nw"] < b["nw"] else 1
+            return _alt_cmp(a, b)
+        pool = sorted([x for x in allx if _cfg_key(x["cfg"]) != _cfg_key(A) and not [f for f in x["fails"] if f != "R7"]], key=_ft.cmp_to_key(cmp_near))
+        nearest = [pub(verify(x)) for x in pool[:2]]
+    revised = None if anchor_x["v"]["meets"] else current_range(A, mission, REQ, amb, age, head, horizon, step=0.02)
+    rp = revised["intervals"][-1] if revised and revised["intervals"] else None
+    return dict(anchor=pub(anchor_x), anchor_meets=qual(anchor_x), locks=locks, scope=scope, max_extra_inr=max_extra, horizon=horizon, amb=amb, age=age,
+                head=head, singles_checked=len(singles), singles=[pub(x) for x in single_q], searched=len(allx),
+                least_cost=pub(best) if best else None, nearest=nearest,
+                revised_mission=(dict(label="Revised mission (not a design fix)", k=rp["hi"], burst_A=rp["at_hi"]["burst_A"], base_A=rp["at_hi"]["base_A"],
+                                      interval=[rp["lo"], rp["hi"]], Wh=rp["at_hi"]["Wh"], peak=rp["at_hi"]["peak"], headroom=rp["at_hi"]["headroom"]) if rp else None),
+                cooling_upgrade="Better coolant than modelled is not counted: its cost is unknown, so it is never a budget-feasible fix.",
+                tie_break="incremental cost, then headroom (higher first), then module mass, then label; nearest alternatives: completes first, then headroom (ties within 0.005 C to fewer warnings), then the same order")
+
+def assumption_crossing(cfg, mission, REQ, amb, age, head=MARGIN_K, horizon="endurance", k=1.0, step=0.5):
+    """'Which assumption would change this decision?' for the coolant rise above ambient. Twin of assumptionCrossing()."""
+    REQ = REQ or DEFAULT_REQ
+    if not COOL[cfg["cooling"]].get("sink"):
+        return dict(na=True, reason="This design has no coolant loop; the coolant assumption does not apply.")
+    LO, HI = COOLANT_SUPPORTED_K; assumed = P["sink_offset_liquid"]; d = build(cfg, mission)
+    at = lambda s_k: with_coolant_offset(s_k, lambda: verdict_contract(horizon_run(cfg, mission, amb, age, k, horizon, REQ), REQ, d["T_MAX"], head, horizon))
+    brief = lambda s_k, v: dict(offset_K=_kr(s_k), meets=v["meets"], code=v["code"], peak=v["peak"], headroom=v["headroom"], t=v["t"], Wh=v["Wh"], limiting=v["limiting"])
+    grid = []; s_k = LO
+    while s_k <= HI + 1e-9: grid.append(brief(s_k, at(s_k))); s_k += step
+    crossings = []
+    for i in range(1, len(grid)):
+        if grid[i]["meets"] != grid[i - 1]["meets"]:
+            x, y, mx = grid[i - 1]["offset_K"], grid[i]["offset_K"], grid[i - 1]["meets"]
+            for _ in range(30):
+                mid = (x + y) / 2
+                if at(mid)["meets"] == mx: x = mid
+                else: y = mid
+            c = (x + y) / 2; e = 0.25
+            crossings.append(dict(offset_K=_kr(c), below=brief(max(LO, c - e), at(max(LO, c - e))), above=brief(min(HI, c + e), at(min(HI, c + e)))))
+    at_assumed = brief(assumed, at(assumed)); h = 0.1
+    dpeak = (at(assumed + h)["peak"] - at(assumed - h)["peak"]) / (2 * h)
+    status = ("crossing in supported range" if crossings else "meets across the supported range" if all(g["meets"] for g in grid)
+              else "no supported solution" if not any(g["meets"] for g in grid) else "inconclusive")
+    return dict(assumption="coolant temperature rise above ambient", unit="K", tag="ASM", assumed_K=assumed, supported_K=[LO, HI],
+                at_assumed=at_assumed, crossings=crossings, status=status, dpeak_doffset=dpeak, horizon=horizon, k=k, age=age, amb=amb, head=head, cfg=dict(cfg))
+
+def design_delta(cfg_a, cfg_b, mission, REQ, amb, age, head=MARGIN_K, k=1.0, horizon="endurance"):
+    REQ = REQ or DEFAULT_REQ
+    def one(c):
+        r = evaluate("", c, mission, REQ); v = horizon_verdict(c, mission, REQ, amb, age, head, k, horizon)
+        return dict(cfg=c, label=label(c), inr=r["bom"]["inr_module"], inr_system=r["bom"]["inr_system"], mass_g=r["bom"]["mass_module"],
+                    peak=v["peak"], headroom=v["headroom"], t=v["t"], Wh=v["Wh"], outcome=v["code"], outcome_text=v["text"], meets=v["meets"],
+                    verdicts={x[0]: x[2] for x in r["verdicts"] if x[0] != "C10"})
+    a, b = one(cfg_a), one(cfg_b)
+    return dict(a=a, b=b, changed=[x for x in CFG_KEYS if cfg_a.get(x) != cfg_b.get(x)], d_inr=b["inr"] - a["inr"], d_inr_system=b["inr_system"] - a["inr_system"],
+                d_mass_g=b["mass_g"] - a["mass_g"], d_peak=b["peak"] - a["peak"], d_headroom=b["headroom"] - a["headroom"],
+                status_changes=[dict(rule=x, **{"from": a["verdicts"][x]}, to=b["verdicts"][x]) for x in a["verdicts"] if a["verdicts"][x] != b["verdicts"].get(x)],
+                verdict_changed=a["outcome"] != b["outcome"])
+
+SCENARIO_VERSION = 2
+def _cnum(x):
+    s = ("%.6f" % (math.floor(float(x) * 1e6 + 0.5) / 1e6)).rstrip("0").rstrip(".")
+    return "0" if s == "-0" else s
+def scenario_canonical(s):
+    c, m, q = s["cfg"], s["mission"], s["req"]
+    js = lambda x: json.dumps(x)
+    val = lambda x: _cnum(x) if isinstance(x, (int, float)) and not isinstance(x, bool) else js(x)
+    parts = [("v", str(SCENARIO_VERSION)), ("product", js(s["product"])),
+             ("cfg", "{" + ",".join(js(k) + ":" + val(c[k]) for k in ("cell", "NS", "NP", "busbar", "cooling", "bal", "bms")) + "}"),
+             ("mission", "{" + ",".join(js(k) + ":" + _cnum(m[k]) for k in ("burst", "base", "burst_s", "period_s")) + "}"),
+             ("req", "{" + ",".join(js(k) + ":" + _cnum(q[k]) for k in ("R5_s", "R5_Wh", "R6_kg", "R7_inr", "R8_h", "R12_L")) + "}"),
+             ("amb", _cnum(s["amb"])), ("age", js(s["age"])), ("horizon", js(s["horizon"])), ("k", _cnum(s["k"])), ("head", _cnum(s["head"])), ("scope", js(s["scope"]))]
+    return "{" + ",".join(js(k) + ":" + v for k, v in parts) + "}"
+def scenario_id(s):
+    h = 0x811c9dc5
+    for ch in scenario_canonical(s):
+        h ^= ord(ch); h = (h * 0x01000193) & 0xFFFFFFFF
+    return "S2-%08x" % h
+
 
 # ---- markdown tables for the design document ----------------------------------------------------------
 def tables_md(res, extra):

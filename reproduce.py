@@ -41,8 +41,9 @@ SCRIPTS = [  # (what, script, file it writes, slow?) -- run in a temporary folde
     ("equal-budget AI comparison (21 runs each, 441 reference)", "ai_baseline_study.py", "results_ai_baseline.json", False),
     ("LFP as data, home backup", "lfp_study.py", "results_lfp.json", True),
     ("one engine, three products", "reuse_study.py", "results_reuse.json", True),
+    ("decision study: horizons, current range, coolant crossing, smallest change, scenario IDs", "decision_study.py", "results_decision.json", False),
 ]
-NODE_TESTS = ["test_parity.js", "test_parity_lfp.js", "test_parity_finder.js"]
+NODE_TESTS = ["test_parity.js", "test_parity_lfp.js", "test_parity_finder.js", "test_parity_decision.js"]
 
 WALL_CLOCK = {"seconds"}   # run-time stamps some scripts record; not a result
 

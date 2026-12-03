@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BESS-Twin Studio</title>
 <style>
@@ -307,7 +308,7 @@ nav.mainnav a:hover,nav.mainnav summary:hover,nav.mainnav details[open] summary{
 .mbar .btn{min-height:40px}
 .mbar .chips{flex-wrap:nowrap}.mbar .chips button{padding:5px 11px;min-height:38px;font-size:14px;white-space:nowrap}.mbar .btn{white-space:nowrap;padding-left:12px;padding-right:12px}.mbar .mf>label,.mbar .mf>.lbl{white-space:nowrap}
 .mbar .unit input{width:4em}.mbar .unit.wide input{width:6.3em}
-@media(min-width:1101px){.mbar{flex-wrap:nowrap}.mbar .mact{margin-left:auto}}
+@media(min-width:1101px){.mbar .mact{margin-left:auto}}
 .mline{font-size:13px;color:var(--mute);margin:6px 2px 0;display:flex;flex-wrap:wrap;gap:2px 14px}
 .mline b{color:var(--ink);font-weight:600}
 .pend{color:var(--s4);font-weight:600}
@@ -428,13 +429,56 @@ nav:not(.mainnav){background:color-mix(in srgb,var(--bg) 94%,transparent)}
 input,select{color-scheme:dark}
 a{color:var(--rose)}
 :focus-visible{outline-color:var(--lgreen)!important}
+/* ===== Decision layer (Round-2 final): decision card, tabs, current range, break-my-design, smallest change, print sheet ===== */
+.deccard{margin:12px 0 0;padding:14px 16px;border-left:4px solid var(--warn)}
+.deccard.ok{border-left-color:var(--good)}.deccard.bad{border-left-color:var(--crit)}
+.deccard .dcv{font:500 18px/1.35 var(--disp);margin:2px 0 8px}
+.deccard .dcl{font-size:14px;color:var(--mute);margin:3px 0}.deccard .dcl b{color:var(--ink);font-weight:600}
+.deccard .rev{display:inline-block;margin:6px 0 2px;padding:2px 9px;border-radius:999px;border:1px solid var(--warn);color:#F3C871;font-size:13px;font-weight:600}
+.deccard table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0 4px}.deccard th,.deccard td{text-align:left;padding:3px 6px;border-bottom:1px solid var(--rule)}.deccard td.num{text-align:right;font-family:var(--mono)}
+.deccard .actions{margin-top:8px;gap:6px}.deccard .actions .btn{padding:6px 10px;font-size:14px}
+.dtabs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 10px}
+.dtabs button{font:600 14px var(--sans);padding:8px 12px;border-radius:8px;border:1px solid #3A6088;background:transparent;color:var(--mute);cursor:pointer;min-height:40px}
+.dtabs button[aria-selected=true]{background:var(--green);border-color:var(--green);color:#fff}
+.dpanel{margin-top:6px}
+.rgctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:8px 0}.rgctl input[type=range]{flex:1 1 220px;accent-color:var(--lgreen)}.rgctl output{min-width:16ch}
+.rgctl .rgapp{font-size:14px;color:var(--mute)}
+.rgfig{height:420px}.rgfig svg{width:100%;height:100%}
+.takeaway{font-size:15px;margin:10px 0}
+.bkq{font:500 19px/1.4 var(--disp);max-width:60ch;margin:4px 0 10px}
+.bkpred{border:1px solid var(--rule);border-radius:8px;padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px 18px}.bkpred label{font-size:14px;cursor:pointer}
+.smctl{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 18px;margin:10px 0}.smctl fieldset{border:1px solid var(--rule);border-radius:8px;padding:6px 10px}
+.chkrow{display:flex;flex-wrap:wrap;gap:4px 14px}.chkrow label{font-size:14px;cursor:pointer}
+.dtab{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}.dtab th,.dtab td{padding:5px 8px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}.dtab td.num,.dtab th.num{text-align:right;font-family:var(--mono)}
+.dtab caption{text-align:left;font-weight:600;padding:4px 0;color:var(--ink)}
+.ev{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;border-radius:4px;padding:0 5px;margin-left:4px;border:1px solid var(--dim);color:var(--mute);vertical-align:1px}
+.ev.SIM{border-color:#3F79A8;color:#8EC5F0}.ev.EST{border-color:#8A6420;color:#F3C871}.ev.DES{border-color:#8A4A30;color:#F2A98C}.ev.REV{border-color:var(--warn);color:#F3C871}
+.recprev{margin-top:12px;border:1px dashed var(--rule);border-radius:8px;padding:10px;font-size:13px;max-height:340px;overflow:auto}
+#printsheet{display:none}
+@media print{
+  @page{size:A4;margin:11mm}
+  :root{color-scheme:light!important}html,body{background:#fff!important;color:#000!important}
+  body>*:not(#printsheet){display:none!important}
+  #printsheet{display:block!important;color:#000;font:10pt/1.35 Inter,Arial,sans-serif}
+  #printsheet h1{font:600 16pt/1.2 "Barlow Semi Condensed",Arial,sans-serif;margin:0 0 2pt;color:#000}
+  #printsheet h2{font:600 11pt/1.2 "Barlow Semi Condensed",Arial,sans-serif;margin:7pt 0 2pt;color:#000;border-bottom:1px solid #999}
+  #printsheet .meta{font-size:8.5pt;color:#333}
+  #printsheet .vd{font-size:11.5pt;font-weight:600;border:1.5pt solid #000;padding:5pt 7pt;margin:6pt 0}
+  #printsheet table{width:100%;border-collapse:collapse;font-size:9pt;page-break-inside:avoid}
+  #printsheet th,#printsheet td{border:1px solid #888;padding:2pt 4pt;text-align:left;vertical-align:top;color:#000}#printsheet th{background:#eef2f6;font-weight:600}
+  #printsheet td.num{text-align:right;font-family:"IBM Plex Mono",monospace}
+  #printsheet .two{display:grid;grid-template-columns:1fr 1fr;gap:8pt}
+  #printsheet .ev{border:1px solid #555;color:#000;font-size:7pt;padding:0 3pt;border-radius:2pt}
+  #printsheet .foot{font-size:8pt;color:#333;margin-top:6pt}
+}
+@media(max-width:700px){.rgfig{height:380px}.dtabs button{flex:1 1 44%}.deccard table{font-size:12px}}
 </style>
 </head>
 <body>
 <a class="skip" href="#review">Skip to the design review</a>
 <header class="top"><div class="wrap topbar">
   <div class="brand"><b>BESS-Twin Studio</b><span class="pp" id="hdrprod">Drone / hybrid module</span></div>
-  <nav class="mainnav" aria-label="Main"><a href="#review" aria-current="true">Design review</a><a href="#compare-age">Compare</a><a href="#evidence">Evidence</a>
+  <nav class="mainnav" aria-label="Main"><a href="#review" aria-current="true">Design review</a><a href="#decide">Decide</a><a href="#compare-age">Compare</a><a href="#evidence">Evidence</a>
   <details id="more"><summary><span class="m-full">More analyses</span><span class="m-short">More</span></summary><div class="menu">
     <a href="#target">Target finder details<small>counts, cost against headroom, what-ifs</small></a>
     <a href="#design">Design console<small>edit cell, layout, cooling and mission</small></a>
@@ -459,6 +503,8 @@ a{color:var(--rose)}
     <div class="mf"><span class="lbl">Battery age</span><div class="chips" id="tg_age" role="group" aria-label="Battery age"><button type="button" data-v="new" aria-pressed="true">New</button><button type="button" data-v="eol" aria-pressed="false">End-of-life</button></div></div>
     <div class="mf"><label for="tg_bud">Module budget</label><div class="unit wide"><span>₹</span><input type="number" id="tg_bud" min="1000" step="500" inputmode="numeric"></div></div>
     <div class="mf"><label for="tg_head">Required headroom</label><div class="unit"><input type="number" id="tg_head" min="0" max="30" step="0.5" inputmode="decimal"><span>°C</span></div></div>
+    <div class="mf"><span class="lbl">Horizon</span><div class="chips" id="tg_hz" role="group" aria-label="Mission horizon"><button type="button" data-v="endurance" aria-pressed="true">Full run to cutoff</button><button type="button" data-v="task" aria-pressed="false" id="tg_hz_task">First 480 s</button></div></div>
+    <div class="mf"><span class="lbl">Cost boundary</span><div class="chips" id="tg_scope" role="group" aria-label="Cost boundary"><button type="button" data-v="module" aria-pressed="true">Module</button><button type="button" data-v="installed" aria-pressed="false">+ dedicated loop</button><button type="button" data-v="host" aria-pressed="false">Host loop</button></div></div>
     <div class="mf mact"><button type="button" class="btn" id="tgnom">Reset to nominal</button><button type="button" class="btn pri" id="tgrun">Search</button></div>
   </form>
   <p class="mline"><span id="rvmission"></span><span id="tgceil"></span><span id="tgstatus" role="status"></span></p>
@@ -480,7 +526,8 @@ a{color:var(--rose)}
     </div>
     <div class="rvside">
       <div class="herofind" id="herofind" role="status" aria-live="polite"><div class="cond">Searching every design for the nominal target…</div></div>
-      <div class="rvacts"><button type="button" class="btn pri" id="goage">Compare battery age</button><button type="button" class="btn" id="gowi">Explore a what-if</button></div>
+      <div class="panel deccard" id="deccard" aria-live="polite"><p class="sub">Calculating the decision for this design…</p></div>
+      <div class="rvacts"><button type="button" class="btn pri" id="goage">Compare new vs aged R-B</button><button type="button" class="btn" id="gowi">Explore a what-if</button></div>
       <div class="panel rvchart"><div class="ph" style="margin-bottom:4px"><h3 id="rvch" style="font-size:17px">Mission temperature</h3><span class="sub" id="rvchsub"></span></div>
         <div class="fig rvfig"><svg id="rvfig" role="img" aria-label="Estimated hottest-cell temperature over the mission"></svg><div class="tip"></div></div>
         <div class="legend" id="rvleg" style="font-size:13px"></div>
@@ -497,6 +544,70 @@ a{color:var(--rose)}
       <div class="actions"><button type="button" class="btn" id="cmpbtn">Compare R-B and R-C</button><button type="button" class="btn" id="findbtn">Finder details</button><button type="button" class="btn" id="edit">Edit design</button></div>
       <div id="vd" hidden></div>
     </div>
+  </div>
+</div></section>
+
+<section id="decide" class="band decide"><div class="wrap">
+  <h2 id="dech" tabindex="-1">Decide: what failed, and what could change the verdict</h2>
+  <p class="lede" id="declede">Every panel below uses the mission bar above (product, ambient, battery age, budget, headroom, horizon, cost boundary) and the design under review. Everything is a simulation of the BESS-Twin engine; nothing here is measured on hardware.</p>
+  <div class="dtabs" role="tablist" aria-label="Decision tools">
+    <button type="button" role="tab" id="dt-range" aria-controls="dp-range" aria-selected="true">Current range</button>
+    <button type="button" role="tab" id="dt-break" aria-controls="dp-break" aria-selected="false">Break my design</button>
+    <button type="button" role="tab" id="dt-small" aria-controls="dp-small" aria-selected="false">Smallest change</button>
+    <button type="button" role="tab" id="dt-assume" aria-controls="dp-assume" aria-selected="false">Which assumption?</button>
+    <button type="button" role="tab" id="dt-cost" aria-controls="dp-cost" aria-selected="false">Cost boundary</button>
+    <button type="button" role="tab" id="dt-rec" aria-controls="dp-rec" aria-selected="false">Decision record</button>
+  </div>
+  <div class="panel dpanel" id="dp-range" role="tabpanel" aria-labelledby="dt-range">
+    <div class="ph"><h3>Mission current against energy and temperature</h3><span class="sub" id="rgsub"></span></div>
+    <p class="sub" id="rgintro" style="max-width:88ch"></p>
+    <div class="actions" style="margin:8px 0 6px" id="rgquick" role="group" aria-label="Compare current scales"></div>
+    <div class="rgctl"><label for="rgk">Current scale</label><input type="range" id="rgk" min="30" max="100" step="1" value="100" aria-describedby="rgread"><output id="rgread" class="mono"></output>
+      <label for="rgapp" class="rgapp">Minimum burst current the application needs</label><div class="unit wide"><input type="number" id="rgapp" min="0" step="1" inputmode="decimal" placeholder="unknown" style="width:7em"><span>A</span></div></div>
+    <p class="pendmsg" id="rgbusy"></p>
+    <div class="fig rgfig"><svg id="rgfig" role="img" aria-label="Energy by the deadline and estimated peak temperature against mission current scale"></svg></div>
+    <div class="legend" id="rgleg"></div>
+    <p class="takeaway" id="rgtake" role="status" aria-live="polite"></p>
+    <details><summary>Values as a table</summary><div class="scroll"><table class="stack" id="rgtab"></table></div></details>
+  </div>
+  <div class="panel dpanel" id="dp-break" role="tabpanel" aria-labelledby="dt-break" hidden>
+    <div class="ph"><h3>Break my design: is the more expensive busbar worth it?</h3><span class="sub" id="bksub"></span></div>
+    <p class="bkq" id="bkq"></p>
+    <fieldset class="bkpred"><legend class="sub">Your prediction (optional)</legend>
+      <label><input type="radio" name="bkp" value="yes"> Yes, I would spend it</label><label><input type="radio" name="bkp" value="no"> No, not worth it</label><label><input type="radio" name="bkp" value="change"> It would change my approval</label></fieldset>
+    <div class="actions" style="margin:8px 0"><button type="button" class="btn pri" id="bkgo">Switch the busbar and reveal</button><button type="button" class="btn" id="bkreset">Reset</button></div>
+    <div id="bkres" hidden></div>
+  </div>
+  <div class="panel dpanel" id="dp-small" role="tabpanel" aria-labelledby="dt-small" hidden>
+    <div class="ph"><h3>What is the smallest change that meets my original mission?</h3><span class="sub" id="smsub"></span></div>
+    <p class="sub" style="max-width:88ch">Anchored at the design under review. Tick the inputs you, the owner, will not change. The original mission (100 % current) and every hard requirement stay fixed; only components change.</p>
+    <div class="smctl"><fieldset><legend class="sub">Locked inputs</legend><div id="smlocks" class="chkrow"></div></fieldset>
+      <div class="mf"><label for="smcap">Maximum extra cost</label><div class="unit wide"><span>₹</span><input type="number" id="smcap" min="0" step="100" placeholder="no limit" inputmode="numeric"></div></div>
+      <div class="mf"><span class="lbl">Counted as</span><div class="chips" id="smscope" role="group" aria-label="Cost boundary for the extra cost"><button type="button" data-v="module" aria-pressed="true">Module cost</button><button type="button" data-v="installed" aria-pressed="false">Installed cost</button></div></div>
+      <button type="button" class="btn pri" id="smgo">Search</button></div>
+    <p class="pendmsg" id="smbusy"></p>
+    <div id="smres"></div>
+  </div>
+  <div class="panel dpanel" id="dp-assume" role="tabpanel" aria-labelledby="dt-assume" hidden>
+    <div class="ph"><h3>Which assumption would change this decision?</h3><span class="sub" id="assub"></span></div>
+    <p class="pendmsg" id="asbusy"></p>
+    <div id="asres"></div>
+  </div>
+  <div class="panel dpanel" id="dp-cost" role="tabpanel" aria-labelledby="dt-cost" hidden>
+    <div class="ph"><h3>Who owns the cooling loop? Module, installed and host-supplied cost</h3><span class="sub" id="cssub"></span></div>
+    <div id="csres"></div>
+    <div class="mf" style="margin-top:10px"><label for="csinst">Installed budget (optional, a separate scenario)</label><div class="unit wide"><span>₹</span><input type="number" id="csinst" min="0" step="500" placeholder="not set" inputmode="numeric"></div></div>
+    <p class="sub" id="csinstres" role="status"></p>
+  </div>
+  <div class="panel dpanel" id="dp-rec" role="tabpanel" aria-labelledby="dt-rec" hidden>
+    <div class="ph"><h3>Decision record: print it, export it, or open it in the checker</h3><span class="sub mono" id="recid"></span></div>
+    <p class="sub" style="max-width:88ch">The one-page sheet and the JSON file are generated from the same evaluated scenario. The scenario ID is a hash of every input, so the same inputs give the same ID in the Studio, the checker and <code>python3 decision_study.py</code>.</p>
+    <div class="actions"><button type="button" class="btn pri" id="recprint">Print / Save PDF</button><button type="button" class="btn" id="recjson">Download review (JSON)</button>
+      <button type="button" class="btn" id="recchk">Open this scenario in Quick Checker</button><button type="button" class="btn" id="reclink">Copy scenario link</button>
+      <label class="btn" for="recload">Load a scenario or review (JSON)</label><input type="file" id="recload" accept="application/json,.json" hidden></div>
+    <p class="err" id="recerr" role="alert"></p>
+    <p class="sub" id="recmsg" role="status"></p>
+    <div id="recprev" class="recprev"></div>
   </div>
 </div></section>
 
@@ -926,9 +1037,9 @@ const goTo = el => el.scrollIntoView({behavior: reduceMotion() ? "auto" : "smoot
 loadState();
 
 // ---------- background lanes: each long calculation has its own worker that can be cancelled ----------
-const wsrc = $("engine").textContent + "\n" + finderSearch.toString() + "\nself.onmessage=function(e){var d=e.data,out;try{if(d.fn==='uq')out=BESS.uncertainty.apply(null,d.args);else if(d.fn==='climate')out=BESS.climateCheck.apply(null,d.args);else if(d.fn==='finder')out=finderSearch.apply(null,d.args);else if(d.fn==='aitruth'){var c=d.args[0],m=d.args[1],n=d.args[2];out=[];for(var i=0;i<n;i++)for(var j=0;j<n;j++){var x=BESS.AI_SPACE;out.push(BESS.aiT40(c,x.cool_scale[0]+i/(n-1)*(x.cool_scale[1]-x.cool_scale[0]),x.sink_offset_liquid[0]+j/(n-1)*(x.sink_offset_liquid[1]-x.sink_offset_liquid[0]),m));}}else{var s=BESS.designSearch.apply(null,d.args);out={n:s.n,n_pass:s.n_pass,n_clean:s.n_clean,front:s.front,fail_count:s.fail_count,rows:s.rows};}self.postMessage({id:d.id,out:out});}catch(err){self.postMessage({id:d.id,err:String(err)});}};";
+const wsrc = $("engine").textContent + "\n" + finderSearch.toString() + "\nself.onmessage=function(e){var d=e.data,out;try{if(d.fn==='uq')out=BESS.uncertainty.apply(null,d.args);else if(d.fn==='climate')out=BESS.climateCheck.apply(null,d.args);else if(d.fn==='finder')out=finderSearch.apply(null,d.args);else if(d.fn==='call')out=BESS[d.args[0]].apply(null,d.args[1]);else if(d.fn==='aitruth'){var c=d.args[0],m=d.args[1],n=d.args[2];out=[];for(var i=0;i<n;i++)for(var j=0;j<n;j++){var x=BESS.AI_SPACE;out.push(BESS.aiT40(c,x.cool_scale[0]+i/(n-1)*(x.cool_scale[1]-x.cool_scale[0]),x.sink_offset_liquid[0]+j/(n-1)*(x.sink_offset_liquid[1]-x.sink_offset_liquid[0]),m));}}else{var s=BESS.designSearch.apply(null,d.args);out={n:s.n,n_pass:s.n_pass,n_clean:s.n_clean,front:s.front,fail_count:s.fail_count,rows:s.rows};}self.postMessage({id:d.id,out:out});}catch(err){self.postMessage({id:d.id,err:String(err)});}};";
 let wurl = null; try { wurl = URL.createObjectURL(new Blob([wsrc], {type: "text/javascript"})); } catch (e) {}
-const local = (fn, args) => fn === "finder" ? finderSearch(...args) : fn === "uq" ? B.uncertainty(...args) : fn === "climate" ? B.climateCheck(...args) : fn === "aitruth" ? (() => { const [c, m, n] = args, X = B.AI_SPACE, o = [];
+const local = (fn, args) => fn === "call" ? B[args[0]](...args[1]) : fn === "finder" ? finderSearch(...args) : fn === "uq" ? B.uncertainty(...args) : fn === "climate" ? B.climateCheck(...args) : fn === "aitruth" ? (() => { const [c, m, n] = args, X = B.AI_SPACE, o = [];
   for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) o.push(B.aiT40(c, X.cool_scale[0] + i / (n - 1) * (X.cool_scale[1] - X.cool_scale[0]), X.sink_offset_liquid[0] + j / (n - 1) * (X.sink_offset_liquid[1] - X.sink_offset_liquid[0]), m)); return o; })() : B.designSearch(...args);
 const lanes = {};
 // a newer job on a lane cancels the older one (its promise rejects with "cancelled" and the worker is restarted)
@@ -1101,7 +1212,7 @@ function renderHead() {
   const m = R.mission40, T = R.T_MAX, K = B.MARGIN_K, pref = T - K, peak = m.Thot_max, head = T - peak, P = PRODUCTS[product], nm = DesignName(), o = outcomeOf(m, T), need = REQ.R5_s;
   let line;
   if (o === "hard") line = `${nm} reaches the ${fx(T)} °C hottest-cell ceiling after ${fx(m.t60 / 60, 1)} min of the simulated 40 °C mission. That is a hard failure.`;
-  else if (m.t < need - 1) line = `${nm} stops after ${fx(m.t / 60, 1)} min of the simulated 40 °C mission (${tx(m.reason)}), short of the ${fx(need / 60, 1)} min required. It stays ${fx(head, 1)} °C under the hottest-cell ceiling.`;
+  else if (m.t < need - 1e-9) line = `${nm} stops after ${fx(m.t / 60, 1)} min of the simulated 40 °C mission (${tx(m.reason)}), short of the ${fx(need / 60, 1)} min required. It stays ${fx(head, 1)} °C under the hottest-cell ceiling.`;
   else line = `${nm} completes the simulated 40 °C mission with ${fx(head, 1)} °C of headroom. ` + (o === "met" ? `It meets the preferred ${fx(K)} °C margin.` : `It falls short of the preferred ${fx(K)} °C margin.`);
   const s2 = o === "met" ? "" : `With new cells, limiting current to about ${fx(R.derate40_3K * 100)} % would restore the preferred margin; that setting does not hold for end-of-life cells (see the finder).`;
   $("verdict").classList.remove("busy");
@@ -1587,16 +1698,16 @@ const SHORT = {drone: "Drone", scooter: "E-scooter", backup: "Home backup"};
 // The search itself. It uses only the engine (BESS): quickEval screens every design with the real checker, then the winner and the
 // closest design are re-run at full time resolution (evaluate, 0.25 s step) before anything is reported. It also runs inside a worker,
 // so it must not touch anything else in this file.
-function finderSearch(spec, mission, REQ, amb, head, age) { return BESS.targetFinder(spec, mission, REQ, amb, head, age); }
+function finderSearch(spec, mission, REQ, amb, head, age, horizon) { return BESS.targetFinder(spec, mission, REQ, amb, head, age, horizon || "endurance"); }
 
 let TG = null, tgOpen = false, tgTok = 0, tgTimer = 0, WI = null, wiTok = 0;
-let tgAge = "new";
+let tgAge = "new", HZ = "endurance", KSC = 1, SCOPE = "module";
 const lc1 = t => t.charAt(0).toLowerCase() + t.slice(1);
 const AGE_TXT = {new: "new cells", eol: "end-of-life cells (80 % capacity, 1.5× resistance)"}, AGE_SHORT = {new: "New", eol: "End-of-life"};
 const tgDefaults = p => ({amb: 40, bud: PRODUCTS[p].REQ.R7_inr, head: B.MARGIN_K, age: "new"});
 function tgInputs() { return {amb: +$("tg_amb").value, bud: +$("tg_bud").value, head: +$("tg_head").value, age: tgAge}; }
 function tgSetInputs(v) { $("tg_amb").value = v.amb; $("tg_bud").value = v.bud; $("tg_head").value = v.head; tgAge = v.age || "new"; syncSeg($("tg_age"), tgAge); tgCeil(); }
-const isNominal = (p, i) => p === "drone" && i.amb === 40 && i.bud === 19000 && i.head === B.MARGIN_K && i.age === "new" && JSON.stringify(mission) === JSON.stringify(B.DEFAULT_MISSION);
+const isNominal = (p, i) => p === "drone" && HZ === "endurance" && i.amb === 40 && i.bud === 19000 && i.head === B.MARGIN_K && i.age === "new" && JSON.stringify(mission) === JSON.stringify(B.DEFAULT_MISSION);
 function tgCeil() {
   const i = tgInputs();   // the hottest-cell screening ceiling is 60 °C (DES) for every NMC cell searched
   $("tgceil").textContent = isFinite(i.head) ? `Target for the estimated hottest cell: 60 °C screening ceiling − ${fx(i.head, 1)} °C headroom = ${fx(60 - i.head, 1)} °C, with ${i.age === "eol" ? "end-of-life" : "new"} cells` : "";
@@ -1607,7 +1718,7 @@ function tgValid(i) {
   if (!(i.head >= 0 && i.head <= 30)) return "Headroom must be between 0 and 30 °C.";
   return "";
 }
-const tgKey = (p, i) => [p, JSON.stringify(mission), JSON.stringify(REQ), i.amb, i.bud, i.head, i.age].join("|");
+const tgKey = (p, i) => [p, JSON.stringify(mission), JSON.stringify(REQ), i.amb, i.bud, i.head, i.age, HZ].join("|");
 const nameOfCfg = c => { const p = PRODUCTS[product].presets.find(x => key(x.cfg) === key(c)); return p ? p.s : ""; };
 function renderTgHead() {
   syncSeg($("tgprod"), product);
@@ -1624,9 +1735,9 @@ function tgRun(opts = {}) {
   $("target").classList.add("pending"); $("tgbusy").textContent = `Searching ${fx(4 * FSPACE[p].NP.length * 2 * 5 * 2 * 2)} designs with the engine and checker, ${AGE_TXT[i.age]}…`;
   $("tgverdict").textContent = ""; TG = null;
   $("tgcount").innerHTML = ""; renderHeroFind();
-  job("finder", "finder", [FSPACE[p], m, q, i.amb, i.head, i.age]).then(res => {
+  const hz = HZ; job("finder", "finder", [FSPACE[p], m, q, i.amb, i.head, i.age, hz]).then(res => {
     if (tok !== tgTok || p !== product) return;
-    TG = {k, res, inp: i, product: p, mission: m, REQ: q, cfgs: null}; $("target").classList.remove("pending"); renderTg();
+    TG = {k, res, inp: i, product: p, mission: m, REQ: q, cfgs: null, horizon: hz}; $("target").classList.remove("pending"); renderTg();
     if (opts.scroll) { goTo($("tgverdict")); $("tgh").focus({preventScroll: true}); }
   }).catch(e => { if (e !== "cancelled") { $("target").classList.remove("pending"); $("tgerr").textContent = "The search failed: " + e; console.error(e); } });
 }
@@ -1710,7 +1821,7 @@ function renderHeroFind() {
   const stale = TG.k !== tgKey(product, i);
   if (stale) el.classList.add("stale");
   const r = TG.res, t = TG.inp, x = r.winner || r.nearest || r.cheapestHard, z = r.nQual === 0;
-  const cond = `${isNominal(TG.product, t) ? "Nominal target: " : "Selected target: "}${fx(t.amb)} °C ambient · ${rs(t.bud)} module budget · ${fx(t.head, 1)} °C preferred headroom · ${AGE_SHORT[t.age].toLowerCase()} cells · original mission`;
+  const cond = `${isNominal(TG.product, t) ? "Nominal target: " : "Selected target: "}${fx(t.amb)} °C ambient · ${rs(t.bud)} module budget · ${fx(t.head, 1)} °C preferred headroom · ${AGE_SHORT[t.age].toLowerCase()} cells · original mission · ${TG.horizon === "task" ? "first " + fx(TG.REQ.R5_s) + " s" : "full run to cutoff"}`;
   const sent = verdictSentences(r, t);
   el.innerHTML = (stale ? `<div class="state stale" role="status">Inputs changed: this result is for the previous target and is being updated…</div>` : "") + `<div class="hfbig"><span class="n0 ${z ? "zero" : "some"}">${fx(r.nQual)}</span><span class="of">of ${fx(r.n)} designs meet every selected target</span></div>
     <div class="cond">${esc(cond)}</div><div>${esc(sent[0])}</div>${x ? `<div class="close">${esc(nh(sent[1]))} <a href="#target">See the finder</a></div>` : ""}`;
@@ -1969,7 +2080,7 @@ $("tgcopy").onclick = () => {
   navigator.clipboard?.writeText(t).then(() => toast("Result copied"), () => toast("Copy was blocked by the browser"));
 };
 $("tgjson").onclick = () => {
-  if (!TG) return; const r = TG.res, i = TG.inp, o = {tool: "BESS-Twin Studio target finder", note: "Simulation results from the BESS-Twin engine v3.0; nothing here is a hardware measurement.", product: TG.product, mission: TG.mission,
+  if (!TG) return; const r = TG.res, i = TG.inp, o = {tool: "BESS-Twin Studio target finder", note: `Simulation results from the BESS-Twin engine v${B.ENGINE_VERSION}; nothing here is a hardware measurement.`, engine_version: B.ENGINE_VERSION, scenario_id: B.scenarioId(scenarioNow()), scenario: scenarioNow(), horizon: TG.horizon || "endurance", product: TG.product, mission: TG.mission,
     target: {ambient_C: i.amb, budget_inr: i.bud, headroom_C: i.head, battery_condition: i.age, battery_condition_text: AGE_TXT[i.age]},
     definitions: {hard_failure: "a FAIL verdict from the checker (budget R7 counted separately)", warning: "a WARN verdict", marginal_thermal: "a MARGINAL verdict: under the 60 C ceiling but inside the 3 C preferred margin",
       meet_every_target: "no FAIL (budget included), completes the mission (>= R5_s and >= R5_Wh without reaching the ceiling) at the selected ambient and battery condition, and keeps the requested headroom",
@@ -1993,7 +2104,7 @@ function cmpPair() {
   if (k === key(A.cfg) || k === key(V.cfg)) return [A, V];
   return [A, {s: "this design", cfg: Object.assign({}, cfg)}];
 }
-const cmpLabel = () => { const [a, b] = cmpPair(); return `Compare ${a.s} and ${b.s}`; };
+const cmpLabel = () => { const [a, b] = cmpPair(); return `Compare ${a.s} vs ${b.s}`; };
 function cmpData() {
   const [A, V] = cmpPair(), k = key(A.cfg) + "/" + key(V.cfg) + JSON.stringify(mission) + JSON.stringify(REQ);
   if (!CMP || CMP.k !== k) CMP = {k, A, V, a: B.evaluate(A.cfg, mission, REQ), b: B.evaluate(V.cfg, mission, REQ)};
@@ -2002,7 +2113,7 @@ function cmpData() {
 const vOf = (r, id) => { const v = r.verdicts.find(x => x[0] === id || x[0].startsWith(id + " ")); return v ? v[2] : "PASS"; };
 const rnd = (v, d) => +Number(v).toFixed(d);
 const runOutcome = (r, run) => outcomeOf(r[run], r.T_MAX);
-const finished = (r, run) => r[run].t60 === null && r[run].t >= REQ.R5_s - 1;
+const finished = (r, run) => r[run].t60 === null && r[run].t >= REQ.R5_s - 1e-9;   // same inclusive 1e-9 rule as B.verdictContract
 function phrase(r, run) {
   const o = runOutcome(r, run);
   if (o === "hard") return `reaches the ${fx(r.T_MAX)} °C ceiling (hard failure)`;
@@ -2311,7 +2422,7 @@ function renderReview(force) {
   rvCompute(force);
   const i = rvInp(), c = RV.cfg, d = RV.d, run = RV.run, P = PRODUCTS[product];
   $("hdrprod").textContent = P.name;
-  $("rvq").textContent = `Does this module meet my mission on a ${fx(i.amb)} °C day?`;
+  $("rvq").textContent = `Does this ${PROD_SHORT[product]} meet its mission on a ${fx(i.amb)} °C day?`;
   const m = RV.mission, ms = m.burst === m.base ? `steady ${fx(m.base)} A` : `${fx(m.burst)} A for ${fx(m.burst_s)} s every ${fx(m.period_s)} s on ${fx(m.base)} A`;
   $("rvmission").innerHTML = `<b>Mission:</b> ${esc(ms)}, at least ${fx(RV.REQ.R5_s)} s and ${fx(RV.REQ.R5_Wh)} Wh · ${esc(AGE_LBL[i.age])} · coolant assumed ${fx(B.P.sink_offset_liquid)} °C above ambient (ASM)`;
   const chem = c0 => (B.CELLS[c0.cell].chem || "NMC") + (B.CELLS[c0.cell].chem ? "" : " (Li-ion)");
@@ -2320,6 +2431,7 @@ function renderReview(force) {
   $("rvscrub").max = Math.max(0, RV.curve.length - 1); $("rvscrub").value = RV.idx;
   rvReadout(); if (RV.mode2d) rvPlan(); else rvDraw(); rvChart(); rvInspector();
   $("dlabel2").textContent = `${c.NS}S${c.NP}P, ${c.NS * c.NP} cells`;
+  renderDecision();
 }
 function rvReadout() {
   const pt = RV.curve[Math.max(0, Math.min(RV.idx, RV.curve.length - 1))] || [0, RV.amb, 0, 0, 0], last = RV.idx >= RV.curve.length - 1, run = RV.run;
@@ -2406,7 +2518,7 @@ function rvExplode() {
   if (reduceMotion()) { RV.ex = RV.exT; rvDraw(); return; }
   const t0 = performance.now(), from = RV.ex; const step = ts => { const f = Math.min(1, (ts - t0) / 420); RV.ex = from + (RV.exT - from) * (1 - (1 - f) ** 3); rvDraw(); if (f < 1) requestAnimationFrame(step); }; requestAnimationFrame(step);
 }
-function rvMode2d(on) { RV.mode2d = on; syncTool("2d", on); $("v2d").hidden = !on; $("v3d").style.visibility = on ? "hidden" : "visible"; if (on) rvPlan(); else rvDraw(); }
+function rvMode2d(on) { RV.mode2d = on; syncTool("2d", on); $("v2d").toggleAttribute("hidden", !on); /* SVG elements have no .hidden property */ $("v3d").style.visibility = on ? "hidden" : "visible"; if (on) rvPlan(); else rvDraw(); }
 function rvSelect(part) { RV.sel = part; if (RV.mode2d) rvPlan(); else rvDraw(); rvInspector(); }
 // --- inspector: role, parameters with units and evidence tags ---
 const tagOf = k => (B.PARAMS[k] || [0, "ASM"])[1];
@@ -2550,10 +2662,378 @@ function ageExport() {
   return {design: PRODUCTS[product].ref, design_id: B.designId(AGE.cfg), ambient_C: AGE.amb, mission, new: f(AGE.runs.new), end_of_life: f(AGE.runs.eol), cursor_s: AGE.t};
 }
 
+// ================= Decision layer (Round-2 final release) =================
+// One scenario object (B.validateScenario / B.scenarioId) feeds the decision card, the current range, the design challenge,
+// the smallest-change search, the coolant crossing, the cost boundary, the printable sheet, the JSON export and the checker link.
+const LIMIT_TXT = {"thermal ceiling": "hot-cell ceiling (R4 / C1)", "duration": "mission duration (R5)", "energy": "mission energy (R5)", "thermal headroom": "preferred thermal headroom (R4 margin)"};
+const SCOPE_TXT = {module: "module only (what R7 checks)", installed: "module + dedicated cooling loop", host: "module, loop supplied by the host vehicle"};
+const HZ_NAME = (h, q) => h === "task" ? `first ${fx((q || REQ).R5_s)} s` : "full run to cutoff";
+const PROD_SHORT = {drone: "drone module", scooter: "e-scooter pack", backup: "home-backup module"};
+const SC_DEFAULTS = () => { const o = {}; for (const p in PRODUCTS) o[p] = {cfg: PRODUCTS[p].cfg, mission: PRODUCTS[p].mission, req: PRODUCTS[p].REQ}; return o; };
+function scenarioNow() {
+  const i = rvInp();
+  return {v: B.SCENARIO_VERSION, product, cfg: Object.assign({bms: "standard"}, cfg), mission: Object.assign({}, mission),
+          req: Object.assign({}, REQ, {R7_inr: isFinite(i.bud) && i.bud > 0 ? i.bud : REQ.R7_inr}), amb: i.amb, age: i.age, horizon: HZ, k: KSC, head: i.head, scope: SCOPE};
+}
+const decName = c => { const p = PRODUCTS[product].presets.find(x => key(x.cfg) === key(c)); return p ? p.s : "this design"; };
+const kPct = k => fx(k * 100, Math.abs(k * 100 - Math.round(k * 100)) > 1e-6 ? 1 : 0) + " %";
+let DEC = null, DECX = {range: null, cross: null, small: null, chal: null}, decTab = "range";
+function decCompute() {
+  const s = scenarioNow(), id = B.scenarioId(s);
+  if (DEC && DEC.id === id) return DEC;
+  const both = {task: B.horizonVerdict(s.cfg, s.mission, s.req, s.amb, s.age, s.head, s.k, "task"), endurance: B.horizonVerdict(s.cfg, s.mission, s.req, s.amb, s.age, s.head, s.k, "endurance")};
+  const r = B.quickEval(s.cfg, s.mission, s.req), fails = r.verdicts.filter(v => v[2] === "FAIL" && v[0] !== "C10" && !v[0].startsWith("R4")), cost = B.costScope(s.cfg, s.mission);
+  const v = both[s.horizon], meets = v.meets && !fails.length;
+  DEC = {id, s, both, v, fails, meets, cost, verdicts: r.verdicts, name: decName(s.cfg), d: B.build(s.cfg, s.mission)};
+  return DEC;
+}
+function decSentence(D) {
+  const s = D.s, v = D.v, nm = cap(D.name), hz = HZ_NAME(s.horizon, s.req), q = s.req;
+  if (D.fails.length) { const f = D.fails[0]; return `${nm} does not meet the selected target: ${f[0]} fails (${f[1]}${f[3] ? "; " + f[3] : ""}).`; }
+  if (D.meets) return `${nm} meets the selected target over the ${hz}: peak ${fx(v.peak, 2)} °C, ${fx(v.headroom, 2)} °C headroom, ${fx(v.Wh, 1)} Wh by ${fx(v.t, 2)} s (simulated).`;
+  const why = v.limiting === "thermal ceiling" ? `the estimated hottest cell reaches the ${fx(D.d.T_MAX)} °C ceiling at ${fx(v.t, 2)} s, after ${fx(v.Wh, 1)} Wh` :
+              v.limiting === "duration" ? `it stops at ${fx(v.t, 2)} s (${tx(v.reason)}), before the ${fx(q.R5_s)} s floor` :
+              v.limiting === "energy" ? `it delivers ${fx(v.Wh, 2)} Wh by ${fx(v.t, 2)} s, short of the ${fx(q.R5_Wh)} Wh floor` :
+              `it keeps ${fx(v.headroom, 2)} °C of the required ${fx(s.head, 1)} °C headroom (peak ${fx(v.peak, 2)} °C), ${fx(s.head - v.headroom, 2)} °C short`;
+  return `${nm} does not meet the selected target over the ${hz}: ${why} (simulated).`;
+}
+function decNext(D) {
+  if (D.meets) return D.s.k !== 1 ? "This passes only on a revised mission: the application owner must accept the lower current." : "Print the decision record, then measure the coolant offset to confirm the assumption behind it.";
+  if (D.fails.length) return "Look for the smallest component change that clears this rule.";
+  const liq = (B.COOL[D.s.cfg.cooling] || {}).sink;
+  if (D.v.limiting === "thermal headroom" || D.v.limiting === "thermal ceiling") return liq ? "Check which coolant temperature would change the verdict, then the current range and the smallest change." : "Check the current range and the smallest component change.";
+  return "Check the current range: a lower current can miss the energy floor, a higher one the thermal limit.";
+}
+function renderDecision() {
+  if (!R || !$("deccard")) return;
+  const D = decCompute(), s = D.s, el = $("deccard"), q = s.req, c = D.cost;
+  $("tg_hz_task").textContent = `First ${fx(q.R5_s)} s`;
+  syncSeg($("tg_hz"), HZ); syncSeg($("tg_scope"), SCOPE);
+  el.classList.toggle("ok", D.meets); el.classList.toggle("bad", !D.meets && (D.fails.length > 0 || D.v.code === "thermal_cutoff" || D.v.code === "short"));
+  const a1 = x => fx(x, Math.abs(x - Math.round(x)) > 1e-6 ? 1 : 0), ms = `${a1(s.mission.burst * s.k)} A for ${fx(s.mission.burst_s)} s every ${fx(s.mission.period_s)} s on ${a1(s.mission.base * s.k)} A`;
+  const row = (h, x) => `<tr><td>${h === s.horizon ? "<b>" + esc(cap(HZ_NAME(h, q))) + "</b>" : esc(cap(HZ_NAME(h, q)))}</td><td class="num">${fx(x.t, 2)} s</td><td class="num">${fx(x.Wh, 1)} Wh</td><td class="num">${fx(x.peak, 2)} °C</td><td class="num">${fx(x.headroom, 2)} °C</td><td>${esc(x.meets ? "✓ meets" : x.code === "marginal" ? "! marginal" : "✕ " + (x.limiting || x.code))}</td></tr>`;
+  const scopeCost = SCOPE === "installed" ? `${rs(c.installed.inr)} · ${fx(c.installed.g / 1000, 3)} kg (module ${rs(c.module.inr)} + loop ${rs(c.loop.inr)})` :
+                    SCOPE === "host" ? `${rs(c.module.inr)} · ${fx(c.module.g / 1000, 3)} kg; loop from the host: incremental cost unknown, parasitic power unknown` :
+                    `${rs(c.module.inr)} · ${fx(c.module.g / 1000, 3)} kg (budget ${rs(q.R7_inr)}, R7)`;
+  el.innerHTML = `<div class="sub">Decision for <b>${esc(nh(cap(D.name)))}</b> · scenario <span class="mono">${esc(D.id)}</span></div>
+    <p class="dcv">${esc(nh(decSentence(D)))}</p>
+    ${s.k !== 1 ? `<span class="rev">Revised mission: ${esc(kPct(s.k))} current · whether the application can do its job on it is unknown</span>` : ""}
+    <p class="dcl"><b>Mission:</b> ${esc(ms)} · ${fx(s.amb)} °C ambient · ${esc(AGE_LBL[s.age])} · horizon ${esc(HZ_NAME(s.horizon, q))}</p>
+    <p class="dcl"><b>Limiting requirement:</b> ${esc(D.fails.length ? D.fails.map(f => f[0]).join(", ") : D.v.limiting ? LIMIT_TXT[D.v.limiting] : "none: every selected target met")}</p>
+    <p class="dcl"><b>Cost, ${esc({module: "module only", installed: "module + dedicated loop", host: "host-supplied loop"}[SCOPE])}:</b> ${esc(scopeCost)}</p>
+    <p class="dcl"><b>Next useful action:</b> ${esc(D.meets || !D.fails.length ? decNext(D) : decNext(D))}</p>
+    <table><caption class="sub" style="text-align:left">Both horizons, same scenario (simulated)</caption><tr><th>Horizon</th><th class="num">Time</th><th class="num">Energy</th><th class="num">Peak</th><th class="num">Headroom</th><th>Verdict</th></tr>${row("task", D.both.task)}${row("endurance", D.both.endurance)}</table>
+    <div class="actions"><button type="button" class="btn" data-go="range">Current range</button><button type="button" class="btn" data-go="small">Smallest change</button><button type="button" class="btn" data-go="assume">Which assumption?</button><button type="button" class="btn" data-go="cost">Cost boundary</button><button type="button" class="btn" data-go="rules">Rule evidence (checker)</button><button type="button" class="btn pri" data-go="print">Print decision</button></div>`;
+  const tc = $("tochecker"); if (tc) tc.href = checkerURL();
+  const gl = rvName(); $("goage").textContent = `Compare new vs aged ${gl === "this design" ? "design" : gl}`;
+  decRefresh();
+}
+$("deccard").onclick = e => { const b = e.target.closest("button[data-go]"); if (!b) return; const g = b.dataset.go;
+  if (g === "rules") { location.href = checkerURL(); return; }
+  if (g === "print") { decPrint(); return; }
+  decShow(g); goTo($("dech")); };
+function decShow(t) {
+  decTab = t; for (const x of ["range", "break", "small", "assume", "cost", "rec"]) { $("dt-" + x).setAttribute("aria-selected", String(x === t)); $("dp-" + x).hidden = x !== t; }
+  decRefresh();
+}
+document.querySelector(".dtabs").onclick = e => { const b = e.target.closest("button[role=tab]"); if (b) decShow(b.id.slice(3)); };
+document.querySelector(".dtabs").onkeydown = e => { if (!["ArrowLeft", "ArrowRight"].includes(e.key)) return; const t = [...document.querySelectorAll(".dtabs button")], i = t.findIndex(b => b.getAttribute("aria-selected") === "true");
+  const n = t[(i + (e.key === "ArrowRight" ? 1 : t.length - 1)) % t.length]; n.focus(); decShow(n.id.slice(3)); };
+function decRefresh() { if (!DEC) return; if (decTab === "range") renderRange(); else if (decTab === "break") renderBreak(); else if (decTab === "small") renderSmallHead(); else if (decTab === "assume") renderAssume(); else if (decTab === "cost") renderCost(); else renderRec(); }
+
+// ---- a small plotting helper (two aligned panels share one x axis) ----
+function xyPanels(svg, o) {
+  const W = svg.clientWidth || 700, H = svg.clientHeight || 420, L = 58, Rm = 16, T = 12, gap = 34, B0 = 36, ph = (H - T - B0 - gap) / 2;
+  const X = x => L + (x - o.x[0]) / (o.x[1] - o.x[0]) * (W - L - Rm);
+  let g = "";
+  o.panels.forEach((p, pi) => {
+    const top = T + pi * (ph + gap), Y = y => top + ph - (y - p.y[0]) / (p.y[1] - p.y[0]) * ph;
+    for (const b of o.bands || []) g += `<rect x="${X(b[0])}" y="${top}" width="${Math.max(1, X(b[1]) - X(b[0]))}" height="${ph}" fill="rgba(61,186,114,.16)"/>`;
+    for (const yv of ticks(p.y[0], p.y[1], 4)) g += `<line x1="${L}" x2="${W - Rm}" y1="${Y(yv)}" y2="${Y(yv)}" stroke="var(--rule)" stroke-width="1"/><text x="${L - 6}" y="${Y(yv) + 4}" text-anchor="end" font-size="12" fill="var(--mute)">${fx(yv, p.yd || 0)}</text>`;
+    for (const h of p.h || []) g += `<line x1="${L}" x2="${W - Rm}" y1="${Y(h.y)}" y2="${Y(h.y)}" stroke="${h.c}" stroke-width="2" ${h.dash ? 'stroke-dasharray="6 4"' : ""}/><text x="${h.left ? L + 6 : W - Rm - 4}" y="${Y(h.y) + (h.below ? 15 : -5)}" text-anchor="${h.left ? "start" : "end"}" font-size="12" fill="${h.c}">${esc(h.t)}</text>`;
+    for (const s of p.s) { const d = s.pts.map((q, j) => (j ? "L" : "M") + X(q[0]).toFixed(1) + "," + Y(Math.max(p.y[0], Math.min(p.y[1], q[1]))).toFixed(1)).join(""); g += `<path d="${d}" fill="none" stroke="${s.c}" stroke-width="2.4" ${s.dash ? 'stroke-dasharray="5 4"' : ""}/>`;
+      if (s.dots) for (const q of s.pts) g += `<circle cx="${X(q[0])}" cy="${Y(Math.max(p.y[0], Math.min(p.y[1], q[1])))}" r="3" fill="${q[2] ? "var(--good)" : "var(--crit)"}"/>`; }
+    g += `<text x="14" y="${top + ph / 2}" transform="rotate(-90 14 ${top + ph / 2})" text-anchor="middle" font-size="12" fill="var(--mute)">${esc(p.lab)}</text>`;
+    for (const v of o.v || []) g += `<line x1="${X(v.x)}" x2="${X(v.x)}" y1="${top}" y2="${top + ph}" stroke="${v.c}" stroke-width="${v.w || 1.6}" ${v.dash ? 'stroke-dasharray="4 4"' : ""}/>` + (pi === 0 && v.t ? `<text x="${X(v.x) + (v.right ? -4 : 4)}" y="${top + 13}" text-anchor="${v.right ? "end" : "start"}" font-size="12" fill="${v.c}">${esc(v.t)}</text>` : "");
+  });
+  const yb = T + 2 * ph + gap;
+  for (const xv of ticks(o.x[0], o.x[1], 7)) g += `<text x="${X(xv)}" y="${yb + 16}" text-anchor="middle" font-size="12" fill="var(--mute)">${o.xf ? o.xf(xv) : fx(xv)}</text>`;
+  g += `<text x="${(L + W - Rm) / 2}" y="${H - 4}" text-anchor="middle" font-size="12" fill="var(--mute)">${esc(o.xlab)}</text>`;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.innerHTML = g;
+}
+
+// ---- current range ----
+const RANGE_CACHE = new Map(); let rgTok = 0;
+const rangeKey = s => [s.product, key(s.cfg), JSON.stringify(s.mission), JSON.stringify(s.req), s.amb, s.age, s.head, s.horizon].join("|");
+function renderRange() {
+  const D = DEC, s = D.s, rk = rangeKey(s), q = s.req;
+  $("rgsub").textContent = `${cap(D.name)} · ${fx(s.amb)} °C · ${AGE_LBL[s.age]} · ${HZ_NAME(s.horizon, q)}`;
+  $("rgintro").innerHTML = `Each point re-runs the mission with burst <i>and</i> base current scaled together. ${s.horizon === "task" ? `In the first ${fx(q.R5_s)} s a lower current delivers less energy, so it can miss the ${fx(q.R5_Wh)} Wh floor, while a higher current heats the hottest cell past the ${fx(D.d.T_MAX - s.head, 1)} °C limit (ceiling ${fx(D.d.T_MAX)} °C − ${fx(s.head, 1)} °C headroom).` : `Run to cutoff, a lower current simply runs longer, so only the thermal side binds inside this scan; switch the horizon to the first ${fx(q.R5_s)} s to see the energy floor.`} <b>Any value other than 100 % is a revised mission.</b>`;
+  $("rgquick").innerHTML = [0.75, 0.80, 0.85, 1.00].map(k => `<button type="button" class="btn" data-k="${k}" aria-pressed="${Math.abs(KSC - k) < 1e-9}">${k === 1 ? "100 % (original)" : fx(k * 100) + " %"}</button>`).join("");
+  $("rgk").value = Math.round(KSC * 100);
+  const hit = RANGE_CACHE.get(rk);
+  if (!hit) {
+    $("rgbusy").textContent = "Scanning 71 current scales and refining the boundaries…"; $("rgtake").textContent = ""; const tok = ++rgTok;
+    job("range", "call", ["currentRange", [s.cfg, s.mission, s.req, s.amb, s.age, s.head, s.horizon, {}]]).then(res => { if (tok !== rgTok) return; RANGE_CACHE.set(rk, res); if (DEC && rangeKey(DEC.s) === rk && decTab === "range") renderRange(); }).catch(quiet);
+    return;
+  }
+  $("rgbusy").textContent = ""; DECX.range = hit; drawRange(hit);
+}
+function drawRange(r) {
+  const s = DEC.s, pts = r.points, cur = pts.reduce((a, p) => Math.abs(p.k - KSC) < Math.abs(a.k - KSC) ? p : a, pts[0]);
+  const exact = Math.abs(cur.k - KSC) < 1e-9 ? cur : (() => { const v = B.horizonVerdict(s.cfg, s.mission, s.req, s.amb, s.age, s.head, KSC, s.horizon); return {k: KSC, Wh: v.Wh, peak: v.peak, headroom: v.headroom, t: v.t, ok: v.meets, limiting: v.limiting, burst_A: KSC * s.mission.burst, base_A: KSC * s.mission.base}; })();
+  const app = +$("rgapp").value, appK = app > 0 ? app / s.mission.burst : null;
+  const whs = pts.map(p => p.Wh), pk = pts.map(p => p.peak), T = r.T_MAX;
+  const wy = [Math.floor(Math.min(...whs, r.energy_floor_Wh) / 10) * 10 - 5, Math.ceil(Math.max(...whs, r.energy_floor_Wh) / 10) * 10 + 5];
+  const ty = [Math.floor(Math.min(...pk) - 2), Math.ceil(Math.max(T, ...pk) + 1)];
+  const v = [{x: 1, c: "var(--mute)", dash: true, t: Math.abs(exact.k - 1) < 1e-9 ? "original mission (selected)" : "original", right: true}];
+  if (Math.abs(exact.k - 1) > 1e-9) v.push({x: exact.k, c: "var(--lgreen)", w: 2.2, t: "selected " + kPct(exact.k), right: exact.k > 0.8});
+  if (appK) v.push({x: Math.min(1, appK), c: "var(--s2)", dash: true, t: `application needs ${fx(app)} A`});
+  xyPanels($("rgfig"), {x: [r.scan.lo, r.scan.hi], xf: x => fx(x * 100) + " %", xlab: `Mission current, % of the original ${fx(s.mission.burst)} A / ${fx(s.mission.base)} A`,
+    bands: r.intervals.map(i => [i.lo, i.hi]), v,
+    panels: [{y: wy, lab: s.horizon === "task" ? `Energy by ${fx(r.deadline_s)} s (Wh)` : "Energy to cutoff (Wh)", yd: 0, s: [{pts: pts.map(p => [p.k, p.Wh, p.ok]), c: "var(--s3)", dots: true}],
+              h: [{y: r.energy_floor_Wh, c: "var(--warn)", t: `${fx(r.energy_floor_Wh)} Wh floor`, dash: true, left: true, below: true}]},
+             {y: ty, lab: "Est. hottest-cell peak (°C)", yd: 0, s: [{pts: pts.map(p => [p.k, p.peak, p.ok]), c: "var(--s2)", dots: true}],
+              h: [{y: T, c: "var(--crit)", t: `${fx(T)} °C ceiling (DES)`}, {y: T - s.head, c: "var(--warn)", t: `${fx(T - s.head, 1)} °C = ceiling − headroom`, dash: true, left: true}]}]});
+  $("rgleg").innerHTML = `<span><i style="background:rgba(61,186,114,.5)"></i>passing interval</span><span><i style="background:var(--good)"></i>meets</span><span><i style="background:var(--crit)"></i>misses</span><span>Resolution: ${fx(r.scan.step * 100)} % scan, edges refined to ±${fx(r.scan.refine_tol * 100, 2)} %, 0.25 s step</span>`;
+  const iv = r.intervals, ivTxt = iv.length === 0 ? "No feasible interval in 30–100 %: no current in this scan meets every selected target." :
+    iv.map(i => `${kPct(i.lo)} to ${kPct(i.hi)} (lower edge: ${i.lo_binding}${i.lo_binding === "energy" ? " floor" : ""}; upper edge: ${i.hi_binding})`).join("; ");
+  const appTxt = appK ? (iv.some(i => appK >= i.lo - 1e-9 && appK <= i.hi + 1e-9) ? ` The application's stated ${fx(app)} A (${kPct(appK)}) lies inside a passing interval.` : ` The application's stated ${fx(app)} A (${kPct(appK)}) is outside every passing interval: no current both flies the mission and meets the battery-model targets.`) : " The minimum current the application needs is unknown, so aircraft feasibility of any revised mission is unknown.";
+  $("rgtake").innerHTML = `<b>Passing ${iv.length === 1 ? "interval" : "intervals"} (${HZ_NAME(s.horizon, s.req)}, simulated):</b> ${esc(ivTxt)} At ${kPct(exact.k)} (${fx(exact.burst_A, Math.abs(exact.burst_A % 1) > 1e-6 ? 1 : 0)} A burst): ${fx(exact.Wh, 2)} Wh, peak ${fx(exact.peak, 2)} °C, headroom ${fx(hz(exact.headroom), 2)} °C → ${exact.ok ? "meets" : "misses (" + esc(exact.limiting) + ")"}.${esc(appTxt)}`;
+  $("rgread").textContent = `${kPct(exact.k)} · ${fx(exact.burst_A, 1)} A / ${fx(exact.base_A, 1)} A`;
+  const show = [0.75, 0.80, 0.85, 1.00].map(k => pts.find(p => Math.abs(p.k - k) < 1e-9)).filter(Boolean);
+  const edges = []; for (const i of iv) edges.push(Object.assign({edge: "lower edge"}, i.at_lo), Object.assign({edge: "upper edge"}, i.at_hi));
+  const tr = (p, lab) => `<tr><td data-l="Current">${lab || kPct(p.k)}</td><td class="num" data-l="Burst / base">${fx(p.burst_A, 1)} / ${fx(p.base_A, 1)} A</td><td class="num" data-l="Time">${fx(p.t, 2)} s</td><td class="num" data-l="Energy">${fx(p.Wh, 2)} Wh</td><td class="num" data-l="Peak">${fx(p.peak, 2)} °C</td><td class="num" data-l="Headroom">${fx(hz(p.headroom), 2)} °C</td><td data-l="Verdict">${p.ok ? "✓ meets" : "✕ " + esc(p.limiting)}</td></tr>`;
+  $("rgtab").innerHTML = `<tr><th>Current</th><th class="num">Burst / base</th><th class="num">Time</th><th class="num">Energy</th><th class="num">Peak</th><th class="num">Headroom</th><th>Verdict</th></tr>` +
+    show.map(p => tr(p)).join("") + edges.map(p => tr(p, `${kPct(p.k)} (${p.edge})`)).join("") + pts.filter((p, j) => j % 5 === 0 && !show.includes(p)).map(p => tr(p)).join("");
+}
+$("rgquick").onclick = e => { const b = e.target.closest("button[data-k]"); if (b) setK(+b.dataset.k); };
+$("rgk").oninput = e => setK(+e.target.value / 100);
+$("rgapp").oninput = () => { if (DECX.range) drawRange(DECX.range); };
+function setK(k) { KSC = Math.round(k * 1e4) / 1e4; DEC = null; decCompute(); renderDecision(); toast(KSC === 1 ? "Original mission current" : `Revised mission: ${kPct(KSC)} current`); }
+
+// ---- break my design (cheaper vs dearer of the product's reference pair, only the differing component switched) ----
+let BKX = null;
+function chalPair() {
+  const P = PRODUCTS[product], a = P.pair[0], b = P.pair[1], ca = B.bom(B.build(a.cfg, mission)).inr_module, cb = B.bom(B.build(b.cfg, mission)).inr_module;
+  return ca <= cb ? [a, b] : [b, a];
+}
+function renderBreak() {
+  const s = DEC.s, [lo, hi] = chalPair(), k = [s.product, key(lo.cfg), key(hi.cfg), JSON.stringify(s.mission), JSON.stringify(s.req), s.amb, s.age, s.head, s.k, s.horizon].join("|");
+  if (!BKX || BKX.k !== k) BKX = {k, lo, hi, d: B.designDelta(lo.cfg, hi.cfg, s.mission, s.req, s.amb, s.age, s.head, s.k, s.horizon), shown: false};
+  const d = BKX.d, ch = d.changed.map(x => `${NMF[x] || x} (${VAL(x, lo.cfg[x])} → ${VAL(x, hi.cfg[x])})`).join(", ");
+  $("bksub").textContent = `${fx(s.amb)} °C · ${AGE_LBL[s.age]} · ${HZ_NAME(s.horizon, s.req)} · ${kPct(s.k)} current`;
+  $("bkq").innerHTML = `Starting from <b>${esc(nh(lo.s))}</b>, would you spend <b>${rs(d.d_inr)}</b> more on the module (${esc(ch)}) for roughly <b>${fx(Math.round(Math.abs(d.d_headroom) * 2) / 2, 1)} °C</b> of additional simulated headroom? Would that change your approval?`;
+  $("bkres").hidden = !BKX.shown; if (BKX.shown) drawBreak();
+}
+function drawBreak() {
+  const s = DEC.s, d = BKX.d, a = d.a, b = d.b, pred = (document.querySelector('input[name="bkp"]:checked') || {}).value;
+  const oc = x => x.meets ? "✓ meets every selected target" : x.outcome === "marginal" ? "! completes, misses preferred margin" : "✕ " + x.outcome_text.toLowerCase();
+  const sc = d.status_changes.length ? d.status_changes.map(x => `${x.rule}: ${x.from} → ${x.to}`).join("; ") : "No requirement or rule changed status.";
+  const sameV = a.outcome === b.outcome && a.meets === b.meets;
+  const tr = (n, x, y, dd) => `<tr><td>${n}</td><td class="num">${x}</td><td class="num">${y}</td><td class="num">${dd}</td></tr>`;
+  const sg = (v, dg, u) => (v > 0 ? "+" : v < 0 ? "−" : "±") + fx(Math.abs(v), dg) + (u ? " " + u : "");
+  const runs = [BKX.lo, BKX.hi].map(p => B.conditionRun(p.cfg, s.mission, s.amb, s.age, s.k, Object.assign({trace: true}, s.horizon === "task" ? {t_limit: s.req.R5_s} : {})));
+  $("bkres").innerHTML = `<table class="dtab"><caption>Before and after: only the ${esc(d.changed.map(x => NMF[x] || x).join(", "))} changed (simulated; costs are estimates)</caption>
+    <tr><th>Measure</th><th class="num">${esc(nh(BKX.lo.s))}</th><th class="num">${esc(nh(BKX.hi.s))}</th><th class="num">Difference</th></tr>
+    ${tr("Module cost <span class='ev EST'>EST</span>", rs(a.inr), rs(b.inr), sg(d.d_inr, 0, "₹").replace(" ₹", "").replace(/^([+−±])/, "$1₹"))}
+    ${tr("Installed cost, with loop <span class='ev EST'>EST</span>", rs(a.inr_system), rs(b.inr_system), (d.d_inr_system >= 0 ? "+" : "−") + rs(Math.abs(d.d_inr_system)))}
+    ${tr("Module mass", fx(a.mass_g) + " g", fx(b.mass_g) + " g", sg(d.d_mass_g, 0, "g"))}
+    ${tr("Est. hottest-cell peak <span class='ev SIM'>SIM</span>", fx(a.peak, 2) + " °C", fx(b.peak, 2) + " °C", sg(d.d_peak, 2, "°C"))}
+    ${tr("Headroom to the 60 °C ceiling <span class='ev SIM'>SIM</span>", fx(a.headroom, 2) + " °C", fx(b.headroom, 2) + " °C", sg(d.d_headroom, 2, "°C"))}
+    ${tr("Energy, " + esc(HZ_NAME(s.horizon, s.req)), fx(a.Wh, 1) + " Wh", fx(b.Wh, 1) + " Wh", sg(b.Wh - a.Wh, 1, "Wh"))}
+    <tr><td>Mission outcome</td><td>${esc(oc(a))}</td><td>${esc(oc(b))}</td><td>${sameV ? "unchanged" : "changed"}</td></tr></table>
+    <p class="sub"><b>Requirements that changed status:</b> ${esc(sc)}</p>
+    <p class="takeaway"><b>What it buys:</b> ${fx(Math.abs(d.d_headroom), 2)} °C of simulated headroom for ${rs(d.d_inr)} (${fx(d.d_inr / Math.max(1e-9, Math.abs(d.d_headroom)), 0)} ₹ per °C). ${sameV ? "The overall verdict stays the same, so the money buys margin, not approval." : "The overall verdict changes."}
+    ${pred ? ` Your prediction: <i>${pred === "yes" ? "worth spending" : pred === "no" ? "not worth it" : "it changes approval"}</i>${pred === "change" ? (sameV ? " — the simulation says approval does not change." : " — the simulation agrees the verdict changes.") : "."}` : ""}
+    The modelled advantage (~${fx(Math.abs(d.d_peak), 1)} °C) is smaller than the coolant-assumption effect on the peak (0.87 °C per °C of coolant rise), so measure the coolant before paying for margin.</p>
+    <div class="fig short"><svg id="bkfig" role="img" aria-label="Hottest-cell temperature over the mission, both designs"></svg></div>`;
+  const svg = $("bkfig"), W = svg.clientWidth || 640, H = 220, L = 48, Rm = 12, T0 = 10, Bm = 28, tmax = Math.max(runs[0].t, runs[1].t, 1);
+  const all = runs.flatMap(r => r.curve.map(p => p[1])), lo = Math.floor(Math.min(...all) - 1), hi = Math.ceil(Math.max(60, ...all) + 1);
+  const X = t => L + t / tmax * (W - L - Rm), Y = y => T0 + (hi - y) / (hi - lo) * (H - T0 - Bm);
+  let g = ""; for (const yv of ticks(lo, hi, 4)) g += `<line x1="${L}" x2="${W - Rm}" y1="${Y(yv)}" y2="${Y(yv)}" stroke="var(--rule)"/><text x="${L - 5}" y="${Y(yv) + 4}" text-anchor="end" font-size="12" fill="var(--mute)">${fx(yv)}</text>`;
+  for (const xv of ticks(0, tmax, 6)) g += `<text x="${X(xv)}" y="${H - 8}" text-anchor="middle" font-size="12" fill="var(--mute)">${fx(xv)} s</text>`;
+  g += `<line x1="${L}" x2="${W - Rm}" y1="${Y(60)}" y2="${Y(60)}" stroke="var(--crit)"/><line x1="${L}" x2="${W - Rm}" y1="${Y(60 - s.head)}" y2="${Y(60 - s.head)}" stroke="var(--warn)" stroke-dasharray="6 4"/>`;
+  runs.forEach((r, j) => { g += `<path fill="none" stroke="${j ? "var(--s1)" : "var(--s2)"}" stroke-width="2.2" d="${r.curve.map((p, i) => (i ? "L" : "M") + X(p[0]).toFixed(1) + "," + Y(p[1]).toFixed(1)).join("")}"/>`; });
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.innerHTML = g + `<text x="${W - Rm}" y="${Y(60) - 4}" text-anchor="end" font-size="12" fill="var(--crit)">60 °C ceiling</text>`;
+  $("bkres").insertAdjacentHTML("beforeend", `<div class="legend"><span><i style="background:var(--s2)"></i>${esc(nh(BKX.lo.s))}</span><span><i style="background:var(--s1)"></i>${esc(nh(BKX.hi.s))}</span><span>amber dashed: ceiling − headroom</span></div>`);
+  DECX.chal = {question: $("bkq").textContent, prediction: pred || null, from: BKX.lo.s, to: BKX.hi.s, cfg_from: BKX.lo.cfg, cfg_to: BKX.hi.cfg, changed: d.changed, d_inr: d.d_inr, d_inr_system: d.d_inr_system, d_mass_g: d.d_mass_g,
+    d_peak_C: d.d_peak, d_headroom_C: d.d_headroom, outcome_from: a.outcome, outcome_to: b.outcome, status_changes: d.status_changes, verdict_changed: d.verdict_changed};
+}
+$("bkgo").onclick = () => { if (!BKX) renderBreak(); BKX.shown = true; $("bkres").hidden = false; drawBreak(); };
+$("bkreset").onclick = () => { if (BKX) BKX.shown = false; DECX.chal = null; document.querySelectorAll('input[name="bkp"]').forEach(x => x.checked = false); $("bkres").hidden = true; };
+
+// ---- smallest change ----
+let SMSCOPE = "module", smTok = 0;
+const SM_NAMES = {cell: "cell", NP: "parallel count", busbar: "busbar", cooling: "cooling", bal: "balancing", bms: "BMS stage"};
+$("smlocks").innerHTML = Object.entries(SM_NAMES).map(([k, n]) => `<label><input type="checkbox" value="${k}"> ${n}</label>`).join("");
+$("smscope").onclick = e => { const b = e.target.closest("button"); if (!b) return; SMSCOPE = b.dataset.v; syncSeg($("smscope"), SMSCOPE); };
+function renderSmallHead() { const s = DEC.s; $("smsub").textContent = `${cap(DEC.name)} · ${fx(s.amb)} °C · ${AGE_LBL[s.age]} · ${HZ_NAME(s.horizon, s.req)} · headroom ${fx(s.head, 1)} °C`; }
+$("smgo").onclick = () => {
+  const s = DEC.s, locks = [...$("smlocks").querySelectorAll("input:checked")].map(x => x.value), capv = $("smcap").value === "" ? null : +$("smcap").value;
+  const sp = FSPACE[s.product], o = {locks, scope: SMSCOPE, maxExtra: capv, horizon: s.horizon, space: {NP: sp.NP}}, tok = ++smTok, d0 = DEC.id;
+  $("smbusy").textContent = `Checking single-component substitutions, then every supported ${sp.NS}S design (${fx(4 * sp.NP.length * 40)} before locks)…`; $("smres").innerHTML = "";
+  job("small", "call", ["smallestChange", [s.cfg, s.mission, s.req, s.amb, s.age, s.head, o]]).then(res => { if (tok !== smTok) return; $("smbusy").textContent = "";
+    DECX.small = Object.assign({scenario_id: d0}, res); drawSmall(res); }).catch(quiet);
+};
+function drawSmall(r) {
+  const chg = x => x.changed.map(c => `${SM_NAMES[c.input]}: ${VAL(c.input, c.from)} → ${VAL(c.input, c.to)}`).join("; ");
+  const extra = x => (x.extra_inr >= 0 ? "+" : "−") + rs(Math.abs(x.extra_inr)) + (r.scope === "installed" ? " installed" : " module");
+  const tr = x => `<tr><td>${esc(chg(x))}</td><td class="num">${extra(x)}</td><td class="num">${fx(x.peak, 2)} °C</td><td class="num">${fx(x.headroom, 2)} °C</td><td>${esc(x.outcome_text)}</td><td><button type="button" class="btn" data-load='${esc(JSON.stringify(x.cfg))}'>Load into review</button></td></tr>`;
+  const head = `<tr><th>Change</th><th class="num">Extra cost</th><th class="num">Peak</th><th class="num">Headroom</th><th>Outcome (simulated)</th><th></th></tr>`;
+  let h = `<p class="sub">Anchor: ${esc(nh(r.anchor.label))} — ${r.anchor_meets ? "already meets the original mission" : "misses: " + esc(r.anchor.limiting || "")}. Locked: ${r.locks.length ? esc(r.locks.map(k => SM_NAMES[k]).join(", ")) : "nothing"}. Extra-cost cap: ${r.max_extra_inr === null ? "none" : rs(r.max_extra_inr) + " (" + r.scope + ")"}.</p>`;
+  h += `<table class="dtab"><caption>1 · One-component substitutions that meet the original mission (${fx(r.singles_checked)} checked), cheapest first</caption>${head}${r.singles.length ? r.singles.map(tr).join("") : `<tr><td colspan="6">None. No single component change meets every selected target.</td></tr>`}</table>`;
+  h += `<table class="dtab"><caption>2 · Least-cost qualifying design anywhere in the supported set (${fx(r.searched)} designs after locks)</caption>${head}${r.least_cost ? tr(r.least_cost) : `<tr><td colspan="6">None qualifies.</td></tr>`}</table>`;
+  if (!r.least_cost && r.nearest.length) h += `<table class="dtab"><caption>Nearest alternatives (these are NOT fixes)</caption><tr><th>Design</th><th class="num">Extra cost</th><th>Limiting requirement</th><th class="num">Shortfall</th><th></th></tr>` +
+    r.nearest.map(x => `<tr><td>${esc(nh(x.label))}<br><span class="sub">${esc(chg(x))}</span></td><td class="num">${extra(x)}</td><td>${esc(x.limiting || "")}${x.warnings ? ` <span class="sub">(+${x.warnings} WARN)</span>` : ""}</td><td class="num">${x.shortfall ? (typeof x.shortfall.value === "number" ? fx(x.shortfall.value, 2) + " " + (x.shortfall.unit === "C" ? "°C" : x.shortfall.unit || "") : esc(x.shortfall.value)) : ""}</td><td><button type="button" class="btn" data-load='${esc(JSON.stringify(x.cfg))}'>Load into review</button></td></tr>`).join("") + `</table>`;
+  if (r.revised_mission) h += `<p class="sub"><span class="ev REV">REVISED MISSION</span> Separately: keeping ${esc(nh(r.anchor.label))} and lowering the mission current to ${kPct(r.revised_mission.k)} (${fx(r.revised_mission.burst_A, 1)} A / ${fx(r.revised_mission.base_A, 1)} A) meets the battery-model targets (${fx(r.revised_mission.headroom, 2)} °C headroom). That is not a design fix; the application owner must accept it.</p>`;
+  h += `<p class="sub">${esc(r.cooling_upgrade)} Tie-break: ${esc(r.tie_break)}.</p>`;
+  $("smres").innerHTML = h;
+}
+$("smres").onclick = e => { const b = e.target.closest("button[data-load]"); if (!b) return; cfg = Object.assign({}, JSON.parse(b.dataset.load)); update(); goTo($("review")); toast("Loaded into the design review"); };
+
+// ---- which assumption would change this decision? ----
+const AS_CACHE = new Map(); let asTok = 0;
+function renderAssume() {
+  const s = DEC.s, k = DEC.id;
+  $("assub").textContent = `Pinned: ${cap(DEC.name)} · ${fx(s.amb)} °C · ${AGE_LBL[s.age]} · ${kPct(s.k)} current · ${HZ_NAME(s.horizon, s.req)} · headroom ${fx(s.head, 1)} °C`;
+  const hit = AS_CACHE.get(k);
+  if (!hit) { $("asbusy").textContent = "Sweeping the coolant assumption across 2–15 °C above ambient…"; $("asres").innerHTML = ""; const tok = ++asTok;
+    job("assume", "call", ["assumptionCrossing", [s.cfg, s.mission, s.req, s.amb, s.age, s.head, {horizon: s.horizon, k: s.k}]]).then(res => { if (tok !== asTok) return; AS_CACHE.set(k, res); if (DEC && DEC.id === k && decTab === "assume") renderAssume(); }).catch(quiet); return; }
+  $("asbusy").textContent = ""; DECX.cross = hit; const a = hit;
+  if (a.na) { $("asres").innerHTML = `<p class="takeaway">${esc(a.reason)} The hot-day verdict for this design rests on its own cooling model (natural air or PCM), whose main assumptions are listed in the Confidence section.</p>`; return; }
+  const vd = x => x.meets ? "✓ meets" : x.code === "marginal" ? "! marginal" : "✕ " + (x.limiting || x.code);
+  const rows = a.crossings.map(c => `<tr><td class="num">${fx(c.below.offset_K, 2)} °C</td><td>${vd(c.below)}</td><td class="num">${fx(c.below.peak, 2)} °C</td></tr><tr><td class="num"><b>${fx(c.offset_K, 2)} °C</b></td><td><b>crossing</b></td><td></td></tr><tr><td class="num">${fx(c.above.offset_K, 2)} °C</td><td>${vd(c.above)}</td><td class="num">${fx(c.above.peak, 2)} °C</td></tr>`).join("");
+  $("asres").innerHTML = `<table class="dtab"><caption>Coolant temperature rise above ambient <span class="ev EST">ASM</span></caption>
+    <tr><th>Assumed now</th><td class="num">${fx(a.assumed_K, 1)} °C</td><td>verdict: ${vd(a.at_assumed)}, peak ${fx(a.at_assumed.peak, 2)} °C</td></tr>
+    <tr><th>Supported range</th><td class="num">${fx(a.supported_K[0])}–${fx(a.supported_K[1])} °C</td><td>the range the project's own studies sweep; nothing outside it is claimed</td></tr>
+    <tr><th>Status</th><td colspan="2"><b>${esc(a.status)}</b>${a.crossings.length ? ` at ${fx(a.crossings[0].offset_K, 2)} °C` : ""}</td></tr>
+    <tr><th>Sensitivity</th><td class="num">${fx(a.dpeak_doffset, 2)}</td><td>°C of peak per °C of coolant rise, at the assumed value</td></tr></table>
+    ${rows ? `<table class="dtab"><caption>Verdict just either side of the crossing</caption><tr><th class="num">Coolant rise</th><th>Verdict</th><th class="num">Peak</th></tr>${rows}</table>` : ""}
+    <p class="takeaway"><b>Applies to:</b> ${esc(nh(a.applies_to))}. ${esc(a.why)} ${a.status === "no supported solution" ? "Even 2 °C above ambient (the coolest the model supports) does not meet the target; a below-ambient coolant would be an extrapolation and a chiller, at unknown cost." : ""}</p>
+    <p class="sub">Regression cases: new R-B at full current, full run, 40 °C crosses at 3.63 °C; aged R-B at full current has no supported solution. Only one input is varied here; if resistance or cold-plate conductance were varied together, a single crossing could mislead — the Confidence section varies them jointly.</p>`;
+}
+
+// ---- cost boundary ----
+function renderCost() {
+  const D = DEC, c = D.cost, s = D.s;
+  $("cssub").textContent = `${cap(D.name)} · bill of materials at small-quantity list prices, ±30 % (estimates)`;
+  const loopRows = c.loop.items.map(x => `<tr><td>${esc(x.item)}</td><td class="num">${rs(x.inr)}</td><td class="num">${fx(x.g, 0)} g</td></tr>`).join("");
+  const r7 = c.module.inr <= s.req.R7_inr;
+  $("csres").innerHTML = `<table class="dtab"><tr><th>Boundary</th><th class="num">Cost <span class="ev EST">EST</span></th><th class="num">Mass</th><th>What it means</th></tr>
+    <tr${SCOPE === "module" ? ' style="outline:2px solid var(--green)"' : ""}><td>Module only</td><td class="num">${rs(c.module.inr)}</td><td class="num">${fx(c.module.g / 1000, 3)} kg</td><td>What requirement R7 checks: ${rs(s.req.R7_inr)} module budget → ${r7 ? "✓ within" : "✕ over by " + rs(c.module.inr - s.req.R7_inr)}.</td></tr>
+    <tr${SCOPE === "installed" ? ' style="outline:2px solid var(--green)"' : ""}><td>Module + dedicated loop</td><td class="num">${rs(c.installed.inr)}</td><td class="num">${fx(c.installed.g / 1000, 3)} kg</td><td>${c.has_loop ? `The difference, ${rs(c.loop.inr)} and ${fx(c.loop.g)} g, is the vehicle-side pump and radiator below.` : "This design has no liquid loop, so installed equals module."}</td></tr>
+    <tr${SCOPE === "host" ? ' style="outline:2px solid var(--green)"' : ""}><td>Loop supplied by the host</td><td class="num">${rs(c.host.inr)} + unknown</td><td class="num">${fx(c.host.g / 1000, 3)} kg + host</td><td>Assumed capability: ${esc(c.host.assumed_capability)}. Incremental cost: ${c.host.incremental_cost}. Parasitic pump power: ${c.host.parasitic_power}. A host loop still has to reject this heat.</td></tr></table>
+    ${c.has_loop ? `<table class="dtab"><caption>How the ${rs(c.loop.inr)} / ${fx(c.loop.g)} g difference arises</caption><tr><th>Vehicle-side item</th><th class="num">Cost</th><th class="num">Mass</th></tr>${loopRows}</table>` : ""}
+    <p class="sub">The ₹19,000 requirement is module-only and stays so. Whether the vehicle already supplies a loop is a question for the vehicle integration / thermal lead; until answered, the host option's extra cost is unknown and is never counted as within budget.</p>`;
+  csInst();
+}
+function csInst() { const v = $("csinst").value, c = DEC && DEC.cost; if (!c) return; $("csinstres").textContent = v === "" ? "" : `Separate scenario, installed budget ${rs(+v)}: dedicated-loop installed cost ${rs(c.installed.inr)} → ${c.installed.inr <= +v ? "within" : "over by " + rs(c.installed.inr - +v)}. The module requirement R7 is unchanged.`; }
+$("csinst").oninput = csInst;
+
+// ---- decision record: one object feeds the JSON, the printed sheet and the checker link ----
+function checkerURL() { const base = ($("tochecker").getAttribute("href") || "checker.html").split("#")[0]; return base + "#s=" + B.encodeScenario(scenarioNow()); }
+function reviewRecord() {
+  const D = decCompute(), s = D.s;
+  if (!RANGE_CACHE.get(rangeKey(s))) RANGE_CACHE.set(rangeKey(s), B.currentRange(s.cfg, s.mission, s.req, s.amb, s.age, s.head, s.horizon));
+  const rg = RANGE_CACHE.get(rangeKey(s));
+  let cr = AS_CACHE.get(D.id); if (!cr) { cr = B.assumptionCrossing(s.cfg, s.mission, s.req, s.amb, s.age, s.head, {horizon: s.horizon, k: s.k}); AS_CACHE.set(D.id, cr); }
+  const [lo, hi] = chalPair(), alt = key(s.cfg) === key(hi.cfg) ? lo : hi;
+  const altV = B.horizonVerdict(alt.cfg, s.mission, s.req, s.amb, s.age, s.head, s.k, s.horizon), altC = B.costScope(alt.cfg, s.mission);
+  const sm = DECX.small && DECX.small.scenario_id === D.id ? DECX.small : null;
+  const vd = x => ({time_s: x.t, energy_Wh: x.Wh, hottest_cell_peak_C: x.peak, peak_at_s: x.t_peak, headroom_C: x.headroom, min_pack_voltage_V: x.Vmin, stop_reason: x.reason, outcome: x.code, limiting: x.limiting, text: x.text});
+  return {schema: "bess-twin-review/2", engine_version: B.ENGINE_VERSION, generated: new Date().toISOString(), scenario_id: D.id, scenario: s, scenario_fragment: "#s=" + B.encodeScenario(s),
+    status: "simulation only; nothing measured on hardware",
+    design: {name: D.name, label: B.label(s.cfg), design_id: B.designId(s.cfg)},
+    verdict: {sentence: decSentence(D), meets_every_selected_target: D.meets, limiting: D.fails.length ? D.fails.map(f => f[0]) : D.v.limiting, next_action: decNext(D), revised_mission: s.k !== 1},
+    horizons: {task: vd(D.both.task), endurance: vd(D.both.endurance)},
+    rules: D.verdicts.filter(v => v[0] !== "C10").map(v => ({id: v[0], requirement: v[1], verdict: v[2], detail: v[3]})),
+    rules_note: "Rule verdicts use the checker's fixed conditions (R3 at 25 °C, R4 at 40 °C, R11 end of life at 25 °C, new cells, original mission); the horizon verdict above uses the selected condition.",
+    cost: {scope: s.scope, module_inr: D.cost.module.inr, module_g: D.cost.module.g, installed_inr: D.cost.installed.inr, installed_g: D.cost.installed.g, loop_inr: D.cost.loop.inr, loop_g: D.cost.loop.g, loop_items: D.cost.loop.items, host: D.cost.host, basis: "estimated BOM, list prices, ±30 %"},
+    current_range: {horizon: rg.horizon, intervals: rg.intervals.map(i => ({lo: i.lo, lo_binding: i.lo_binding, hi: i.hi, hi_binding: i.hi_binding})), resolution: rg.scan,
+      compare: [0.75, 0.8, 0.85, 1].map(k => rg.points.find(p => Math.abs(p.k - k) < 1e-9)).filter(Boolean).map(p => ({current_pct: p.k * 100, burst_A: p.burst_A, energy_Wh: p.Wh, peak_C: p.peak, headroom_C: p.headroom, meets: p.ok, limiting: p.limiting})),
+      application_min_current_A: +$("rgapp").value > 0 ? +$("rgapp").value : null, application_feasibility: +$("rgapp").value > 0 ? "checked against the owner's stated minimum" : "unknown"},
+    assumption: cr.na ? {na: true, reason: cr.reason} : {name: cr.assumption, unit: "°C (K)", tag: "ASM", assumed: cr.assumed_K, supported: cr.supported_K, status: cr.status, crossing: cr.crossings.length ? cr.crossings[0].offset_K : null, dpeak_doffset: cr.dpeak_doffset, applies_to: cr.applies_to},
+    alternative: {name: alt.s, label: B.label(alt.cfg), module_inr: altC.module.inr, installed_inr: altC.installed.inr, peak_C: altV.peak, headroom_C: altV.headroom, outcome: altV.code, meets: altV.meets},
+    challenge: DECX.chal, smallest_change: sm ? {least_cost: sm.least_cost, singles: sm.singles, nearest: sm.nearest, revised_mission: sm.revised_mission, locks: sm.locks, scope: sm.scope, max_extra_inr: sm.max_extra_inr} : null,
+    evidence_classes: {SIM: "simulated output of the engine", DS: "data-sheet input", EST: "estimated cost (list prices ±30 %)", DES: "limit selected by the team (60 °C ceiling, 3 °C margin)", ASM: "assumption, not yet measured"},
+    remaining_assumption: "coolant temperature rise above ambient (ASM, 5 °C nominal); the liquid-cooled module's temperature error is unknown until measured",
+    reproduce: "python3 decision_study.py ; node web/test_parity_decision.js"};
+}
+function sheetHTML(r) {
+  const s = r.scenario, h = r.horizons, q = s.req, n2 = v => v === null || v === undefined ? "—" : fx(v, 2);
+  const hr = (nm, x) => `<tr><td>${nm}</td><td class="num">${n2(x.time_s)} s</td><td class="num">${n2(x.energy_Wh)} Wh</td><td class="num">${n2(x.hottest_cell_peak_C)} °C${x.peak_at_s !== null ? " at " + fx(x.peak_at_s, 2) + " s" : ""}</td><td class="num">${n2(x.headroom_C)} °C</td><td class="num">${n2(x.min_pack_voltage_V)} V</td><td>${esc(x.text)}</td></tr>`;
+  const iv = r.current_range.intervals.length ? r.current_range.intervals.map(i => `${fx(i.lo * 100, 1)}–${fx(i.hi * 100, 1)} % (low edge ${i.lo_binding}, high edge ${i.hi_binding})`).join("; ") : "no feasible interval in 30–100 %";
+  const a = r.assumption, al = r.alternative;
+  return `<h1>BESS-Twin design decision: ${esc(nh(cap(r.design.name)))}</h1>
+  <div class="meta">Scenario <b>${esc(r.scenario_id)}</b> · engine v${esc(r.engine_version)} · ${esc(r.generated.slice(0, 16).replace("T", " "))} UTC · design ID ${esc(r.design.design_id)} · <b>SIMULATION ONLY — nothing measured on hardware</b></div>
+  <div class="vd">${esc(nh(r.verdict.sentence))}${r.verdict.revised_mission ? " This is a REVISED mission (" + fx(s.k * 100, 1) + " % current); application feasibility unknown." : ""}</div>
+  <div class="two"><div><h2>Design and mission</h2><table>
+    <tr><td>Design</td><td>${esc(nh(r.design.label))}</td></tr>
+    <tr><td>Mission</td><td>${fx(s.mission.burst * s.k, 1)} A for ${fx(s.mission.burst_s)} s every ${fx(s.mission.period_s)} s on ${fx(s.mission.base * s.k, 1)} A (${fx(s.k * 100, 1)} % of original)</td></tr>
+    <tr><td>Floors</td><td>≥ ${fx(q.R5_s)} s and ≥ ${fx(q.R5_Wh)} Wh <span class="ev">DES</span></td></tr>
+    <tr><td>Condition</td><td>${fx(s.amb)} °C ambient · ${esc(AGE_LBL[s.age])} · horizon: ${esc(HZ_NAME(s.horizon, q))}</td></tr>
+    <tr><td>Thermal target</td><td>60 °C hottest-cell ceiling − ${fx(s.head, 1)} °C headroom <span class="ev">DES</span></td></tr></table></div>
+  <div><h2>Budget boundary</h2><table>
+    <tr><td>Module (R7 checks this)</td><td class="num">${rs(r.cost.module_inr)} · ${fx(r.cost.module_g / 1000, 3)} kg <span class="ev">EST</span></td></tr>
+    <tr><td>+ dedicated loop</td><td class="num">${rs(r.cost.installed_inr)} · ${fx(r.cost.installed_g / 1000, 3)} kg</td></tr>
+    <tr><td>Loop difference</td><td class="num">${rs(r.cost.loop_inr)} · ${fx(r.cost.loop_g)} g</td></tr>
+    <tr><td>Host-supplied loop</td><td>incremental cost unknown, parasitic power unknown</td></tr>
+    <tr><td>Selected boundary</td><td>${esc(SCOPE_TXT[s.scope])}; module budget ${rs(q.R7_inr)}</td></tr></table></div></div>
+  <h2>Thermal and energy results <span class="ev">SIM</span></h2><table><tr><th>Horizon</th><th>Time</th><th>Energy</th><th>Peak (est. hottest cell)</th><th>Headroom</th><th>Min. pack V</th><th>Outcome</th></tr>
+    ${hr("First " + fx(q.R5_s) + " s", h.task)}${hr("Full run to cutoff", h.endurance)}</table>
+  <div class="two"><div><h2>Limiting rule and current range</h2><table>
+    <tr><td>Limiting</td><td>${esc(Array.isArray(r.verdict.limiting) ? r.verdict.limiting.join(", ") : (r.verdict.limiting || "none"))}</td></tr>
+    <tr><td>Passing current</td><td>${esc(iv)}</td></tr>
+    ${r.current_range.compare.map(p => `<tr><td>${fx(p.current_pct)} % current</td><td>${fx(p.energy_Wh, 2)} Wh · ${fx(p.peak_C, 2)} °C · ${p.meets ? "meets" : "misses (" + esc(p.limiting) + ")"}</td></tr>`).join("")}
+    <tr><td>Application minimum</td><td>${r.current_range.application_min_current_A ? fx(r.current_range.application_min_current_A) + " A" : "unknown"}</td></tr></table></div>
+  <div><h2>One alternative and the remaining assumption</h2><table>
+    <tr><td>Alternative</td><td>${esc(nh(al.name))}: ${rs(al.module_inr)} module, peak ${fx(al.peak_C, 2)} °C, headroom ${fx(al.headroom_C, 2)} °C, ${al.meets ? "meets" : esc(al.outcome)}</td></tr>
+    ${r.challenge ? `<tr><td>Busbar challenge</td><td>${rs(r.challenge.d_inr)} for ${fx(Math.abs(r.challenge.d_headroom_C), 2)} °C headroom; verdict ${r.challenge.verdict_changed ? "changes" : "unchanged"}</td></tr>` : ""}
+    ${r.smallest_change ? `<tr><td>Smallest change</td><td>${r.smallest_change.least_cost ? esc(nh(r.smallest_change.least_cost.label)) + " (" + (r.smallest_change.least_cost.extra_inr >= 0 ? "+" : "−") + rs(Math.abs(r.smallest_change.least_cost.extra_inr)) + ")" : "no supported design qualifies"}</td></tr>` : ""}
+    <tr><td>Assumption</td><td>${a.na ? esc(a.reason) : `coolant rise above ambient, assumed ${fx(a.assumed, 1)} °C <span class="ev">ASM</span>; ${esc(a.status)}${a.crossing !== null ? " at " + fx(a.crossing, 2) + " °C" : ""}; supported ${fx(a.supported[0])}–${fx(a.supported[1])} °C`}</td></tr>
+    <tr><td>Evidence class</td><td>SIM simulated · DS data sheet · EST estimated cost · DES team-selected limit · ASM assumption</td></tr></table></div></div>
+  <div class="foot">Reproduce: open BESS-Twin Studio and load this scenario (${esc(r.scenario_fragment.slice(0, 60))}…), or run <span style="font-family:monospace">${esc(r.reproduce)}</span>. Remaining unknown: ${esc(r.remaining_assumption)}.</div>`;
+}
+function decPrint() { const r = reviewRecord(); $("printsheet").innerHTML = sheetHTML(r); DECX.lastRecord = r; window.print(); }
+function renderRec() {
+  const D = DEC; $("recid").textContent = `${D.id} · engine v${B.ENGINE_VERSION}`;
+  $("recprev").innerHTML = `<b>Preview of the printed sheet</b> (same data as the JSON)<br>${esc(nh(decSentence(D)))}<br><span class="sub">Limiting: ${esc(D.fails.length ? D.fails.map(f => f[0]).join(", ") : D.v.limiting || "none")} · cost ${rs(D.cost.module.inr)} module / ${rs(D.cost.installed.inr)} installed</span>`;
+}
+const dl = (name, text, type) => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], {type})); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 400); };
+$("recprint").onclick = decPrint;
+$("recjson").onclick = () => { const r = reviewRecord(); dl(`BESS-Twin_review_${r.scenario_id}.json`, JSON.stringify(r, null, 1), "application/json"); toast("Review downloaded"); };
+$("recchk").onclick = () => { location.href = checkerURL(); };
+$("reclink").onclick = () => { const u = location.href.split("#")[0] + "#s=" + B.encodeScenario(scenarioNow()); (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => toast("Scenario link copied"), () => { $("recmsg").textContent = u; }); };
+$("recload").onchange = e => { const f = e.target.files[0]; if (!f) return; const rd = new FileReader();
+  rd.onload = () => { let o; try { o = JSON.parse(rd.result); } catch (x) { return recFail("This file is not valid JSON."); }
+    const src = o && o.scenario ? o.scenario : o && o.design_review ? Object.assign({}, o.design_review, {product: o.design_review.product}) : o;
+    applyScenarioInput(src, o && o.scenario_id ? o.scenario_id : null); };
+  rd.readAsText(f); e.target.value = ""; };
+function recFail(msg) { $("recerr").innerHTML = esc(msg) + ` <button type="button" class="btn" id="recreset">Reset to nominal</button>`; $("recreset").onclick = () => { $("recerr").textContent = ""; KSC = 1; HZ = "endurance"; SCOPE = "module"; activate(product); const P = PRODUCTS[product]; cfg = Object.assign({}, P.cfg); mission = Object.assign({}, P.mission); REQ = Object.assign({}, P.REQ); update(); tgSetInputs(tgDefaults(product)); tgRun({}); renderReview(true); renderAge(); }; }
+function applyScenarioInput(src, storedId) {
+  const v = B.validateScenario(src, SC_DEFAULTS());
+  if (!v.ok) { recFail(v.error); decShow("rec"); return false; }
+  $("recerr").textContent = ""; applyScenario(v.scenario);
+  const diff = storedId && storedId !== v.id ? ` The stored ID ${storedId} differs from the recomputed ${v.id}: the file was made by a different version or edited; results were recomputed with engine v${B.ENGINE_VERSION}.` : "";
+  $("recmsg").textContent = `Loaded scenario ${v.id}${v.legacy ? " (legacy format, version " + v.version_in + ")" : ""}. Results recomputed with engine v${B.ENGINE_VERSION}.${v.notes.length ? " Filled defaults: " + v.notes.join(" ") : ""}${diff}`;
+  return true;
+}
+function applyScenario(s) {
+  save(); activate(s.product); cfg = Object.assign({}, s.cfg); mission = Object.assign({}, s.mission); REQ = Object.assign({}, s.req, {R7_inr: PRODUCTS[s.product].REQ.R7_inr});
+  HZ = s.horizon; KSC = s.k; SCOPE = s.scope; DEC = null; update();
+  tgSetInputs({amb: s.amb, bud: s.req.R7_inr, head: s.head, age: s.age}); tgLastProduct = product; clearTimeout(tgTimer); tgRun({}); renderReview(true); renderAge(); renderDecision();
+}
+$("tg_hz").onclick = e => { const b = e.target.closest("button"); if (!b || b.dataset.v === HZ) return; HZ = b.dataset.v; DEC = null; syncSeg($("tg_hz"), HZ); renderHeroFind(); renderDecision(); clearTimeout(tgTimer); tgRun({}); toast(HZ === "task" ? `Horizon: first ${fx(REQ.R5_s)} s (task window)` : "Horizon: full run to cutoff"); };
+$("tg_scope").onclick = e => { const b = e.target.closest("button"); if (!b || b.dataset.v === SCOPE) return; SCOPE = b.dataset.v; DEC = null; syncSeg($("tg_scope"), SCOPE); renderDecision(); toast(`Cost boundary: ${SCOPE_TXT[SCOPE]}`); };
+window.addEventListener("hashchange", () => { const m = location.hash.match(/^#s=([A-Za-z0-9_-]+)/); if (m) { applyScenarioInput(m[1]); goTo($("review")); } });
+
 syncSeg($("prodseg"), product); syncSeg($("cmpday"), cmpDay);
-setTimeout(() => { update(); tgRun({}); if (hashLoaded) setTimeout(() => $("passport").scrollIntoView(), 500); }, 0);
+setTimeout(() => { update(); tgRun({}); if (hashLoaded) setTimeout(() => $("passport").scrollIntoView(), 500);
+  const sm = location.hash.match(/^#s=([A-Za-z0-9_-]+)/); if (sm) { applyScenarioInput(sm[1]); setTimeout(() => goTo($("review")), 200); } }, 0);
 }
 
 </script>
+<div id="printsheet" aria-hidden="true"></div>
 </body>
 </html>

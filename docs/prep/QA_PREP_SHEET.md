@@ -4,12 +4,12 @@ Each answer is about 20–30 seconds and points to a slide (S1–S10 = submissio
 
 ---
 
-### 1. Why recommend studying R-B when no design meets every nominal target?
+### 1. Why study R-B when no design meets every nominal target?
 We don't present R-B as approved. We present it as the **closest design**.
 
 Of 640 designs searched, seven meet the ₹19,000 module budget and avoid hard failures. Zero meet every selected target. R-B has the most headroom of those seven: a simulated hottest-cell peak of 58.19 °C, which is 1.81 °C below our ceiling and 1.19 °C short of the 3 °C we asked for (S5).
 
-It is the design worth testing, because the remaining gap depends mostly on one assumption we can measure (S8).
+It is the design worth testing, because the remaining gap depends mostly on one assumption we can measure (S8). In the Studio, *Which assumption?* shows the verdict flips at a coolant rise of 3.63 °C (new cells, full run); the model assumes 5 °C.
 
 ### 2. Who chose the 60 °C hottest-cell ceiling, and what does the datasheet actually say?
 We did; it is tagged **DES** (design choice).
@@ -31,7 +31,9 @@ The aged 40 °C case is an **additional combined stress test**. R11 was not chan
 ### 4. Does the 95.6 % current setting still work in that condition?
 No. 95.6 % is a new-cell result. Applied to aged R-B at 40 °C, it stops at the ceiling at **318.5 s**.
 
-The Studio recomputes the derate for the selected age. Aged R-B needs **81.3 %** current (113.8 A burst, 48.8 A base). It then runs 747 s and delivers 150.56 Wh at a 57.00 °C peak (S6).
+The Studio recomputes the derate for the selected age. Over the full run, aged R-B needs **81.3 %** current (113.8 A burst, 48.8 A base); it then runs 747 s and delivers 150.56 Wh at a 57.00 °C peak.
+
+Over the **first 480 s** there are two limits, so the answer is a band, **79.5 % to 83.3 %**: at 75 % it delivers only 95.16 Wh (misses the 100 Wh floor), at 80 % 100.50 Wh and 56.13 °C (meets), at 85 % 57.47 °C (misses the 3 °C headroom). Too little current fails energy; too much fails temperature (S6, *Current range* in the Studio).
 
 ### 5. Does the drone still meet its real performance requirement after the current is reduced?
 It still meets R5 as written (≥ 480 s, ≥ 100 Wh). But **burst current is 18.7 % lower**, and we don't know whether the drone can still lift or manoeuvre on 113.8 A.
@@ -68,8 +70,8 @@ We say "met the simulated thermal target", not "safe" (S7, `ai_baseline_study.py
 - **The liquid-cooled module's temperature error remains unknown.**
 
 **Reproduced in software only:**
-- The Python and browser engines agree on 1,003 + 31 + 35 compared values.
-- 89 automated tests pass.
+- The Python and browser engines agree on 1,003 + 31 + 35 + 139 compared values.
+- 112 automated tests pass, including the strict 480 s boundary (479.75 s fails, 480.00 s passes the duration check only).
 - The finder's counts match an independent brute-force search in the offline Studio.
 
 Nothing about this module has been measured on hardware (S8).
@@ -114,6 +116,9 @@ State:
 ### Other likely questions (short answers)
 
 - **Why not LFP?** In the home-backup study, the A123 LFP cell has a lower *estimated* cost per rated cycle under stated assumptions. But none of the 88 LFP designs tested meets the 20 kg and 15 L limits. That is a result for this product, not a verdict on the chemistry.
-- **R-B or R-C?** R-B costs ₹1,068 more for about 1.06 °C more simulated headroom. Neither reaches 3 °C.
+- **R-B or R-C?** R-B costs ₹1,068 more for about 1.06 °C more simulated headroom. Neither reaches 3 °C, so the money buys margin, not approval (*Break my design* in the Studio). The 1.06 °C is close to the peak's sensitivity to 1 °C of coolant rise (0.87 °C), which is why the coolant is measured first.
+- **What is the smallest change that meets the original mission?** None in the supported set: no single component swap and no design among all 640 qualifies. The Studio lists the two nearest alternatives with their shortfall, and separately labels the 95.6 % current option as a revised mission, not a fix.
+- **What is "7 versus 0"?** 7 designs fit the module budget with no hard failure; 0 also keep the 3 °C headroom. The count is the same over the full run and over the first 480 s.
+- **Same answer in both tools?** Yes: the Studio and the checker share one scenario ID (for example S2-f0ccd769 for the nominal case), and `python3 decision_study.py` gives the same ID.
 - **Is the 72.8 °C runaway figure a safety claim?** No. It is arithmetic: a 131 °C class-level onset from the literature minus the 58.19 °C simulated peak. We show it as context, not as a pass/fail check.
 - **Does the 3D view show each cell's temperature?** No, the colouring is illustrative. The model is one lumped thermal node plus a hot-cell factor.

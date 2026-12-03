@@ -1,0 +1,429 @@
+{
+ "schema": "bess-twin-review/2",
+ "engine_version": "3.1.0",
+ "generated": "2026-12-03T10:54:35.128Z",
+ "scenario_id": "S2-f0ccd769",
+ "scenario": {
+  "v": 2,
+  "product": "drone",
+  "cfg": {
+   "bms": "lowloss",
+   "cell": "Molicel P28A",
+   "NS": 4,
+   "NP": 5,
+   "busbar": "CuNi",
+   "cooling": "liquid",
+   "bal": "passive"
+  },
+  "mission": {
+   "burst": 140,
+   "base": 60,
+   "burst_s": 20,
+   "period_s": 300
+  },
+  "req": {
+   "R5_s": 480,
+   "R5_Wh": 100,
+   "R6_kg": 1.5,
+   "R7_inr": 19000,
+   "R8_h": 1.5,
+   "R12_L": 1
+  },
+  "amb": 40,
+  "age": "new",
+  "horizon": "endurance",
+  "k": 1,
+  "head": 3,
+  "scope": "module"
+ },
+ "scenario_fragment": "#s=eyJ2IjoyLCJwcm9kdWN0IjoiZHJvbmUiLCJjZmciOnsiY2VsbCI6Ik1vbGljZWwgUDI4QSIsIk5TIjo0LCJOUCI6NSwiYnVzYmFyIjoiQ3VOaSIsImNvb2xpbmciOiJsaXF1aWQiLCJiYWwiOiJwYXNzaXZlIiwiYm1zIjoibG93bG9zcyJ9LCJtaXNzaW9uIjp7ImJ1cnN0IjoxNDAsImJhc2UiOjYwLCJidXJzdF9zIjoyMCwicGVyaW9kX3MiOjMwMH0sInJlcSI6eyJSNV9zIjo0ODAsIlI1X1doIjoxMDAsIlI2X2tnIjoxLjUsIlI3X2luciI6MTkwMDAsIlI4X2giOjEuNSwiUjEyX0wiOjF9LCJhbWIiOjQwLCJhZ2UiOiJuZXciLCJob3Jpem9uIjoiZW5kdXJhbmNlIiwiayI6MSwiaGVhZCI6Mywic2NvcGUiOiJtb2R1bGUifQ",
+ "status": "simulation only; nothing measured on hardware",
+ "design": {
+  "name": "R-B",
+  "label": "4S5P Molicel P28A, Cu-Ni busbar, passive balancing, liquid cold plates, low-loss BMS",
+  "design_id": "BT-D4B16D25"
+ },
+ "verdict": {
+  "sentence": "R-B does not meet the selected target over the full run to cutoff: it keeps 1.81 °C of the required 3.0 °C headroom (peak 58.19 °C), 1.19 °C short (simulated).",
+  "meets_every_selected_target": false,
+  "limiting": "thermal headroom",
+  "next_action": "Check which coolant temperature would change the verdict, then the current range and the smallest change.",
+  "revised_mission": false
+ },
+ "horizons": {
+  "task": {
+   "time_s": 480,
+   "energy_Wh": 126.3829975169693,
+   "hottest_cell_peak_C": 57.69610127366719,
+   "peak_at_s": 320,
+   "headroom_C": 2.303898726332811,
+   "min_pack_voltage_V": 12.810143392808236,
+   "stop_reason": "profile complete",
+   "outcome": "marginal",
+   "limiting": "thermal headroom",
+   "text": "Meets minimum duration and energy, misses preferred thermal margin"
+  },
+  "endurance": {
+   "time_s": 760.25,
+   "energy_Wh": 189.78746178669311,
+   "hottest_cell_peak_C": 58.18646646837122,
+   "peak_at_s": 620,
+   "headroom_C": 1.813533531628778,
+   "min_pack_voltage_V": 10.548061811937247,
+   "stop_reason": "capacity exhausted",
+   "outcome": "marginal",
+   "limiting": "thermal headroom",
+   "text": "Meets minimum duration and energy, misses preferred thermal margin"
+  }
+ },
+ "rules": [
+  {
+   "id": "R3 / C1",
+   "requirement": "hot cell < 60 C, mission at 25 C",
+   "verdict": "PASS",
+   "detail": "Thot 45.4 C, ran 761 s (capacity exhausted)"
+  },
+  {
+   "id": "R4 / C1",
+   "requirement": "hot cell < 60 C, mission at 40 C",
+   "verdict": "MARGINAL",
+   "detail": "Thot 58.2 C, ran 761 s (capacity exhausted); derated mission k = NaN passes with 3 K margin"
+  },
+  {
+   "id": "R5",
+   "requirement": ">= 480 s and >= 100 Wh at 25 C",
+   "verdict": "PASS",
+   "detail": "761 s, 187 Wh"
+  },
+  {
+   "id": "R11",
+   "requirement": "R5 still met at end of life (80 % capacity, 1.5x resistance)",
+   "verdict": "PASS",
+   "detail": "600 s, 142 Wh, Thot 49.8 C (undervoltage cutoff)"
+  },
+  {
+   "id": "C2",
+   "requirement": "worst branch current <= 35 A at 140 A burst",
+   "verdict": "PASS",
+   "detail": "mean 28.0 A, worst 33.0 A (factor 1.178, 95th pct)"
+  },
+  {
+   "id": "C4",
+   "requirement": "BMS FET + shunt dissipation <= 15 W",
+   "verdict": "PASS",
+   "detail": "15 W at 140 A"
+  },
+  {
+   "id": "C11",
+   "requirement": "BQ769x0 OCD threshold (max 100 mV) above burst + 10 % error",
+   "verdict": "PASS",
+   "detail": "needs 41 mV across 0.25 mOhm shunt"
+  },
+  {
+   "id": "C5",
+   "requirement": "cell inside its charge window (0-60 C), 1C charge at 40 C",
+   "verdict": "PASS",
+   "detail": "hot cell 45.4 C at end of CC phase"
+  },
+  {
+   "id": "C6",
+   "requirement": "charge current <= 6.0 A per cell at 1C",
+   "verdict": "PASS",
+   "detail": "2.8 A per cell"
+  },
+  {
+   "id": "C8",
+   "requirement": "a BQ769x0 front end covers NS",
+   "verdict": "PASS",
+   "detail": "NS = 4 -> BQ76920"
+  },
+  {
+   "id": "R6",
+   "requirement": "module mass <= 1.5 kg",
+   "verdict": "PASS",
+   "detail": "1434 g (+310 g vehicle-side loop)"
+  },
+  {
+   "id": "R7",
+   "requirement": "module BOM <= ₹19,000",
+   "verdict": "PASS",
+   "detail": "₹18,216 (+₹3,325 loop)"
+  },
+  {
+   "id": "R8",
+   "requirement": "charge at 1C <= 1.5 h",
+   "verdict": "PASS",
+   "detail": "1.30 h, CC rise 5.3 K"
+  },
+  {
+   "id": "R12",
+   "requirement": "module envelope <= 1 L",
+   "verdict": "PASS",
+   "detail": "117 x 84 x 85 mm = 0.84 L, 241 Wh/L"
+  }
+ ],
+ "rules_note": "Rule verdicts use the checker's fixed conditions (R3 at 25 °C, R4 at 40 °C, R11 end of life at 25 °C, new cells, original mission); the horizon verdict above uses the selected condition.",
+ "cost": {
+  "scope": "module",
+  "module_inr": 18216,
+  "module_g": 1434,
+  "installed_inr": 21541,
+  "installed_g": 1744,
+  "loop_inr": 3325,
+  "loop_g": 310,
+  "loop_items": [
+   {
+    "item": "pump (vehicle side)",
+    "inr": 1425,
+    "g": 60
+   },
+   {
+    "item": "radiator + reservoir",
+    "inr": 1900,
+    "g": 250
+   }
+  ],
+  "host": {
+   "inr": 18216,
+   "g": 1434,
+   "assumed_capability": "coolant held at the modelled offset above ambient (ASM, 5 C nominal)",
+   "incremental_cost": "unknown",
+   "parasitic_power": "unknown"
+  },
+  "basis": "estimated BOM, list prices, ±30 %"
+ },
+ "current_range": {
+  "horizon": "endurance",
+  "intervals": [
+   {
+    "lo": 0.3,
+    "lo_binding": "scan limit",
+    "hi": 0.955625,
+    "hi_binding": "thermal headroom"
+   }
+  ],
+  "resolution": {
+   "lo": 0.3,
+   "hi": 1,
+   "step": 0.01,
+   "refine_tol": 0.0005,
+   "dt": 0.25
+  },
+  "compare": [
+   {
+    "current_pct": 75,
+    "burst_A": 105,
+    "energy_Wh": 193.8942599102133,
+    "peak_C": 53.11860267134004,
+    "headroom_C": 6.881397328659958,
+    "meets": true,
+    "limiting": null
+   },
+   {
+    "current_pct": 80,
+    "burst_A": 112,
+    "energy_Wh": 192.83315355119464,
+    "peak_C": 55.0096388544442,
+    "headroom_C": 4.990361145555802,
+    "meets": true,
+    "limiting": null
+   },
+   {
+    "current_pct": 85,
+    "burst_A": 119,
+    "energy_Wh": 191.30506401168736,
+    "peak_C": 54.50718091857073,
+    "headroom_C": 5.492819081429268,
+    "meets": true,
+    "limiting": null
+   },
+   {
+    "current_pct": 100,
+    "burst_A": 140,
+    "energy_Wh": 189.78746178669311,
+    "peak_C": 58.18646646837122,
+    "headroom_C": 1.813533531628778,
+    "meets": false,
+    "limiting": "thermal headroom"
+   }
+  ],
+  "application_min_current_A": null,
+  "application_feasibility": "unknown"
+ },
+ "assumption": {
+  "name": "coolant temperature rise above ambient",
+  "unit": "°C (K)",
+  "tag": "ASM",
+  "assumed": 5,
+  "supported": [
+   2,
+   15
+  ],
+  "status": "crossing in supported range",
+  "crossing": 3.630028,
+  "dpeak_doffset": 0.8672479319929494,
+  "applies_to": "4S5P Molicel P28A, Cu-Ni busbar, passive balancing, liquid cold plates, low-loss BMS, new cells, 100 % current, 40 C ambient, full run to cutoff"
+ },
+ "alternative": {
+  "name": "R-C",
+  "label": "4S5P Molicel P28A, Ni busbar, passive balancing, liquid cold plates, low-loss BMS",
+  "module_inr": 17148,
+  "installed_inr": 20473,
+  "peak_C": 59.24193949426468,
+  "headroom_C": 0.7580605057353225,
+  "outcome": "marginal",
+  "meets": false
+ },
+ "challenge": {
+  "question": "Starting from R‑C, would you spend ₹1,068 more on the module (busbar (Ni strip → Cu-Ni clad)) for roughly 1.0 °C of additional simulated headroom? Would that change your approval?",
+  "prediction": "change",
+  "from": "R-C",
+  "to": "R-B",
+  "cfg_from": {
+   "cell": "Molicel P28A",
+   "NS": 4,
+   "NP": 5,
+   "busbar": "Ni",
+   "cooling": "liquid",
+   "bal": "passive",
+   "bms": "lowloss"
+  },
+  "cfg_to": {
+   "bms": "lowloss",
+   "cell": "Molicel P28A",
+   "NS": 4,
+   "NP": 5,
+   "busbar": "CuNi",
+   "cooling": "liquid",
+   "bal": "passive"
+  },
+  "changed": [
+   "busbar"
+  ],
+  "d_inr": 1068,
+  "d_inr_system": 1068,
+  "d_mass_g": 31,
+  "d_peak_C": -1.0554730258934555,
+  "d_headroom_C": 1.0554730258934555,
+  "outcome_from": "marginal",
+  "outcome_to": "marginal",
+  "status_changes": [],
+  "verdict_changed": false
+ },
+ "smallest_change": {
+  "least_cost": null,
+  "singles": [],
+  "nearest": [
+   {
+    "cfg": {
+     "bms": "standard",
+     "cell": "Molicel P28A",
+     "NS": 4,
+     "NP": 5,
+     "busbar": "CuNi",
+     "cooling": "liquid",
+     "bal": "passive"
+    },
+    "label": "4S5P Molicel P28A, Cu-Ni busbar, passive balancing, liquid cold plates",
+    "changed": [
+     {
+      "input": "bms",
+      "from": "lowloss",
+      "to": "standard"
+     }
+    ],
+    "inr": 17456,
+    "inr_system": 20781,
+    "mass_g": 1424,
+    "extra_inr": -760,
+    "scope": "module",
+    "fails": [],
+    "peak": 58.18646646837122,
+    "headroom": 1.813533531628778,
+    "t": 760.25,
+    "Wh": 189.78746178669311,
+    "outcome": "marginal",
+    "outcome_text": "Meets minimum duration and energy, misses preferred thermal margin",
+    "limiting": "thermal headroom",
+    "warnings": 1,
+    "within_cap": true,
+    "shortfall": {
+     "what": "thermal headroom",
+     "value": 1.186466468371222,
+     "unit": "C"
+    }
+   },
+   {
+    "cfg": {
+     "cell": "Molicel P28A",
+     "NS": 4,
+     "NP": 5,
+     "busbar": "CuNi",
+     "cooling": "liquid",
+     "bal": "active",
+     "bms": "standard"
+    },
+    "label": "4S5P Molicel P28A, Cu-Ni busbar, active balancing, liquid cold plates",
+    "changed": [
+     {
+      "input": "bal",
+      "from": "passive",
+      "to": "active"
+     },
+     {
+      "input": "bms",
+      "from": "lowloss",
+      "to": "standard"
+     }
+    ],
+    "inr": 18691,
+    "inr_system": 22016,
+    "mass_g": 1439,
+    "extra_inr": 475,
+    "scope": "module",
+    "fails": [],
+    "peak": 58.18646646837122,
+    "headroom": 1.813533531628778,
+    "t": 760.25,
+    "Wh": 189.78746178669311,
+    "outcome": "marginal",
+    "outcome_text": "Meets minimum duration and energy, misses preferred thermal margin",
+    "limiting": "thermal headroom",
+    "warnings": 1,
+    "within_cap": true,
+    "shortfall": {
+     "what": "thermal headroom",
+     "value": 1.186466468371222,
+     "unit": "C"
+    }
+   }
+  ],
+  "revised_mission": {
+   "label": "Revised mission (not a design fix)",
+   "k": 0.955625,
+   "burst_A": 133.7875,
+   "base_A": 57.3375,
+   "interval": [
+    0.3,
+    0.955625
+   ],
+   "Wh": 190.62430582315034,
+   "peak": 56.99697666703663,
+   "headroom": 3.003023332963373
+  },
+  "locks": [
+   "busbar"
+  ],
+  "scope": "module",
+  "max_extra_inr": 500
+ },
+ "evidence_classes": {
+  "SIM": "simulated output of the engine",
+  "DS": "data-sheet input",
+  "EST": "estimated cost (list prices ±30 %)",
+  "DES": "limit selected by the team (60 °C ceiling, 3 °C margin)",
+  "ASM": "assumption, not yet measured"
+ },
+ "remaining_assumption": "coolant temperature rise above ambient (ASM, 5 °C nominal); the liquid-cooled module's temperature error is unknown until measured",
+ "reproduce": "python3 decision_study.py ; node web/test_parity_decision.js"
+}

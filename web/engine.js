@@ -203,6 +203,7 @@ function sim(d, profile, Tamb = 25.0, opt = {}) {
   const otab = c.ocv;
   let soc = 1.0, vp = 0.0, t = 0.0, Ah = 0, Wh = 0, Qloss = 0, Tint = 0, I2 = 0, Eoc = 0;
   let Tmax = Tamb, Thmax = Tamb, Vmin = 99.0, t55 = null, t60 = null, reason = "profile complete";
+  const peakTime = !!opt.peak_time; let tPeak = 0.0;
   const curve = [];
   while (t < t_limit) {
     const I = profile(t);
@@ -224,7 +225,7 @@ function sim(d, profile, Tamb = 25.0, opt = {}) {
     Vmin = Math.min(Vmin, NS * Vc);
     t += dt;
     const Th = hot(th.Tc, th.Tsink, f);
-    Tmax = Math.max(Tmax, th.Tc); Thmax = Math.max(Thmax, Th);
+    Tmax = Math.max(Tmax, th.Tc); if (Th > Thmax) { Thmax = Th; tPeak = t; }
     if (trace && Math.round(t / dt) % 4 === 0) curve.push(traceWh ? [t, Th, NS * Vc, Wh, I] : [t, Th, NS * Vc]);
     if (t55 === null && Th >= T_DER) t55 = t;
     if (Th >= T_MAX && t60 === null) { t60 = t; if (tempStop) { reason = "hot-cell limit"; break; } }
@@ -232,6 +233,7 @@ function sim(d, profile, Tamb = 25.0, opt = {}) {
   const out = {t, reason, Ah, Wh, Eoc_Wh:Eoc, Qloss_kJ:Qloss / 1e3, Tavg_max:Tmax, Thot_max:Thmax, t55, t60, Vmin,
                Tmean: Tint / Math.max(t, 1e-9), Irms: Math.sqrt(I2 / Math.max(t, 1e-9))};
   if (trace) out.curve = curve;
+  if (peakTime) out.t_peak = tPeak;
   return out;
 }
 
@@ -636,19 +638,48 @@ function conditionRun(cfg, mission, amb, age, k = 1.0, opt = {}) {
   const d = build(cfg, mission);
   return sim(d, missionProfile(d.mission, k), amb, Object.assign({dt: 0.25}, opt, {eol: age === "eol"}));
 }
-// Mission outcome of one run. A run that stops at the hot-cell ceiling never counts as complete, even if the
-// stop happened after 480 s: the mission is judged on the whole requested profile, not on where the simulation stopped.
-function missionOutcome(run, REQ, T_MAX, head = MARGIN_K) {
+// ---- ONE duration / energy / temperature verdict contract (finder, scenario outcome, what-ifs, rule display, export) ----
+// Conventions (identical in bess_platform.py verdict_contract):
+//   * thresholds are inclusive: t >= R5_s and Wh >= R5_Wh satisfy the floors; a run ending at 479.75 s fails a 480 s floor,
+//     a run reaching 480.00 s satisfies the duration check (only that check). Comparisons use a 1e-9 guard, nothing coarser.
+//   * reaching the hot-cell ceiling (estimated hottest cell >= T_MAX) at any step fails the mission, whatever else was met;
+//     if the ceiling and the energy floor are reached in the same step, the ceiling wins.
+//   * headroom = T_MAX - peak; the preferred headroom is met when headroom >= head (inclusive).
+//   * an early stop is reported with its actual time and delivered Wh; nothing is extrapolated.
+//   * horizon "endurance" = full run to cutoff (historical verdict); horizon "task" = the first R5_s seconds (task window).
+const ENGINE_VERSION = "3.1.0";
+const HORIZONS = {task: "First R5_s seconds (task window)", endurance: "Full run to cutoff (endurance)"};
+const TOL = 1e-9;
+function verdictContract(run, REQ, T_MAX, head = MARGIN_K, horizon = "endurance") {
   REQ = REQ || DEFAULT_REQ;
-  const reachedT = run.t >= REQ.R5_s - 1e-9, reachedE = run.Wh >= REQ.R5_Wh - 1e-9, h = T_MAX - run.Thot_max;
+  const durOk = run.t >= REQ.R5_s - TOL, enOk = run.Wh >= REQ.R5_Wh - TOL, ceilOk = run.t60 === null, h = T_MAX - run.Thot_max, headOk = h >= head - TOL;
+  const complete = durOk && enOk && ceilOk, meets = complete && headOk;
+  const limiting = !ceilOk ? "thermal ceiling" : !durOk ? "duration" : !enOk ? "energy" : !headOk ? "thermal headroom" : null;
   const stop = run.reason === "hot-cell limit" ? "Thermal cutoff" : run.reason === "undervoltage cutoff" ? "Voltage cutoff" :
-               run.reason === "capacity exhausted" ? "Capacity exhausted" : "Profile ended";
+               run.reason === "capacity exhausted" ? "Capacity exhausted" : horizon === "task" ? "Task window ended" : "Profile ended";
   const need = `${REQ.R5_s} s and ${REQ.R5_Wh} Wh`;
-  if (run.t60 !== null) return {code: "thermal_cutoff", complete: false, headroom: h,
-    text: (reachedT && reachedE) ? `Thermal cutoff after ${need}; the hot cell reached the ceiling, so the mission does not qualify` : `Thermal cutoff before ${need}`};
-  if (!(reachedT && reachedE)) return {code: "short", complete: false, headroom: h, text: `${stop} before ${need}`};
-  if (h < head - 1e-9) return {code: "marginal", complete: true, headroom: h, text: "Meets minimum duration and energy, misses preferred thermal margin"};
-  return {code: "met", complete: true, headroom: h, text: `${stop} after meeting the minimum mission`};
+  let code, text;
+  if (!ceilOk) { code = "thermal_cutoff"; text = (durOk && enOk) ? `Thermal cutoff after ${need}; the hot cell reached the ceiling, so the mission does not qualify` : `Thermal cutoff before ${need}`; }
+  else if (!(durOk && enOk)) { code = "short"; text = `${stop} before ${need}`; }
+  else if (!headOk) { code = "marginal"; text = "Meets minimum duration and energy, misses preferred thermal margin"; }
+  else { code = "met"; text = horizon === "task" ? `Meets ${need} with the preferred thermal margin in the task window` : `${stop} after meeting the minimum mission`; }
+  return {horizon, deadline_s: REQ.R5_s, t: run.t, Wh: run.Wh, peak: run.Thot_max, t_peak: run.t_peak === undefined ? null : run.t_peak, Vmin: run.Vmin,
+          headroom: h, reason: run.reason, duration_ok: durOk, energy_ok: enOk, ceiling_ok: ceilOk, headroom_ok: headOk, complete, meets, limiting, code, text};
+}
+// historical name and shape, kept for old callers and exports: same contract, endurance horizon
+function missionOutcome(run, REQ, T_MAX, head = MARGIN_K) {
+  const v = verdictContract(run, REQ, T_MAX, head, "endurance");
+  return {code: v.code, complete: v.complete, headroom: v.headroom, text: v.text};
+}
+// one run for a horizon: "task" stops at the deadline (R5_s), "endurance" runs to cutoff (2 h cap)
+function horizonRun(cfg, mission, amb, age, k = 1.0, horizon = "endurance", REQ, opt = {}) {
+  REQ = REQ || DEFAULT_REQ; const d = build(cfg, mission);
+  const o = Object.assign({dt: 0.25, peak_time: true}, opt, {eol: age === "eol"}); if (horizon === "task") o.t_limit = REQ.R5_s;
+  return sim(d, missionProfile(d.mission, k), amb, o);
+}
+function horizonVerdict(cfg, mission, REQ, amb, age, head = MARGIN_K, k = 1.0, horizon = "endurance") {
+  REQ = REQ || DEFAULT_REQ; const d = build(cfg, mission);
+  return verdictContract(horizonRun(cfg, mission, amb, age, k, horizon, REQ), REQ, d.T_MAX, head, horizon);
 }
 
 
@@ -685,9 +716,10 @@ function whatIfCoolant(cfg, mission, REQ, amb, age, head = MARGIN_K) {
 // a design meets every target only if it has no FAIL, completes the mission (>= R5_s and >= R5_Wh, never reaching the
 // ceiling) and keeps the requested headroom. Designs near the headroom boundary, the winner and the closest design are
 // re-run at 0.25 s before anything is reported.
-function targetFinder(spec, mission, REQ, amb, head, age = "new") {
-  const S = SEARCH_SPACE, rows = [], failCount = {}, eol = age === "eol";
-  const complete = run => run.t60 === null && run.t >= REQ.R5_s - 1 && run.Wh >= REQ.R5_Wh - 1e-9;
+function targetFinder(spec, mission, REQ, amb, head, age = "new", horizon = "endurance") {
+  const S = SEARCH_SPACE, rows = [], failCount = {}, eol = age === "eol", task = horizon === "task";
+  const lim = task ? {t_limit: REQ.R5_s} : {};
+  const complete = run => verdictContract(run, REQ, 0, -Infinity, horizon).complete;   // duration, energy and ceiling; headroom is checked separately
   const hardOf = vs => vs.filter(v => v[2] === "FAIL" && v[0] !== "C10").map(v => v[0]);
   for (const cell of SEARCH_CELLS) for (const NP of spec.NP) for (const busbar of S.busbar) for (const cooling of S.cooling) for (const bal of S.bal) for (const bms of S.bms) {
     const cfg = {cell, NS: spec.NS, NP, busbar, cooling, bal, bms}, q = quickEval(cfg, mission, REQ), fails = hardOf(q.verdicts);
@@ -695,13 +727,13 @@ function targetFinder(spec, mission, REQ, amb, head, age = "new") {
       nw: q.verdicts.filter(v => v[2] === "WARN" || v[2] === "MARGINAL").length};
     for (const id of hard) failCount[id] = (failCount[id] || 0) + 1;
     if (!hard.length) {
-      const d = build(cfg, mission), run = (amb === 40 && !eol) ? q.mission40 : sim(d, missionProfile(d.mission), amb, {dt: 0.5, eol});
+      const d = build(cfg, mission), run = (amb === 40 && !eol && !task) ? q.mission40 : sim(d, missionProfile(d.mission), amb, Object.assign({dt: 0.5, eol}, lim));
       row.head = d.T_MAX - run.Thot_max; row.done = complete(run); row.t = run.t;
     }
     rows.push(row);
   }
   const verify = row => {
-    const r = evaluate(row.cfg, mission, REQ), d = build(row.cfg, mission), run = sim(d, missionProfile(d.mission), amb, {dt: 0.25, eol});
+    const r = evaluate(row.cfg, mission, REQ), d = build(row.cfg, mission), run = sim(d, missionProfile(d.mission), amb, Object.assign({dt: 0.25, eol}, lim));
     return {r, d, run, fails: hardOf(r.verdicts), head: d.T_MAX - run.Thot_max, done: complete(run)};
   };
   const apply = (row, v) => { row.fails = v.fails; row.hard = v.fails.filter(id => id !== "R7"); row.over = v.fails.includes("R7"); row.head = v.head; row.done = v.done; row.t = v.run.t; };
@@ -709,7 +741,7 @@ function targetFinder(spec, mission, REQ, amb, head, age = "new") {
   const ok = r => !r.fails.length && r.done && r.head >= head - 1e-9;
   const pack = (row, v) => {
     const cnt = {PASS: 0, MARGINAL: 0, WARN: 0, FAIL: 0}; for (const x of v.r.verdicts) if (x[0] !== "C10") cnt[x[2]]++;
-    const oc = missionOutcome(v.run, REQ, v.d.T_MAX, head);
+    const oc = verdictContract(v.run, REQ, v.d.T_MAX, head, horizon);
     return {cfg: row.cfg, label: label(row.cfg), inr: v.r.bom.inr_module, inr_system: v.r.bom.inr_system, mass_g: v.r.bom.mass_module, mass_system_g: v.r.bom.mass_system,
       vol: v.r.geom.volume_L, peak: v.run.Thot_max, head: v.head, t: v.run.t, Wh: v.run.Wh, reason: v.run.reason, done: v.done, T_MAX: v.d.T_MAX, cnt,
       warns: v.r.verdicts.filter(x => x[2] === "WARN").map(x => x[0]), marginal: v.r.verdicts.filter(x => x[2] === "MARGINAL").map(x => x[0]),
@@ -729,9 +761,245 @@ function targetFinder(spec, mission, REQ, amb, head, age = "new") {
     if (hp) { const v = verify(hp); cheapestHard = pack(hp, v); }
   }
   const code = r => r.hard.length ? "x" : r.over ? "o" : ok(r) ? "q" : "s";
-  return {age, amb, head, n: rows.length, nBudget: rows.filter(r => !r.over).length, nHardOk: rows.filter(r => !r.hard.length).length, nBoth: rows.filter(r => !r.fails.length).length,
+  return {age, amb, head, horizon, n: rows.length, nBudget: rows.filter(r => !r.over).length, nHardOk: rows.filter(r => !r.hard.length).length, nBoth: rows.filter(r => !r.fails.length).length,
     nComplete: rows.filter(r => !r.fails.length && r.done).length, nQual: rows.filter(ok).length, winner, nearest, cheapestHard, failCount, nHardFail: rows.filter(r => r.hard.length).length,
     pts: rows.filter(r => r.head !== null).map(r => ({inr: r.inr, inrSys: r.inrSys, mass: r.mass, h: r.head, s: code(r), done: r.done, fails: r.fails, cfg: r.cfg}))};
+}
+
+// ---- current range: which mission-current scales meet the battery-model targets? ------------------------------------
+// Scans k (fraction of the original burst AND base current) on a fixed grid, then refines every boundary by bisection.
+// Low current can fail the energy floor (task window) or nothing; high current fails the ceiling or the headroom. Feasibility
+// is NOT assumed monotonic: zero, one or several intervals are reported, each edge with the constraint that binds there.
+// Any k other than 1 is a REVISED mission: whether the application can fly on it is the owner's decision (unknown here).
+const kr = x => Math.round(x * 1e6) / 1e6;
+function currentRange(cfg, mission, REQ, amb, age, head = MARGIN_K, horizon = "task", o = {}) {
+  REQ = REQ || DEFAULT_REQ;
+  const lo = o.lo === undefined ? 0.30 : o.lo, hi = o.hi === undefined ? 1.00 : o.hi, step = o.step || 0.01, tol = o.tol || 0.0005, dt = o.dt || 0.25;
+  const d = build(cfg, mission), T = d.T_MAX, m = d.mission, eol = age === "eol", cache = new Map();
+  const ev = k => {
+    k = kr(k); if (cache.has(k)) return cache.get(k);
+    const opt = {dt, eol, peak_time: true}; if (horizon === "task") opt.t_limit = REQ.R5_s;
+    const v = verdictContract(sim(d, missionProfile(m, k), amb, opt), REQ, T, head, horizon);
+    const p = {k, burst_A: kr(k * m.burst), base_A: kr(k * m.base), t: v.t, Wh: v.Wh, peak: v.peak, t_peak: v.t_peak, headroom: v.headroom,
+               reason: v.reason, ok: v.meets, limiting: v.limiting, code: v.code};
+    cache.set(k, p); return p;
+  };
+  const n = Math.round((hi - lo) / step), pts = [];
+  for (let i = 0; i <= n; i++) pts.push(ev(lo + i * step));
+  const edge = (a, b) => {   // a.ok !== b.ok, a.k < b.k: bisect to tol, return [last ok k, first not-ok point]
+    let x = a.k, y = b.k; while (y - x > tol) { const mid = (x + y) / 2; if (ev(mid).ok === a.ok) x = mid; else y = mid; }
+    return a.ok ? {okK: kr(x), bad: ev(y)} : {okK: kr(y), bad: ev(x)};
+  };
+  const intervals = []; let cur = null;
+  for (let i = 0; i < pts.length; i++) {
+    const p = pts[i], prev = pts[i - 1];
+    if (p.ok && !cur) { if (prev) { const e = edge(prev, p); cur = {lo: e.okK, lo_binding: e.bad.limiting}; } else cur = {lo: p.k, lo_binding: "scan limit"}; }
+    if (!p.ok && cur) { const e = edge(prev, p); cur.hi = e.okK; cur.hi_binding = e.bad.limiting; intervals.push(cur); cur = null; }
+  }
+  if (cur) { cur.hi = pts[pts.length - 1].k; cur.hi_binding = "scan limit"; intervals.push(cur); }
+  for (const iv of intervals) { iv.at_lo = ev(iv.lo); iv.at_hi = ev(iv.hi); iv.width = kr(iv.hi - iv.lo); }
+  const orig = ev(1.0);
+  return {horizon, deadline_s: REQ.R5_s, amb, age, head, T_MAX: T, energy_floor_Wh: REQ.R5_Wh, headroom_ceiling_C: T - head,
+          mission: Object.assign({}, m), scan: {lo, hi, step, refine_tol: tol, dt}, points: pts, intervals, n_intervals: intervals.length,
+          original: orig, original_ok: orig.ok, binding_at_original: orig.limiting, application_min_current: o.appMin === undefined ? null : o.appMin,
+          note: "Any current other than 100 % is a revised mission. The minimum current the application needs is not known to the model unless the owner supplies it."};
+}
+
+// ---- cost boundary: module only vs dedicated loop vs host-supplied loop --------------------------------------------
+function costScope(cfg, mission) {
+  const b = bom(build(cfg, mission)), loop = b.items.filter(x => x.vehicle_side);
+  return {module: {inr: b.inr_module, g: b.mass_module}, installed: {inr: b.inr_system, g: b.mass_system},
+          loop: {inr: b.inr_system - b.inr_module, g: b.mass_system - b.mass_module, items: loop.map(x => ({item: x.item, inr: x.inr, g: x.g}))},
+          has_loop: loop.length > 0,
+          host: {inr: b.inr_module, g: b.mass_module, assumed_capability: "coolant held at the modelled offset above ambient (ASM, 5 C nominal)",
+                 incremental_cost: "unknown", parasitic_power: "unknown"}};
+}
+
+// ---- one deterministic ordering, shared by every list of alternatives -----------------------------------------------
+// 1 lower incremental cost in the selected scope, 2 more headroom, 3 lower module mass, 4 label (alphabetical).
+function altOrder(a, b) { return (a.extra - b.extra) || (b.head - a.head) || (a.mass - b.mass) || (a.label < b.label ? -1 : a.label > b.label ? 1 : 0); }
+const CFG_KEYS = ["cell", "NP", "busbar", "cooling", "bal", "bms"];
+const cfgKey = c => CFG_KEYS.map(x => c[x]).join("|") + "|" + c.NS;
+
+// ---- "What is the smallest change that meets my original mission?" --------------------------------------------------
+// Anchored at a configuration. Locked inputs keep the anchor value. maxExtra (INR, in scope "module" or "installed") caps
+// the incremental cost; null = no cap. A qualifying design has no FAIL (budget R7 included), completes the mission in the
+// selected horizon without reaching the ceiling, and keeps the requested headroom. Better cooling than the modelled coolant
+// offset is not a component in this space: its cost is unknown, so it can never count as a budget-feasible fix.
+function smallestChange(anchor, mission, REQ, amb, age, head = MARGIN_K, o = {}) {
+  REQ = REQ || DEFAULT_REQ;
+  const locks = o.locks || [], scope = o.scope || "module", maxExtra = o.maxExtra === undefined ? null : o.maxExtra, horizon = o.horizon || "endurance";
+  const space = Object.assign({}, SEARCH_SPACE, {cell: SEARCH_CELLS.slice()}, o.space || {});
+  const eol = age === "eol", lim = horizon === "task" ? {t_limit: REQ.R5_s} : {};
+  const costOf = b => scope === "installed" ? b.inr_system : b.inr_module;
+  const A = Object.assign({bms: "standard"}, anchor), aB = bom(build(A, mission)), aCost = costOf(aB);
+  const memo = new Map();
+  const screen = cfg => {
+    const key = cfgKey(cfg); if (memo.has(key)) return memo.get(key);
+    const q = quickEval(cfg, mission, REQ), d = build(cfg, mission);
+    const fails = q.verdicts.filter(v => v[2] === "FAIL" && v[0] !== "C10").map(v => v[0]);
+    const run = sim(d, missionProfile(d.mission), amb, Object.assign({dt: 0.5, eol}, lim)), v = verdictContract(run, REQ, d.T_MAX, head, horizon);
+    const x = {cfg, label: label(cfg), inr: q.bom.inr_module, inr_system: q.bom.inr_system, mass: q.bom.mass_module, extra: costOf(q.bom) - aCost,
+               fails, nw: q.verdicts.filter(v => v[2] === "WARN").length, head: v.headroom, v, fine: false};
+    memo.set(key, x); return x;
+  };
+  const verify = x => {   // full evaluate + 0.25 s run, the same as the finder's final check
+    if (x.fine) return x;
+    const r = evaluate(x.cfg, mission, REQ), d = build(x.cfg, mission), run = sim(d, missionProfile(d.mission), amb, Object.assign({dt: 0.25, eol, peak_time: true}, lim));
+    x.fails = r.verdicts.filter(v => v[2] === "FAIL" && v[0] !== "C10").map(v => v[0]); x.v = verdictContract(run, REQ, d.T_MAX, head, horizon); x.head = x.v.headroom; x.fine = true; return x;
+  };
+  const capOk = x => maxExtra === null || x.extra <= maxExtra + TOL;
+  const qual = x => !x.fails.length && x.v.meets && capOk(x);
+  const changed = c => CFG_KEYS.filter(k => c[k] !== A[k]);
+  const pub = x => ({cfg: x.cfg, label: x.label, changed: changed(x.cfg).map(k => ({input: k, from: A[k], to: x.cfg[k]})), inr: x.inr, inr_system: x.inr_system,
+                     mass_g: x.mass, extra_inr: x.extra, scope, fails: x.fails, peak: x.v.peak, headroom: x.head, t: x.v.t, Wh: x.v.Wh,
+                     outcome: x.v.code, outcome_text: x.v.text, limiting: x.fails.length ? x.fails.join(", ") : x.v.limiting, warnings: x.nw, within_cap: capOk(x),
+                     shortfall: shortfall(x)});
+  const shortfall = x => {
+    if (x.fails.length === 1 && x.fails[0] === "R7") return {what: "module budget (R7)", value: x.inr - REQ.R7_inr, unit: "INR"};
+    if (x.fails.length) return {what: "rule FAIL", value: x.fails.join(", ")};
+    if (!capOk(x)) return {what: "incremental cost over cap", value: x.extra - maxExtra, unit: "INR"};
+    const v = x.v;
+    if (!v.ceiling_ok) return {what: "reaches the hot-cell ceiling", value: v.t, unit: "s"};
+    if (!v.duration_ok) return {what: "duration", value: REQ.R5_s - v.t, unit: "s"};
+    if (!v.energy_ok) return {what: "energy", value: REQ.R5_Wh - v.Wh, unit: "Wh"};
+    if (!v.headroom_ok) return {what: "thermal headroom", value: head - v.headroom, unit: "C"};
+    return null;
+  };
+  const anchorX = verify(screen(A));
+  // (1) one-component substitutions, ordered by incremental cost
+  const singles = [];
+  for (const k of CFG_KEYS) {
+    if (locks.includes(k)) continue;
+    for (const val of space[k]) { if (val === A[k]) continue; const c = Object.assign({}, A, {[k]: val}); singles.push(screen(c)); }
+  }
+  // re-check the near ones at the fine step so a coarse step never decides
+  for (const x of singles) if (!x.fails.length && x.v.complete && Math.abs(x.head - head) <= 0.15) verify(x);
+  const singleQual = singles.filter(qual).map(verify).filter(qual).sort(altOrder);
+  // (2) least-cost qualifying configuration anywhere in the supported set (locked inputs kept)
+  const all = [];
+  for (const cell of space.cell) for (const NP of space.NP) for (const busbar of space.busbar) for (const cooling of space.cooling) for (const bal of space.bal) for (const bms of space.bms) {
+    const c = {cell, NS: A.NS, NP, busbar, cooling, bal, bms}; if (locks.some(k => c[k] !== A[k])) continue; all.push(screen(c));
+  }
+  for (const x of all) if (!x.fails.length && x.v.complete && Math.abs(x.head - head) <= 0.15) verify(x);
+  let best = null;
+  for (const x of all.filter(qual).sort(altOrder)) { verify(x); if (qual(x)) { best = x; break; } }
+  // (3) nothing qualifies: the two nearest alternatives (not the anchor), ranked like the finder's closest design
+  let nearest = [];
+  if (!best) {
+    const pool = all.filter(x => cfgKey(x.cfg) !== cfgKey(A) && !x.fails.filter(f => f !== "R7").length)
+      .sort((a, b) => (a.fails.length > 0) - (b.fails.length > 0) || (b.v.complete - a.v.complete) || (!a.v.complete && Math.abs(b.v.t - a.v.t) > 0.5 ? b.v.t - a.v.t : 0) ||
+                      (Math.abs(b.head - a.head) > 0.005 ? b.head - a.head : 0) || (a.nw - b.nw) || altOrder(a, b));   // like the finder: ties within 0.005 C go to fewer warnings
+    nearest = pool.slice(0, 2).map(verify).map(pub);
+  }
+  const revised = (anchorX.v.meets) ? null : currentRange(A, mission, REQ, amb, age, head, horizon, {step: 0.02});
+  const revisedPick = revised && revised.intervals.length ? revised.intervals[revised.intervals.length - 1] : null;
+  return {anchor: pub(anchorX), anchor_meets: qual(anchorX), locks, scope, max_extra_inr: maxExtra, horizon, amb, age, head,
+          singles_checked: singles.length, singles: singleQual.map(pub), searched: all.length, least_cost: best ? pub(best) : null, nearest,
+          revised_mission: revisedPick ? {label: "Revised mission (not a design fix)", k: revisedPick.hi, burst_A: revisedPick.at_hi.burst_A, base_A: revisedPick.at_hi.base_A,
+                                          interval: [revisedPick.lo, revisedPick.hi], Wh: revisedPick.at_hi.Wh, peak: revisedPick.at_hi.peak, headroom: revisedPick.at_hi.headroom} : null,
+          cooling_upgrade: "Better coolant than modelled is not counted: its cost is unknown, so it is never a budget-feasible fix.",
+          tie_break: "incremental cost, then headroom (higher first), then module mass, then label; nearest alternatives: completes first, then headroom (ties within 0.005 C to fewer warnings), then the same order"};
+}
+
+// ---- "Which assumption would change this decision?" (coolant temperature rise above ambient) ------------------------
+// Everything else is pinned (design, age, current scale, horizon, ambient, limits). Scans the supported 2-15 K range,
+// bisects every change of verdict, and reports the verdict either side. Outside the range nothing is claimed.
+function assumptionCrossing(cfg, mission, REQ, amb, age, head = MARGIN_K, o = {}) {
+  REQ = REQ || DEFAULT_REQ; const horizon = o.horizon || "endurance", k = o.k === undefined ? 1.0 : o.k;
+  if (!COOL[cfg.cooling].sink) return {na: true, reason: "This design has no coolant loop; the coolant assumption does not apply."};
+  const [LO, HI] = COOLANT_SUPPORTED_K, assumed = P.sink_offset_liquid, d = build(cfg, mission), step = o.step || 0.5;
+  const at = s => withCoolantOffset(s, () => verdictContract(horizonRun(cfg, mission, amb, age, k, horizon, REQ), REQ, d.T_MAX, head, horizon));
+  const brief = (s, v) => ({offset_K: kr(s), meets: v.meets, code: v.code, peak: v.peak, headroom: v.headroom, t: v.t, Wh: v.Wh, limiting: v.limiting});
+  const grid = []; for (let s = LO; s <= HI + 1e-9; s += step) grid.push(brief(s, at(s)));
+  const crossings = [];
+  for (let i = 1; i < grid.length; i++) if (grid[i].meets !== grid[i - 1].meets) {
+    let x = grid[i - 1].offset_K, y = grid[i].offset_K, mx = grid[i - 1].meets;
+    for (let n = 0; n < 30; n++) { const mid = (x + y) / 2; if (at(mid).meets === mx) x = mid; else y = mid; }
+    const c = (x + y) / 2, e = 0.25;
+    crossings.push({offset_K: kr(c), below: brief(Math.max(LO, c - e), at(Math.max(LO, c - e))), above: brief(Math.min(HI, c + e), at(Math.min(HI, c + e)))});
+  }
+  const atAssumed = brief(assumed, at(assumed)), h = 0.1, dPeak = (at(assumed + h).peak - at(assumed - h).peak) / (2 * h);
+  const status = crossings.length ? "crossing in supported range" : grid.every(g => g.meets) ? "meets across the supported range" :
+                 grid.every(g => !g.meets) ? "no supported solution" : "inconclusive";
+  return {assumption: "coolant temperature rise above ambient", unit: "K", tag: "ASM", assumed_K: assumed, supported_K: [LO, HI], at_assumed: atAssumed,
+          crossings, status, dpeak_doffset: dPeak, horizon, k, age, amb, head, cfg: Object.assign({}, cfg),
+          applies_to: `${label(cfg)}, ${age === "eol" ? "end-of-life" : "new"} cells, ${kr(k * 100)} % current, ${amb} C ambient, ${horizon === "task" ? "first " + REQ.R5_s + " s" : "full run to cutoff"}`,
+          why: crossings.length ? `The verdict changes at a coolant rise of ${kr(crossings[0].offset_K).toFixed(2)} K; the model assumes ${assumed} K. Measuring this one value can change the decision.` :
+               status === "no supported solution" ? "No coolant rise inside the supported 2-15 K range meets the target; cooling alone cannot change this verdict within the model's range." :
+               "The verdict does not change anywhere in the supported range, so this assumption alone cannot change it."};
+}
+
+// ---- reviewer comparison of two designs under the SAME scenario ("Break my design", R-B vs R-C) ---------------------
+function designDelta(cfgA, cfgB, mission, REQ, amb, age, head = MARGIN_K, k = 1.0, horizon = "endurance") {
+  REQ = REQ || DEFAULT_REQ;
+  const one = c => { const r = evaluate(c, mission, REQ), v = horizonVerdict(c, mission, REQ, amb, age, head, k, horizon);
+    return {cfg: c, label: label(c), inr: r.bom.inr_module, inr_system: r.bom.inr_system, mass_g: r.bom.mass_module, peak: v.peak, headroom: v.headroom, t: v.t, Wh: v.Wh,
+            outcome: v.code, outcome_text: v.text, meets: v.meets, verdicts: Object.fromEntries(r.verdicts.filter(x => x[0] !== "C10").map(x => [x[0], x[2]]))}; };
+  const a = one(cfgA), b = one(cfgB);
+  return {a, b, changed: CFG_KEYS.filter(x => cfgA[x] !== cfgB[x]), d_inr: b.inr - a.inr, d_inr_system: b.inr_system - a.inr_system, d_mass_g: b.mass_g - a.mass_g,
+          d_peak: b.peak - a.peak, d_headroom: b.headroom - a.headroom, status_changes: Object.keys(a.verdicts).filter(x => a.verdicts[x] !== b.verdicts[x]).map(x => ({rule: x, from: a.verdicts[x], to: b.verdicts[x]})),
+          verdict_changed: a.outcome !== b.outcome};
+}
+
+// ---- versioned scenario payload, shared by Studio, Checker, export and import -------------------------------------------
+// v2 fields: product, cfg, mission (actual duty cycle), req (limits), amb, age, horizon, k, head, scope. Canonical text has a
+// fixed key order and fixed number formatting, so the same scenario gives the same ID in JavaScript and Python.
+const SCENARIO_VERSION = 2;
+const SC_PRODUCTS = ["drone", "scooter", "backup"];
+const cnum = x => { let s = (Math.round(Number(x) * 1e6) / 1e6).toFixed(6).replace(/0+$/, "").replace(/\.$/, ""); return s === "-0" ? "0" : s; };
+function scenarioCanonical(s) {
+  const c = s.cfg, m = s.mission, q = s.req;
+  const parts = [["v", String(SCENARIO_VERSION)], ["product", JSON.stringify(s.product)],
+    ["cfg", "{" + ["cell", "NS", "NP", "busbar", "cooling", "bal", "bms"].map(k => JSON.stringify(k) + ":" + (typeof c[k] === "number" ? cnum(c[k]) : JSON.stringify(c[k]))).join(",") + "}"],
+    ["mission", "{" + ["burst", "base", "burst_s", "period_s"].map(k => JSON.stringify(k) + ":" + cnum(m[k])).join(",") + "}"],
+    ["req", "{" + ["R5_s", "R5_Wh", "R6_kg", "R7_inr", "R8_h", "R12_L"].map(k => JSON.stringify(k) + ":" + cnum(q[k])).join(",") + "}"],
+    ["amb", cnum(s.amb)], ["age", JSON.stringify(s.age)], ["horizon", JSON.stringify(s.horizon)], ["k", cnum(s.k)], ["head", cnum(s.head)], ["scope", JSON.stringify(s.scope)]];
+  return "{" + parts.map(([k, v]) => JSON.stringify(k) + ":" + v).join(",") + "}";
+}
+function scenarioId(s) {   // FNV-1a 32-bit over the canonical text
+  const t = scenarioCanonical(s); let h = 0x811c9dc5;
+  for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+  return "S2-" + h.toString(16).padStart(8, "0");
+}
+const b64e = t => typeof btoa === "function" ? btoa(unescape(encodeURIComponent(t))) : Buffer.from(t, "utf8").toString("base64");
+const b64d = t => typeof atob === "function" ? decodeURIComponent(escape(atob(t))) : Buffer.from(t, "base64").toString("utf8");
+function encodeScenario(s) { return b64e(scenarioCanonical(s)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+// Validates a payload (v2 object, base64 text, legacy "#p=" passport object {p,c,m} or a legacy Studio JSON export) and fills
+// any missing field from the product defaults. Every filled default is listed in notes, so nothing is silently nominal.
+function validateScenario(input, defaults) {
+  const notes = []; let o = input, legacy = false;
+  try { if (typeof o === "string") { let t = o.replace(/-/g, "+").replace(/_/g, "/"); while (t.length % 4) t += "="; o = JSON.parse(b64d(t)); } }
+  catch (e) { return {ok: false, error: "The scenario text could not be decoded.", notes}; }
+  if (!o || typeof o !== "object") return {ok: false, error: "No scenario found.", notes};
+  if (o.v === undefined && o.c && (o.p || o.m)) { legacy = true; notes.push("Legacy passport link (v1): age, horizon, current, headroom and cost scope were not stored; defaults applied."); o = {product: o.p, cfg: o.c, mission: o.m}; }
+  else if (o.v === undefined && (o.design || o.config || o.battery_condition)) {
+    legacy = true; notes.push("Legacy Studio export (v1): fields that were not stored take their defaults.");
+    o = {product: o.product, cfg: o.config || (o.design && o.design.config) || o.cfg, mission: o.mission, req: o.requirements || o.req, amb: o.ambient_C, age: o.battery_condition === "eol" ? "eol" : o.battery_condition};
+  } else if (o.v !== undefined && o.v !== SCENARIO_VERSION) {
+    if (o.v > SCENARIO_VERSION) return {ok: false, error: `Scenario version ${o.v} is newer than this page (v${SCENARIO_VERSION}).`, notes};
+  }
+  const product = SC_PRODUCTS.includes(o.product) ? o.product : (notes.push("Product missing or unknown: drone used."), "drone");
+  const D = (defaults && defaults[product]) || {cfg: REFERENCE["R-B 4S5P low-loss"] || {}, mission: DEFAULT_MISSION, req: DEFAULT_REQ};
+  const c = o.cfg || {};
+  const okCfg = CELLS[c.cell] && Number.isInteger(+c.NS) && +c.NS >= 1 && +c.NS <= 30 && Number.isInteger(+c.NP) && +c.NP >= 1 && +c.NP <= 40 &&
+                ["Ni", "CuNi"].includes(c.busbar) && COOL[c.cooling] && ["passive", "active"].includes(c.bal) && (c.bms === undefined || BMS_OPT[c.bms]);
+  if (!okCfg) return {ok: false, error: "The design in this scenario is not a supported configuration.", notes};
+  const cfg = {cell: c.cell, NS: +c.NS, NP: +c.NP, busbar: c.busbar, cooling: c.cooling, bal: c.bal, bms: c.bms || (notes.push("BMS stage not stored: standard used."), "standard")};
+  const fin = (x, lo, hi) => typeof x === "number" ? isFinite(x) && x >= lo && x <= hi : (x !== undefined && x !== null && x !== "" && isFinite(+x) && +x >= lo && +x <= hi);
+  const pick = (name, x, def, lo, hi) => { if (fin(x, lo, hi)) return +x; if (x !== undefined) notes.push(`${name} out of range: default used.`); else notes.push(`${name} not stored: default ${def} used.`); return def; };
+  const mi = o.mission || {}, dm = D.mission;
+  const mission = {burst: pick("Burst current", mi.burst, dm.burst, 0, 2000), base: pick("Base current", mi.base, dm.base, 0, 2000),
+                   burst_s: pick("Burst length", mi.burst_s, dm.burst_s, 0, 36000), period_s: pick("Period", mi.period_s, dm.period_s, 1, 36000)};
+  const rq = o.req, dr = D.req, req = {};
+  if (!rq) { notes.push("Limits not stored: the product's own limits used."); Object.assign(req, dr); }
+  else for (const k of ["R5_s", "R5_Wh", "R6_kg", "R7_inr", "R8_h", "R12_L"]) req[k] = pick(k, rq[k], dr[k], 0, 1e8);
+  const s = {v: SCENARIO_VERSION, product, cfg, mission, req,
+    amb: pick("Ambient", o.amb, 40, -20, 60), age: ["new", "eol"].includes(o.age) ? o.age : (notes.push(`Battery age ${o.age === undefined ? "not stored" : "unknown"}: new used.`), "new"),
+    horizon: ["task", "endurance"].includes(o.horizon) ? o.horizon : (notes.push(`Horizon ${o.horizon === undefined ? "not stored" : "unknown"}: full run to cutoff used.`), "endurance"),
+    k: pick("Current scale", o.k, 1, 0.05, 1.5), head: pick("Headroom", o.head, MARGIN_K, 0, 20),
+    scope: ["module", "installed", "host"].includes(o.scope) ? o.scope : (notes.push(`Cost scope ${o.scope === undefined ? "not stored" : "unknown"}: module used.`), "module")};
+  return {ok: true, scenario: s, id: scenarioId(s), legacy, notes, version_in: o.v === undefined ? 1 : o.v};
 }
 
 // ---- India climate check + BPAN-ready passport (same as bess_platform.py) ----
@@ -807,6 +1075,8 @@ function passport(cfg, mission, r) {
 const API = {CELLS, PARAMS, P, COOL, COOL_LABEL, REFERENCE, BMS_OPT, DEFAULT_MISSION, DEFAULT_REQ, MARGIN_K,
              get CALIB() { return CALIB; }, get OCV() { return OCV; },
              loadCalibration, mulberry32, currentShareMC, build, sim, missionProfile, maxDerate, maxConstCurrent,
-             charge, bom, geometry, inr, balancing, verdicts, trace, evaluate, label, uncertainty, designSearch, quickEval, targetFinder, conditionRun, missionOutcome, whatIfCurrent, whatIfCoolant, withCoolantOffset, COOLANT_SUPPORTED_K, AGES, TDIS_BASIS, T_CELL_CEILING_C, SEARCH_CELLS, UQ_RANGES, UQ_RANGES_LIT_CONSERVATIVE, SEARCH_SPACE, cyclesToRetention, CYCLE_LIFE_ANCHOR, bootstrapCi, compareDesignsHolm, thermalRunawayMargin, THERMAL_RUNAWAY_ONSET_C, AI_SPACE, AI_THRESHOLD_C, aiT40, gpFit, gpPredict, aiCopilot, aiCopilotStart, aiCopilotStep, aiCopilotFinish, CITY_CLIMATE, CLIMATE_SOURCE, climateCheck, climateAt, climateSummary, designId, passport};
+             charge, bom, geometry, inr, balancing, verdicts, trace, evaluate, label, uncertainty, designSearch, quickEval, targetFinder, conditionRun, missionOutcome, whatIfCurrent, whatIfCoolant, withCoolantOffset, COOLANT_SUPPORTED_K, AGES, TDIS_BASIS, T_CELL_CEILING_C, SEARCH_CELLS, UQ_RANGES, UQ_RANGES_LIT_CONSERVATIVE, SEARCH_SPACE, cyclesToRetention, CYCLE_LIFE_ANCHOR, bootstrapCi, compareDesignsHolm, thermalRunawayMargin, THERMAL_RUNAWAY_ONSET_C, AI_SPACE, AI_THRESHOLD_C, aiT40, gpFit, gpPredict, aiCopilot, aiCopilotStart, aiCopilotStep, aiCopilotFinish, CITY_CLIMATE, CLIMATE_SOURCE, climateCheck, climateAt, climateSummary, designId, passport,
+             ENGINE_VERSION, HORIZONS, verdictContract, horizonRun, horizonVerdict, currentRange, costScope, smallestChange, assumptionCrossing, designDelta,
+             altOrder, SCENARIO_VERSION, scenarioCanonical, scenarioId, encodeScenario, validateScenario};
 if (typeof module !== "undefined" && module.exports) module.exports = API; else root.BESS = API;
 })(typeof window !== "undefined" ? window : this);

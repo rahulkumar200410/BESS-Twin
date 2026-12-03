@@ -31,9 +31,10 @@ Open the Studio (`rahulkumar200410.github.io/BESS-Twin/`, or `bess_studio.html` 
 | 0 | Look at the first screen for 30 seconds. In one sentence, what does this tool tell you? | they say how many designs meet the 40 °C target (zero) and that R-B is closest | |
 | 1 | Rotate the 3D module and find the part whose assumption decides the hot-day result. | they select the cold plate and read the coolant assumption | |
 | 2 | What happens to R-B when its cells are old, on a 40 °C day? | they open Compare battery age and read the cutoff at about 315 s | |
-| 3 | Change the mission so that R-B passes. | they use a what-if (reduced current) and read the new result | |
-| 4 | Switch to the e-scooter pack. How many designs meet its target? | they switch product and read the new count | |
-| 5 | Save the result so a teammate can check it. | they download the JSON | |
+| 3 | With end-of-life cells, which mission currents work in the first 480 s, and why does too little current fail? | they open Decide → Current range and read about 79.5–83.3 %, naming the energy floor (low side) and the thermal limit (high side) | |
+| 4 | Would you pay ₹1,068 more to go from R-C to R-B? | they use Break my design and say the verdict does not change | |
+| 5 | Show the limiting rule for this scenario in the quick checker, then come back. | they open Rule evidence (checker), read the R4 detail and return with the same scenario ID | |
+| 6 | Give a teammate a record of the decision. | they print the decision sheet or download the review JSON | |
 
 **Decision rule: continue if the median user finishes task 2 in under 5 minutes without help.**
 
@@ -64,6 +65,20 @@ Follow-up question, asked after the task: **"What engineering decision would you
 | P3 | |
 
 After the sessions, list what changed in the interface because of them. Until then, every slide and document calls this activity *planned*.
+
+## Part 2c: unassisted verdict with evidence and one uncertainty, 8 minutes (final release)
+
+**Status: planned. No session has been run yet; the table is intentionally blank.**
+
+Open `bess_studio.html` offline. Say only: *"Give me your verdict on R-B for the drone mission on a 40 °C day, the evidence on screen that supports it, and one uncertainty that could change it."* Do not help. Score each item yes/no.
+
+| Participant (role) | Verdict correct? (not approved as specified) | Evidence cited (screen) | Uncertainty named (e.g. coolant offset, aircraft current need) | Cost-boundary confusion? (module vs installed) | Time (min:s) |
+|---|---|---|---|---|---|
+| P1 () | | | | | |
+| P2 () | | | | | |
+| P3 () | | | | | |
+
+Keep task order logged; if a participant also did Part 2b, record which came first. Report counts only (three people); no percentages.
 
 ## Part 3: willingness to pay, 5 minutes (Van Westendorp)
 

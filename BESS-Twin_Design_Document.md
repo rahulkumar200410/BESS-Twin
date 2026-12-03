@@ -9,7 +9,7 @@ Files that go with this document:
 | File | What it is |
 |---|---|
 | `bess_platform.py` | The engine: electro-thermal model, cell-variation Monte Carlo, end-of-life scenario, geometry, bill of materials, checker, traceability and sensitivity sweeps. Runs any design given as JSON. Pure Python, no packages, about 8 s for five designs. |
-| `bess_dashboard.html` | The same engine in the browser, as one offline file with two pages. **Home** shows a rotating 3D model of the recommended module, with its cells coloured by simulated temperature as a 40 °C mission plays back, plus the key results and how the platform works. **Module checker** configures two designs (cell, series and parallel counts, busbar, cooling, balancing, BMS) and the mission. It compares curves, rule checks, 3D module views, traceability and bill of materials, searches all 640 designs, runs the uncertainty study and loads a calibration file. |
+| `bess_dashboard.html` | The same engine in the browser, as one offline file with two pages. **Home** shows a rotating 3D model of the closest design, R-B, with its cells coloured by simulated temperature as a 40 °C mission plays back, plus the key results and how the platform works. **Module checker** configures two designs (cell, series and parallel counts, busbar, cooling, balancing, BMS) and the mission. It compares curves, rule checks, 3D module views, traceability and bill of materials, searches all 640 designs, runs the uncertainty study and loads a calibration file. |
 | `web/engine.js`, `web/test_parity.js` | The dashboard engine and a test that runs it against the Python engine. On 10 designs, 202 numbers agree (1,003 values across all 8 studies in `reproduce.py`) to within 0.05 %, and all verdicts match. The uncertainty study and the 640-design search give identical results in both engines. |
 | `configs/*.json` | Design files: the design-space exploration and the final candidates. |
 | `reproduce.py` | Re-runs the five studies behind sections 5 and 9.5, the 640-design search and the uncertainty study, and the browser parity test, and compares each with the committed results. Exit code 0 means everything reproduced. |
@@ -31,7 +31,7 @@ Each number carries a tag. **DS** means it is from a datasheet, **CALC** means w
 > - **AI at equal budget** (`ai_baseline_study.py`): with 21 runs each, an even 3 × 7 grid called 438 of 441 reference points correctly on R-B (1 false pass, 0.008 °C over the 57 °C line; 2 false fails), active learning 441 of 441; R-C 440 vs 441. "Safe" below means "met the simulated thermal target".
 > - **Published-data check at 35 A**: in this one high-current, still-air, single-cell comparison the model predicted a higher temperature; the liquid-cooled module's temperature error remains unknown.
 > - **Runaway gap** (72.8 °C = 131 °C class-level onset − 58.19 °C simulated peak) is context, not a pass/fail check.
-> - Tests: 89 automated tests. `reproduce.py` regenerates and compares every committed `results_*.json` except `results_test_value_RB.json`.
+> - Tests: 112 automated tests (89 earlier + 23 in `tests/test_decision.py`). `reproduce.py` regenerates and compares every committed `results_*.json` except `results_test_value_RB.json`.
 
 ## 1. Summary
 
@@ -60,7 +60,7 @@ A checker then compares the results with 12 requirements and 12 rules. It says w
    - Samsung 30Q is a 15 A cell, so it cannot carry the burst current (C2 FAIL).
    - A fifth parallel P28A fixes R11 and C2 together.
 4. **One last rule took one more change.** A low-loss BMS power path closes C4. Its cost is covered by dropping active balancing, which no requirement depends on.
-5. **Recommended design (R-B):** 4S5P P28A, nickel-clad copper busbar, liquid cold plates, low-loss BMS, passive balancing.
+5. **Closest design, proposed for prototyping (R-B):** 4S5P P28A, nickel-clad copper busbar, liquid cold plates, low-loss BMS, passive balancing.
    - Rating: 14.4 V, 14.0 Ah, 202 Wh.
    - Checks: every requirement and every rule is met, with no FAIL and no WARN. One MARGINAL remains: on a 40 °C day the hot cell peaks at 58.2 °C, inside the 3 K uncertainty band. The derate rule covers it.
    - At 25 °C: 187 Wh over the 760 s mission.
@@ -68,7 +68,7 @@ A checker then compares the results with 12 requirements and 12 rules. It says w
    - Module: 1434 g, ₹18,216, 0.84 L.
    - The result needs the coolant to return within 5 K of ambient. That becomes the radiator specification.
 
-Three further checks back the recommendation:
+Three further checks back the choice of R-B as the design to study:
 
 - **Automatic search:** of all 640 combinations of cell, parallel count, busbar, cooling, balancing and BMS at 4S (480 in round 1, with a 3-cell library; 640 in round 2, after adding a 4th cell), only 7 meet every requirement. All 7 are 4S5P P28A with liquid cooling. R-B sits on the cost, mass and hot-day-margin trade-off front (5.8).
 - **Uncertainty:** every assumption was drawn across its plausible range, 300 times. R-B meets R3, R5 and R11 in 100 % of samples and finishes the 40 °C mission in 79 %. The v2 pick meets all four in 0.7 %. The cheaper nickel-busbar point on the front (R-C, ₹17,148) finishes the 40 °C mission in only 64 %. The search and uncertainty study also rank which tests matter most: coolant offset, cooling strength and cell spread drive the hot-day risk (5.9).
@@ -157,7 +157,7 @@ Datasheet operating window for the P28A (DS): charge 0 to 60 °C, discharge −4
 ### 3.2 Three ways to use it
 
 1. **Browser.** Open `bess_dashboard.html`, with no install and no network. It has two pages.
-   - **Overview** (`#home`): a 3D model of the recommended module in a CAD-style viewport rotates while a 40 °C mission plays back. Cells are coloured by temperature, the hot cell and the rest are labelled, and an instrument strip shows time, hot-cell temperature and module voltage. Drag to rotate. Below it, laid out as a test report:
+   - **Overview** (`#home`): a 3D model of the closest design, R-B, in a CAD-style viewport rotates while a 40 °C mission plays back. Cells are coloured by temperature, the hot cell and the rest are labelled, and an instrument strip shows time, hot-cell temperature and module voltage. Drag to rotate. Below it, laid out as a test report:
      - a datasheet table for R-B, computed live by the page
      - the search and confidence figures
      - a log of what the checker caught, with each row re-run live by the page using the same rules as the Python engine
@@ -419,7 +419,7 @@ R-A still carries the C4 warning: 29 W in the BMS at 140 A. R-B swaps in the low
 | Envelope | 0.69 L, 233 Wh/L | 0.84 L, 241 Wh/L | 0.84 L, 241 Wh/L (116 × 84 × 85 mm) |
 | Checker | 2 FAIL, 2 WARN | 0 FAIL, 1 WARN, 1 MARGINAL | **0 FAIL, 0 WARN, 1 MARGINAL** |
 
-**Recommendation: build R-B,** on these conditions:
+**Proposed next step: prototype R-B (the closest design, not an approved one),** on these conditions:
 
 1. **Keep the hot-day derate rule.** At 40 °C the hot cell peaks at 58.2 °C, 1.8 K below the limit. That is inside model uncertainty, so the BMS cuts the burst when the hot-cell estimate passes 55 °C. With a 3 K margin the module still serves 96 % of M1 (k = 0.96).
 2. **Specify the radiator from this model.** The average heat on a 40 °C mission is 64.9 kJ over 760 s, which is 85 W (CALC from the run). R-B finishes the 40 °C mission as long as the coolant returns within 5 K of ambient (section 5.7). The vehicle-side loop therefore needs about 85 / 5 = 17 W/K from coolant to air. That is the first item to agree with the vehicle side.

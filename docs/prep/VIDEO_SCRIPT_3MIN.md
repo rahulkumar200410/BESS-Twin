@@ -1,13 +1,11 @@
-# BESS-Twin: 3-minute video script and shot list
+# BESS-Twin: 3-minute video script and shot list (final release)
 
 **Status: script only. No video has been recorded from this script yet.**
 
 **Format**
 - MP4, 1080p, at most 3:00, under 50 MB.
-- Screen recording of the offline Studio (`bess_studio.html`) plus three deck slides.
+- One continuous screen recording of the offline Studio (`bess_studio.html`) and Quick Checker (`bess_dashboard.html`), kept side by side in the same folder.
 - The presenter appears in a small camera box at the bottom right throughout.
-
-**Speaking pace:** see the timing check at the end. About 2 min 40 s of speech at a comfortable pace, which leaves pauses for reading the screen.
 
 **Export**
 - Use HandBrake "Fast 1080p30" at RF 24, or `ffmpeg -i in.mp4 -c:v libx264 -crf 26 -preset veryfast -c:a aac -b:a 96k out.mp4`.
@@ -15,40 +13,36 @@
 
 **Before recording**
 - Set the Studio to 110 % browser zoom, full screen, with the network off (this shows it runs offline).
-- Clear the downloads folder.
-- Rehearse once with a timer.
+- Clear the downloads folder. Rehearse once with a timer.
 
-## Shot list
+## Shot list (one continuous walkthrough)
 
 | # | Time | Screen action | Spoken text |
 |---|---|---|---|
-| 1 | 0:00–0:10 | Deck slide 1 (cover), presenter visible. | "Hi, we're team BESS TWIN from NIT Raipur. BESS-Twin answers one question: does this battery module meet its mission on a hot day, before anyone builds it?" |
-| 2 | 0:10–0:18 | Double-click `bess_studio.html`. The page opens on "Does this module meet my mission on a 40 °C day?" with the 3D R-B module and **0 of 640** beside it. Drag once to rotate the module. | "This is the working Studio, running offline in one file." |
-| 3 | 0:18–0:45 | Point at the big **0**, then the condition line, then the R-B sentence. Click **Cold plates** under the viewport and hold on the "Why this assumption matters" box for 3 s. | "Our drone module target: a 40 degree day, nineteen thousand rupees for the module, and three degrees of headroom below our 60 degree hottest-cell ceiling. The search ran 640 designs. Seven fit the budget without a hard failure. Zero meet every target. R-B comes closest, at 58.19 degrees in the simulation, 1.19 degrees short." |
-| 4 | 0:45–0:55 | Click **Finder details** (or **See the finder**). Show the count tiles, then click the teal-ringed R-B point on the cost-against-headroom chart to show its module and installed cost. | "So R-B is the design to study, not an approved design. The tool names the constraint responsible: the thermal target." |
-| 5 | 0:55–1:25 | Scroll back up and click **Compare battery age**. Click **Jump to the aged cutoff** and hold on the curves and the table for 4 s. Then click **End-of-life** in the mission bar so the search and what-ifs use aged cells. | "Now the important case: an aged battery on a hot day. End of life means 80 percent capacity and one and a half times the resistance. New cells at 40 degrees finish the mission. Aged cells hit the ceiling at 314 seconds, before 480 seconds and 100 watt-hours. At 25 degrees, our formal end-of-life check, the aged module still passes. Only the combination fails." |
-| 6 | 1:25–1:57 | Click **Explore a what-if**, then **Reduce mission current**, and hold on the table for 4 s. Then click **Keep full mission current**. | "What would an engineer change? With aged cells, cutting current to 81 percent finishes the mission at 57 degrees. But that is a revised mission, and the drone team must decide whether 114 amps is enough. The new-cell setting of 95.6 percent doesn't work here: it stops at 318 seconds. Keeping full current and improving cooling has no supported solution. It would need coolant below ambient, at an unknown cost." |
-| 7 | 1:57–2:07 | Click **Download result (JSON)**. Briefly show `battery_condition: eol` and the `age_comparison` block. | "Every result exports with its condition and definitions, so the deck and the code tell the same story." |
-| 8 | 2:07–2:32 | Deck slide 7 (equal-budget AI). | "Where does AI help? We fitted the same model twice, each time with the same 21 simulations. Evenly spaced runs got 438 of 441 reference points right. Choosing each next run got all 441. The gain is near the decision line. The AI only chooses what to simulate; physics and fixed rules decide." |
-| 9 | 2:32–2:50 | Deck slide 8 (uncertainty chart). | "Our biggest open assumption is how far the coolant runs above ambient. Widen just that range, and the share of simulated draws under the ceiling drops from 79 to 33 percent." |
-| 10 | 2:50–3:00 | Deck slide 10, presenter full frame. | "So our next step is a cooling-loop test. Until then, the liquid-cooled module's real temperature error is unknown. Thank you." |
+| 1 | 0:00–0:25 | Open `bess_studio.html`. Point at **0 of 640**, then the decision card beside the 3D R-B module. | "Hi, we're team BESS TWIN from NIT Raipur. The question: would you approve this drone module on a 40 degree day? Of 640 simulated designs, seven fit the nineteen thousand rupee budget without a hard failure. Zero keep the 3 degree headroom we asked for. R-B comes closest, 1.19 degrees short. So we study R-B; we do not approve it." |
+| 2 | 0:25–0:55 | Click **Decide → Break my design**. Read the question, pick "It would change my approval", click **Switch the busbar and reveal**. Hold on the table for 3 s. | "Would you pay 1,068 rupees more for about one degree of simulated headroom? We switch only the busbar, from R-C to R-B. The peak falls by 1.06 degrees, but no requirement changes status. The money buys margin, not approval." |
+| 3 | 0:55–1:35 | In the mission bar click **End-of-life** and **First 480 s**. Open **Current range**; click **75 %**, **80 %**, **85 %**, holding each for 3 s. | "Now aged cells on the same hot day. At full current the hottest cell hits the ceiling at 314 seconds, before 480 seconds and 100 watt-hours. Look at current in the first 480 seconds. At 75 percent it misses the energy floor: 95 watt-hours. At 85 percent it misses the temperature limit. Only about 80 to 83 percent passes, in simulation. That is a revised mission, and the drone team must say whether 112 amps is enough." |
+| 4 | 1:35–2:15 | Switch back to **Full run to cutoff** and **New**. Open **Smallest change**, click **Search**. Then open **Which assumption?**. | "Lock the original mission and search for the smallest component change. Nothing in the supported set qualifies; the tool shows the two nearest designs and their shortfall, and does not call them fixes. What would change the verdict? The coolant. The model assumes 5 degrees above ambient; at 3.63 degrees, new R-B would meet the target. For aged cells, no supported coolant temperature works." |
+| 5 | 2:15–3:00 | Click **Rule evidence (checker)** in the decision card. The checker opens with the same scenario ID; show the R4 rule detail. Click **← Return to the Studio**, open **Cost boundary**, then **Decision record → Print / Save PDF**. | "The same scenario opens in the quick checker with the same ID. Here is the limiting rule: actual, threshold, margin, and the test that would confirm it. Back in the Studio, the module is 18,216 rupees; with its own cooling loop, 21,541. Then we print the one-page decision. Everything here is simulation. Our next step is to measure the coolant offset; until then, the liquid-cooled module's real temperature error is unknown. Thank you." |
 
 ## Timing check
 
-Spoken word counts per shot are computed from the table above.
+Spoken word counts are computed from the table above (whitespace-separated words inside the quotes).
 
-| Shots | Seconds | Words |
+| Shot | Seconds | Words |
 |---|---|---|
-| 1–2 | 18 | 37 |
-| 3–4 | 37 | 74 |
-| 5 | 30 | 64 |
-| 6 | 32 | 70 |
-| 7 | 10 | 18 |
-| 8 | 25 | 53 |
-| 9–10 | 28 | 51 |
-| **Total** | **180** | **367** |
+| 1 | 25 | 60 |
+| 2 | 30 | 39 |
+| 3 | 40 | 77 |
+| 4 | 40 | 64 |
+| 5 | 45 | 73 |
+| **Total** | **180** | **313** |
 
-367 words in 180 s is about 122 words per minute. That leaves room for the pauses while the screen is read.
+313 words in 180 s is about 104 words per minute, which leaves pauses while the screen is read.
+
+## If time runs short
+
+Keep shot 1 (original verdict), shot 3 (one reproducible counterexample and the revised verdict) and the last sentence of shot 5. Drop shots 2 and 4 first.
 
 ## Rules for the narration
 
