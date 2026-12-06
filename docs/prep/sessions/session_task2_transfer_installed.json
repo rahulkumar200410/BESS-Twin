@@ -1,0 +1,38 @@
+{
+ "scenario": {
+  "v": 2,
+  "product": "drone",
+  "cfg": {
+   "cell": "Molicel P28A",
+   "NS": 4,
+   "NP": 5,
+   "busbar": "CuNi",
+   "cooling": "liquid",
+   "bal": "passive",
+   "bms": "lowloss"
+  },
+  "mission": {
+   "burst": 140,
+   "base": 60,
+   "burst_s": 20,
+   "period_s": 300
+  },
+  "req": {
+   "R5_s": 480,
+   "R5_Wh": 100,
+   "R6_kg": 1.5,
+   "R7_inr": 19000,
+   "R8_h": 1.5,
+   "R12_L": 1
+  },
+  "amb": 40,
+  "age": "new",
+  "horizon": "endurance",
+  "k": 1,
+  "head": 3,
+  "scope": "installed"
+ },
+ "scenario_id": "S2-98cc3637",
+ "link_fragment": "#s=eyJ2IjoyLCJwcm9kdWN0IjoiZHJvbmUiLCJjZmciOnsiY2VsbCI6Ik1vbGljZWwgUDI4QSIsIk5TIjo0LCJOUCI6NSwiYnVzYmFyIjoiQ3VOaSIsImNvb2xpbmciOiJsaXF1aWQiLCJiYWwiOiJwYXNzaXZlIiwiYm1zIjoibG93bG9zcyJ9LCJtaXNzaW9uIjp7ImJ1cnN0IjoxNDAsImJhc2UiOjYwLCJidXJzdF9zIjoyMCwicGVyaW9kX3MiOjMwMH0sInJlcSI6eyJSNV9zIjo0ODAsIlI1X1doIjoxMDAsIlI2X2tnIjoxLjUsIlI3X2luciI6MTkwMDAsIlI4X2giOjEuNSwiUjEyX0wiOjF9LCJhbWIiOjQwLCJhZ2UiOiJuZXciLCJob3Jpem9uIjoiZW5kdXJhbmNlIiwiayI6MSwiaGVhZCI6Mywic2NvcGUiOiJpbnN0YWxsZWQifQ",
+ "note": "Load in Studio: Decide → Decision record → Load a scenario or review (JSON)."
+}

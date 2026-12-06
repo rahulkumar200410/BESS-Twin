@@ -1,0 +1,605 @@
+{
+ "read_on": "2026-12-06",
+ "listings": [
+  {
+   "item": "Molicel P28A cell",
+   "supplier": "Indian Hobby Center",
+   "url": "https://www.indianhobbycenter.com/products/molicel-inr-18650-p28a",
+   "qty": 1,
+   "price_shown": 397.0,
+   "gst_included": true,
+   "stock": "listed (stock not confirmed)",
+   "note": "'Taxes included', shipping at checkout",
+   "price_incl_gst": 397.0,
+   "read_on": "2026-12-06"
+  },
+  {
+   "item": "Molicel P28A cell",
+   "supplier": "Hubtronics",
+   "url": "https://hubtronics.in/molicel-inr18650-p28a",
+   "qty": 1,
+   "price_shown": 388.98,
+   "gst_included": false,
+   "stock": "listed (stock not confirmed)",
+   "note": "Rs 388.98 + 18 % GST, shipping at checkout",
+   "price_incl_gst": 459.0,
+   "read_on": "2026-12-06"
+  },
+  {
+   "item": "Molicel P28A cell",
+   "supplier": "Zbotic",
+   "url": "https://zbotic.in/shop/brand/molicel/",
+   "qty": 1,
+   "price_shown": 424.8,
+   "gst_included": true,
+   "stock": "out of stock when read",
+   "note": "Rs 360.00 + GST",
+   "price_incl_gst": 424.8,
+   "read_on": "2026-12-06"
+  },
+  {
+   "item": "BQ7692006PW AFE IC (part of the BMS line)",
+   "supplier": "DigiKey India",
+   "url": "https://www.digikey.in/en/products/detail/texas-instruments/BQ7692006PW/4896186",
+   "qty": 1,
+   "price_shown": 402.56,
+   "gst_included": false,
+   "stock": "257 in stock when read",
+   "note": "10 pcs: Rs 304.63 each; duties/GST and shipping extra",
+   "price_incl_gst": 475.02,
+   "read_on": "2026-12-06"
+  },
+  {
+   "item": "BQ7692006PW AFE IC (part of the BMS line)",
+   "supplier": "DNA Technology",
+   "url": "https://www.dnatechindia.com/bq7692006pw-battery-monitor-ic-buy-in-india.html",
+   "qty": 1,
+   "price_shown": 497.24,
+   "gst_included": true,
+   "stock": "1 in stock when read",
+   "note": "Rs 421.39 + GST",
+   "price_incl_gst": 497.24,
+   "read_on": "2026-12-06"
+  }
+ ],
+ "historical_estimate": {
+  "RB": {
+   "module_inr": 18216,
+   "installed_inr": 21541,
+   "items": [
+    {
+     "item": "20 x Molicel P28A cells",
+     "g": 920.0,
+     "inr": 8550,
+     "vehicle_side": false
+    },
+    {
+     "item": "wiring and connector",
+     "g": 90.0,
+     "inr": 1140,
+     "vehicle_side": false
+    },
+    {
+     "item": "BMS (BQ76920, lowloss FETs and shunt)",
+     "g": 55.0,
+     "inr": 2470,
+     "vehicle_side": false
+    },
+    {
+     "item": "busbar, Cu-Ni clad",
+     "g": 68.8,
+     "inr": 1663,
+     "vehicle_side": false
+    },
+    {
+     "item": "cold plates x2",
+     "g": 150.0,
+     "inr": 2850,
+     "vehicle_side": false
+    },
+    {
+     "item": "coolant, tubing, fittings",
+     "g": 100.0,
+     "inr": 950,
+     "vehicle_side": false
+    },
+    {
+     "item": "enclosure and seals",
+     "g": 50.0,
+     "inr": 594,
+     "vehicle_side": false
+    },
+    {
+     "item": "pump (vehicle side)",
+     "g": 60.0,
+     "inr": 1425,
+     "vehicle_side": true
+    },
+    {
+     "item": "radiator + reservoir",
+     "g": 250.0,
+     "inr": 1900,
+     "vehicle_side": true
+    }
+   ]
+  },
+  "RC": {
+   "module_inr": 17148,
+   "installed_inr": 20473,
+   "items": [
+    {
+     "item": "20 x Molicel P28A cells",
+     "g": 920.0,
+     "inr": 8550,
+     "vehicle_side": false
+    },
+    {
+     "item": "wiring and connector",
+     "g": 90.0,
+     "inr": 1140,
+     "vehicle_side": false
+    },
+    {
+     "item": "BMS (BQ76920, lowloss FETs and shunt)",
+     "g": 55.0,
+     "inr": 2470,
+     "vehicle_side": false
+    },
+    {
+     "item": "busbar, Ni strip",
+     "g": 37.5,
+     "inr": 594,
+     "vehicle_side": false
+    },
+    {
+     "item": "cold plates x2",
+     "g": 150.0,
+     "inr": 2850,
+     "vehicle_side": false
+    },
+    {
+     "item": "coolant, tubing, fittings",
+     "g": 100.0,
+     "inr": 950,
+     "vehicle_side": false
+    },
+    {
+     "item": "enclosure and seals",
+     "g": 50.0,
+     "inr": 594,
+     "vehicle_side": false
+    },
+    {
+     "item": "pump (vehicle side)",
+     "g": 60.0,
+     "inr": 1425,
+     "vehicle_side": true
+    },
+    {
+     "item": "radiator + reservoir",
+     "g": 250.0,
+     "inr": 1900,
+     "vehicle_side": true
+    }
+   ]
+  },
+  "premium_RB_over_RC_inr": 1068,
+  "basis": "model estimate, list prices at the modelled USD-INR rate, +-30 % (EST)"
+ },
+ "cell_model_inr": 427.5,
+ "cell_listings_incl_gst": [
+  397.0,
+  424.8,
+  459.0
+ ],
+ "module_budget_inr": 19000,
+ "RB_breakeven_cell_inr": 466.7,
+ "simulated_advantage": {
+  "d_peak_C": -1.06,
+  "source": "results_decision.json break_my_design_RC_to_RB (SIM, nominal 40 C, new cells)"
+ },
+ "premium_range_inr": [
+  534,
+  2138
+ ],
+ "grid": [
+  {
+   "cell_inr": 427.5,
+   "cell_source": "model",
+   "other_scale": 0.7,
+   "busbar_scale": 0.5,
+   "RB_module": 14984,
+   "RC_module": 14450,
+   "premium": 534,
+   "RB_within_19000": true,
+   "RC_within_19000": true
+  },
+  {
+   "cell_inr": 427.5,
+   "cell_source": "model",
+   "other_scale": 0.7,
+   "busbar_scale": 1.0,
+   "RB_module": 15816,
+   "RC_module": 14747,
+   "premium": 1069,
+   "RB_within_19000": true,
+   "RC_within_19000": true
+  },
+  {
+   "cell_inr": 427.5,
+   "cell_source": "model",
+   "other_scale": 0.7,
+   "busbar_scale": 2.0,
+   "RB_module": 17479,
+   "RC_module": 15341,
+   "premium": 2138,
+   "RB_within_19000": true,
+   "RC_within_19000": true
+  },
+  {
+   "cell_inr": 427.5,
+   "cell_source": "model",
+   "other_scale": 1.0,
+   "busbar_scale": 0.5,
+   "RB_module": 17386,
+   "RC_module": 16851,
+   "premium": 535,
+   "RB_within_19000": true,
+   "RC_within_19000": true
+  },
+  {
+   "cell_inr": 427.5,
+   "cell_source": "model",
+   "other_scale": 1.0,
+   "busbar_scale": 1.0,
+   "RB_module": 18217,
+   "RC_module": 17148,
+   "premium": 1069,
+   "RB_within_19000": true,
+   "RC_within_19000": true
+  },
+  {
+   "cell_inr": 427.5,
+   "cell_source": "model",
+   "other_scale": 1.0,
+   "busbar_scale": 2.0,
+   "RB_module": 19880,
+   "RC_module": 17742,
+   "premium": 2138,
+   "RB_within_19000": false,
+   "RC_within_19000": true
+  },
+  {
+   "cell_inr": 427.5,
+   "cell_source": "model",
+   "other_scale": 1.3,
+   "busbar_scale": 0.5,
+   "RB_module": 19787,
+   "RC_module": 19252,
+   "premium": 535,
+   "RB_within_19000": false,
+   "RC_within_19000": false
+  },
+  {
+   "cell_inr": 427.5,
+   "cell_source": "model",
+   "other_scale": 1.3,
+   "busbar_scale": 1.0,
+   "RB_module": 20618,
+   "RC_module": 19549,
+   "premium": 1069,
+   "RB_within_19000": false,
+   "RC_within_19000": false
+  },
+  {
+   "cell_inr": 427.5,
+   "cell_source": "model",
+   "other_scale": 1.3,
+   "busbar_scale": 2.0,
+   "RB_module": 22281,
+   "RC_module": 20143,
+   "premium": 2138,
+   "RB_within_19000": false,
+   "RC_within_19000": false
+  },
+  {
+   "cell_inr": 397.0,
+   "cell_source": "listing",
+   "other_scale": 0.7,
+   "busbar_scale": 0.5,
+   "RB_module": 14374,
+   "RC_module": 13840,
+   "premium": 534,
+   "RB_within_19000": true,
+   "RC_within_19000": true
+  },
+  {
+   "cell_inr": 397.0,
+   "cell_source": "listing",
+   "other_scale": 0.7,
+   "busbar_scale": 1.0,
+   "RB_module": 15206,
+   "RC_module": 14137,
+   "premium": 1069,
+   "RB_within_19000": true,
+   "RC_within_19000": true
+  },
+  {
+   "cell_inr": 397.0,
+   "cell_source": "listing",
+   "other_scale": 0.7,
+   "busbar_scale": 2.0,
+   "RB_module": 16869,
+   "RC_module": 14731,
+   "premium": 2138,
+   "RB_within_19000": true,
+   "RC_within_19000": true
+  },
+  {
+   "cell_inr": 397.0,
+   "cell_source": "listing",
+   "other_scale": 1.0,
+   "busbar_scale": 0.5,
+   "RB_module": 16776,
+   "RC_module": 16241,
+   "premium": 535,
+   "RB_within_19000": true,
+   "RC_within_19000": true
+  },
+  {
+   "cell_inr": 397.0,
+   "cell_source": "listing",
+   "other_scale": 1.0,
+   "busbar_scale": 1.0,
+   "RB_module": 17607,
+   "RC_module": 16538,
+   "premium": 1069,
+   "RB_within_19000": true,
+   "RC_within_19000": true
+  },
+  {
+   "cell_inr": 397.0,
+   "cell_source": "listing",
+   "other_scale": 1.0,
+   "busbar_scale": 2.0,
+   "RB_module": 19270,
+   "RC_module": 17132,
+   "premium": 2138,
+   "RB_within_19000": false,
+   "RC_within_19000": true
+  },
+  {
+   "cell_inr": 397.0,
+   "cell_source": "listing",
+   "other_scale": 1.3,
+   "busbar_scale": 0.5,
+   "RB_module": 19177,
+   "RC_module": 18642,
+   "premium": 535,
+   "RB_within_19000": false,
+   "RC_within_19000": true
+  },
+  {
+   "cell_inr": 397.0,
+   "cell_source": "listing",
+   "other_scale": 1.3,
+   "busbar_scale": 1.0,
+   "RB_module": 20008,
+   "RC_module": 18939,
+   "premium": 1069,
+   "RB_within_19000": false,
+   "RC_within_19000": true
+  },
+  {
+   "cell_inr": 397.0,
+   "cell_source": "listing",
+   "other_scale": 1.3,
+   "busbar_scale": 2.0,
+   "RB_module": 21671,
+   "RC_module": 19533,
+   "premium": 2138,
+   "RB_within_19000": false,
+   "RC_within_19000": false
+  },
+  {
+   "cell_inr": 424.8,
+   "cell_source": "listing",
+   "other_scale": 0.7,
+   "busbar_scale": 0.5,
+   "RB_module": 14930,
+   "RC_module": 14396,
+   "premium": 534,
+   "RB_within_19000": true,
+   "RC_within_19000": true
+  },
+  {
+   "cell_inr": 424.8,
+   "cell_source": "listing",
+   "other_scale": 0.7,
+   "busbar_scale": 1.0,
+   "RB_module": 15762,
+   "RC_module": 14693,
+   "premium": 1069,
+   "RB_within_19000": true,
+   "RC_within_19000": true
+  },
+  {
+   "cell_inr": 424.8,
+   "cell_source": "listing",
+   "other_scale": 0.7,
+   "busbar_scale": 2.0,
+   "RB_module": 17425,
+   "RC_module": 15287,
+   "premium": 2138,
+   "RB_within_19000": true,
+   "RC_within_19000": true
+  },
+  {
+   "cell_inr": 424.8,
+   "cell_source": "listing",
+   "other_scale": 1.0,
+   "busbar_scale": 0.5,
+   "RB_module": 17332,
+   "RC_module": 16797,
+   "premium": 535,
+   "RB_within_19000": true,
+   "RC_within_19000": true
+  },
+  {
+   "cell_inr": 424.8,
+   "cell_source": "listing",
+   "other_scale": 1.0,
+   "busbar_scale": 1.0,
+   "RB_module": 18163,
+   "RC_module": 17094,
+   "premium": 1069,
+   "RB_within_19000": true,
+   "RC_within_19000": true
+  },
+  {
+   "cell_inr": 424.8,
+   "cell_source": "listing",
+   "other_scale": 1.0,
+   "busbar_scale": 2.0,
+   "RB_module": 19826,
+   "RC_module": 17688,
+   "premium": 2138,
+   "RB_within_19000": false,
+   "RC_within_19000": true
+  },
+  {
+   "cell_inr": 424.8,
+   "cell_source": "listing",
+   "other_scale": 1.3,
+   "busbar_scale": 0.5,
+   "RB_module": 19733,
+   "RC_module": 19198,
+   "premium": 535,
+   "RB_within_19000": false,
+   "RC_within_19000": false
+  },
+  {
+   "cell_inr": 424.8,
+   "cell_source": "listing",
+   "other_scale": 1.3,
+   "busbar_scale": 1.0,
+   "RB_module": 20564,
+   "RC_module": 19495,
+   "premium": 1069,
+   "RB_within_19000": false,
+   "RC_within_19000": false
+  },
+  {
+   "cell_inr": 424.8,
+   "cell_source": "listing",
+   "other_scale": 1.3,
+   "busbar_scale": 2.0,
+   "RB_module": 22227,
+   "RC_module": 20089,
+   "premium": 2138,
+   "RB_within_19000": false,
+   "RC_within_19000": false
+  },
+  {
+   "cell_inr": 459.0,
+   "cell_source": "listing",
+   "other_scale": 0.7,
+   "busbar_scale": 0.5,
+   "RB_module": 15614,
+   "RC_module": 15080,
+   "premium": 534,
+   "RB_within_19000": true,
+   "RC_within_19000": true
+  },
+  {
+   "cell_inr": 459.0,
+   "cell_source": "listing",
+   "other_scale": 0.7,
+   "busbar_scale": 1.0,
+   "RB_module": 16446,
+   "RC_module": 15377,
+   "premium": 1069,
+   "RB_within_19000": true,
+   "RC_within_19000": true
+  },
+  {
+   "cell_inr": 459.0,
+   "cell_source": "listing",
+   "other_scale": 0.7,
+   "busbar_scale": 2.0,
+   "RB_module": 18109,
+   "RC_module": 15971,
+   "premium": 2138,
+   "RB_within_19000": true,
+   "RC_within_19000": true
+  },
+  {
+   "cell_inr": 459.0,
+   "cell_source": "listing",
+   "other_scale": 1.0,
+   "busbar_scale": 0.5,
+   "RB_module": 18016,
+   "RC_module": 17481,
+   "premium": 535,
+   "RB_within_19000": true,
+   "RC_within_19000": true
+  },
+  {
+   "cell_inr": 459.0,
+   "cell_source": "listing",
+   "other_scale": 1.0,
+   "busbar_scale": 1.0,
+   "RB_module": 18847,
+   "RC_module": 17778,
+   "premium": 1069,
+   "RB_within_19000": true,
+   "RC_within_19000": true
+  },
+  {
+   "cell_inr": 459.0,
+   "cell_source": "listing",
+   "other_scale": 1.0,
+   "busbar_scale": 2.0,
+   "RB_module": 20510,
+   "RC_module": 18372,
+   "premium": 2138,
+   "RB_within_19000": false,
+   "RC_within_19000": true
+  },
+  {
+   "cell_inr": 459.0,
+   "cell_source": "listing",
+   "other_scale": 1.3,
+   "busbar_scale": 0.5,
+   "RB_module": 20417,
+   "RC_module": 19882,
+   "premium": 535,
+   "RB_within_19000": false,
+   "RC_within_19000": false
+  },
+  {
+   "cell_inr": 459.0,
+   "cell_source": "listing",
+   "other_scale": 1.3,
+   "busbar_scale": 1.0,
+   "RB_module": 21248,
+   "RC_module": 20179,
+   "premium": 1069,
+   "RB_within_19000": false,
+   "RC_within_19000": false
+  },
+  {
+   "cell_inr": 459.0,
+   "cell_source": "listing",
+   "other_scale": 1.3,
+   "busbar_scale": 2.0,
+   "RB_module": 22911,
+   "RC_module": 20773,
+   "premium": 2138,
+   "RB_within_19000": false,
+   "RC_within_19000": false
+  }
+ ],
+ "exclusions": "shipping, import duty (DigiKey), assembly labour, test, enclosure tooling; host-loop cost and parasitic power unknown",
+ "status": "public listings read once; no supplier quote; prices are per unit at quantity 1 unless stated"
+}

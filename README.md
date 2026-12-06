@@ -1,0 +1,375 @@
+# BESS-Twin
+
+**Check a battery module before you build it.** TELIPORT Season 4, Case Study 2: a reusable digital platform for designing battery energy systems. Team BESS TWIN, NIT Raipur (Arthav, leader · Rahul Kumar Sao · Samiksha Sahu). Every result is a simulation; nothing has been measured on hardware yet.
+
+| Open | Link | What it is |
+|---|---|---|
+| **BESS-Twin Studio** (main tool) | **https://rahulkumar200410.github.io/BESS-Twin/** | Design review: 3D module, 640-design search, new vs end-of-life comparison, what-ifs, AI co-pilot. Offline copy: [`bess_studio.html`](bess_studio.html) |
+| Quick module checker | https://rahulkumar200410.github.io/BESS-Twin/checker.html | One or two designs side by side against 12 requirements and 12 interface rules. Offline copy: [`bess_dashboard.html`](bess_dashboard.html) |
+| Submission deck | [`deck/Arthav_BESS TWIN_NIT Raipur.pdf`](deck/) | 10 slides; technical appendix in the same folder |
+| Design document | [`BESS-Twin_Design_Document.md`](BESS-Twin_Design_Document.md) | Requirements, models, results, traceability, validation plan |
+| Next real tests | [`bench/QUICK_CELL_TEST.md`](bench/QUICK_CELL_TEST.md) · [`INTERVIEW_KIT.md`](INTERVIEW_KIT.md) | One-cell test with predictions written in advance; user sessions |
+
+**Start here (2 minutes):** open the Studio → read the verdict beside the 3D module → click **Cold plates** → click **Compare battery age** → **Jump to the aged cutoff**.
+
+**Proposed next step:** prototype **R-B**, the closest design (4S5P Molicel P28A, Cu-Ni busbar, liquid cold plates, low-loss BMS), on condition that the coolant-loop test shows the coolant stays within 3.6 °C of ambient. R-B is not an approved design: as simulated today it is 1.19 °C short of the 3 °C target over the full run (0.70 °C short over the first 480 s).
+
+## Round 2 final, in one paragraph
+
+For the nominal drone target (40 °C ambient, ₹19,000 module budget, 3 °C preferred headroom, original 140 A / 60 A mission, new cells): **of 640 designs searched, seven meet the module budget and avoid hard failures. Zero meet every selected target. R-B comes closest, with a simulated peak of 58.19 °C and 1.81 °C headroom. It misses the requested margin by 1.19 °C.** With end-of-life cells (80 % capacity, 1.5× resistance) on the same 40 °C day, R-B stops at the hot-cell ceiling at 314.75 s, before 480 s and 100 Wh; reducing current to 81.3 % completes the mission (a revised mission), and no supported coolant temperature does. All of this is simulation (`python3 scenario_study.py`, `results_scenarios.json`); nothing has been measured on hardware.
+
+## Final submission update (6 Dec 2026, engine v3.2.0)
+
+- **Two named verdicts, one rule.** Every view now shows (i) the *selected mission* (chosen ambient, battery age, current and horizon) and (ii) the *fixed design requirements* at their own reference conditions (R3 at 25 °C, R4 at 40 °C, R11 end of life; original current). A design **qualifies** only if (i) meets and (ii) has no FAIL; it **meets every target** only if (ii) also has no WARN or MARGINAL. The Studio card, the finder, the smallest-change search, the Quick Checker, the printed review and the JSON all use this rule. Example: a 4S4P liquid-cooled design meets a 25 °C, 400 s / 80 Wh mission (102.80 Wh, 51.65 °C) but fails R4 at 40 °C, so it does not qualify.
+- **No NaN in exports.** A value that was not computed is written as text ("not computed for this rule check") or `null`, never as a number or a pass.
+- **Reproducible printed review.** Locks, the incremental cost cap, the installed budget and the owner's minimum burst current are saved in the JSON, the link (`#s=…&r=…`) and the one-page sheet, with a review ID (R2-…) beside the simulation ID (S2-…).
+- **Evidence work that needs people is prepared, not claimed:** `docs/prep/USER_SESSION_FACILITATOR_SHEET.md`, `docs/prep/APPLICATION_OWNER_QUESTIONS.md`, `docs/prep/NOMINAL_SIZING_SHEET.md`, `bench/validate_external.py` (frozen prediction, held-out comparison), `bom_sensitivity.py` (dated listings), `docs/prep/TEAM_CHECKLIST_13DEC.md`.
+- Evidence summary and criterion table: `FINAL_EVIDENCE_REPORT.md`. Commands and counts: `RELEASE_VERIFICATION.md`.
+
+## Final release (3 Dec 2026): one decision, two linked pages
+
+Everything below is software-only simulation (engine v3.1). Screenshots `docs/screenshots/23`–`30`; full test report in [`RELEASE_VERIFICATION.md`](RELEASE_VERIFICATION.md).
+
+- **One verdict contract in both engines** (`verdictContract` / `verdict_contract`). Thresholds are inclusive with a 1e-9 guard only: 479.75 s fails the 480 s floor, 480.00 s meets the duration check alone. Reaching the 60 °C ceiling at any step fails and wins a same-step tie. Early stops keep their actual time and Wh. The finder's old 1 s tolerance is gone; every committed historical result is unchanged.
+- **Two horizons, shown side by side:** *First 480 s* (task window) and *Full run to cutoff* (historical). Nominal counts are the same in both (640 / 440 / 8 / 7 / 7 / **0**); R-B is 1.19 °C short over the full run and 0.70 °C short over the first 480 s.
+- **Current range** (Studio → Decide). Aged R-B at 40 °C, first 480 s: **79.5 % to 83.3 %** passes. At 75 % it delivers 95.16 Wh at 54.85 °C (misses the energy floor); at 80 %, 100.50 Wh at 56.13 °C (meets); at 85 %, 105.72 Wh at 57.47 °C (misses the headroom). Any current other than 100 % is labelled a revised mission; aircraft feasibility stays unknown unless the owner enters a minimum current.
+- **Break my design:** R-C → R-B switches only the busbar: +₹1,068, −1.06 °C peak, no requirement changes status, so the verdict stays MARGINAL. The money buys margin, not approval.
+- **Smallest change that meets the original mission:** one-component swaps, then the least-cost qualifying design, with locked inputs and an extra-cost cap (module or installed). Nominal: none qualifies; two nearest alternatives with shortfall, plus a separately labelled revised mission (95.6 %).
+- **Which assumption would change this decision?** Coolant rise above ambient: new R-B, full run, crosses at 3.63 °C (model assumes 5 °C); first 480 s at 4.19 °C; aged R-B has no supported solution in 2–15 °C.
+- **Cost boundary:** module ₹18,216 / 1.434 kg; with a dedicated loop ₹21,541 / 1.744 kg (pump ₹1,425 / 60 g + radiator ₹1,900 / 250 g); host-supplied loop: incremental cost and parasitic power unknown. R7 stays module-only.
+- **Decision record:** *Print / Save PDF* (one page) and *Download review (JSON)* come from the same evaluated scenario. A versioned scenario (v2) and its ID (e.g. `S2-f0ccd769` for the nominal case) are identical in the Studio, the Quick Checker and `python3 decision_study.py`. The Studio opens the same scenario in the checker (`checker.html#s=…`), which shows the limiting rule with actual value, threshold, unit, signed margin, component and evidence, and links back. Old `#p=` passport links and older exports still open, with every filled default disclosed.
+- **Evidence:** `results_decision.json`; `node web/test_parity_decision.js` (139 comparisons, 0 mismatches); `tests/test_decision.py` (23 tests). Sample review and its printed sheet: `docs/prep/sample_review_S2-f0ccd769.json`, `docs/prep/sample_review_S2-f0ccd769.pdf`.
+
+![Decision card beside the 3D module](docs/screenshots/23-decision-hero.png)
+
+![Current range, aged R-B, first 480 s](docs/screenshots/25-current-range-aged-480s.png)
+
+**Temperatures, kept apart.** *Ambient* is the air around the module. *Coolant* is the liquid loop, assumed 5 °C above ambient (ASM). The *estimated hottest cell* is screened against a **60 °C ceiling chosen by the team (DES)**: the P28A data sheet's 60 °C is an *ambient* discharge limit, not a cell-temperature limit. The 3 °C headroom is the project's preferred screening margin, and the 55 °C derate indicator is an estimated hottest-cell temperature 5 °C below that ceiling. Each cell's data-sheet basis is recorded in `TDIS_BASIS` (bess_platform.py, web/engine.js).
+
+## The Studio in detail
+
+**BESS-Twin Studio** (https://rahulkumar200410.github.io/BESS-Twin/, also `/studio.html`) is one offline page (fonts and engine embedded). It **opens on one question, "Does this module meet my mission on a 40 °C day?"**: a mission bar (product, ambient, battery age, module budget, required headroom, *Reset to nominal*), an interactive 3D view of the selected module (orbit, zoom, iso/front/top, explode, click a part, labelled 2D plan fallback) and, beside it, the count of designs that meet every selected target (0 of 640 for the nominal drone target) with R-B as the closest design. Selecting a part shows its role, parameters with units and DS/CALC/ASM/DES evidence tags; the cold plate shows the coolant assumption behind the hot-day verdict (3.63 °C needed against 5 °C assumed, new cells). A mission replay (play, pause, scrubber) drives the 3D colouring, the readout and the chart cursor from one simulation record; spatial colouring is marked illustrative because the model computes only the hottest cell and the rest. **Compare battery age** pins R-B and overlays new (760.25 s, capacity exhausted) and end-of-life (thermal cutoff at 314.75 s) on one time axis with a 480 s marker and a scrubber. Changing an input marks the result stale and re-searches automatically; an older search can never overwrite a newer one. The mission bar's **New / End-of-life** selector applies the selected age to the search, ranking, runtime, energy, hottest-cell estimate, stop reason, charts, both what-if actions and the JSON export, and changing it re-runs the search. A **pinned R-B table** shows new and end-of-life side by side at 25 °C and the selected ambient, under the same mission and cooling assumption, so a change in ranking cannot be mistaken for the effect of ageing. The what-ifs are recomputed for the selected age: *Reduce mission current* (new cells 95.6 %; end-of-life 81.3 %, 113.8 A / 48.8 A, with the new-cell setting shown stopping at 318.5 s) and *Keep full mission current* (new cells: coolant 3.63 °C above ambient; end-of-life: **no supported solution** within the 2–15 °C range, cost unknown, budget feasibility unverified). The Confidence section adds the cooling-assumption comparison (78.7 % vs 32.7 % below the ceiling, 31.7 % vs 10.7 % keeping 3 °C), and the AI section adds the equal-budget comparison (21 runs each: active learning 441/441, even 3 × 7 grid 438/441 on R-B). Definitions used everywhere: *hard failure* = FAIL verdict; *warning* = WARN; *marginal thermal* = under the ceiling but inside the 3 °C margin; *meets every selected target* = no FAIL (budget included), completes ≥ 480 s and ≥ 100 Wh without reaching the ceiling, and keeps the requested headroom. The historical `n_clean` count (3) means no FAIL and no WARN; those three designs are still thermally MARGINAL. Temperature gaps are written in °C on the Studio and the deck and in K in the engineering documents; for a difference, 1 K = 1 °C.
+
+![BESS-Twin Studio opening view: the 40 °C question, mission bar, 3D R-B module and 0 of 640 designs meeting every nominal target](docs/screenshots/15-review-hero.png)
+
+![R-B exploded: BMS board, Cu-Ni busbars, 20 Molicel P28A cells (4S5P), two liquid cold plates with coolant ports, walls and tray, rendered by the Studio](docs/screenshots/22-module-anatomy.png)
+
+![Cold plate selected: role, parameters with evidence tags and the coolant assumption behind the hot-day verdict](docs/screenshots/16-coldplate-inspector.png)
+
+![R-B pinned: new against end-of-life at 40 °C on one time axis, cursor at the aged cutoff (simulation)](docs/screenshots/18-age-new-vs-eol.png)
+
+![Pinned R-B, new against end-of-life at 25 and 40 °C (simulation)](docs/screenshots/13-pinned-new-vs-eol.png)
+
+![What-if for end-of-life cells at 40 °C: 81.3 % current completes the mission; the new-cell 95.6 % stops at 318.5 s](docs/screenshots/14-whatif-aged.png)
+
+**New in the Studio: India summer check and battery passport.** The same engine runs R-B's full mission, 3 °C-margin derate and 1C charge at 17 Indian cities' hottest-month average and all-time record temperatures (IMD climate tables). On an average hottest-month day R-B keeps full power in 16 of 17 cities; on record days 15 of 17 need derating, down to 46 % in Jaipur. None of the 640 searched designs survives 49.0 °C at full power, so the BMS derate per city is the answer, not a bigger battery. The passport section fills the design-side fields of India's draft Battery Pack Aadhaar (MoRTH, 30 Dec 2025): descriptor data and a dynamic-data baseline, with a QR code that reopens the design; the BPAN itself is left to the producer. CLI: `python3 bess_platform.py --climate "R-B 4S5P low-loss"`.
+
+**Target finder and what-if actions (software only).** *Find a design that meets my target* takes a product, an ambient temperature, a battery condition (new or end-of-life), a module budget (₹) and the thermal headroom you need, searches every supported configuration (640 drone, 960 scooter, 1,120 backup designs) with the same engine and checker (`targetFinder` in web/engine.js, `target_finder` in bess_platform.py; `web/test_parity_finder.js` compares them) and reports the counts within budget, without hard failure, both, completing the mission, and meeting every selected target, then the lowest-cost qualifying design or the closest one. Regression values are in `tests/test_scenarios.py` and `web/finder_check/check_finder.py`.
+
+**Reusability proof.** `python3 reuse_study.py` runs the same engine, checker and search on three products over *reduced* spaces (Cu-Ni busbar and passive balancing only: 160 drone, 240 scooter, 280 backup designs; the drone's full 640-design search is `python3 bess_platform.py --search`, and the Studio finder searches the full 640 / 960 / 1,120 spaces) with their own missions and limits: the 4S drone module (R-B, liquid cooling), a 13S 48 V e-scooter pack (13S10P P28A, liquid, 1.30 kWh per 38-min mission, 7.98 kg) and a 13S home-backup module (13S18P P28A, natural air, 1.96 kWh over 2 h). Only the configuration changes. The two new missions and limits are stated assumptions.
+
+![AI co-pilot: where cooling meets the simulated 57 °C target, learned in 21 simulations](docs/screenshots/10-ai-copilot.png)
+
+> **Status, stated plainly.** Every result here is simulated, or checked against published P28A data. The bench tests in [`bench/`](bench/BENCH_TEST_GUIDE.md) and the user interviews in [`INTERVIEW_KIT.md`](INTERVIEW_KIT.md) are **not run yet**. Values that rest on an assumption keep their `ASM` tag until they are measured.
+
+![BESS-Twin overview: a rotating 3D model of R-B (the closest design); cell colours are illustrative, from the lumped model's two temperatures](docs/screenshots/01-overview.png)
+
+BESS-Twin puts the data that normally lives in separate spreadsheets (cell datasheet, thermal estimate, BMS datasheet, CAD sketch, price list) into **one tagged parameter set**. That set feeds electrical, thermal, cell-variation, end-of-life, protection, balancing, geometry and cost models. A checker then judges **12 requirements and 12 interface rules**, and every result is traced to the requirement, assumption, model and bench test behind it.
+
+Worked example: a 14.4 V burst-power module of Molicel P28A cells for a heavy-lift drone or a hybrid-vehicle auxiliary supply (140 A for 20 s every 300 s on a 60 A base load).
+
+---
+
+## The demonstration
+
+The dashboard has two pages. Everything below is computed live in the browser by the same equations as the Python engine.
+
+**Overview.** R-B, the closest design, in 3D (drag to rotate); the colouring is illustrative (the model has one lumped node plus a hot-cell factor, not a per-cell map), with a live datasheet table, the search and confidence figures, and a log of what the checker caught.
+
+![Overview: R-B datasheet and confidence figures](docs/screenshots/02-overview-spec-and-confidence.png)
+
+![What the checker caught](docs/screenshots/03-overview-checker-log.png)
+
+**Module checker.** Two designs side by side. Change the cell, series and parallel count, busbar, cooling, balancing, BMS and the duty cycle, and every number, rule and 3D view updates in about 0.25 s.
+
+![Module checker: design A (R-B: no FAIL, hot day MARGINAL) against design B (baseline, 4 FAIL)](docs/screenshots/05-checker-A-vs-B-3d.png)
+
+![Every requirement and rule, with its reason](docs/screenshots/06-rule-checks.png)
+
+**Search and confidence.** All 640 combinations in about 2 s, then 300 random draws of every assumption.
+
+![Search of 640 designs: cost against mass, limits drawn, trade-off front](docs/screenshots/07-search-480-designs.png)
+
+![Probability of passing across 300 draws of every assumption](docs/screenshots/08-confidence-300-samples.png)
+
+**Traceability and bill of materials.**
+
+![Traceability table and bill of materials in rupees](docs/screenshots/09-traceability-and-bom.png)
+
+---
+
+## Evaluation criteria, end to end
+
+| Criterion | Weight | What it asks | Where to look | Still open |
+|---|---|---|---|---|
+| [Problem understanding](#1-problem-understanding-15) | 15 % | Clear application, scope, requirements | Design doc §2, overview page | Mission and limits R4–R8, R11, R12 are our assumptions |
+| [Desirability](#2-desirability-15) | 15 % | Value to a user, relevance | Design doc §3.3, §10, `INTERVIEW_KIT.md` | No interviews or usability sessions yet |
+| [Technical feasibility](#3-technical-feasibility-20) | 20 % | Simple, safe, achievable with the time, data and resources | `bess_platform.py`, `bench/`, design doc §8, §9 | Logger firmware untested on hardware |
+| [Engineering quality](#4-engineering-quality-15) | 15 % | Sound calculations, assumptions, system interactions | Design doc §4, §6, §7, checker log | Lumped thermal model |
+| [Prototype & evidence](#5-prototype--evidence-15) | 15 % | Working demonstration or model with **measurable and repeatable results** | This page, `reproduce.py`, `results*.json` | No own bench measurement yet |
+| [Innovation](#6-innovation-10) | 10 % | Creative but understandable improvement over the starting design | Design doc §5.5–5.9 | Components are known; the workflow is the contribution |
+| [Business viability](#7-business-viability-10) | 10 % | Value in cost, performance, safety, usability, scalability | Design doc §10 | Prices are hypotheses |
+
+### 1. Problem understanding (15 %)
+
+- **Application and scope.** One module of 16–20 cells (3 to 15 in series, any parallel count). Full packs, high-voltage isolation, CFD and abuse testing are out of scope, as the brief asks. [Design doc §2](BESS-Twin_Design_Document.md).
+- **Duty cycle M1.** 140 A for 20 s at the start of every 300 s on a 60 A base load, run until a limit trips. Run at **25 °C**, on a **40 °C day** and at **end of life** (80 % capacity, 1.5× resistance).
+- **Twelve requirements.** Hot cell below 60 °C at 25 °C and 40 °C (R3, R4); at least 100 Wh and 480 s (R5); same at end of life (R11); mass at most 1.5 kg (R6); cost at most ₹19,000 (R7); 1C charge at most 1.5 h (R8); envelope at most 1 L (R12); plus rating, peak current, hardware protection and sensor-fault detection (R1, R2, R9, R10).
+- **The challenge in the brief, and the answer.** Data spread across disciplines → one tagged parameter set. Trade-offs between energy, temperature, charge time, safety, size and cost → one checker over all of them. Cell variation and ageing that propagate to the system → a Monte Carlo of current sharing between parallel cells, and an end-of-life run. Limited tools and data → a pure-Python engine and an offline page, with a one-day bench plan on one cell.
+
+### 2. Desirability (15 %)
+
+- **Who.** Student EV, eBAJA and drone teams (no licensed multi-physics tools); early-stage battery and drone engineers (cell, cooling, busbar and BMS decided in separate spreadsheets); reviewers and judges (cannot see why a design was chosen).
+- **What they get.** A model that runs in a browser in seconds with every assumption visible; one coupled check across subsystems; a trace from each requirement to its evidence.
+- **Mistakes caught before parts are ordered.** In this study alone: a reference design that fails at end of life, a PCM that does not fit between the cells, a cell whose charge window cannot take a 40 °C day, a 15 A cell proposed for a 28 A branch, a BMS power path that dissipates 29 W, a sense resistor that would have defeated the BMS overcurrent range.
+- **Open.** No user has tried it yet. [`INTERVIEW_KIT.md`](INTERVIEW_KIT.md) holds the interview script, five timed usability tasks and pricing questions, with proceed/stop rules.
+
+### 3. Technical feasibility (20 %)
+
+- **No licences, no installs.** `bess_platform.py` is pure Python. The dashboard is one HTML file that works offline.
+- **Fast.** On the machine used: five designs in about 3 s, the 640-design search in about 14 s in Python (about 2 s in the browser), 300 uncertainty samples in about 25 s in Python (about 2 s in the browser).
+- **Achievable validation.** One day, one cell at a time, 5 A or less, with student-lab kit: [`bench/BENCH_TEST_GUIDE.md`](bench/BENCH_TEST_GUIDE.md), an ESP32 + INA226 logger with its own safety relay ([`bench/logger/`](bench/logger/WIRING.md)), and `calibrate.py` to turn the logs into calibrated values.
+- **Safe.** The logger opens a relay at 4.25 V, 2.5 V or 60 °C. Bench procedure: fuse, fire-resistant tray, never unattended. The simulation raises warnings only; hardware protection (BQ76920 thresholds, checked by rule C11) is the safety layer. Design doc §8.
+- **Affordable.** R-B module ₹18,216 and 1.434 kg, within the ₹19,000 module budget; with the vehicle-side cooling loop ₹21,541 and 1.744 kg. Whether the vehicle already supplies a loop is a design-review question for the vehicle integration / thermal lead.
+
+### 4. Engineering quality (15 %)
+
+- **Models.** Electrical (OCV, temperature- and charge-dependent resistance, one polarization branch), thermal (cell node, PCM enthalpy node, coolant sink), cell variation (20,000-draw Monte Carlo per design), end of life, protection, balancing, geometry, mass and cost. Design doc §4, with hand calculations beside each.
+- **Every value is tagged** `DS` (datasheet), `ASM` (assumption) or `calibrated`.
+- **Interface conflicts found by the checker** (12 rules, C1–C12):
+
+| Rule | Finding |
+|---|---|
+| R11 | The v2 pick (4S4P, liquid) runs 472 s at end of life against 480 s required |
+| R4 | The same design stops at 310 s on a 40 °C day |
+| C2 | Worst parallel branch carries 40.7 A against a 35 A rating |
+| C12 | 100 g of PCM needs 130 cm³ molten; the gaps between 16 cells hold 124 cm³ |
+| C5 | Molicel P42A reaches 45.6 °C during a 1C charge on a 40 °C day against its 45 °C charge limit |
+| C2 | Samsung 30Q (15 A cell) would carry 28 A per branch |
+| C4 | Standard BMS path dissipates 29 W at 140 A against a 15 W budget |
+| C11 | A 1.5 mΩ shunt would need 234 mV; the BQ76920 maximum is 100 mV |
+
+- **Margins are never rounded up.** A hot-cell margin under 3 K is shown as `MARGINAL`, never `PASS`, because it is inside the model's own uncertainty.
+- **Self-checks** run on every engine run (design doc §6.3): see the repeatability table below.
+
+### 5. Prototype & evidence (15 %)
+
+*Working demonstration or model with measurable and repeatable results.*
+
+**The demonstration** is the live dashboard and the screenshots above. **The model** is `bess_platform.py`, run from the command line.
+
+#### Measurable: what is measured, for three designs on the same duty cycle
+
+| Indicator | Baseline (4S4P, air) | v2 pick (4S4P, liquid) | **R-B (4S5P, liquid)** |
+|---|---|---|---|
+| Usable energy at 25 °C | 37 Wh, stops at 130 s (60 °C ceiling) | 143 Wh, 600 s | **187 Wh, 760 s** |
+| Hot-cell peak at 25 °C | 60.0 °C (limit hit) | 51.7 °C | **45.4 °C** |
+| 40 °C day | stops at 58 s | stops at 310 s | **finishes 760 s, peak 58.2 °C (MARGINAL)** |
+| End of life, 25 °C | 78 s, 23 Wh | 472 s, 110 Wh | **600 s, 142 Wh** |
+| Charge time at 1C | 1.30 h | 1.30 h | 1.30 h |
+| Mass (module) | 961 g | 1201 g | 1434 g |
+| Size | 0.59 L | 0.69 L | 0.84 L, 141 Wh/kg, 241 Wh/L |
+| Cost (module) | ₹10,545 | ₹15,960 | ₹18,216 |
+| Checker | 4 FAIL, 2 WARN | 2 FAIL, 2 WARN | **0 FAIL, 0 WARN, 1 MARGINAL** |
+
+Energy, temperature, charge time, mass, size and cost are all indicators the brief names. They come from [`results.json`](results.json) and [`results_recommended.json`](results_recommended.json).
+
+#### How sure: probability of passing, 300 random draws of every assumption
+
+| Requirement | v2 pick | R-C (nickel busbar) | **R-B (Cu-Ni busbar)** |
+|---|---|---|---|
+| R3 hot cell at 25 °C | 99 % | 100 % | **100 %** |
+| R5 energy and run time | 99 % | 100 % | **100 %** |
+| R11 end of life | 3 % | 100 % | **100 %** |
+| R4 under the 60 °C ceiling on the 40 °C mission | 7 % | 64 % | **78.7 %** |
+| All four together | 0.7 % | 64 % | **78.7 %** |
+| R4 with the full 3 °C headroom | — | 13 % | **31.7 %** |
+
+These are fractions of simulated scenarios under stated ranges, not measured probabilities. With the wider, literature-informed coolant range (3–15 °C instead of 3–7 °C above ambient), R-B's two figures fall to **32.7 %** and **10.7 %** (`results_uq_RB_lit_conservative.json`). End-of-life and revised missions are not covered by this study.
+
+Only the hot-day verdict is genuinely uncertain. It is driven by the coolant offset, the cooling strength and the cell-to-cell spread, so those are the first things to measure.
+
+#### Repeatable: how to check it yourself
+
+```
+python3 reproduce.py            # about 7.5 min (450 s here): regenerates and compares every committed results_*.json except results_test_value_RB.json, then 4 parity tests
+python3 reproduce.py --quick    # skips the slow studies (640-design search, uncertainty, LFP, reuse)
+```
+
+Output on a clean run (verified, 3 Dec 2026; per-study times from the 2 Dec run except where updated):
+
+```
+PASS   five reference designs (section 5.2-5.4)  [2.5 s]
+PASS   design-space exploration (5.5)  [2.6 s]
+PASS   recommended candidates (5.6, 5.7)  [2.0 s]
+PASS   model against published P28A data (9.5)  [0.6 s]
+PASS   640-design search (5.8)  [11.9 s]
+PASS   uncertainty study, R-B, 300 samples (5.9)  [16.3 s]
+PASS   AI co-pilot, R-B cooling region meeting the 57 C target, validated on 441 runs (5.13)  [1.4 s]
+PASS   India climate check + BPAN-ready passport, R-B, 17 cities (5.14)  [8.5 s]
+PASS   uncertainty, R-B, wider literature coolant range  [16.1 s]
+PASS   uncertainty study, R-C, 300 samples  [16.0 s]
+PASS   uncertainty study, 2a, 300 samples  [12.9 s]
+PASS   paired McNemar / Holm comparison  [45.2 s]
+PASS   scenario study: finder, new vs end-of-life, what-ifs, cost boundary  [24.0 s]
+PASS   equal-budget AI comparison (21 runs each, 441 reference)  [2.6 s]
+PASS   LFP as data, home backup  [41.0 s]
+PASS   one engine, three products  [103.4 s]
+PASS   decision study: horizons, current range, coolant crossing, smallest change, scenario IDs  [54.9 s]
+PASS   test_parity.js
+         10 designs, 1003 numeric comparisons, largest relative difference 4.38e-4, verdict mismatches 0
+PASS   test_parity_lfp.js
+         LFP parity: 2 designs, 31 numeric comparisons, largest relative difference 2.79e-4, verdict mismatches 0
+PASS   test_parity_finder.js
+         finder / scenario parity: 35 comparisons, 0 mismatches
+PASS   test_parity_decision.js
+         decision parity: 139 comparisons, 0 mismatches
+
+ALL RESULTS REPRODUCED in 450 s
+```
+
+| Why the results repeat | Evidence |
+|---|---|
+| Deterministic engine | Two consecutive runs write byte-identical `results.json` (and tables) |
+| Seeded randomness | Monte Carlo seed 1 (20,000 draws per design), uncertainty seed 7 (300 samples). The same generator is implemented in Python and JavaScript, so both give the same numbers |
+| Two independent implementations agree | Python and browser engines: 1,003 core values (largest relative difference 4.4e-4), 31 LFP values, 35 finder / scenario values and 139 decision values; every verdict identical, and the search, uncertainty study and finder identical |
+| Built-in physics checks | Thermal node against its closed-form solution: 41.7432 °C against 41.7424 °C (0.001 K). Time step 0.25 s against 0.05 s: 143.42 Wh against 143.41 Wh. Energy balance: 0.12 Wh residual on 19.05 Wh of losses. 4S8P against 4S4P: 308 Wh against 143 Wh, 36.6 °C against 51.7 °C, as it must be |
+| Checked against published data | At 0.56 A the model gives 2.800 Ah; an independent test of four P28A cells measured 2.745–2.787 Ah. With every cell at the manufacturer's **minimum guaranteed** 2.50 Ah, R-B still meets R5 and R11 (167 Wh; 128 Wh at end of life) |
+| Calibration method checked | On synthetic bench logs (labelled synthetic, not measurements), `calibrate.py` recovers hidden values: capacity 0.0 %, R25 +1.1 %, R_p −0.5 %, τ −0.7 %, heat capacity +0.1 %, soc_gain −3.7 % |
+
+The comparison with published data also exposed two real model gaps (it loses no capacity at high current, and none in the cold). They are written up in design doc §9.5 and bounded by the worst-case run above. Do not use the model below about 15 °C until T1 and T4 are done.
+
+#### Not yet measured (the honest part)
+
+- No bench measurement of our own. The bench tests are planned for one day on one cell ([`bench/`](bench/BENCH_TEST_GUIDE.md)). When the logs exist, `python3 bench/calibrate.py data/cell1 --out calib.json`, then `python3 bess_platform.py calib.json` (or load `calib.json` in the dashboard) re-tags every dependent result as `calibrated`.
+- No user sessions yet.
+
+### 6. Innovation (10 %)
+
+We do not claim liquid cooling, PCM, or active balancing as new. The contribution is the workflow around them:
+
+- **A checker that steers the design.** It rejected the earlier 4S4P candidate (471.5 s at end of life against 480 s) and led us through a cell and layout search to R-B, the closest design; no design meets every nominal target.
+- **Search of all 640 combinations** (480 in round 1 with a 3-cell library; a 4th cell, Samsung 40T, was added in round 2 and found to pass none of the 160 new combinations). 7 fit the module budget with no hard failure, all 4S5P P28A with liquid cooling; none keeps the 3 °C headroom (all are thermally MARGINAL). Two sit on the cost, mass and hot-day-margin front.
+- **Probability, not just pass or fail.** R-B stays under the ceiling in 78.7 % of simulated hot days (32.7 % with the wider coolant range). The Cu-Ni busbar buys about 15 points of that, and about 1.06 °C of simulated headroom, for ₹1,068. The study also ranks which bench test to run first.
+- **Ablation.** Taking the PCM out keeps the same 143 Wh and 600 s at 25 °C, costs about 7 K of temperature margin, and saves 123 g and ₹1,425. At 40 °C the 35 °C PCM is already molten, so it does not help there either.
+- **One engine in two places,** Python and browser, with a parity test.
+- **New chemistry as data.** The A123 ANR26650M1-B LFP cell was added as one library entry (its own OCV curve and its 55 °C upper discharge figure, whose basis the data sheet does not state; DC resistance, 0 °C charge limit, OCV and price are ASM). On the 48 V home-backup mission LFP runs cooler (41.2 °C) and has an estimated cost per rated cycle about 31 % lower under stated assumptions, but none of its 88 designs meets the 20 kg / 15 L limits (`lfp_study.py`, technical appendix Annex 22). The published 640-design search keeps the original four cells.
+- **A loop from bench to model.** Bench logs in, calibrated values out, results re-tagged.
+
+### 7. Business viability (10 %)
+
+- **Cost.** Near zero to run: a static page and a script on the user's laptop. One avoided wrong prototype is ₹10,545–₹20,473 of parts plus days of build and test.
+- **Market context** (context, not our addressable market): India's BMS market was about USD 280 million in 2024 and is forecast to reach about USD 700 million by 2029; eBAJA SAEINDIA 2026 ran 90 electric teams, up from 8 when it started. The comparable commercial tool, MATLAB with Simscape Battery, lists at USD 330 + USD 330 per year academically and needs Simulink and Simscape too. PyBaMM is free, so the paid value has to come from the workflow, not the solver. Sources in design doc §12.
+- **Offer (hypotheses, not findings).**
+
+| Tier | Who | Price |
+|---|---|---|
+| Free | students, teaching | ₹0, open source |
+| Team | student and research teams | ₹10,000–20,000 / year |
+| Start-up seat | battery, drone and EV firms | ₹28,500–57,000 / year |
+| Calibration | anyone with cells or logs | ₹25,000 per cell type |
+
+- **Scaling.** The same parameter store handles larger series and parallel counts; new cells are one library entry; the BQ769x0 variant is chosen from the series count. A 96S pack needs isolation and contactor models this version does not have.
+- **Open.** Prices are untested. `INTERVIEW_KIT.md` holds the Van Westendorp questions and decision rules.
+
+---
+
+## Case-study key points
+
+| Key point in the brief | Where |
+|---|---|
+| Manageable scope | Design doc §2.2 |
+| Application, requirements, operating conditions | §2.1–2.3 |
+| Cells, connections, temperature control, sensing, protection, controls | §4, §8 |
+| Datasheets, calculations, simulation, safe low-voltage experiments | §4, §6.3, §9 |
+| At least two options against a starting design | §5.1–5.6 (five reference designs, six variants, two finalists) |
+| Measured indicators: energy, temperature, charge time, mass, size, cost | §5.2–5.6, table above |
+| Assumptions, sources, safety precautions, results, limitations | tags throughout, §8, §11, §12 |
+| Prototype or visual demonstration, next step | Dashboard, §5.6, §11 |
+| Configure, visualise, analyse, compare | Dashboard, §3 |
+| Parameters exchanged between subsystem models | §3.1 |
+| Interface conflicts and limit violations | §6, checker log above |
+| Traceability | §7, `results*.json`, dashboard |
+
+## Run it
+
+```
+python3 bess_platform.py                                   # five reference designs -> results.json
+python3 bess_platform.py --config configs/recommended.json # your own designs (JSON)
+python3 bess_platform.py --search                          # all 640 combinations
+python3 bess_platform.py --config configs/recommended.json --uq "R-B 4S5P low-loss"   # uncertainty
+python3 bess_platform.py --evidence                        # model against published P28A data
+python3 reproduce.py                                       # re-run everything and compare
+node web/test_parity.js                                    # browser engine against Python engine
+node web/test_parity_lfp.js                                # same check on two LFP designs (31 values)
+node web/test_parity_finder.js                             # finder, four new/aged cases, what-ifs: browser vs Python (35 values)
+node web/test_parity_decision.js                           # horizons, current range, smallest change, coolant crossing, two named verdicts, scenario and review IDs (163 values)
+python3 decision_study.py                                  # -> results_decision.json
+python3 scenario_study.py                                  # finder (new / end-of-life), four cases, what-ifs, cost boundary -> results_scenarios.json
+python3 ai_baseline_study.py                               # equal-budget AI: 21 runs each, 441 reference -> results_ai_baseline.json
+python3 web/build_dashboard.py                             # rebuild the dashboard after editing web/
+python3 web/build_studio.py                                # rebuild BESS-Twin Studio (inlines web/engine.js)
+python3 -m pip install pytest hypothesis                   # once
+python3 -m pytest tests/                                   # 118 tests (a few minutes)
+python3 reuse_study.py                                     # three products, reduced spaces (160 / 240 / 280 designs) -> results_reuse.json
+python3 lfp_study.py                                       # LFP (A123 ANR26650M1-B) on the home-backup mission, 88 designs -> results_lfp.json
+python3 paired_study.py                                    # R-B vs R-C vs the 4S4P candidate on the same 300 draws (exact McNemar, Holm) -> results_paired.json
+python3 web/finder_check/check_finder.py                   # finder and what-ifs vs independent brute force (needs node + playwright + Chrome)
+python3 web/release_check/check_release.py [--server]      # real-browser release checks, incl. defects A-D and the demo replay
+python3 bom_sensitivity.py                                 # dated listings vs estimated BOM -> results_bom_sensitivity.json, tables_bom_sensitivity.md
+python3 bench/validate_external.py selftest                # held-out comparison pipeline (synthetic self-test only)
+open bess_studio.html                                      # the demo: offline, any browser; press "Find a design that meets my target"
+```
+
+Open `bess_studio.html` for the Studio, or `bess_dashboard.html` (online: `docs/checker.html`) for the quick module checker. `#checker` opens the checker view directly.
+
+## Layout
+
+| Path | What it is |
+|---|---|
+| `bess_platform.py` | The engine: models, checker, traceability, search, uncertainty. |
+| `reproduce.py` | Re-runs and compares every committed `results_*.json` except `results_test_value_RB.json`, plus the three browser-Python parity tests. Tables (`*tables*.md`) are written but not compared; numbers typed into the deck and docs are checked only where a test names them. |
+| `scenario_study.py`, `results_scenarios.json`, `tests/test_scenarios.py`, `web/test_parity_finder.js` | The selected-condition finder (new / end-of-life), the four R-B cases, both what-ifs per age, the cooling-assumption comparison and the module vs system cost boundary, with regression tests and Python-browser parity. |
+| `ai_baseline_study.py`, `results_ai_baseline.json` | Equal-budget AI check: 21 even-grid runs against 21 active-learning runs, scored on 441 reference simulations, for R-B and R-C. |
+| `docs/prep/` | Jury Q&A sheet and the 3-minute video script with shot list (script only; not recorded). |
+| `docs/index.html`, `docs/studio.html`, `bess_studio.html` | The Studio, built by `web/build_studio.py`. `docs/` is what GitHub Pages serves; the Studio is the home page. |
+| `docs/checker.html`, `bess_dashboard.html` | The quick module checker, built by `web/build_dashboard.py` (same dark-blue theme, fonts embedded). |
+| `lfp_study.py`, `results_lfp.json`, `web/test_parity_lfp.js` | LFP added as data: the backup-mission study and its Python-browser parity check. |
+| `paired_study.py`, `results_paired.json` | Paired comparison of designs on the same Monte Carlo draws. The designs share draws, so the right test is exact McNemar, not an independent z-test. |
+| `web/finder_check/` | Independent brute-force references (Node) and the browser check of the target finder and what-if actions. |
+| `deck/` | `Arthav_BESS TWIN_NIT Raipur.pptx` and `.pdf`: the 10-slide submission deck (title included), each under 5 MB. `BESS-Twin_Technical_Appendix.pptx` and `.pdf`: the earlier main slides (A1–A10) and Annexures 1–22, kept as a separate file because the slide-count rule for annexures is not confirmed. |
+| `bess_studio.html` | BESS-Twin Studio: the redesigned single-page console (live design editor, 640-design map, Monte Carlo with confidence intervals and Holm comparison, cycle life, runaway-onset context (not a check), traceability). Built from `web/studio_src.html` + `web/engine.js`; works offline. |
+| `docs/screenshots/` | The screenshots on this page. |
+| `web/` | Studio and checker sources (`studio_src.html`, `dashboard_src.html`), JavaScript engine, parity tests, build scripts, embedded fonts. |
+| `configs/` | Design files for the exploration and the final candidates. |
+| `bench/` | Bench test guide, `calibrate.py`, ESP32 logger firmware and wiring, synthetic-data generator. |
+| `results*.json`, `*tables*.md` | Output of the runs quoted in the design document. |
+| [`BESS-Twin_Design_Document.md`](BESS-Twin_Design_Document.md) | Requirements, models, results, checker, traceability, safety, validation plan, business case, limitations, sources. |
+| [`INTERVIEW_KIT.md`](INTERVIEW_KIT.md) | Interview script, timed usability tasks in the Studio, pricing questions. |
+| [`bench/QUICK_CELL_TEST.md`](bench/QUICK_CELL_TEST.md) | One-cell, 5 A, one-hour test with model predictions written before the test. |
+
+## Limitations
+
+1. The thermal model is lumped. The hot cell comes from a simulated current-sharing spread, not from geometry; the colours in the 3D view show the model's two temperatures (hot cell and the rest), not a per-cell map.
+2. Resistance, polarization, heat capacity, PCM data, convection, coolant coupling and the end-of-life factors are assumptions until the bench day. Absolute temperatures may be off by several kelvin; rankings and trends are more reliable than absolute values.
+3. No design meets every nominal target. R-B, the closest, keeps 1.8 K of the 3 K preferred headroom on the 40 °C day, inside model uncertainty; with end-of-life cells at 40 °C it stops at 314.75 s. A derate rule cuts the burst when the estimated hot cell passes 55 °C, and the radiator must keep coolant within about 3.6 K of ambient for new cells.
+4. Costs are small-quantity list prices converted at ₹95 per US dollar, ±30 %.
+5. Safety: this is a design aid, not a certification claim. No ASIL level is claimed. Thermal runaway is not simulated; 60 °C is the team's hottest-cell screening ceiling (DES). The 72.8 K gap to a 131 °C class-level runaway onset is context, not a check.
+
+6. A second published check is qualitative only: one P28A at 35 A in still air is predicted at about 135 °C, while an independent bench test reports about 100 °C, so in this one high-current, still-air, single-cell comparison the model predicted a higher temperature (the 0.06 W/K still-air path is ASM; bench test T2 measures it). The liquid-cooled module's temperature error remains unknown. Capacity (within 2 %) remains the quantitative check.
+
+The full list, with risks and next steps, is in design doc §11.
+
+## Deploying
+
+The site is static. It is live on GitHub Pages at https://rahulkumar200410.github.io/BESS-Twin/ (Settings → Pages → Deploy from a branch → `main` → `/docs`). `docs/index.html` and `docs/studio.html` are the Studio, `docs/checker.html` the checker; rebuild them with `python3 web/build_studio.py` and `python3 web/build_dashboard.py`. Vercel: import the repository with no framework and no build command; `vercel.json` sets the output directory to `docs/`.
