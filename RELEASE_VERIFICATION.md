@@ -41,7 +41,7 @@ Software only. Every number below is a simulation of the BESS-Twin engine v3.1; 
 
 | Command | Result |
 |---|---|
-| `python3 -m pytest -q tests/` | **112 passed** (89 earlier + 23 in `tests/test_decision.py`), 251 s |
+| `python3 -m pytest -q tests/` | **118 passed** (89 earlier + 29 added), 250 s |
 | `python3 reproduce.py` | **ALL RESULTS REPRODUCED in 450 s**: 17 result files (16 historical, unchanged, + `results_decision.json`) and 4 parity tests |
 | `node web/test_parity.js` | 1,003 values, largest relative difference 4.38e-4, 0 verdict mismatches |
 | `node web/test_parity_lfp.js` | 31 values, 0 mismatches |

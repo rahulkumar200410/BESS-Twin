@@ -70,8 +70,8 @@ We say "met the simulated thermal target", not "safe" (S7, `ai_baseline_study.py
 - **The liquid-cooled module's temperature error remains unknown.**
 
 **Reproduced in software only:**
-- The Python and browser engines agree on 1,003 + 31 + 35 + 139 compared values.
-- 112 automated tests pass, including the strict 480 s boundary (479.75 s fails, 480.00 s passes the duration check only).
+- The Python and browser engines agree on 1,003 + 31 + 35 + 163 compared values.
+- 118 automated tests pass, including the strict 480 s boundary (479.75 s fails, 480.00 s passes the duration check only).
 - The finder's counts match an independent brute-force search in the offline Studio.
 
 Nothing about this module has been measured on hardware (S8).

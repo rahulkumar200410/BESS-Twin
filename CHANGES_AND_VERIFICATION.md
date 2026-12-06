@@ -1,5 +1,7 @@
 # BESS-Twin: final submission update (6 Dec 2026, engine v3.2.0)
 
+> **Note (v3.2):** this file records the earlier v3.1 release, so its counts (112 tests, 139 new parity comparisons, 21 checks) are historical. Current v3.2 figures: 118 tests, 163 decision-parity comparisons, `reproduce.py` 22 checks in 440 s. See `RELEASE_VERIFICATION.md`.
+
 - Defect A: two named verdicts (selected mission; fixed design requirements at their reference conditions) and one qualification rule in both engines, used by the Studio card, finder, smallest change, Quick Checker, printed review and JSON. Regression: 4S4P, 25 °C, 400 s / 80 Wh: mission meets (102.80 Wh, 51.65 °C), R4 fails, does not qualify.
 - Defect B: no NaN in rule text or exports ("not computed for this rule check" / `null`).
 - Defect C: review constraints and review ID (R2-…) in link, JSON and the one-page sheet; save → reopen → print tested.
