@@ -1,0 +1,204 @@
+{
+ "cell": "A123 ANR26650M1B",
+ "src": "A123 Systems ANR26650M1-B data sheet (MD100113-01): 26 x 65 mm, 76 g, 2.5 Ah nominal (2.4 Ah min), 3.3 V nominal, 6 mOhm AC 1 kHz, 50 A max continuous, 120 A 10 s pulse, fast charge 10 A to 3.6 V, operating -30 to 55 C, > 1,000 cycles at 20 A, 100 % DOD. Assumptions (ASM): 10 mOhm DC resistance (the predecessor M1A lists 10 mOhm at 10 A / 1 s; M1B gives only the AC value), 2.0 V cut-off, 0 C lower charge limit, a generic LFP OCV curve and the price. LFP chemistry: the flat OCV and 55 C limit are handled per cell.",
+ "asm": [
+  "usd",
+  "R25",
+  "Tchg",
+  "ocv"
+ ],
+ "product": "Home / telecom backup module, 48 V class",
+ "mission": {
+  "burst": 20.0,
+  "base": 20.0,
+  "burst_s": 10.0,
+  "period_s": 60.0
+ },
+ "REQ": {
+  "R5_s": 7200,
+  "R5_Wh": 1500.0,
+  "R6_kg": 20.0,
+  "R7_inr": 200000.0,
+  "R8_h": 4.0,
+  "R12_L": 15.0
+ },
+ "n": 88,
+ "n_pass": 0,
+ "n_clean": 0,
+ "pick": null,
+ "nmc_pick": {
+  "cfg": {
+   "cell": "Molicel P28A",
+   "NS": 13,
+   "NP": 18,
+   "busbar": "CuNi",
+   "cooling": "air",
+   "bal": "passive",
+   "bms": "standard"
+  },
+  "label": "13S18P Molicel P28A, Cu-Ni busbar, passive balancing, natural air",
+  "fails": [],
+  "warns": [],
+  "Wh25": 1964.4,
+  "t25": 7200.0,
+  "T40": 42.49,
+  "T_MAX": 60.0,
+  "Wh_eol": 1910.2,
+  "t_eol": 7200.0,
+  "mass_g": 12601,
+  "inr": 129034,
+  "L": 8.42,
+  "kWh_nom": 2.36,
+  "chip": "BQ76940",
+  "cycles_to_80": 500,
+  "inr_per_cycle": 258.1
+ },
+ "lightest_passing": null,
+ "top_fails": [
+  [
+   "R12",
+   76
+  ],
+  [
+   "R6",
+   74
+  ],
+  [
+   "R11",
+   48
+  ],
+  [
+   "R7",
+   28
+  ],
+  [
+   "R5",
+   16
+  ]
+ ],
+ "seconds": 38.4,
+ "closest_air": [
+  {
+   "cfg": {
+    "cell": "A123 ANR26650M1B",
+    "NS": 15,
+    "NP": 16,
+    "busbar": "CuNi",
+    "cooling": "air",
+    "bal": "passive",
+    "bms": "standard"
+   },
+   "label": "15S16P A123 ANR26650M1B, Cu-Ni busbar, passive balancing, natural air",
+   "fails": [
+    "R11",
+    "R6",
+    "R12"
+   ],
+   "warns": [],
+   "Wh25": 1949.5,
+   "t25": 7200.0,
+   "T40": 41.93,
+   "T_MAX": 55,
+   "Wh_eol": 1556.5,
+   "t_eol": 5760.0,
+   "mass_g": 20120,
+   "inr": 143640,
+   "L": 15.65,
+   "kWh_nom": 1.98,
+   "chip": "BQ76940",
+   "cycles_to_80": 1000,
+   "inr_per_cycle": 143.6
+  },
+  {
+   "cfg": {
+    "cell": "A123 ANR26650M1B",
+    "NS": 15,
+    "NP": 18,
+    "busbar": "CuNi",
+    "cooling": "air",
+    "bal": "passive",
+    "bms": "standard"
+   },
+   "label": "15S18P A123 ANR26650M1B, Cu-Ni busbar, passive balancing, natural air",
+   "fails": [
+    "R11",
+    "R6",
+    "R12"
+   ],
+   "warns": [],
+   "Wh25": 1966.9,
+   "t25": 7200.0,
+   "T40": 41.49,
+   "T_MAX": 55,
+   "Wh_eol": 1752.9,
+   "t_eol": 6480.0,
+   "mass_g": 22616,
+   "inr": 161096,
+   "L": 17.72,
+   "kWh_nom": 2.23,
+   "chip": "BQ76940",
+   "cycles_to_80": 1000,
+   "inr_per_cycle": 161.1
+  },
+  {
+   "cfg": {
+    "cell": "A123 ANR26650M1B",
+    "NS": 15,
+    "NP": 20,
+    "busbar": "CuNi",
+    "cooling": "air",
+    "bal": "passive",
+    "bms": "standard"
+   },
+   "label": "15S20P A123 ANR26650M1B, Cu-Ni busbar, passive balancing, natural air",
+   "fails": [
+    "R6",
+    "R12"
+   ],
+   "warns": [],
+   "Wh25": 1972.9,
+   "t25": 7200.0,
+   "T40": 41.21,
+   "T_MAX": 55,
+   "Wh_eol": 1949.2,
+   "t_eol": 7200.0,
+   "mass_g": 25111,
+   "inr": 178553,
+   "L": 19.92,
+   "kWh_nom": 2.48,
+   "chip": "BQ76940",
+   "cycles_to_80": 1000,
+   "inr_per_cycle": 178.6
+  },
+  {
+   "cfg": {
+    "cell": "A123 ANR26650M1B",
+    "NS": 15,
+    "NP": 22,
+    "busbar": "CuNi",
+    "cooling": "air",
+    "bal": "passive",
+    "bms": "standard"
+   },
+   "label": "15S22P A123 ANR26650M1B, Cu-Ni busbar, passive balancing, natural air",
+   "fails": [
+    "R6",
+    "R12"
+   ],
+   "warns": [],
+   "Wh25": 1977.0,
+   "t25": 7200.0,
+   "T40": 41.01,
+   "T_MAX": 55,
+   "Wh_eol": 1965.0,
+   "t_eol": 7200.0,
+   "mass_g": 27607,
+   "inr": 196009,
+   "L": 22.24,
+   "kWh_nom": 2.72,
+   "chip": "BQ76940",
+   "cycles_to_80": 1000,
+   "inr_per_cycle": 196.0
+  }
+ ]
+}

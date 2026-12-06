@@ -1,0 +1,224 @@
+{
+ "drone": {
+  "name": "Heavy-lift drone / hybrid auxiliary module (our selected design requirements)",
+  "why": "14.4 V, 140 A for 20 s every 300 s on a 60 A base (mission M1)",
+  "NS": 4,
+  "mission": {
+   "burst": 140.0,
+   "base": 60.0,
+   "burst_s": 20.0,
+   "period_s": 300.0
+  },
+  "REQ": {
+   "R5_s": 480,
+   "R5_Wh": 100.0,
+   "R6_kg": 1.5,
+   "R7_inr": 19000.0,
+   "R8_h": 1.5,
+   "R12_L": 1.0
+  },
+  "n": 160,
+  "n_pass": 2,
+  "n_clean": 0,
+  "pick": {
+   "cfg": {
+    "cell": "Molicel P28A",
+    "NS": 4,
+    "NP": 5,
+    "busbar": "CuNi",
+    "cooling": "liquid",
+    "bal": "passive",
+    "bms": "standard"
+   },
+   "label": "4S5P Molicel P28A, Cu-Ni busbar, passive balancing, liquid cold plates",
+   "fails": [],
+   "warns": [
+    "R4 / C1",
+    "C4"
+   ],
+   "Wh25": 187.0,
+   "t25": 760.2,
+   "T40": 58.19,
+   "Wh_eol": 141.7,
+   "t_eol": 600.0,
+   "mass_g": 1424,
+   "inr": 17456,
+   "L": 0.84,
+   "kWh_nom": 0.2,
+   "chip": "BQ76920"
+  },
+  "top_fails": [
+   [
+    "R4 / C1",
+    100
+   ],
+   [
+    "C5",
+    96
+   ],
+   [
+    "R11",
+    90
+   ],
+   [
+    "R6",
+    80
+   ],
+   [
+    "C2",
+    70
+   ],
+   [
+    "R3 / C1",
+    68
+   ]
+  ],
+  "seconds": 6.3
+ },
+ "scooter": {
+  "name": "Electric scooter pack, 48 V class",
+  "why": "46.8 V; 90 A (~4.2 kW) for 10 s every 60 s on a 35 A (~1.6 kW) cruise (ASM)",
+  "NS": 13,
+  "mission": {
+   "burst": 90.0,
+   "base": 35.0,
+   "burst_s": 10.0,
+   "period_s": 60.0
+  },
+  "REQ": {
+   "R5_s": 1800,
+   "R5_Wh": 1000.0,
+   "R6_kg": 10.0,
+   "R7_inr": 100000.0,
+   "R8_h": 1.5,
+   "R12_L": 8.0
+  },
+  "n": 240,
+  "n_pass": 3,
+  "n_clean": 3,
+  "pick": {
+   "cfg": {
+    "cell": "Molicel P28A",
+    "NS": 13,
+    "NP": 10,
+    "busbar": "CuNi",
+    "cooling": "liquid",
+    "bal": "passive",
+    "bms": "standard"
+   },
+   "label": "13S10P Molicel P28A, Cu-Ni busbar, passive balancing, liquid cold plates",
+   "fails": [],
+   "warns": [],
+   "Wh25": 1299.3,
+   "t25": 2281.2,
+   "T40": 46.75,
+   "Wh_eol": 1024.2,
+   "t_eol": 1817.0,
+   "mass_g": 7982,
+   "inr": 93706,
+   "L": 4.93,
+   "kWh_nom": 1.31,
+   "chip": "BQ76940"
+  },
+  "top_fails": [
+   [
+    "C5",
+    144
+   ],
+   [
+    "R7",
+    137
+   ],
+   [
+    "R6",
+    130
+   ],
+   [
+    "C9",
+    96
+   ],
+   [
+    "R11",
+    64
+   ],
+   [
+    "R12",
+    62
+   ]
+  ],
+  "seconds": 31.2
+ },
+ "backup": {
+  "name": "Home / telecom backup module, 48 V class",
+  "why": "46.8 V; steady 20 A (~0.94 kW) for 2 h, at least 1.5 kWh delivered (ASM; the simulation horizon is 2 h)",
+  "NS": 13,
+  "mission": {
+   "burst": 20.0,
+   "base": 20.0,
+   "burst_s": 10.0,
+   "period_s": 60.0
+  },
+  "REQ": {
+   "R5_s": 7200,
+   "R5_Wh": 1500.0,
+   "R6_kg": 20.0,
+   "R7_inr": 200000.0,
+   "R8_h": 4.0,
+   "R12_L": 15.0
+  },
+  "n": 280,
+  "n_pass": 16,
+  "n_clean": 16,
+  "pick": {
+   "cfg": {
+    "cell": "Molicel P28A",
+    "NS": 13,
+    "NP": 18,
+    "busbar": "CuNi",
+    "cooling": "air",
+    "bal": "passive",
+    "bms": "standard"
+   },
+   "label": "13S18P Molicel P28A, Cu-Ni busbar, passive balancing, natural air",
+   "fails": [],
+   "warns": [],
+   "Wh25": 1964.4,
+   "t25": 7200.0,
+   "T40": 42.49,
+   "Wh_eol": 1910.2,
+   "t_eol": 7200.0,
+   "mass_g": 12601,
+   "inr": 129034,
+   "L": 8.42,
+   "kWh_nom": 2.36,
+   "chip": "BQ76940"
+  },
+  "top_fails": [
+   [
+    "C5",
+    168
+   ],
+   [
+    "R11",
+    150
+   ],
+   [
+    "C9",
+    112
+   ],
+   [
+    "R5",
+    90
+   ],
+   [
+    "R6",
+    32
+   ],
+   [
+    "R7",
+    22
+   ]
+  ],
+  "seconds": 68.3
+ }
+}

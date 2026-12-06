@@ -1,0 +1,8 @@
+{
+ "source": "SYNTHETIC (pipeline self-test)",
+ "permission": "n/a",
+ "cell": "Molicel P28A",
+ "current_A": 5.0,
+ "ambient_C": 25.0,
+ "cutoff_V": 2.5
+}

@@ -1,0 +1,25 @@
+{
+ "engine_version": "3.2.0",
+ "frozen_sha256": "1d5eb20f6921ffa56f1050eced19444d39e06f30c8d92fbd8c21306bf8f6db91",
+ "n_points": 396,
+ "n_overlap": 396,
+ "metadata_missing": [
+  "independent_of_fit",
+  "charge_protocol",
+  "rest_before_s",
+  "units",
+  "sample_period_s"
+ ],
+ "voltage_bias_V": -0.016110984848484847,
+ "voltage_MAE_V": 0.016110984848484847,
+ "voltage_max_abs_V": 0.44914999999999994,
+ "observed_cutoff_s": 1975.925,
+ "predicted_cutoff_s": 2016.25,
+ "cutoff_time_error_s": 40.325000000000045,
+ "observed_Wh_to_cutoff": 9.78852780729167,
+ "predicted_Wh": 9.998232779785303,
+ "energy_error_pct": 2.1423545667145083,
+ "temp_MAE_C": 0.4999008838383839,
+ "supports": "single-cell terminal voltage, delivered energy, cutoff time, single-cell surface temperature (free air)",
+ "does_not_support": "temperature of the liquid-cooled R-B module; coolant offset; parallel-branch current sharing"
+}
