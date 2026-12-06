@@ -39,4 +39,4 @@ Weighted (sum of weight × rating / 5): prior 71.8 → **73.7 / 100 on our own r
 
 ## 5. PDF mirrors
 
-Both PDFs were exported with LibreOffice 24.2 (PowerPoint was not available here), so fonts can differ slightly from PowerPoint. Main deck: 10 pages, 1.08 MB. Appendix: 34 pages, 3.93 MB after recompressing 25 large JPEG screenshots (quality 74, ≤ 1600 px); QR codes are PNG and were not recompressed. Slides 6, 13 and 34 were rendered and inspected. Re-export from PowerPoint before submitting if a Windows machine with PowerPoint is available, then re-check page count, size and the QR codes.
+Both PDFs were exported with LibreOffice 24.2 (PowerPoint was not available here), so fonts can differ slightly from PowerPoint. Main deck: 10 pages, 1.08 MB. Appendix: 35 pages (34 + 1 coolant-offset annexure), about 6 MB; 25 large JPEG screenshots were recompressed (quality 74, ≤ 1600 px); QR codes are PNG and were not recompressed. Slides 6, 13 and 34 were rendered and inspected. Re-export from PowerPoint before submitting if a Windows machine with PowerPoint is available, then re-check page count, size and the QR codes.
