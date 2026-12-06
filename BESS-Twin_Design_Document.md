@@ -31,7 +31,7 @@ Each number carries a tag. **DS** means it is from a datasheet, **CALC** means w
 > - **AI at equal budget** (`ai_baseline_study.py`): with 21 runs each, an even 3 × 7 grid called 438 of 441 reference points correctly on R-B (1 false pass, 0.008 °C over the 57 °C line; 2 false fails), active learning 441 of 441; R-C 440 vs 441. "Safe" below means "met the simulated thermal target".
 > - **Published-data check at 35 A**: in this one high-current, still-air, single-cell comparison the model predicted a higher temperature; the liquid-cooled module's temperature error remains unknown.
 > - **Runaway gap** (72.8 °C = 131 °C class-level onset − 58.19 °C simulated peak) is context, not a pass/fail check.
-> - Tests: 112 automated tests (89 earlier + 23 in `tests/test_decision.py`). `reproduce.py` regenerates and compares every committed `results_*.json` except `results_test_value_RB.json`.
+> - Tests: 118 automated tests (89 earlier + 29 added). `reproduce.py` regenerates and compares every committed `results_*.json` except `results_test_value_RB.json`.
 
 ## 1. Summary
 
