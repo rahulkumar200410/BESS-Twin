@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:,">
-<title>BESS-Twin: Studio · Quick Checker · 3D Lab</title>
+<title>BESS-Twin: battery module digital twin · Studio · Quick Checker · 3D Lab</title>
+<meta name="description" content="Free offline digital twin to design, test and compare battery modules: heat, energy, size, cost and safety in one check. Team BESS TWIN, NIT Raipur.">
 <style>
 /*FONTS*/
 :root{--bg:#070C14;--panel:#0F1A2B;--line:#1E3150;--ink:#E8F0FB;--mute:#9FB3CF;--cyan:#22D3EE;--teal:#14B8A6}
@@ -44,30 +45,584 @@ nav button[aria-selected="true"]::after{background:#22D3EE}
 .batt::after{content:"";position:absolute;right:-9px;top:11px;width:6px;height:12px;border-radius:0 3px 3px 0;background:#22D3EE}
 .batt i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#14B8A6,#22D3EE);animation:fill 1.1s ease-in-out infinite}
 @keyframes fill{0%{width:8%}100%{width:100%}}
+
+/* ---- Home page ---- */
+#home{position:absolute;inset:0;overflow:auto;display:none;background:radial-gradient(1200px 600px at 85% -10%,rgba(34,211,238,.10),transparent 60%),radial-gradient(900px 500px at -10% 10%,rgba(20,184,166,.10),transparent 60%),var(--bg)}
+#home.on{display:block}
+.hw{max-width:1180px;margin:0 auto;padding:44px 24px 60px}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;font:600 12px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--cyan);border:1px solid #1E4A5E;background:rgba(34,211,238,.06);padding:6px 12px;border-radius:999px}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
+.hero h1{font:600 clamp(30px,4.2vw,50px)/1.08 "Barlow Semi Condensed",Inter,sans-serif;margin:18px 0 14px;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--cyan),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:17px;line-height:1.55;color:#C4D3E8;margin:0 0 24px;max-width:600px}
+.vcard{background:linear-gradient(180deg,#0F1D31,#0B1524);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.vcard .k{font:600 12px Inter;color:var(--mute);letter-spacing:.05em;text-transform:uppercase}
+.vcard h3{margin:6px 0 4px;font:600 22px "Barlow Semi Condensed",Inter,sans-serif}
+.vcard .sub{color:var(--mute);font-size:13px}
+.badge{display:inline-block;font:700 12px Inter;padding:4px 10px;border-radius:999px;letter-spacing:.04em}
+.badge.amber{background:rgba(237,174,47,.16);color:#F3C871;border:1px solid rgba(237,174,47,.4)}
+.badge.green{background:rgba(61,186,114,.16);color:#8FE0AE;border:1px solid rgba(61,186,114,.4)}
+.badge.grey{background:rgba(170,192,212,.12);color:#C9D6E5;border:1px solid rgba(170,192,212,.3)}
+.meter{margin:16px 0 6px}
+.meter .bar{height:12px;border-radius:7px;background:linear-gradient(90deg,#3DBA72 0%,#3DBA72 60%,#EDAE2F 80%,#E5484D 100%);position:relative;opacity:.9}
+.meter .pin{position:absolute;top:-6px;width:3px;height:24px;background:#fff;border-radius:2px;box-shadow:0 0 0 3px rgba(255,255,255,.15)}
+.meter .lim{position:absolute;top:-4px;height:20px;width:2px;background:#E5484D}
+.meter .lbls{display:flex;justify-content:space-between;color:var(--mute);font-size:12px;margin-top:6px}
+.vcard .say{font-size:14px;line-height:1.5;color:#D5E1F1;margin:12px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:40px 0 10px}
+.kpi{background:#0D182A;border:1px solid var(--line);border-radius:14px;padding:14px}
+.kpi .l{color:var(--mute);font-size:12px}
+.kpi .v{font:600 24px "Barlow Semi Condensed",Inter,sans-serif;margin:4px 0 2px}
+.kpi .r{font-size:12px;color:#8FE0AE}
+.kpi .r.w{color:#F3C871}
+.hsec{margin-top:54px}
+.hsec h2{font:600 28px "Barlow Semi Condensed",Inter,sans-serif;margin:0 0 6px}
+.hsec .lede{color:var(--mute);margin:0 0 18px;max-width:780px;line-height:1.5}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:st}
+.step{background:#0D182A;border:1px solid var(--line);border-radius:14px;padding:18px;position:relative}
+.step::before{counter-increment:st;content:counter(st);position:absolute;top:14px;right:16px;font:600 30px "Barlow Semi Condensed";color:#1F3555}
+.step b{display:block;font-size:15px;margin-bottom:6px;color:var(--cyan)}
+.step span{color:#C4D3E8;font-size:13.5px;line-height:1.5}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.catch{background:#0D182A;border:1px solid var(--line);border-left:3px solid #EDAE2F;border-radius:12px;padding:14px 16px;font-size:13.5px;line-height:1.5;color:#D5E1F1}
+.catch b{display:block;color:var(--ink);margin-bottom:3px}
+.tier{background:#0D182A;border:1px solid var(--line);border-radius:14px;padding:18px}
+.tier .v{font:600 34px "Barlow Semi Condensed";margin:6px 0}
+.tier .t{font:600 12px Inter;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.tier p{margin:0;color:#C4D3E8;font-size:13.5px;line-height:1.5}
+.crit{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.crit a{display:block;text-decoration:none;color:var(--ink);background:#0D182A;border:1px solid var(--line);border-radius:12px;padding:14px 16px;transition:border-color .15s,transform .15s}
+.crit a:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.crit .w{float:right;font:600 13px Inter;color:var(--cyan)}
+.crit .n{font-weight:600;margin-bottom:4px}
+.crit .d{color:var(--mute);font-size:13px;line-height:1.45}
+.hfoot{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:var(--mute);font-size:13px;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+.hfoot a{color:var(--cyan)}
+@media (max-width:980px){.hero{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(3,1fr)}.steps{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:1fr}}
+@media (max-width:560px){.hw{padding:26px 16px 40px}.kpis{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr}.cta{width:100%;justify-content:center}}
+
+/* ---- Home: icons, motion, replay ---- */
+.ico{width:18px;height:18px;flex:none}
+.kpi{position:relative;overflow:hidden;transition:border-color .2s,transform .2s}
+.kpi:hover{border-color:#2D5C7A}
+.kic{position:absolute;right:12px;top:12px;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:var(--cyan);background:rgba(34,211,238,.09);border:1px solid rgba(34,211,238,.25)}
+.kic .ico{width:18px;height:18px}
+.kpi::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);transform:translateX(-100%);transition:transform .8s}
+.kpi:hover::after{transform:translateX(100%)}
+.sic,.tic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#04121A;background:linear-gradient(135deg,var(--cyan),var(--teal));margin-bottom:10px;box-shadow:0 6px 18px rgba(34,211,238,.25)}
+.sic .ico,.tic .ico{width:22px;height:22px}
+.tic{color:var(--cyan);background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.28);box-shadow:none}
+.cic{width:16px;height:16px;vertical-align:-3px;margin-right:6px;color:#F3C871}
+.nic{width:17px;height:17px;vertical-align:-3px;margin-right:7px;color:var(--cyan)}
+.hic{width:26px;height:26px;vertical-align:-5px;margin-right:10px;color:var(--cyan);padding:4px;border-radius:8px;background:rgba(34,211,238,.1);box-sizing:content-box}
+.step{transition:transform .25s,border-color .25s}.step:hover{transform:translateY(-4px);border-color:#2D5C7A}
+.catch{transition:transform .25s,box-shadow .25s}.catch:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.tier{transition:transform .25s,border-color .25s}.tier:hover{transform:translateY(-4px);border-color:#2D5C7A}
+.crit a{position:relative;overflow:hidden}
+.crit a::before{content:"";position:absolute;inset:0;background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),rgba(34,211,238,.13),transparent 60%);opacity:0;transition:opacity .2s}
+.crit a:hover::before{opacity:1}
+@keyframes shine{0%,55%{left:-60%}85%,100%{left:130%}}
+.hero h1 em{background-size:200% 100%;background-image:linear-gradient(90deg,var(--cyan),var(--teal),#7DD3FC,var(--cyan));animation:hue 8s linear infinite}
+@keyframes hue{to{background-position:200% 0}}
+#home .hw{position:relative}
+#home::before{content:"";position:fixed;inset:50px 0 0 0;pointer-events:none;background-image:linear-gradient(rgba(34,211,238,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,238,.05) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at 70% 0%,#000 0%,transparent 65%);-webkit-mask-image:radial-gradient(ellipse at 70% 0%,#000 0%,transparent 65%)}
+.vcard{position:relative;overflow:hidden}
+.vcard::before{content:"";position:absolute;inset:-1px;border-radius:18px;padding:1px;background:conic-gradient(from var(--a,0deg),transparent 0 70%,rgba(34,211,238,.9) 85%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 6s linear infinite;pointer-events:none}
+@property --a{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes spin{to{--a:360deg}}
+.meter .pin{animation:pin 1.6s cubic-bezier(.2,.8,.2,1) both .3s}
+@keyframes pin{from{left:0}}
+.meter .pin::after{content:"";position:absolute;left:-5px;top:-5px;width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.18),0 0 18px #fff;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(255,255,255,0),0 0 24px #fff}}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rvg>*{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}
+.rvg.in>*{opacity:1;transform:none}
+.rvg.in>*:nth-child(2){transition-delay:.06s}.rvg.in>*:nth-child(3){transition-delay:.12s}.rvg.in>*:nth-child(4){transition-delay:.18s}.rvg.in>*:nth-child(5){transition-delay:.24s}.rvg.in>*:nth-child(6){transition-delay:.3s}.rvg.in>*:nth-child(7){transition-delay:.36s}
+.replay .rpgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;background:linear-gradient(180deg,#0E1B2E,#0A1424);border:1px solid var(--line);border-radius:18px;padding:18px}
+.rpviz{position:relative;display:flex;flex-direction:column;justify-content:center;border-radius:14px;background:radial-gradient(400px 260px at 50% 60%,rgba(34,211,238,.10),transparent 70%)}
+#iso{width:100%;height:auto;display:block}
+.rplegend{display:flex;justify-content:center;margin-top:4px;align-items:center;gap:8px;font-size:11.5px;color:var(--mute)}
+.rplegend i{display:block;width:120px;height:8px;border-radius:5px;background:linear-gradient(90deg,#2B59E8,#22D3EE,#3DBA72,#F2C230,#F08A24,#E5484D)}
+.rpside{display:flex;flex-direction:column;gap:12px}
+.rpread{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.rpread div{background:#0B1626;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.rpread span{display:block;color:var(--mute);font-size:11px}
+.rpread b{font:600 18px "Barlow Semi Condensed",Inter,sans-serif;font-variant-numeric:tabular-nums}
+#rp-s.ok{color:#8FE0AE}#rp-s.warn{color:#F3C871}#rp-s.bad{color:#FF8A8A}
+#rpchart{width:100%;height:auto;background:#0B1626;border:1px solid var(--line);border-radius:12px}
+.rpbtns{display:flex;gap:8px;flex-wrap:wrap}
+@media (max-width:980px){.replay .rpgrid{grid-template-columns:1fr}.rpread{grid-template-columns:repeat(2,1fr)}}
+@media (prefers-reduced-motion:reduce){.rv,.rvg>*{opacity:1;transform:none;transition:none}.vcard::before,.hero h1 em,.meter .pin,.meter .pin::after{animation:none}}
+/* brand battery charges */
+.brand svg path{animation:zap 2.4s ease-in-out infinite;transform-origin:center}
+@keyframes zap{0%,70%,100%{opacity:1}80%{opacity:.35}90%{opacity:1}}
+
+/* ---- 3D keycap buttons ---- */
+.ctas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 14px;max-width:640px;perspective:900px}
+.ctas .pri{grid-column:1/-1}
+.rpbtns .cta{display:inline-flex}
+.cta-tx b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cta{--d:6px;--rx:0deg;--ry:0deg;--lift:0px;--edge:#04080F;position:relative;display:flex;min-width:0;background:none;border:0;padding:0;font:inherit;-webkit-appearance:none;appearance:none;backface-visibility:hidden;text-decoration:none;cursor:pointer;border-radius:16px;color:var(--ink);
+  transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(calc(var(--lift) * -1));
+  box-shadow:0 var(--d) 0 var(--edge),0 calc(var(--d) + 10px) 24px rgba(0,0,0,.5);transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s cubic-bezier(.2,.8,.2,1);-webkit-tap-highlight-color:transparent;user-select:none}
+.cta-face{position:relative;display:flex;align-items:center;gap:14px;width:100%;padding:12px 16px 12px 12px;border-radius:16px;overflow:hidden;isolation:isolate;
+  background:linear-gradient(180deg,#1A2C46,#0F1C30);border:1px solid rgba(130,180,230,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -10px 20px rgba(0,0,0,.25)}
+.cta-face::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(260px circle at var(--mx,30%) var(--my,0%),rgba(125,211,252,.22),transparent 60%);opacity:0;transition:opacity .25s}
+.cta-face::after{content:"";position:absolute;left:0;right:0;top:0;height:48%;z-index:-1;background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,0));border-radius:16px 16px 40% 40%/16px 16px 18px 18px}
+.cta-ic{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;color:#04121A;background:linear-gradient(135deg,#67E8F9,#14B8A6);
+  box-shadow:0 4px 0 #0A6B70,0 8px 16px rgba(20,184,166,.35),inset 0 1px 0 rgba(255,255,255,.6);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.cta-ic svg{width:21px;height:21px}
+.cta-tx{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.cta-tx b{font:600 15.5px Inter,sans-serif;letter-spacing:.005em}
+.cta-tx small{font:500 12px Inter,sans-serif;color:var(--mute);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cta-go{margin-left:auto;flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid rgba(130,180,230,.28);color:var(--cyan);transition:transform .25s,background .25s,color .25s}
+.cta-go svg{width:16px;height:16px}
+/* glowing animated rim on hover */
+.cta::before{content:"";position:absolute;inset:-2px;border-radius:18px;padding:2px;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:conic-gradient(from var(--a,0deg),transparent 0 55%,#22D3EE 70%,#A5F3FC 78%,#14B8A6 86%,transparent 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 2.8s linear infinite}
+.cta:hover{--lift:4px;--d:10px}
+.cta:hover::before{opacity:1}
+.cta:hover .cta-face::before{opacity:1}
+.cta:hover .cta-ic{transform:translateY(-3px) rotate(-6deg) scale(1.08);box-shadow:0 6px 0 #0A6B70,0 14px 24px rgba(34,211,238,.45),inset 0 1px 0 rgba(255,255,255,.7)}
+.cta:hover .cta-go{transform:translateX(4px);background:var(--cyan);color:#04121A;border-color:transparent}
+.cta:active,.cta.pressed{--lift:-3px;--d:2px;transition-duration:.06s}
+.cta:focus-visible{outline:none}.cta:focus-visible::before{opacity:1}
+/* primary: bright cyan keycap with a light sweep */
+.cta.pri{--edge:#0B5F66;color:#032028}
+.cta.pri .cta-face{background:linear-gradient(135deg,#7CF0FF 0%,#22D3EE 38%,#14B8A6 100%);border-color:rgba(255,255,255,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -12px 22px rgba(6,95,100,.35)}
+.cta.pri .cta-face::after{background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0))}
+.cta.pri .cta-face::before{background:radial-gradient(260px circle at var(--mx,30%) var(--my,0%),rgba(255,255,255,.45),transparent 60%)}
+.cta.pri .cta-tx b{font-size:17px;color:#03222A}
+.cta.pri .cta-tx small{color:#0B4A52}
+.cta.pri .cta-ic{color:#E9FDFF;background:linear-gradient(135deg,#0B3B5C,#04121A);box-shadow:0 4px 0 #021018,0 8px 18px rgba(2,16,24,.45),inset 0 1px 0 rgba(255,255,255,.25)}
+.cta.pri .cta-go{border-color:rgba(3,34,42,.3);color:#03222A}
+.cta.pri:hover .cta-go{background:#03222A;color:#7CF0FF}
+.cta.pri{box-shadow:0 var(--d) 0 var(--edge),0 calc(var(--d) + 12px) 34px rgba(34,211,238,.35)}
+.cta.pri .cta-face>.sweep{position:absolute;top:-20%;bottom:-20%;width:34%;left:-50%;z-index:-1;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);animation:shine 3.4s ease-in-out infinite}
+.cta.pri.big .cta-face{padding:14px 18px 14px 14px}
+.cta.pri .cta-ic{width:46px;height:46px}
+/* small (replay) buttons share the keycap look */
+.cta.sm{--d:4px;border-radius:12px}
+.cta.sm .cta-face{padding:8px 14px;gap:8px;border-radius:12px;font:600 13.5px Inter,sans-serif}
+.cta.sm .cta-face svg{width:16px;height:16px;color:var(--cyan)}
+.cta.sm::before{border-radius:14px}
+.cta.sm:hover{--lift:2px;--d:6px}
+/* click ripple */
+.cta .rip{position:absolute;border-radius:50%;transform:scale(0);background:rgba(255,255,255,.45);pointer-events:none;animation:rip .6s ease-out forwards;z-index:0}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+@media (max-width:560px){.ctas{grid-template-columns:1fr}.cta-tx b,.cta-tx small{white-space:normal}.cta.pri .cta-tx b{font-size:16px}}
+@media (prefers-reduced-motion:reduce){.cta,.cta-ic,.cta-go{transition:none}.cta::before,.cta.pri .cta-face>.sweep{animation:none}}
+
+.ei{width:14px;height:14px;vertical-align:-2px}
+.bi{width:13px;height:13px;vertical-align:-2px;margin-right:5px}
+.ri{width:13px;height:13px;vertical-align:-2px;margin-right:5px;flex:none}
+.rpread span{display:flex;align-items:center}
+.lk{display:inline-flex;align-items:center}
+@media (max-width:760px){.lk{display:none}}
+.badge{display:inline-flex;align-items:center}
+.kpi .r{display:flex;align-items:flex-start;gap:0}.kpi .r .ri{margin-top:1px}
+
+/* button text: stronger contrast */
+.cta-tx{-webkit-font-smoothing:antialiased}
+.cta-tx b{font-weight:700;color:#F4F8FF;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+.cta-tx small{font-weight:500;color:#C9D8EC;font-size:12.5px}
+.cta.pri .cta-face{background:linear-gradient(135deg,#5FE3F5 0%,#1CC4DD 45%,#119C93 100%)}
+.cta.pri .cta-face::after{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0))}
+.cta.pri .cta-tx b{color:#011419;font-weight:800;text-shadow:0 1px 0 rgba(255,255,255,.35)}
+.cta.pri .cta-tx small{color:#022E35;font-weight:600;font-size:13px}
+.cta.pri .cta-face>.sweep{background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent)}
+
+/* ---- live simulator controls ---- */
+.simpanel{display:grid;grid-template-columns:1.25fr .75fr;gap:16px;margin-top:16px}
+.simctl{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;background:#0B1626;border:1px solid var(--line);border-radius:16px;padding:16px}
+.sf{display:flex;flex-direction:column;gap:7px;min-width:0}
+.sf:first-child,.sf:nth-child(4),.sf:nth-child(7){grid-column:1/-1}
+.sl{display:flex;align-items:center;font:600 12.5px Inter,sans-serif;color:#C9D8EC;letter-spacing:.01em}
+.sl output{margin-left:auto;font:600 13px "Barlow Semi Condensed",Inter,sans-serif;color:var(--cyan);background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.25);padding:1px 8px;border-radius:999px}
+.seg3{display:flex;gap:6px;flex-wrap:wrap}
+.seg3 button{flex:1 1 0;min-width:84px;min-height:46px;justify-content:center;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:8px 10px;border-radius:11px;cursor:pointer;color:#C9D8EC;font:inherit;text-align:left;background:linear-gradient(180deg,#14243A,#0F1C2F);border:1px solid #24405F;box-shadow:0 3px 0 #050A12;transition:transform .15s,box-shadow .15s,border-color .2s,background .2s}
+.seg3 button b{font:700 13.5px Inter,sans-serif;color:#EAF2FC}
+.seg3 button small{font:500 11px Inter,sans-serif;color:#93A8C4}
+.seg3 button:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 5px 0 #050A12;border-color:#3B6A94}
+.seg3 button:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #050A12}
+.seg3 button[aria-pressed="true"]{background:linear-gradient(135deg,#5FE3F5,#14B8A6);border-color:transparent;box-shadow:0 3px 0 #0B5F66,0 6px 18px rgba(34,211,238,.3)}
+.seg3 button[aria-pressed="true"] b{color:#021A20}.seg3 button[aria-pressed="true"] small{color:#043A40}
+.seg3 button:disabled{opacity:.4;cursor:not-allowed}
+.chipsrow{display:flex;gap:6px;flex-wrap:wrap}
+.chipsrow button{font:600 12px Inter,sans-serif;color:#D6E4F5;padding:6px 11px;border-radius:999px;cursor:pointer;background:#13233A;border:1px solid #2A4268;box-shadow:0 2px 0 #050A12;transition:transform .15s,border-color .2s,background .2s}
+.chipsrow button:hover{transform:translateY(-2px);border-color:var(--cyan);background:#16304A}
+.simctl input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:6px;background:linear-gradient(90deg,#14B8A6,#22D3EE);outline:none;opacity:.95}
+.simctl input[type=range]:disabled{opacity:.3}
+.simctl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#BFF6FF 45%,#22D3EE);border:2px solid #04121A;box-shadow:0 2px 8px rgba(34,211,238,.6);cursor:pointer}
+.simctl input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#E6FBFF;border:2px solid #04121A;cursor:pointer}
+.simreset{grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;font:600 12.5px Inter,sans-serif;color:var(--cyan);background:transparent;border:1px dashed #2A4268;border-radius:10px;padding:7px 12px;cursor:pointer}
+.simreset:hover{border-color:var(--cyan)}
+.simcard{position:relative;background:linear-gradient(180deg,#0F1D31,#0A1424);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.simcard.flash{animation:flash .6s ease}
+@keyframes flash{0%{box-shadow:0 0 0 0 rgba(34,211,238,.6)}100%{box-shadow:0 0 0 14px rgba(34,211,238,0)}}
+.svhead{display:flex;align-items:center}
+.busy{margin-left:auto;font:600 11px Inter;color:var(--cyan);opacity:0;transition:opacity .2s}.busy.on{opacity:1}
+.svv{font:700 40px/1 "Barlow Semi Condensed",Inter,sans-serif;letter-spacing:.02em}
+.svv.ok{color:#5EE29A;text-shadow:0 0 24px rgba(61,186,114,.35)}.svv.warn{color:#F3C871;text-shadow:0 0 24px rgba(237,174,47,.35)}.svv.bad{color:#FF7A7A;text-shadow:0 0 24px rgba(229,72,77,.35)}
+.svwhy{margin:0;font-size:14px;line-height:1.5;color:#DCE7F5}
+.svgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.svgrid div{background:#0B1626;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.svgrid span{display:block;font-size:11px;color:var(--mute)}.svgrid b{font:600 19px "Barlow Semi Condensed",Inter,sans-serif;color:#EAF2FC}
+.svcfg{margin:2px 0 0;font-size:12.5px;color:#A9BCD6}
+.svnote{margin:0;font-size:11.5px;color:#7F93B0;line-height:1.45}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.simpanel>*,.rpgrid>*,.simctl>*{min-width:0}
+@media (max-width:980px){.simpanel{grid-template-columns:1fr}}
+@media (max-width:560px){.simctl{grid-template-columns:1fr}.seg3 button{min-width:70px}}
 </style>
 </head>
 <body>
 <header>
   <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#22D3EE"/><stop offset="1" stop-color="#14B8A6"/></linearGradient></defs><rect x="3" y="7" width="23" height="18" rx="4" fill="none" stroke="url(#g)" stroke-width="2.2"/><rect x="26" y="12" width="3.5" height="8" rx="1.2" fill="url(#g)"/><path d="M16 10l-5 7h4l-1 5 5-7h-4z" fill="url(#g)"/></svg>BESS-Twin<small>Team BESS TWIN · NIT Raipur</small></div>
   <nav role="tablist" aria-label="BESS-Twin tools">
+    <button role="tab" data-app="home" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 7.5L8 3l5.5 4.5V13a.5.5 0 0 1-.5.5H9.5v-3.5h-3V13.5H3a.5.5 0 0 1-.5-.5z"/></svg><span>Home</span></button>
     <button role="tab" data-app="studio" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2.5" width="12" height="11" rx="2"/><path d="M2 6h12M6 6v7.5"/></svg><span>Studio</span></button>
     <button role="tab" data-app="checker" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8.5l3 3 7-7"/></svg><span>Quick Checker</span></button>
     <button role="tab" data-app="lab" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 1.5l6 3.3v6.4L8 14.5 2 11.2V4.8z"/><path d="M2 4.8l6 3.3 6-3.3M8 8.1v6.4"/></svg><span>3D Lab</span></button>
   </nav>
   <div class="sp"></div>
-  <a class="lk" href="https://github.com/rahulkumar200410/BESS-Twin" target="_blank" rel="noopener">GitHub</a>
+  <a class="lk" href="https://github.com/rahulkumar200410/BESS-Twin" target="_blank" rel="noopener"><svg class="ri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="9" r="2.5"/><path d="M6 8.5v7M18 11.5c0 4-5 3-10 5"/></svg>GitHub</a>
 </header>
 <main>
+<div id="home" role="region" aria-label="BESS-Twin home"><div class="hw">
+  <section class="hero">
+    <div>
+      <span class="eyebrow"><svg class="ei" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg>TELIPORT S4 · Case Study 2 · NIT Raipur</span>
+      <h1>Design a battery module once.<br><em>Check heat, energy, size, cost and safety together.</em></h1>
+      <p class="lead">BESS-Twin is a free, offline digital twin for students and engineers. Change a cell, the cooling or the BMS, and it reruns the electrical, thermal, ageing and cost models, checks every requirement and safety rule, and tells you what breaks and why, before any part is ordered.</p>
+      <div class="ctas">
+        <a class="cta big pri" data-go="studio"><span class="cta-face"><span class="sweep" aria-hidden="true"></span><span class="cta-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><span class="cta-tx"><b>Open the recommended design</b><small>R-B · 4S5P · the full decision on one screen</small></span><span class="cta-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a>
+        <a class="cta big " data-go="checker"><span class="cta-face"><span class="cta-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span class="cta-tx"><b>Check your own design</b><small>Any design, instant verdict</small></span><span class="cta-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a>
+        <a class="cta big " data-go="lab"><span class="cta-face"><span class="cta-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></span><span class="cta-tx"><b>Watch it in 3D</b><small>Heat, current and coolant, live</small></span><span class="cta-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a>
+      </div>
+    </div>
+    <div class="vcard" aria-label="Recommended design verdict">
+      <div class="k">Recommended design · R-B</div>
+      <h3>4S5P · 20 × Molicel P28A</h3>
+      <div class="sub">Liquid cold plates under and over the cells · Cu-Ni busbar · low-loss BMS</div>
+      <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><span class="badge green"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>25 °C: PASS</span><span class="badge amber"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>40 °C day: MARGINAL</span><span class="badge grey"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L4 20h16L14 9V3"/><path d="M7 15h10"/></svg>Hardware: not yet measured</span></div>
+      <div class="meter" aria-label="Hottest cell on a 40 °C day: {{PEAK40}} °C against a 60 °C ceiling">
+        <div class="bar"><div class="lim" style="left:{{LIMPCT}}%"></div><div class="pin" style="left:{{PINPCT}}%"></div></div>
+        <div class="lbls"><span>40 °C</span><span><svg class="ri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14V4a2 2 0 1 1 4 0v10a4 4 0 1 1-4 0z"/><path d="M12 9v7"/></svg>hottest cell <b style="color:#fff">{{PEAK40}} °C</b></span><span>60 °C ceiling</span></div>
+      </div>
+      <p class="say">On a 40 °C day the hottest cell reaches {{PEAK40}} °C, below the 60 °C ceiling but inside the 3 °C safety headroom. The BMS keeps the margin by running the mission at <b>{{KLO}}–{{KHI}} %</b> of the current; the range depends on how well the cold plates conduct (twin against 3D FEM).</p>
+    </div>
+  </section>
+
+  <div class="kpis">
+    <div class="kpi rv"><div class="kic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><div class="l">Energy per mission</div><div class="v"><span class="cnt" data-to="{{WH}}">{{WH}}</span> Wh</div><div class="r"><svg class="ri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>need ≥ 100 Wh</div></div>
+    <div class="kpi rv"><div class="kic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20c8 0 14-6 16-16C10 6 4 10 4 20z"/><path d="M4 20l8-8"/></svg></div><div class="l">At end of life</div><div class="v"><span class="cnt" data-to="{{WHEOL}}">{{WHEOL}}</span> Wh</div><div class="r"><svg class="ri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>80 % capacity, 1.5× resistance</div></div>
+    <div class="kpi rv"><div class="kic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14V4a2 2 0 1 1 4 0v10a4 4 0 1 1-4 0z"/><path d="M12 9v7"/></svg></div><div class="l">Hottest cell, 40 °C</div><div class="v"><span class="cnt" data-to="{{PEAK40}}" data-dp="1">{{PEAK40}}</span> °C</div><div class="r w"><svg class="ri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>ceiling 60 °C, margin {{MARGIN}} °C</div></div>
+    <div class="kpi rv"><div class="kic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-2 12H7z"/><circle cx="12" cy="5" r="2"/></svg></div><div class="l">Module mass</div><div class="v"><span class="cnt" data-to="{{KG}}" data-dp="3">{{KG}}</span> kg</div><div class="r"><svg class="ri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>limit 1.5 kg</div></div>
+    <div class="kpi rv"><div class="kic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10M7 8h10M9 4c4 0 6 2 6 4s-2 4-6 4H7l8 8"/></svg></div><div class="l">Module cost</div><div class="v">₹{{INR}}</div><div class="r"><svg class="ri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>budget ₹19,000</div></div>
+    <div class="kpi rv"><div class="kic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></div><div class="l">Size</div><div class="v"><span class="cnt" data-to="{{VOL}}" data-dp="2">{{VOL}}</span> L</div><div class="r"><svg class="ri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>limit 1 L · {{WHL}} Wh/L</div></div>
+  </div>
+  <p style="color:var(--mute);font-size:12.5px;margin:0"><svg class="ri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Mission: 140 A for 20 s every 300 s on a 60 A base load, until a limit trips. Every number on this page is a simulation from the same engine as the Studio and <code>bess_platform.py</code>.</p>
+
+  <section class="hsec replay rv" aria-label="Mission replay">
+    <h2><svg class="hic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4"/></svg>Run the mission yourself: live simulation</h2>
+    <p class="lede">This page runs the same engine as the Studio and <code>bess_platform.py</code>. Pick a design, the weather, the battery's age and how well the cold plates conduct: the whole 140 A burst mission is re-simulated in your browser in milliseconds and replayed 40 times faster. Cell colours follow the simulated average and hottest cell; how heat spreads between individual cells is drawn for illustration.</p>
+    <div class="rpgrid">
+      <div class="rpviz"><svg id="iso" viewBox="60 -6 410 352" role="img" aria-label="Animated battery module: 20 cells on liquid cold plates, coloured by temperature during the mission"></svg>
+        <div class="rplegend"><span id="rplo">40 °C</span><i></i><span>60 °C</span></div></div>
+      <div class="rpside">
+        <div class="rpread">
+          <div><span><svg class="ri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Time</span><b id="rp-t">0 s</b></div>
+          <div><span><svg class="ri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Current</span><b id="rp-i">60 A</b></div>
+          <div><span><svg class="ri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14V4a2 2 0 1 1 4 0v10a4 4 0 1 1-4 0z"/><path d="M12 9v7"/></svg>Hottest cell</span><b id="rp-h">40.0 °C</b></div>
+          <div><span><svg class="ri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Status</span><b id="rp-s" class="ok">within limits</b></div>
+        </div>
+        <svg id="rpchart" viewBox="0 0 420 190" role="img" aria-label="Hottest-cell temperature against time for the 40 °C mission"></svg>
+        <div class="rpbtns"><button type="button" class="cta sm" id="rp-play" aria-pressed="true"><span class="cta-face"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="rp-pi" d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg><span id="rp-pl">Pause</span></span></button><button type="button" class="cta sm" id="rp-re"><span class="cta-face"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h3l3-7 4 14 3-9 2 2h5"/></svg>Restart</span></button><a class="cta sm" data-go="lab"><span class="cta-face"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>Full 3D Lab</span></a></div>
+      </div>
+    </div>
+    <div class="simpanel">
+      <div class="simctl">
+        <div class="sf"><span class="sl"><svg class="ri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 10v4"/><path d="M6 10v4M10 10v4"/></svg>Design</span><div class="seg3" id="sim-design" role="group" aria-label="Design"><button type="button" data-v="R-B" aria-pressed="true"><b>R-B</b><small>4S5P · Cu-Ni · liquid</small></button><button type="button" data-v="R-C" aria-pressed="false"><b>R-C</b><small>4S5P · Ni · liquid</small></button><button type="button" data-v="2a" aria-pressed="false"><b>2a</b><small>4S4P · liquid</small></button><button type="button" data-v="Baseline" aria-pressed="false"><b>Baseline</b><small>4S4P · air</small></button></div></div>
+        <div class="sf"><label class="sl" for="sim-amb"><svg class="ri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Ambient <output id="o-amb">40 °C</output></label><input type="range" id="sim-amb" min="15" max="50" step="1" value="40"></div>
+        <div class="sf"><span class="sl"><svg class="ri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Battery age</span><div class="seg3" id="sim-age" role="group" aria-label="Battery age"><button type="button" data-v="new" aria-pressed="true"><b>New</b></button><button type="button" data-v="eol" aria-pressed="false"><b>End of life</b><small>80 % cap · 1.5× R</small></button></div></div>
+        <div class="sf"><span class="sl"><svg class="ri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Cold-plate conductance</span><div class="seg3" id="sim-cool" role="group" aria-label="Cold-plate conductance"><button type="button" data-v="twin" aria-pressed="true"><b>Twin</b><small>12.5 W/K (ASM)</small></button><button type="button" data-v="femhi" aria-pressed="false"><b>FEM high</b><small>10.7 W/K</small></button><button type="button" data-v="femlo" aria-pressed="false"><b>FEM low</b><small>8.0 W/K</small></button></div></div>
+        <div class="sf"><label class="sl" for="sim-k"><svg class="ri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Mission current <output id="o-k">100 %</output></label><input type="range" id="sim-k" min="0.5" max="1.2" step="0.01" value="1"></div>
+        <div class="sf"><label class="sl" for="sim-off"><svg class="ri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg>Coolant above ambient <output id="o-off">5.0 °C</output></label><input type="range" id="sim-off" min="2" max="15" step="0.5" value="5"></div>
+        <div class="sf"><span class="sl"><svg class="ri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Try a scenario</span><div class="chipsrow" id="simpresets">
+          <button type="button" data-s='{"amb":40}'>Hot day</button><button type="button" data-s='{"amb":40,"age":"eol"}'>Aged + hot</button><button type="button" data-s='{"amb":40,"age":"eol","k":0.8}'>Aged, 80 % current</button><button type="button" data-s='{"amb":40,"cool":"femlo"}'>FEM-low plates</button><button type="button" data-s='{"amb":40,"cool":"femlo","k":0.82}'>FEM-low, 82 % current</button><button type="button" data-s='{"preset":"Baseline","amb":25}'>Air-cooled, 25 °C</button><button type="button" data-s='{"amb":47}'>Nagpur record 47 °C</button></div></div>
+        <button type="button" class="simreset" id="sim-reset"><svg class="ri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Back to the R-B reference</button>
+      </div>
+      <div class="simcard" id="simcard">
+        <div class="svhead"><span class="sl"><svg class="ri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Verdict for this run</span><span class="busy" id="simbusy">simulating…</span></div>
+        <div class="svv ok" id="sv-v">PASS</div>
+        <p class="svwhy" id="sv-why"></p>
+        <div class="svgrid">
+          <div><span>Hottest cell peak</span><b id="sv-peak">–</b></div><div><span>Ran for</span><b id="sv-run">–</b></div>
+          <div><span>Energy delivered</span><b id="sv-wh">–</b></div><div><span>Current for 3 °C headroom</span><b id="sv-k">–</b></div>
+        </div>
+        <p class="svcfg" id="sv-cfg"></p>
+        <p class="svnote">Simulated, not measured. Thresholds: hottest cell 60 °C ceiling and 3 °C headroom (team choices), mission at least 480 s and 100 Wh. "Current for 3 °C headroom" is the engine's own derate search (new cells).</p>
+        <div class="sr" aria-live="polite" id="simlive"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hsec">
+    <h2><svg class="hic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>How it works</h2>
+    <p class="lede">One shared parameter set feeds every subsystem model, so a change in one place shows up everywhere it matters.</p>
+    <div class="steps">
+      <div class="step rv"><div class="sic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></div><b>Configure</b><span>Cell (4 in the library), series and parallel count, busbar, cooling, balancing, BMS and the mission.</span></div>
+      <div class="step rv"><div class="sic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h3l3-7 4 14 3-9 2 2h5"/></svg></div><b>Simulate</b><span>Electrical, thermal and PCM models, cell-to-cell variation (20,000-draw Monte Carlo), end of life, charging, mass, cost and size.</span></div>
+      <div class="step rv"><div class="sic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><b>Check</b><span>12 requirements, 12 interface rules (C1–C12) and 11 AIS-156 items, each traced to its evidence and tagged datasheet, calculated or assumed.</span></div>
+      <div class="step rv"><div class="sic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></div><b>Recommend</b><span>Search all 640 designs, rank the trade-off front, and state the risks: uncertainty, India heat, FEM-bounded cooling.</span></div>
+    </div>
+  </section>
+
+  <section class="hsec">
+    <h2><svg class="hic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>What it caught before any part was ordered</h2>
+    <p class="lede">Mistakes the coupled check found in this study. Each one is invisible when cell, cooling, busbar and BMS are chosen in separate spreadsheets.</p>
+    <div class="grid3">
+      <div class="catch rv"><b><svg class="cic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>The earlier pick fails at end of life</b>4S4P liquid runs 472 s when aged, against 480 s required.</div>
+      <div class="catch rv"><b><svg class="cic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>The PCM does not fit</b>100 g of PCM needs 130 cm³ molten; the gaps between 16 cells hold 124 cm³.</div>
+      <div class="catch rv"><b><svg class="cic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>One parallel branch overloads</b>Worst branch carries 40.7 A against a 35 A cell rating.</div>
+      <div class="catch rv"><b><svg class="cic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>A cell that cannot charge on a hot day</b>Molicel P42A reaches 45.6 °C on a 1C charge at 40 °C, over its 45 °C charge limit.</div>
+      <div class="catch rv"><b><svg class="cic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>The BMS cooks itself</b>The standard BMS path dissipates 29 W at 140 A against a 15 W budget.</div>
+      <div class="catch rv"><b><svg class="cic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>The sensor misses the hottest cell</b>A thermistor on an average cell reads {{OFFSET}} K low at 40 °C, and the BQ76920 has inputs for only 1 of 8 thermistors.</div>
+    </div>
+  </section>
+
+  <section class="hsec">
+    <h2><svg class="hic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>How sure we are</h2>
+    <p class="lede">Three kinds of evidence, kept apart so none is mistaken for another.</p>
+    <div class="grid3">
+      <div class="tier rv"><div class="tic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="9" r="2.5"/><path d="M6 8.5v7M18 11.5c0 4-5 3-10 5"/></svg></div><div class="t">1 · Two engines agree</div><div class="v"><span class="cnt" data-to="1045" data-sep="1">1,045</span></div><p>Python and browser comparisons, zero verdict mismatches. Anyone can rerun every result with <code>python3 reproduce.py</code>.</p></div>
+      <div class="tier rv"><div class="tic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></div><div class="t">2 · Independent physics</div><div class="v">FEM + CFD</div><p>A 3D finite-element model of the cold plates gives 8.0–10.7 W/K and a hottest cell of 55.2–59.4 °C, bracketing the twin's {{PEAK40}} °C. The twin's 12.5 W/K is slightly optimistic, and we say so.</p></div>
+      <div class="tier rv"><div class="tic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L4 20h16L14 9V3"/><path d="M7 15h10"/></svg></div><div class="t">3 · Hardware</div><div class="v">Bench next</div><p>No measurement on our own cell yet. A one-cell, low-current test plan, logger and calibration script are ready; results will replace the assumed values.</p></div>
+    </div>
+  </section>
+
+  <section class="hsec">
+    <h2><svg class="hic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M6 16v-5M11 16V6M16 16v-8M20 16v-3"/></svg>Where each evaluation criterion is answered</h2>
+    <p class="lede">Click a card to jump to the evidence.</p>
+    <div class="crit rvg">
+      <a data-go="studio#review"><span class="w">15 %</span><div class="n"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>Problem understanding</div><div class="d">Mission, 12 requirements and limits on the first screen of the Studio.</div></a>
+      <a data-go="studio#decide"><span class="w">15 %</span><div class="n"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14c3 0 5 2 5 5"/></svg>Desirability</div><div class="d">The decision a user actually needs: does it meet my mission, and what is the smallest change if not.</div></a>
+      <a data-go="studio#pack"><span class="w">20 %</span><div class="n"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Technical feasibility</div><div class="d">Real parts, bill of materials in rupees, size and mass, runs offline with no licence.</div></a>
+      <a data-go="studio#evidence"><span class="w">15 %</span><div class="n"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Engineering quality</div><div class="d">Every value traced and tagged; interface conflicts found by rules C1–C12.</div></a>
+      <a data-go="lab"><span class="w">15 %</span><div class="n"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>Prototype &amp; evidence</div><div class="d">3D Lab plays the mission; results are seeded and repeatable in Python and the browser.</div></a>
+      <a data-go="studio#ai"><span class="w">10 %</span><div class="n"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Innovation</div><div class="d">Coupled checker, design search over 640 designs, AI co-pilot for the cooling region.</div></a>
+      <a data-go="studio#ais"><span class="w">10 %</span><div class="n"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10M7 8h10M9 4c4 0 6 2 6 4s-2 4-6 4H7l8 8"/></svg>Business viability</div><div class="d">₹ cost, India climate check, BPAN-ready passport and AIS-156 readiness.</div></a>
+    </div>
+  </section>
+
+  <div class="hfoot"><span><svg class="ri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14c3 0 5 2 5 5"/></svg>Team BESS TWIN, NIT Raipur: Arthav (lead), Rahul Kumar Sao, Samiksha Sahu</span><span><a href="https://github.com/rahulkumar200410/BESS-Twin" target="_blank" rel="noopener"><svg class="ri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="9" r="2.5"/><path d="M6 8.5v7M18 11.5c0 4-5 3-10 5"/></svg>Code, design document and results on GitHub</a></span></div>
+</div></div>
   <iframe id="f-studio" title="BESS-Twin Studio" allow="fullscreen *" allowfullscreen></iframe>
   <iframe id="f-checker" title="BESS-Twin Quick Checker"></iframe>
   <iframe id="f-lab" title="BESS-Twin 3D Lab" allow="fullscreen *" allowfullscreen></iframe>
   <div class="load" id="load"><div><div class="batt"><i></i></div><div id="loadtxt">Opening…</div></div></div>
 </main>
+
+<script id="engine">/*ENGINE*/</script>
+<script>
+"use strict";
+(function () {
+  const RED = matchMedia("(prefers-reduced-motion: reduce)").matches, home = document.getElementById("home");
+  // reveal on scroll + count-up
+  const fmt = (v, dp, sep) => { const t = v.toFixed(dp); return sep ? Number(t).toLocaleString("en-IN") : t; };
+  function count(el) { if (el.dataset.done) return; el.dataset.done = 1; const to = parseFloat(el.dataset.to.replace(/,/g, "")), dp = +(el.dataset.dp || 0), sep = !!el.dataset.sep;
+    if (RED || !isFinite(to)) return; const t0 = performance.now(), D = 1300;
+    (function f(now) { const k = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(to * e, dp, sep); if (k < 1) requestAnimationFrame(f); else el.textContent = fmt(to, dp, sep); })(t0); }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; e.target.classList.add("in"); e.target.querySelectorAll(".cnt").forEach(count); io.unobserve(e.target); }), {root: home, threshold: .15});
+  home.querySelectorAll(".rv,.rvg").forEach(el => io.observe(el));
+  home.querySelectorAll(".kpis .cnt").forEach(el => el.closest(".kpi").classList.contains("rv") || count(el));
+  // spotlight on criteria cards
+  home.querySelectorAll(".crit a").forEach(a => a.addEventListener("pointermove", e => { const r = a.getBoundingClientRect(); a.style.setProperty("--mx", (e.clientX - r.left) + "px"); a.style.setProperty("--my", (e.clientY - r.top) + "px"); }));
+
+  // ---------- live mission simulator: the same engine as the Studio (engine.js), run in this page ----------
+  const B = window.BESS, D0 = {{REPLAY}};
+  const PRESETS = {
+    "R-B": {cell: "Molicel P28A", NS: 4, NP: 5, busbar: "CuNi", cooling: "liquid", bal: "passive", bms: "lowloss"},
+    "R-C": {cell: "Molicel P28A", NS: 4, NP: 5, busbar: "Ni", cooling: "liquid", bal: "passive", bms: "lowloss"},
+    "2a":  {cell: "Molicel P28A", NS: 4, NP: 4, busbar: "CuNi", cooling: "liquid", bal: "active", bms: "standard"},
+    "Baseline": {cell: "Molicel P28A", NS: 4, NP: 4, busbar: "Ni", cooling: "air", bal: "passive", bms: "standard"}};
+  const COOLQ = {twin: 1, femhi: 10.7 / 12.5, femlo: 8.0 / 12.5};
+  const SIM = {preset: "R-B", amb: 40, age: "new", cool: "twin", k: 1, off: 5};
+  const REF = {preset: "R-B", amb: 40, age: "new", cool: "twin", k: 1, off: 5};
+  const $ = id => document.getElementById(id), NS = "http://www.w3.org/2000/svg";
+  function withP(o, f) { const keep = {cs: B.P.cool_scale, so: B.P.sink_offset_liquid}; B.P.cool_scale = keep.cs * o.cs; B.P.sink_offset_liquid = o.so;
+    try { return f(); } finally { B.P.cool_scale = keep.cs; B.P.sink_offset_liquid = keep.so; } }
+  function run(s) {
+    const cfg = PRESETS[s.preset], liq = cfg.cooling === "liquid";
+    return withP({cs: liq ? COOLQ[s.cool] : 1, so: s.off}, () => {
+      const d = B.build(cfg), eol = s.age === "eol", m = B.sim(d, B.missionProfile(d.mission, s.k), s.amb, {trace: true, trace_wh: true, eol});
+      const f = d.f, sink = s.amb + (d.cool.sink ? s.off : 0), ff = f * f;
+      const D = m.curve.filter((p, i) => i % 4 === 3 || i === m.curve.length - 1).map(p => { const Th = p[1], Ta = Th > sink ? (Th + (ff - 1) * sink) / ff : Th; return [p[0], Ta, Th, p[4]]; });
+      const k3 = eol ? null : B.maxDerate(d, s.amb, B.MARGIN_K);
+      return {d, m, D, k3, cfg}; }); }
+  let R = null, REFRUN = null;
+  try { REFRUN = run(REF); R = REFRUN; } catch (e) { R = REFRUN = {D: D0, m: {t: 760, Wh: 0, Thot_max: 58.19, t60: null, reason: "capacity exhausted"}, d: {T_MAX: 60, NP: 5, NS: 4, cool: {sink: true}}, k3: null, cfg: PRESETS["R-B"], fallback: true}; }
+
+  // ---------- isometric module drawing ----------
+  const svg = $("iso"), mk = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); (p || svg).appendChild(e); return e; };
+  const P = 30, Rr = 13, H = 92, C = .866, Sn = .5, OX = 260, OY = 120;
+  const iso = (x, y, z) => [OX + (x - y) * C, OY + (x + y) * Sn - z];
+  let cells = [], pulses = [], bus = [], cool = null, tagT = null, hasLiquid = true;
+  function buildIso(COLS, ROWS, liquid) {
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    cells = []; pulses = []; bus = []; hasLiquid = liquid;
+    const defs = mk("defs", {}), sh = mk("linearGradient", {id: "shade", x1: 0, x2: 1, y1: 0, y2: 0}, defs);
+    [[0, "#000", .45], [.25, "#fff", .18], [.45, "#fff", 0], [1, "#000", .5]].forEach(([o, c, a]) => mk("stop", {offset: o, "stop-color": c, "stop-opacity": a}, sh));
+    const glow = mk("filter", {id: "glow", x: "-50%", y: "-50%", width: "200%", height: "200%"}, defs); mk("feGaussianBlur", {stdDeviation: 3}, glow);
+    const W = COLS * P, L = ROWS * P;
+    const poly = (pts, a) => mk("polygon", Object.assign({points: pts.map(p => p.join(",")).join(" ")}, a));
+    const slab = (x0, y0, x1, y1, z0, z1, top, s1, s2, ex) => { poly([iso(x0, y1, z0), iso(x1, y1, z0), iso(x1, y1, z1), iso(x0, y1, z1)], Object.assign({fill: s1}, ex));
+      poly([iso(x1, y0, z0), iso(x1, y1, z0), iso(x1, y1, z1), iso(x1, y0, z1)], Object.assign({fill: s2}, ex)); poly([iso(x0, y0, z1), iso(x1, y0, z1), iso(x1, y1, z1), iso(x0, y1, z1)], Object.assign({fill: top}, ex)); };
+    mk("ellipse", {cx: OX + (W - L) * C / 2, cy: OY + (W + L) * Sn / 2 + 18, rx: 170, ry: 55, fill: "rgba(0,0,0,.35)", filter: "url(#glow)"});
+    const lbl = (x, y, txt, c) => { const e = mk("text", {x, y, fill: c, "font-size": 11, "font-family": "Inter,sans-serif", "font-weight": 600}); e.textContent = txt; };
+    if (liquid) {
+      slab(-8, -8, W + 8, L + 8, -14, -2, "#8FA3B8", "#5E6F82", "#71839A");
+      const pts = [iso(-2, 4, -2)]; for (let r = 0; r < ROWS; r++) { pts.push(iso(r % 2 ? -2 : W + 2, r * P + P / 2, -2)); pts.push(iso(r % 2 ? -2 : W + 2, Math.min(L - 4, (r + 1) * P + P / 2), -2)); }
+      const d = "M" + pts.map(p => p.join(",")).join(" L");
+      mk("path", {d, fill: "none", stroke: "#1E3A5F", "stroke-width": 5, "stroke-linejoin": "round", opacity: .6});
+      cool = mk("path", {d, fill: "none", stroke: "#38BDF8", "stroke-width": 2.4, "stroke-dasharray": "6 10", "stroke-linecap": "round"});
+      const pin = iso(10, L + 8, -8), pout = iso(W + 8, L - 10, -8);
+      mk("line", {x1: pin[0] - 34, y1: pin[1] + 20, x2: pin[0], y2: pin[1], stroke: "#2563EB", "stroke-width": 7, "stroke-linecap": "round"});
+      mk("line", {x1: pout[0] + 34, y1: pout[1] + 20, x2: pout[0], y2: pout[1], stroke: "#DC2626", "stroke-width": 7, "stroke-linecap": "round"});
+      lbl(pin[0] - 70, pin[1] + 38, "coolant in", "#60A5FA"); lbl(pout[0] + 10, pout[1] + 38, "out, warmer", "#F87171");
+    } else { slab(-6, -6, W + 6, L + 6, -8, -2, "#3B4A5E", "#253244", "#2D3B4F"); cool = null; const p = iso(W / 2, L + 14, -8); lbl(p[0] - 40, p[1] + 26, "still air, no cold plate", "#94A3B8"); }
+    const order = []; for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) order.push([x, y]);
+    order.sort((a, b) => (a[0] + a[1]) - (b[0] + b[1]) || a[0] - b[0]);
+    const RX = Rr * 1.2247, RY = Rr * .7071, hx = Math.floor(COLS / 2), hy = 1;
+    order.forEach(([x, y]) => { const cx = x * P + P / 2, cy = y * P + P / 2, [bx, by] = iso(cx, cy, 0), [tx, ty] = iso(cx, cy, H), g = mk("g", {});
+      const dd = `M${bx - RX},${ty} L${bx - RX},${by} A${RX},${RY} 0 0 0 ${bx + RX},${by} L${bx + RX},${ty} Z`;
+      const body = mk("path", {d: dd}, g); mk("path", {d: dd, fill: "url(#shade)"}, g);
+      const top = mk("ellipse", {cx: tx, cy: ty, rx: RX, ry: RY}, g); mk("ellipse", {cx: tx, cy: ty, rx: RX * .45, ry: RY * .45, fill: "#E5EAF0", opacity: .85}, g);
+      const dist = Math.hypot(x - hx, (y - hy) * 1.2), w = x === hx && y === hy ? 1 : Math.max(0, .62 - dist * .17);
+      cells.push({body, top, w, hot: x === hx && y === hy, tx, ty}); });
+    for (let y = 0; y < ROWS; y++) { const a = iso(4, y * P + P / 2, H + 2), b = iso(W - 4, y * P + P / 2, H + 2);
+      mk("line", {x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: "#D98A5A", "stroke-width": 6, "stroke-linecap": "round", opacity: .92});
+      bus.push([a, b]); for (let k = 0; k < 3; k++) pulses.push({y, u: k / 3, el: mk("circle", {r: 3, fill: "#FDE68A", filter: "url(#glow)"})}); }
+    if (liquid) slab(-8, -8, W + 8, L + 8, H + 6, H + 12, "rgba(160,190,220,.16)", "rgba(120,150,185,.25)", "rgba(140,170,205,.22)", {stroke: "rgba(170,205,240,.35)", "stroke-width": .8});
+    const hc = cells.find(c => c.hot); mk("ellipse", {cx: hc.tx, cy: hc.ty, rx: RX + 6, ry: RY + 4, fill: "none", stroke: "#fff", "stroke-width": 1.6, "stroke-dasharray": "3 3"});
+    mk("line", {x1: hc.tx, y1: hc.ty - RY - 4, x2: hc.tx + 70, y2: hc.ty - 62, stroke: "#fff", "stroke-width": 1, opacity: .7});
+    mk("rect", {x: hc.tx + 70, y: hc.ty - 78, width: 104, height: 24, rx: 6, fill: "#0B1626", stroke: "#2A4268"});
+    tagT = mk("text", {x: hc.tx + 122, y: hc.ty - 61, "text-anchor": "middle", fill: "#E8F0FB", "font-size": 12, "font-family": "Inter,sans-serif", "font-weight": 600}); tagT.textContent = "hottest";
+  }
+  const STOPS = [[0, [43, 89, 232]], [.2, [34, 211, 238]], [.42, [61, 186, 114]], [.64, [242, 194, 48]], [.82, [240, 138, 36]], [1, [229, 72, 77]]];
+  let CLO = 40;
+  const cmap = T => { const u = Math.max(0, Math.min(1, (T - CLO) / (60 - CLO))); for (let i = 1; i < STOPS.length; i++) if (u <= STOPS[i][0]) { const [a, ca] = STOPS[i - 1], [b, cb] = STOPS[i], k = (u - a) / (b - a); return `rgb(${ca.map((v, j) => Math.round(v + (cb[j] - v) * k)).join(",")})`; } return "rgb(229,72,77)"; };
+
+  // ---------- chart ----------
+  const cs = $("rpchart"), cm = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); cs.appendChild(e); return e; };
+  const CX0 = 36, CX1 = 408, CY0 = 14, CY1 = 168;
+  let TMAX = 780, TLO = 38, THI = 62, hotL, avgL, dot, refL, stopMk;
+  const cxp = t => CX0 + (CX1 - CX0) * t / TMAX, cyp = T => CY1 - (CY1 - CY0) * (T - TLO) / (THI - TLO);
+  function buildChart() {
+    while (cs.firstChild) cs.removeChild(cs.firstChild);
+    const all = R.D.concat(REFRUN.D); TMAX = Math.max(780, ...all.map(p => p[0])) + 10;
+    TLO = Math.floor(Math.min(38, ...all.map(p => p[1])) / 5) * 5; THI = Math.max(62, Math.ceil(Math.max(...all.map(p => p[2])) + 1));
+    const step = THI - TLO > 30 ? 10 : 5;
+    for (let T = Math.ceil(TLO / step) * step; T <= THI; T += step) { cm("line", {x1: CX0, x2: CX1, y1: cyp(T), y2: cyp(T), stroke: "#1E3150", "stroke-width": 1}); const tx = cm("text", {x: CX0 - 6, y: cyp(T) + 4, "text-anchor": "end", fill: "#7F93B0", "font-size": 10, "font-family": "Inter"}); tx.textContent = T + "°"; }
+    for (let k = 0; k * 300 < TMAX; k++) cm("rect", {x: cxp(k * 300), y: CY0, width: cxp(20) - CX0, height: CY1 - CY0, fill: "rgba(34,211,238,.10)"});
+    cm("line", {x1: CX0, x2: CX1, y1: cyp(60), y2: cyp(60), stroke: "#E5484D", "stroke-width": 1.4, "stroke-dasharray": "5 4"});
+    cm("line", {x1: CX0, x2: CX1, y1: cyp(57), y2: cyp(57), stroke: "#EDAE2F", "stroke-width": 1, "stroke-dasharray": "3 4"});
+    const t1 = cm("text", {x: CX0 + 4, y: cyp(60) - 4, fill: "#FF8A8A", "font-size": 10, "font-family": "Inter"}); t1.textContent = "60 °C ceiling";
+    const t2 = cm("text", {x: CX0 + 4, y: cyp(57) + 12, fill: "#F3C871", "font-size": 10, "font-family": "Inter"}); t2.textContent = "57 °C headroom line";
+    const lx = cm("text", {x: CX1, y: 186, "text-anchor": "end", fill: "#7F93B0", "font-size": 10, "font-family": "Inter"}); lx.textContent = "time, s (shaded: 140 A bursts)";
+    const changed = JSON.stringify(SIM) !== JSON.stringify(REF);
+    refL = cm("path", {fill: "none", stroke: changed ? "#8B9CC0" : "#2A4268", "stroke-width": 1.4, "stroke-dasharray": changed ? "4 4" : "0", d: "M" + REFRUN.D.map(p => cxp(p[0]) + "," + cyp(p[2])).join(" L")});
+    if (changed) { const t3 = cm("text", {x: CX1 - 2, y: CY0 + 10, "text-anchor": "end", fill: "#A9B8D6", "font-size": 10, "font-family": "Inter"}); t3.textContent = "dashed: R-B reference run"; }
+    cm("path", {fill: "none", stroke: "#2A4268", "stroke-width": 1.5, d: "M" + R.D.map(p => cxp(p[0]) + "," + cyp(p[2])).join(" L")});
+    avgL = cm("path", {fill: "none", stroke: "#22D3EE", "stroke-width": 1.6, opacity: .8});
+    hotL = cm("path", {fill: "none", stroke: "#F5A524", "stroke-width": 2.4});
+    if (R.m.t60 !== null) { const x = cxp(R.m.t60); cm("line", {x1: x, x2: x, y1: CY0, y2: CY1, stroke: "#E5484D", "stroke-width": 1.5}); const st = cm("text", {x: x - 4, y: CY1 - 6, "text-anchor": "end", fill: "#FF8A8A", "font-size": 10, "font-weight": 600, "font-family": "Inter"}); st.textContent = "BMS stops the mission"; }
+    dot = cm("circle", {r: 4.5, fill: "#fff", stroke: "#F5A524", "stroke-width": 2});
+  }
+  // ---------- result card ----------
+  function verdict() {
+    const m = R.m, d = R.d, head = d.T_MAX - m.Thot_max, okE = m.t >= 480 && m.Wh >= 100;
+    if (m.t60 !== null) return ["FAIL", "bad", `Stops at ${Math.round(m.t60)} s: hottest cell reaches ${d.T_MAX} °C before the 480 s mission is done.`];
+    if (!okE) return ["FAIL", "bad", `Runs ${Math.round(m.t)} s and ${Math.round(m.Wh)} Wh; the mission needs 480 s and 100 Wh (${m.reason}).`];
+    if (head < B.MARGIN_K) return ["MARGINAL", "warn", `Finishes the mission, but the hottest cell peaks at ${m.Thot_max.toFixed(1)} °C: ${head.toFixed(1)} °C below the ceiling, less than the 3 °C headroom.`];
+    return ["PASS", "ok", `Finishes the mission with ${head.toFixed(1)} °C headroom (peak ${m.Thot_max.toFixed(1)} °C).`];
+  }
+  function renderCard() {
+    const [v, cls, why] = verdict(), m = R.m;
+    $("sv-v").textContent = v; $("sv-v").className = "svv " + cls; $("sv-why").textContent = why;
+    $("sv-peak").textContent = m.Thot_max.toFixed(1) + " °C"; $("sv-run").textContent = Math.round(m.t) + " s"; $("sv-wh").textContent = Math.round(m.Wh) + " Wh";
+    const k = R.k3; $("sv-k").textContent = k === null ? "new cells only" : (k >= 1 ? "full current" : Math.round(k * 100) + " %");
+    $("sv-cfg").textContent = `${R.cfg.NS}S${R.cfg.NP}P · ${R.cfg.busbar === "CuNi" ? "Cu-Ni" : "Ni"} busbar · ${R.cfg.cooling === "liquid" ? "liquid cold plates" : "natural air"} · ${R.cfg.bms === "lowloss" ? "low-loss" : "standard"} BMS`;
+    document.querySelectorAll("#sim-cool button").forEach(b => b.disabled = R.cfg.cooling !== "liquid"); $("sim-off").disabled = R.cfg.cooling !== "liquid";
+    $("simlive").textContent = `${SIM.preset}, ${SIM.amb} °C, ${SIM.age === "eol" ? "end of life" : "new cells"}: ${v}. ${why}`;
+  }
+  // ---------- animation ----------
+  let t = 0, playing = !RED, last = 0, cool0 = 0, iNow = 0;
+  const frameAt = tt => { const D = R.D; let lo = 0, hi = D.length - 1; while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (D[mid][0] <= tt) lo = mid; else hi = mid - 1; } return lo; };
+  function draw() { const D = R.D, i = frameAt(t), [ft, Ta, Th, I] = D[i];
+    cells.forEach(c => { const T = Ta + (Th - Ta) * c.w + (c.w === 0 ? -(Th - Ta) * .2 : 0), col = cmap(T); c.body.setAttribute("fill", col); c.top.setAttribute("fill", col); });
+    const seg = D.slice(0, i + 1); hotL.setAttribute("d", "M" + seg.map(p => cxp(p[0]) + "," + cyp(p[2])).join(" L")); avgL.setAttribute("d", "M" + seg.map(p => cxp(p[0]) + "," + cyp(p[1])).join(" L"));
+    dot.setAttribute("cx", cxp(ft)); dot.setAttribute("cy", cyp(Th));
+    $("rp-t").textContent = Math.round(ft) + " s"; $("rp-i").textContent = Math.round(I) + " A"; $("rp-h").textContent = Th.toFixed(1) + " °C"; tagT.textContent = "hottest " + Th.toFixed(1) + " °C";
+    const st = $("rp-s"), end = i === D.length - 1 && t >= ft;
+    if (end && R.m.t60 !== null) { st.textContent = "stopped: too hot"; st.className = "bad"; }
+    else if (end) { st.textContent = "mission done"; st.className = "ok"; }
+    else if (Th >= 60) { st.textContent = "over ceiling"; st.className = "bad"; } else if (Th >= 57) { st.textContent = "in headroom"; st.className = "warn"; } else { st.textContent = "within limits"; st.className = "ok"; }
+    return I; }
+  function loop(now) { requestAnimationFrame(loop); if (!home.classList.contains("on")) { last = now; return; } const dt = Math.min(.05, (now - (last || now)) / 1000); last = now;
+    const tEnd = R.D[R.D.length - 1][0];
+    if (playing) { t += dt * 40; if (t > tEnd + 60) t = 0; }
+    const I = draw(), sp = I / 140;
+    if (cool) { cool0 -= dt * 40; cool.setAttribute("stroke-dashoffset", cool0); }
+    pulses.forEach(p => { if (playing && t <= tEnd) p.u = (p.u + dt * (.15 + .55 * sp)) % 1; const [a, b] = bus[p.y]; p.el.setAttribute("cx", a[0] + (b[0] - a[0]) * p.u); p.el.setAttribute("cy", a[1] + (b[1] - a[1]) * p.u); p.el.setAttribute("r", 2 + 2.5 * sp); }); }
+  function setPlay(v) { playing = v; $("rp-play").setAttribute("aria-pressed", v); $("rp-pl").textContent = v ? "Pause" : "Play"; $("rp-pi").setAttribute("d", v ? "M7 5h3v14H7zM14 5h3v14h-3z" : "M8 5l11 7-11 7z"); }
+  $("rp-play").onclick = () => setPlay(!playing);
+  $("rp-re").onclick = () => { t = 0; setPlay(true); };
+  // ---------- controls ----------
+  let pend = 0;
+  function rerun(restart) { clearTimeout(pend); $("simbusy").classList.add("on");
+    pend = setTimeout(() => { try { R = run(SIM); } catch (e) { $("sv-why").textContent = "Simulation error: " + e.message; } CLO = Math.min(40, SIM.amb);
+      $("rplo").textContent = CLO + " °C";
+      buildIso(R.cfg.NP, R.cfg.NS, R.cfg.cooling === "liquid"); buildChart(); renderCard(); if (restart) { t = 0; setPlay(true); } draw(); $("simbusy").classList.remove("on");
+      $("simcard").classList.remove("flash"); void $("simcard").offsetWidth; $("simcard").classList.add("flash"); }, 60); }
+  const seg = (id, key, cb) => document.querySelectorAll("#" + id + " button").forEach(b => b.onclick = () => { if (b.disabled) return; SIM[key] = b.dataset.v; document.querySelectorAll("#" + id + " button").forEach(x => x.setAttribute("aria-pressed", x === b)); cb && cb(); rerun(true); });
+  seg("sim-design", "preset"); seg("sim-age", "age"); seg("sim-cool", "cool");
+  const slide = (id, key, out, fmt) => { const el = $(id); el.oninput = () => { SIM[key] = +el.value; $(out).textContent = fmt(+el.value); }; el.onchange = () => rerun(true); };
+  slide("sim-amb", "amb", "o-amb", v => v + " °C"); slide("sim-k", "k", "o-k", v => Math.round(v * 100) + " %"); slide("sim-off", "off", "o-off", v => v.toFixed(1) + " °C");
+  $("sim-reset").onclick = () => { Object.assign(SIM, REF); $("sim-amb").value = 40; $("o-amb").textContent = "40 °C"; $("sim-k").value = 1; $("o-k").textContent = "100 %"; $("sim-off").value = 5; $("o-off").textContent = "5.0 °C";
+    [["sim-design", "R-B"], ["sim-age", "new"], ["sim-cool", "twin"]].forEach(([id, v]) => document.querySelectorAll("#" + id + " button").forEach(x => x.setAttribute("aria-pressed", x.dataset.v === v))); rerun(true); };
+  document.querySelectorAll("#simpresets button").forEach(b => b.onclick = () => { const q = JSON.parse(b.dataset.s); Object.assign(SIM, REF, q);
+    $("sim-amb").value = SIM.amb; $("o-amb").textContent = SIM.amb + " °C"; $("sim-k").value = SIM.k; $("o-k").textContent = Math.round(SIM.k * 100) + " %"; $("sim-off").value = SIM.off; $("o-off").textContent = SIM.off.toFixed(1) + " °C";
+    [["sim-design", SIM.preset], ["sim-age", SIM.age], ["sim-cool", SIM.cool]].forEach(([id, v]) => document.querySelectorAll("#" + id + " button").forEach(x => x.setAttribute("aria-pressed", x.dataset.v === v))); rerun(true); });
+  buildIso(R.cfg.NP, R.cfg.NS, R.cfg.cooling === "liquid"); buildChart(); renderCard();
+  if (RED) { t = 620; setPlay(false); }
+  draw(); requestAnimationFrame(loop);
+})();
+</script>
+
+<script>
+(function () {
+  const RED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll(".cta").forEach(b => {
+    const face = b.querySelector(".cta-face") || b;
+    b.addEventListener("pointermove", e => { const r = b.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      face.style.setProperty("--mx", (x * 100).toFixed(1) + "%"); face.style.setProperty("--my", (y * 100).toFixed(1) + "%");
+      if (!RED) { const k = b.classList.contains("sm") ? 5 : (r.width > 400 ? 3 : 6); b.style.setProperty("--ry", ((x - .5) * k).toFixed(2) + "deg"); b.style.setProperty("--rx", ((.5 - y) * k).toFixed(2) + "deg"); } });
+    b.addEventListener("pointerleave", () => { b.style.removeProperty("--rx"); b.style.removeProperty("--ry"); });
+    b.addEventListener("pointerdown", e => { const r = b.getBoundingClientRect(), d = Math.max(r.width, r.height) * .5, s = document.createElement("span");
+      s.className = "rip"; s.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`; face.appendChild(s); setTimeout(() => s.remove(), 650); });
+    b.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { b.classList.add("pressed"); setTimeout(() => b.classList.remove("pressed"), 140); } });
+  });
+})();
+</script>
 <!--PAGES-->
 <script>
 "use strict";
 (function () {
-  const NAMES = {studio: "Studio", checker: "Quick Checker", lab: "3D Lab"};
+  const NAMES = {home: "Home", studio: "Studio", checker: "Quick Checker", lab: "3D Lab"};
   const loaded = {}, frames = {studio: f("studio"), checker: f("checker"), lab: f("lab")};
   function f(n) { return document.getElementById("f-" + n); }
   async function unpack(n) {
@@ -77,11 +632,13 @@ nav button[aria-selected="true"]::after{background:#22D3EE}
   }
   let current = null;
   async function show(n, hash) {
-    if (!NAMES[n]) n = "studio";
+    if (!NAMES[n]) n = "home";
     document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.app === n)));
+    document.getElementById("home").classList.toggle("on", n === "home");
     Object.entries(frames).forEach(([k, el]) => { el.classList.toggle("on", k === n); if (loaded[k] && el.contentWindow) el.contentWindow.postMessage({bessVisible: k === n}, "*"); });
     current = n; document.title = `BESS-Twin · ${NAMES[n]}`;
     try { history.replaceState(null, "", "#" + n); } catch (e) {}
+    if (n === "home") { document.getElementById("load").classList.remove("on"); document.getElementById("home").scrollTop = 0; return; }
     if (!loaded[n]) {
       loaded[n] = true; const ld = document.getElementById("load"); ld.classList.add("on"); document.getElementById("loadtxt").textContent = `Opening ${NAMES[n]}…`;
       try { const html = await unpack(n); frames[n].srcdoc = html;
@@ -91,14 +648,15 @@ nav button[aria-selected="true"]::after{background:#22D3EE}
     frames[n].focus();
   }
   document.querySelectorAll("nav button").forEach(b => b.onclick = () => show(b.dataset.app));
+  document.querySelectorAll("[data-go]").forEach(a => { a.setAttribute("href", "#" + a.dataset.go.split("#")[0]); a.onclick = e => { e.preventDefault(); const [n, h] = a.dataset.go.split("#"); show(n, h ? "#" + h : ""); }; });
   addEventListener("message", e => { const d = e.data; if (d && d.bessApp) show(d.bessApp, d.hash); });
-  addEventListener("keydown", e => { if (e.altKey && ["1", "2", "3"].includes(e.key)) show(["studio", "checker", "lab"][+e.key - 1]); });
+  addEventListener("keydown", e => { if (e.altKey && ["0", "1", "2", "3"].includes(e.key)) show(["home", "studio", "checker", "lab"][+e.key]); });
   // first tab: #lab, #checker, #studio; a Studio scenario or passport link (#s=, #p=) opens the Studio with it
   const h = location.hash;
-  if (/^#(studio|checker|lab)$/.test(h)) show(h.slice(1));
+  if (/^#(home|studio|checker|lab)$/.test(h)) show(h.slice(1));
   else if (/^#(s|p|r)=/.test(h)) show("studio", h);
   else if (h === "#check") show("checker", h);
-  else show("studio");
+  else show("home");
 })();
 </script>
 <style id="fx3d-css">
@@ -115,7 +673,7 @@ nav button[aria-selected="true"]::after{background:#22D3EE}
 </style>
 <script id="fx3d-js">
 (function () {
-  var SEL = "button.run, .cellbtn, .btn.pri, .btn, a.cta, nav button, .chips button, .seg button, .tb, .play, .run, .fem-cases button, .partlist button, .speed button";
+  var SEL = "button.run, .cellbtn, .btn.pri, .btn, nav button, .chips button, .seg button, .tb, .play, .run, .fem-cases button, .partlist button, .speed button";
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   function tag(root) { (root || document).querySelectorAll(SEL).forEach(function (b) { if (!b.classList.contains("fx3d") && !b.closest(".grp")) b.classList.add("fx3d"); }); }
   var pend = null, last = null;

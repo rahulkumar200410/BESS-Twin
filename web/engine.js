@@ -1122,10 +1122,58 @@ function passport(cfg, mission, r) {
   };
 }
 
+// ---- Round 9: cooling bounded by the FEM, AIS-156 readiness and sensing offset (same as bess_platform.py) ----
+const FEM_G_RANGE = [8.0, 10.7], FEM_G_TWIN = 12.5, FEM_G_RATIO = [FEM_G_RANGE[0] / FEM_G_TWIN, FEM_G_RANGE[1] / FEM_G_TWIN];
+const AFE_TS_INPUTS = {BQ76920: 1, BQ76930: 2, BQ76940: 3}, THERMISTORS_PER_GROUP = 2, AIS156_MIN_SENSORS = 4, SOC_RESERVE = 0.05;
+const lvl = (m, d) => m.t60 !== null ? "FAIL" : (d.T_MAX - m.Thot_max < MARGIN_K ? "MARGINAL" : "PASS");
+function femBounded(cfg, mission) {
+  if (cfg.cooling !== "liquid") return null;
+  const keep = P.cool_scale, out = [];
+  try {
+    for (const [lab, ratio] of [["FEM low", FEM_G_RATIO[0]], ["FEM high", FEM_G_RATIO[1]]]) {
+      P.cool_scale = keep * ratio;
+      const d = build(cfg, mission), m = sim(d, missionProfile(d.mission), 40.0);
+      out.push({case: lab, G_W_per_K: rnd(FEM_G_TWIN * ratio * d.N / 20.0, 2), cool_scale: rnd(P.cool_scale, 4), Thot: rnd(m.Thot_max, 2),
+                t: Math.round(m.t), reason: m.reason, level: lvl(m, d), k3: rnd(maxDerate(d, 40.0, MARGIN_K), 4)});
+    }
+  } finally { P.cool_scale = keep; }
+  return out;
+}
+function ais156Readiness(cfg, mission, r) {
+  r = r || evaluate(cfg, mission);
+  const d = build(cfg, mission), NS = d.NS, b = r.bom, m40 = r.mission40, eol = r.mission25_eol;
+  const chip = b.chip, ts = AFE_TS_INPUTS[chip] || 0, nTh = THERMISTORS_PER_GROUP * NS;
+  const off = m40.Thot_max - m40.Tavg_max, fuse = b.items.some(i => i.item.toLowerCase().includes("fuse"));
+  const usable = eol.Wh * (1 - SOC_RESERVE), f1 = x => x.toFixed(1), f0 = x => x.toFixed(0);
+  const rows = [
+    {id: "A1", item: "Microcontroller BMS with OV, UV, OC, short-circuit and over-temperature cut-off", status: chip ? "MET" : "GAP",
+     evidence: `${chip || "no BQ769x0 fits"} front end + MCU; rule C11 checks the trip thresholds`},
+    {id: "A2", item: `At least ${AIS156_MIN_SENSORS} temperature sensors in the BMS`, status: nTh >= AIS156_MIN_SENSORS ? "MET" : "GAP",
+     evidence: `${nTh} thermistors (${THERMISTORS_PER_GROUP} per cell group x ${NS})`},
+    {id: "A3", item: "Every thermistor has a BMS input", status: nTh > ts ? "GAP" : "MET",
+     evidence: `${chip} has ${ts} thermistor input(s); ${Math.max(0, nTh - ts)} must go to MCU ADC channels (add a mux or a larger MCU)`},
+    {id: "A4", item: "Sensor reads the hottest cell (sensing vs thermal interface)", status: off > 1.0 ? "GAP" : "MET",
+     evidence: `at 40 °C a sensor on an average cell reads ${f1(off)} K below the hottest cell; trip at ${f1(d.T_MAX - off)} °C on the sensor, or put one sensor where the FEM map shows the hottest cell`},
+    {id: "A5", item: "Additional safety fuse in the pack", status: fuse ? "MET" : "GAP",
+     evidence: fuse ? "fuse in BOM" : "no fuse in the BOM: add a pack fuse sized above the 140 A burst, and consider cell-level fusing"},
+    {id: "A6", item: "Cell-to-cell spacing", status: "MET", evidence: "1.5 mm pitch gap between cells (R12 geometry); confirm against the clause value"},
+    {id: "A7", item: "Pack traceability (RFID or BPAN)", status: "MET", evidence: `design reference ${designId(cfg)}; BPAN-ready passport (5.14)`},
+    {id: "A8", item: "Cells tested to IS 16893 at a NABL lab", status: "OPEN", evidence: `${cfg.cell}: certificate to be requested from the supplier`},
+    {id: "A9", item: "BMS EMC to AIS 004 Part 3", status: "OPEN", evidence: "needs a lab test of the built BMS"},
+    {id: "A10", item: "Thermal propagation test and warning at least 5 min before fire", status: "OPEN",
+     evidence: "not simulated; the gap to a class-level runaway onset is context only (5.12)"},
+    {id: "A11", item: "Energy after SOC-estimate reserve (energy management)", status: usable >= DEFAULT_REQ.R5_Wh ? "MET" : "GAP",
+     evidence: `end of life ${f0(eol.Wh)} Wh, ${f0(usable)} Wh after a ${f0(SOC_RESERVE * 100)} % reserve, against ${f0(DEFAULT_REQ.R5_Wh)} Wh`},
+  ];
+  const count = {MET: 0, GAP: 0, OPEN: 0}; rows.forEach(x => count[x.status]++);
+  return {design_id: designId(cfg), rows, count, sensor_offset_K: rnd(off, 2),
+          note: "Design-stage readiness only. Type approval needs the AIS-156 tests at an accredited lab."};
+}
+
 const API = {CELLS, PARAMS, P, COOL, COOL_LABEL, REFERENCE, BMS_OPT, DEFAULT_MISSION, DEFAULT_REQ, MARGIN_K,
              get CALIB() { return CALIB; }, get OCV() { return OCV; },
              loadCalibration, mulberry32, currentShareMC, build, sim, missionProfile, maxDerate, maxConstCurrent,
-             charge, bom, geometry, inr, balancing, verdicts, trace, evaluate, label, uncertainty, designSearch, quickEval, targetFinder, conditionRun, missionOutcome, whatIfCurrent, whatIfCoolant, withCoolantOffset, COOLANT_SUPPORTED_K, AGES, TDIS_BASIS, T_CELL_CEILING_C, SEARCH_CELLS, UQ_RANGES, UQ_RANGES_LIT_CONSERVATIVE, SEARCH_SPACE, cyclesToRetention, CYCLE_LIFE_ANCHOR, bootstrapCi, compareDesignsHolm, thermalRunawayMargin, THERMAL_RUNAWAY_ONSET_C, AI_SPACE, AI_THRESHOLD_C, aiT40, gpFit, gpPredict, aiCopilot, aiCopilotStart, aiCopilotStep, aiCopilotFinish, CITY_CLIMATE, CLIMATE_SOURCE, climateCheck, climateAt, climateSummary, designId, passport,
+             charge, bom, geometry, inr, balancing, verdicts, trace, evaluate, label, uncertainty, designSearch, quickEval, targetFinder, conditionRun, missionOutcome, whatIfCurrent, whatIfCoolant, withCoolantOffset, COOLANT_SUPPORTED_K, AGES, TDIS_BASIS, T_CELL_CEILING_C, SEARCH_CELLS, UQ_RANGES, UQ_RANGES_LIT_CONSERVATIVE, SEARCH_SPACE, cyclesToRetention, CYCLE_LIFE_ANCHOR, bootstrapCi, compareDesignsHolm, thermalRunawayMargin, THERMAL_RUNAWAY_ONSET_C, AI_SPACE, AI_THRESHOLD_C, aiT40, gpFit, gpPredict, aiCopilot, aiCopilotStart, aiCopilotStep, aiCopilotFinish, CITY_CLIMATE, CLIMATE_SOURCE, climateCheck, climateAt, climateSummary, designId, passport, femBounded, ais156Readiness, FEM_G_RANGE, FEM_G_RATIO,
              ENGINE_VERSION, HORIZONS, verdictContract, horizonRun, horizonVerdict, currentRange, costScope, smallestChange, assumptionCrossing, designDelta,
              altOrder, SCENARIO_VERSION, scenarioCanonical, scenarioId, encodeScenario, validateScenario,
              FIXED_SCOPE, QUAL_RULE, DERATE_NOT_COMPUTED, fixedFromVerdicts, fixedRequirements, qualification, decisionVerdict,

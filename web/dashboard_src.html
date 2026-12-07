@@ -226,6 +226,7 @@ a.cta.primary{position:relative;margin-right:10px!important;border-radius:9px!im
 a.cta.primary::after{content:"";position:absolute;right:-8px;top:28%;width:6px;height:44%;border-radius:0 3px 3px 0;background:#22D3EE}
 a.cta.primary:hover{background-image:repeating-linear-gradient(115deg,rgba(255,255,255,.2) 0 8px,transparent 8px 16px),linear-gradient(90deg,#0E8C86,#1FB6C9)!important;background-size:28px 100%,100% 100%!important;animation:bchg .8s linear infinite}
 @media (prefers-reduced-motion:reduce){a.cta.primary:hover{animation:none}}
+.hx{width:.95em;height:.95em;vertical-align:-.12em;margin-right:.38em;color:#22D3EE;flex:none}
 </style>
 </head>
 <body>
@@ -260,11 +261,11 @@ a.cta.primary:hover{background-image:repeating-linear-gradient(115deg,rgba(255,2
 
   <section class="sheet2">
     <div class="panel">
-      <div class="panel-head"><h2><span class="n">01</span>Closest design R-B (simulated)</h2><span class="sub">computed live</span></div>
+      <div class="panel-head"><h2><span class="n">01</span><svg class="hx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 10v4"/><path d="M6 10v4M10 10v4"/></svg>Closest design R-B (simulated)</h2><span class="sub">computed live</span></div>
       <table class="spec" id="spec"><tbody></tbody></table>
     </div>
     <div class="panel">
-      <div class="panel-head"><h2><span class="n">02</span>Search and confidence</h2><span class="sub">document §5.8, §5.9</span></div>
+      <div class="panel-head"><h2><span class="n">02</span><svg class="hx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search and confidence</h2><span class="sub">document §5.8, §5.9</span></div>
       <table class="spec"><tbody>
         <tr class="grp"><th colspan="2">Every combination at 4S</th></tr>
         <tr><th>Designs checked</th><td>640</td></tr>
@@ -287,12 +288,12 @@ a.cta.primary:hover{background-image:repeating-linear-gradient(115deg,rgba(255,2
   </section>
 
   <section class="panel">
-    <div class="panel-head"><h2><span class="n">03</span>What the checker caught</h2><span class="sub">each row is re-run by this page with the same rules as the Python engine</span></div>
+    <div class="panel-head"><h2><span class="n">03</span><svg class="hx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>What the checker caught</h2><span class="sub">each row is re-run by this page with the same rules as the Python engine</span></div>
     <div class="tablewrap"><table class="log" id="log"><thead><tr><th scope="col">Design</th><th scope="col">Rule</th><th scope="col">Verdict</th><th scope="col">Result against the limit</th><th scope="col">What it led to</th></tr></thead><tbody></tbody></table></div>
   </section>
 
   <section class="panel" id="how" tabindex="-1">
-    <div class="panel-head"><h2><span class="n">04</span>How it works</h2><span class="sub">one tagged parameter set, shared by every model</span></div>
+    <div class="panel-head"><h2><span class="n">04</span><svg class="hx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>How it works</h2><span class="sub">one tagged parameter set, shared by every model</span></div>
     <div class="tablewrap">
     <svg class="flow" viewBox="0 0 1000 232" role="img" aria-label="Flow: configure, simulate, check, trace, decide; bench tests feed calibrated values back into the simulation" style="min-width:760px">
       <defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" style="fill:currentColor;stroke:none"/></marker></defs>
@@ -319,7 +320,7 @@ a.cta.primary:hover{background-image:repeating-linear-gradient(115deg,rgba(255,2
   </section>
 
   <section class="panel">
-    <div class="panel-head"><h2><span class="n">05</span>Package contents</h2></div>
+    <div class="panel-head"><h2><span class="n">05</span><svg class="hx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>Package contents</h2></div>
     <div class="tablewrap"><table><thead><tr><th scope="col">File</th><th scope="col">What it is</th></tr></thead><tbody>
       <tr><td class="mono">bess_platform.py</td><td>The engine. Pure Python, no installs. Runs any design file, the 640-design search, the uncertainty study and the check against published P28A data.</td></tr>
       <tr><td class="mono">bess_dashboard.html</td><td>This page. The same engine in the browser, parity-tested against the Python one on 202 numbers, the search and the uncertainty study. Works offline.</td></tr>
@@ -345,7 +346,7 @@ a.cta.primary:hover{background-image:repeating-linear-gradient(115deg,rgba(255,2
   <section class="scnbar" id="scnbar" hidden aria-live="polite"></section>
 
   <section class="panel" aria-labelledby="mission-h">
-    <div class="panel-head"><h2 id="mission-h"><span class="n">1</span>Mission and conditions</h2>
+    <div class="panel-head"><h2 id="mission-h"><span class="n">1</span><svg class="hx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Mission and conditions</h2>
       <span class="sub">Default M1: 140 A for 20 s at the start of every 300 s, 60 A in between, until a limit trips</span></div>
     <div class="strip">
       <div class="field"><label for="m-burst">Burst current (A)</label><input id="m-burst" type="number" min="1" max="400" step="5" value="140"></div>
@@ -368,7 +369,7 @@ a.cta.primary:hover{background-image:repeating-linear-gradient(115deg,rgba(255,2
   <div class="designs" id="designs"></div>
 
   <section class="panel" aria-labelledby="curves-h">
-    <div class="panel-head"><h2 id="curves-h"><span class="n">2</span>Hot-cell temperature and module voltage through the mission</h2>
+    <div class="panel-head"><h2 id="curves-h"><span class="n">2</span><svg class="hx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M6 16v-5M11 16V6M16 16v-8M20 16v-3"/></svg>Hot-cell temperature and module voltage through the mission</h2>
       <div class="legend" id="legend"></div></div>
     <div class="charts">
       <div class="chartbox"><canvas id="cT" height="260" aria-label="Hot-cell temperature against time for designs A and B"></canvas></div>
@@ -378,7 +379,7 @@ a.cta.primary:hover{background-image:repeating-linear-gradient(115deg,rgba(255,2
   </section>
 
   <section class="panel" aria-labelledby="checks-h">
-    <div class="panel-head"><h2 id="checks-h"><span class="n">3</span>Requirement and rule checks</h2>
+    <div class="panel-head"><h2 id="checks-h"><span class="n">3</span><svg class="hx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Requirement and rule checks</h2>
       <button type="button" id="copy-review">Copy design review, A against B</button>
       <span class="sub"><b>Scope: fixed reference conditions</b> (R3 at 25 °C, R4 at 40 °C, R11 end of life at 25 °C, new cells otherwise, the mission in section 1, full run to cutoff). These verdicts do not move with a Studio scenario's ambient, age or horizon. FAIL breaks a requirement or hard limit. MARGINAL passes with less than 3 K margin, which is inside model uncertainty. WARN is an interface risk that needs evidence.</span></div>
     <div id="review-box" hidden><p class="note">Copying was blocked by the browser. Select the text below and copy it.</p>
@@ -390,7 +391,7 @@ a.cta.primary:hover{background-image:repeating-linear-gradient(115deg,rgba(255,2
 
 
   <section class="panel" aria-labelledby="search-h">
-    <div class="panel-head"><h2 id="search-h"><span class="n">4</span>Search every design</h2>
+    <div class="panel-head"><h2 id="search-h"><span class="n">4</span><svg class="hx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search every design</h2>
       <div class="strip"><button type="button" id="run-search">Search all 640 combinations</button></div></div>
     <p class="note">Every combination of cell, 3 to 6 cells in parallel, busbar, cooling, balancing and BMS power path, at 4S, through the same checker and the mission above. Click a dot to load that design into A.</p>
     <div class="cols2">
@@ -405,7 +406,7 @@ a.cta.primary:hover{background-image:repeating-linear-gradient(115deg,rgba(255,2
   </section>
 
   <section class="panel" aria-labelledby="uq-h">
-    <div class="panel-head"><h2 id="uq-h"><span class="n">5</span>Confidence: design A under uncertainty</h2>
+    <div class="panel-head"><h2 id="uq-h"><span class="n">5</span><svg class="hx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 18l4-6"/><circle cx="12" cy="18" r="1.3"/></svg>Confidence: design A under uncertainty</h2>
       <div class="strip"><button type="button" id="run-uq">Run 300 samples</button></div></div>
     <p class="note">Every assumption is drawn at random inside its plausible range (coolant offset 3–7 K, cooling strength ±25 %, cell resistance ±10 %, cell spread 5–11 %, polarization, heat capacity and more), and the default mission is re-run at 25 °C, 40 °C and end of life. The bars are the share of samples that pass.</p>
     <div class="cols2">
@@ -416,17 +417,17 @@ a.cta.primary:hover{background-image:repeating-linear-gradient(115deg,rgba(255,2
   </section>
   <div class="cols2">
     <section class="panel" aria-labelledby="trace-h">
-      <div class="panel-head"><h2 id="trace-h"><span class="n">6</span>Traceability, design A</h2><span class="sub">requirement → component → assumption → model → result → evidence still needed</span></div>
+      <div class="panel-head"><h2 id="trace-h"><span class="n">6</span><svg class="hx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Traceability, design A</h2><span class="sub">requirement → component → assumption → model → result → evidence still needed</span></div>
       <div class="tablewrap"><table id="trace"><thead><tr><th scope="col">Req.</th><th scope="col">Component</th><th scope="col">Assumption</th><th scope="col">Result</th><th scope="col">Evidence needed</th><th scope="col">Status</th></tr></thead><tbody></tbody></table></div>
     </section>
     <section class="panel" aria-labelledby="bom-h">
-      <div class="panel-head"><h2 id="bom-h"><span class="n">7</span>Bill of materials, design A</h2><span class="sub">list prices at ₹95/USD, ±30 %</span></div>
+      <div class="panel-head"><h2 id="bom-h"><span class="n">7</span><svg class="hx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10M7 8h10M9 4c4 0 6 2 6 4s-2 4-6 4H7l8 8"/></svg>Bill of materials, design A</h2><span class="sub">list prices at ₹95/USD, ±30 %</span></div>
       <div class="tablewrap"><table id="bom"><thead><tr><th scope="col">Item</th><th scope="col">g</th><th scope="col">₹</th></tr></thead><tbody></tbody></table></div>
     </section>
   </div>
 
   <section class="panel" aria-labelledby="par-h">
-    <div class="panel-head"><h2 id="par-h"><span class="n">8</span>Parameters and calibration</h2>
+    <div class="panel-head"><h2 id="par-h"><span class="n">8</span><svg class="hx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Parameters and calibration</h2>
       <div class="strip">
         <span class="filelabel"><label for="calib">Load calib.json from the bench tests</label><input id="calib" type="file" accept=".json,application/json"></span>
         <button type="button" id="reset-calib">Back to assumptions</button>

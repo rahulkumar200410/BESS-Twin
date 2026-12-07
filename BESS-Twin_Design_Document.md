@@ -632,6 +632,34 @@ This turns the vaguest assumption in the model into a measurable acceptance test
 
 **Limits.** Ambient is the air the radiator sees; solar load on the pack and road heat are not modelled. City temperatures are station values, not microclimate.
 
+### 5.15 Round 9: cooling bounded by the FEM, AIS-156 readiness and the sensing offset
+
+**Question.** Three questions a reviewer would ask next. (a) The twin assumes 12.5 W/K from cells to coolant; the 3D FEM gives 8.0–10.7 W/K for the same plates. What happens to R4 at the FEM's values? (b) Which AIS-156 pack and BMS items does the design already cover, and which are missing? (c) Does a thermistor on an ordinary cell see the hottest cell?
+
+**Method.** `fem_bounded()` reruns the 40 °C mission with the cold-plate multiplier set to 8.0/12.5 and 10.7/12.5, and finds the 3 K-margin derate. `ais156_readiness()` checks eleven items from AIS-156 Amendments 2 and 3 (MoRTH/ARAI): microcontroller BMS with all cut-offs, at least four temperature sensors, a BMS input for every thermistor, sensor placement, an additional safety fuse, cell spacing, traceability, IS 16893 cell testing at a NABL lab, BMS EMC to AIS 004, the thermal-propagation test with a warning at least 5 minutes before fire, and the energy left after a 5 % reserve for SOC-estimate error (ASM). The sensing offset is the hottest cell minus the average cell at the 40 °C peak. CLI: `python3 bess_platform.py --ais "R-B 4S5P low-loss"`; both functions are in the browser engine and checked by `web/test_parity.js`.
+
+**Result, cooling.** At 10.7 W/K the hottest cell reaches 59.5 °C (MARGINAL, full mission). At 8.0 W/K it reaches 60.0 °C at 316 s and the mission stops (FAIL). With the 3 K margin the BMS must derate the mission current to 91 % (10.7 W/K) or 83 % (8.0 W/K), against 96 % with the twin's 12.5 W/K. So the honest statement is: **R-B meets R4 on a 40 °C day only with BMS derating, between 83 % and 96 % of the mission current depending on how well the cold plates are bonded.** The bench T2 test and a plate contact check decide where in that range the real module sits.
+
+**Result, AIS-156.** 5 MET, 3 GAP, 3 OPEN.
+
+| ID | Item | Status | Evidence or action |
+|---|---|---|---|
+| A1 | Microcontroller BMS, all cut-offs | MET | BQ76920 + MCU; rule C11 |
+| A2 | At least 4 temperature sensors | MET | 8 thermistors, 2 per cell group |
+| A3 | A BMS input for every thermistor | **GAP** | BQ76920 has 1 thermistor input; 7 must go to MCU ADC channels (mux or larger MCU) |
+| A4 | Sensor sees the hottest cell | **GAP** | an average-cell sensor reads 3.7 K low at 40 °C; trip at 56.3 °C on the sensor, or place one where the FEM map shows the hottest cell |
+| A5 | Additional safety fuse | **GAP** | none in the BOM; add a pack fuse above the 140 A burst, consider cell-level fusing |
+| A6 | Cell spacing | MET | 1.5 mm gap; confirm against the clause value |
+| A7 | Traceability | MET | design reference + BPAN-ready passport (5.14) |
+| A8 | IS 16893 cells, NABL lab | OPEN | certificate from the supplier |
+| A9 | BMS EMC, AIS 004 Part 3 | OPEN | lab test of the built BMS |
+| A10 | Thermal propagation, 5 min warning | OPEN | not simulated (5.12 is context only) |
+| A11 | Energy after 5 % SOC reserve | MET | 135 Wh at end of life against 100 Wh |
+
+**What changes.** Three cheap design actions follow: route the extra thermistors to the MCU, set the over-temperature trip on the sensor 3.7 K below the cell limit (or move one sensor to the hottest position), and add a pack fuse. None is in the BOM or the cost yet; they are listed as next steps, not claimed as done.
+
+**Limits.** Readiness is on paper only. AIS-156 type approval needs the tests at an accredited lab. The clause values for spacing and fuse rating were not copied into the tool; the items say what to confirm.
+
 ## 6. Conflict and limit checker
 
 The checker runs after every simulation and every dashboard change.

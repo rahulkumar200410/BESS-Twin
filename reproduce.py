@@ -30,6 +30,8 @@ STUDIES = [  # (what, committed file, engine arguments, slow?)
      ["--config", "configs/recommended.json", "--ai", "R-B 4S5P low-loss"], False),
     ("India climate check + BPAN-ready passport, R-B, 17 cities (5.14)", "results_climate_RB.json",
      ["--climate", "R-B 4S5P low-loss"], False),
+    ("AIS-156 readiness, FEM-bounded cooling, sensing offset, R-B (5.15)", "results_ais156.json",
+     ["--ais", "R-B 4S5P low-loss"], False),
     ("uncertainty, R-B, wider literature coolant range", "results_uq_RB_lit_conservative.json",
      ["--config", "configs/recommended.json", "--uq-lit-conservative", "R-B 4S5P low-loss"], True),
     ("uncertainty study, R-C, 300 samples", "results_uq_RC.json", ["--config", "configs/recommended.json", "--uq", "R-C 4S5P Ni low-loss"], True),

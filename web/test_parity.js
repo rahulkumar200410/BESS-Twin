@@ -134,6 +134,26 @@ print(json.dumps(dict(rows=bp.climate_check(cfg), pp=bp.passport(cfg))))`], {inp
 }
 console.log("India climate check + passport: 3 designs x 17 cities x 2 scenarios compared");
 
+// Round 9: AIS-156 readiness rows and FEM-bounded cooling must agree
+for (const name of ["R-B 4S5P low-loss", "Option 2", "Baseline"]) {
+  const cfg = name.startsWith("R-B") ? {cell:"Molicel P28A", NS:4, NP:5, busbar:"CuNi", cooling:"liquid", bal:"passive", bms:"lowloss"} : B.REFERENCE[name];
+  const py9 = JSON.parse(execFileSync("python3", ["-c", `
+import json, sys
+sys.path.insert(0, ${JSON.stringify(root)})
+import bess_platform as bp
+cfg = json.loads(sys.stdin.read())
+print(json.dumps(dict(a=bp.ais156_readiness(cfg), f=bp.fem_bounded(cfg))))`], {input: JSON.stringify(cfg)}).toString());
+  const ja = B.ais156Readiness(cfg), jf = B.femBounded(cfg);
+  ja.rows.forEach((r, i) => { n++; const q = py9.a.rows[i]; if (r.status !== q.status || r.item !== q.item) { verdictMismatch++; console.log(`MISMATCH ais156 ${name} ${r.id}: js ${r.status} py ${q.status}`); }
+    if (r.evidence !== q.evidence) console.log(`note ais156 text ${name} ${r.id}: js "${r.evidence}" py "${q.evidence}"`); });
+  n++; if (Math.abs(ja.sensor_offset_K - py9.a.sensor_offset_K) > 0.011) console.log(`MISMATCH sensor offset ${name}`);
+  if ((jf === null) !== (py9.f === null)) { verdictMismatch++; console.log(`MISMATCH femBounded null ${name}`); }
+  else if (jf) jf.forEach((r, i) => { const q = py9.f[i]; for (const k of ["Thot", "k3", "t"]) { n++; const err = Math.abs(r[k] - q[k]) / Math.max(1, Math.abs(q[k])); worst = Math.max(worst, err);
+      if (err > 1e-6 && Math.abs(r[k] - q[k]) > 0.011) console.log(`MISMATCH femBounded ${name} ${r.case} ${k}: js ${r[k]} py ${q[k]}`); }
+    if (r.level !== q.level) { verdictMismatch++; console.log(`VERDICT MISMATCH femBounded ${name} ${r.case}`); } });
+}
+console.log("AIS-156 readiness + FEM-bounded cooling: 3 designs compared");
+
 n++; { const err = Math.abs(B.thermalRunawayMargin(58.2) - (131.0 - 58.2)); worst = Math.max(worst, err);
   if (err > 1e-9) console.log("MISMATCH thermalRunawayMargin"); }
 
