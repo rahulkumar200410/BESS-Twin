@@ -1,0 +1,49 @@
+#!/usr/bin/env python3
+"""Build the single-file BESS-Twin site: Studio, Quick Checker and 3D Lab in one page with one tab bar.
+Each built page is gzipped and stored base64 inside the shell; a tab is unpacked only when first opened,
+so the start-up cost is one page, not three. Run after build_studio.py, build_dashboard.py and build_lab.py.
+
+    python3 web/build_app.py      writes docs/index.html (site home) and BESS-Twin.html (offline single file)
+"""
+import os, re, gzip, base64
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
+BRIDGE = r"""<script>
+// Inside the one-page site: links to the other tools switch tabs instead of loading a missing file.
+(function () { if (window.parent === window) return; document.documentElement.classList.add("in-app");
+  function go(u) { var m = String(u).match(/^(?:\.\/|(studio|checker|lab|index)\.html)(#.*)?$/); if (!m) return false;
+    parent.postMessage({bessApp: (m[1] === "index" || !m[1]) ? "studio" : m[1], hash: m[2] || ""}, "*"); return true; }
+  window.__bessGo = function (u) { if (!go(u)) location.href = u; };
+  document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("a[href]"); if (!a) return;
+    var h = a.getAttribute("href");
+    if (go(h)) { e.preventDefault(); e.stopPropagation(); return; }
+    // in-page anchors: a srcdoc page would resolve "#x" against the outer page, so move the fragment by hand
+    if (h.charAt(0) === "#" && !e.defaultPrevented && a.target !== "_blank") { e.preventDefault(); if (location.hash !== h) location.hash = h; else { var t = document.getElementById(h.slice(1)); if (t) t.scrollIntoView(); } } }, true);
+  addEventListener("message", function (e) { if (!e.data) return; if (e.data.bessSetHash) location.hash = e.data.bessSetHash; if ("bessVisible" in e.data) window.__bessHidden = !e.data.bessVisible; });
+})();
+</script>"""
+LINKS = {"studio.html": "#app-studio", "./": "#app-studio", "checker.html": "#app-checker", "lab.html": "#app-lab"}
+
+def pack(path):
+    html = open(path, encoding="utf-8").read()
+    html = html.replace("location.href = checkerURL()", "window.__bessGo(checkerURL())")
+    i = html.index("<head>") + len("<head>")
+    html = html[:i] + "\n" + BRIDGE + html[i:]
+    return base64.b64encode(gzip.compress(html.encode("utf-8"), 9)).decode()
+
+def main():
+    shell = open(os.path.join(HERE, "app_src.html"), encoding="utf-8").read()
+    blocks = "\n".join(f'<script type="application/octet-stream" id="pg-{n}">{pack(os.path.join(ROOT, "docs", f))}</script>'
+                       for n, f in (("studio", "studio.html"), ("checker", "checker.html"), ("lab", "lab.html")))
+    assert shell.count("<!--PAGES-->") == 1
+    out = shell.replace("<!--PAGES-->", blocks)
+    FD = os.path.join(HERE, "vendor", "fonts")
+    css = "".join("@font-face{font-family:'%s';font-style:normal;font-weight:%d;font-display:swap;src:url(data:font/woff2;base64,%s) format('woff2')}\n"
+                  % (n, w, base64.b64encode(open(os.path.join(FD, f), "rb").read()).decode())
+                  for n, w, f in [("Inter", 400, "inter-latin-400-normal.woff2"), ("Inter", 600, "inter-latin-600-normal.woff2"), ("Barlow Semi Condensed", 600, "barlow-semi-condensed-latin-600-normal.woff2")])
+    out = out.replace("/*FONTS*/", css)
+    for rel in (os.path.join("docs", "index.html"), "BESS-Twin.html"):
+        open(os.path.join(ROOT, rel), "w", encoding="utf-8").write(out)
+    print(f"wrote docs/index.html and BESS-Twin.html ({len(out) // 1024} KB, three tools in one page)")
+
+if __name__ == "__main__":
+    main()

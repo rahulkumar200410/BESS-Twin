@@ -17,6 +17,6 @@ page = src.replace("/*ENGINE*/", eng).replace("/*FONTS*/", css)
 os.makedirs(os.path.join(root, "docs"), exist_ok=True)
 for p in ("bess_dashboard.html", os.path.join("docs", "checker.html")):
     # offline, the Studio is bess_studio.html; online it is the site's home page
-    out = page.replace('href="studio.html"', 'href="bess_studio.html"') if p == "bess_dashboard.html" else page.replace('href="studio.html"', 'href="./"')
+    out = page.replace('href="studio.html"', 'href="bess_studio.html"').replace('href="lab.html"', 'href="bess_lab.html"') if p == "bess_dashboard.html" else page   # online the Studio stays at studio.html; the site home (index.html) is the one-page site
     open(os.path.join(root, p), "w", encoding="utf-8").write(out)
 print("wrote bess_dashboard.html and docs/checker.html")

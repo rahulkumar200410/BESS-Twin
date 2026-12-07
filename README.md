@@ -4,7 +4,9 @@
 
 | Open | Link | What it is |
 |---|---|---|
-| **BESS-Twin Studio** (main tool) | **https://rahulkumar200410.github.io/BESS-Twin/** | Design review: 3D module, 640-design search, new vs end-of-life comparison, what-ifs, AI co-pilot. Offline copy: [`bess_studio.html`](bess_studio.html) |
+| **One-page site** (home) | **https://rahulkumar200410.github.io/BESS-Twin/** | Studio, Quick Checker and 3D Lab in one page with one tab bar; links between them switch tabs. Offline single file: [`BESS-Twin.html`](BESS-Twin.html) |
+| **BESS-Twin Studio** (main tool) | https://rahulkumar200410.github.io/BESS-Twin/studio.html | Design review: 3D module, 640-design search, new vs end-of-life comparison, what-ifs, AI co-pilot. Offline copy: [`bess_studio.html`](bess_studio.html) |
+| **3D Lab** (new) | https://rahulkumar200410.github.io/BESS-Twin/lab.html | WebGL module built from the design: explode, X-ray, part inspector, live heat map and flow during the mission, plus the cross-check and 3D FEM results. Offline copy: [`bess_lab.html`](bess_lab.html) |
 | Quick module checker | https://rahulkumar200410.github.io/BESS-Twin/checker.html | One or two designs side by side against 12 requirements and 12 interface rules. Offline copy: [`bess_dashboard.html`](bess_dashboard.html) |
 | Submission deck | [`deck/Arthav_BESS TWIN_NIT Raipur.pdf`](deck/) | 10 slides; technical appendix in the same folder |
 | Design document | [`BESS-Twin_Design_Document.md`](BESS-Twin_Design_Document.md) | Requirements, models, results, traceability, validation plan |
@@ -13,6 +15,20 @@
 **Start here (2 minutes):** open the Studio → read the verdict beside the 3D module → click **Cold plates** → click **Compare battery age** → **Jump to the aged cutoff**.
 
 **Proposed next step:** prototype **R-B**, the closest design (4S5P Molicel P28A, Cu-Ni busbar, liquid cold plates, low-loss BMS), on condition that the coolant-loop test shows the coolant stays within 3.6 °C of ambient. R-B is not an approved design: as simulated today it is 1.19 °C short of the 3 °C target over the full run (0.70 °C short over the first 480 s).
+
+## Independent cross-checks (7 Dec 2026)
+
+The twin is a fast lumped model. The same R-B mission was run through open-source tools with more physics. Scripts and committed results are in [`crosscheck/`](crosscheck/); the 3D Lab and appendix Annexures 25–27 show them.
+
+| Check | Tool | Result |
+|---|---|---|
+| Electrochemistry, one cell | PyBaMM DFN and SPMe, four published power-cell sets scaled to 2.8 Ah | Hot-day peak 58.0–60.6 °C with resistance matched to the 20 mΩ data sheet; twin 58.19 °C is inside. Run time 712–744 s vs twin 760 s. Energy cells cannot run the mission. |
+| Full 4S5P circuit | liionpack, 40 random packs | Worst-cell heat factor p95 1.25 vs the twin's static 1.39: the twin is conservative. |
+| Second electrochemical code | BattMo.jl P2D vs PyBaMM | 23 mV RMS on the same cell and pattern. |
+| Module heat paths | 3D FEM (scikit-fem, up to 100,000 nodes) | Side plates give G 0.28–0.51 W/K (twin assumes 12.5). Plates under and over the cells give 8.0–10.7 W/K and a hottest cell of 55.2–57.6 °C. |
+| Coolant channel | OpenFOAM v1912 laminar CFD | Plate-side h 846–1461 W/m²K for an 8 × 3 mm channel at 0.5 L/min; local Nusselt number matches the Leveque solution. |
+
+**Design consequence:** R-B's two cold plates must sit under and over the cells (axial cooling), not on the sides. All of this is simulation with stated assumptions; none of these tools has a P28A parameter set, and the coolant offset still needs the bench test.
 
 ## Round 2 final, in one paragraph
 

@@ -210,12 +210,32 @@ tr.sel td{background:color-mix(in srgb,var(--ink) 7%,transparent)}
 .ruledetail table{width:100%;border-collapse:collapse;font-size:14px}.ruledetail th,.ruledetail td{border-bottom:1px solid var(--rule);padding:6px 8px;text-align:left;vertical-align:top}.ruledetail th{width:13em;color:var(--muted);font-weight:600}
 .ruledetail h3{margin:0 0 6px;font-size:16px}
 @media(max-width:700px){.ruledetail th{width:auto;display:block;border:0;padding-bottom:0}.ruledetail td{display:block}.ruledetail tr{display:block;border-bottom:1px solid var(--rule)}}
+
+/* ---- 3D Lab link and interaction polish (Dec 2026) ---- */
+.navlinks a.lablink{color:#fff!important;background:linear-gradient(135deg,#087E83,#1E63B8);border-radius:9px;font-weight:600}
+button{transition:transform .15s cubic-bezier(.2,.8,.2,1),box-shadow .2s,background-color .2s,border-color .2s,color .2s}
+button:not(:disabled):hover{transform:translateY(-1px)}
+button:not(:disabled):active{transform:translateY(0) scale(.97)}
+@media (prefers-reduced-motion:reduce){button{transition:none}button:not(:disabled):hover,button:not(:disabled):active{transform:none}}
+
+html.in-app #nav-studio,html.in-app #nav-lab{display:none!important}
+
+/* ---- battery-cell buttons (v3.4): selected options and main actions look like charged cells ---- */
+@keyframes bchg{to{background-position:28px 0,0 0}}
+.seg button{position:relative;margin-right:0!important;border-radius:8px!important;border-width:2px!important}
+.seg button[aria-pressed="true"]::after{content:"";position:absolute;right:-7px;top:30%;width:5px;height:40%;border-radius:0 3px 3px 0;background:currentColor;opacity:.45;transition:opacity .2s}
+.seg button[aria-pressed="true"]{background:linear-gradient(90deg,#0E8C86,#22C3D6)!important;border-color:#22D3EE!important;color:#04121A!important}
+.seg button[aria-pressed="true"]::after{background:#22D3EE;opacity:1}
+a.cta.primary{position:relative;margin-right:10px!important;border-radius:9px!important;background:linear-gradient(90deg,#0E8C86,#1FB6C9)!important;border:2px solid #22D3EE!important;color:#04121A!important;font-weight:700!important}
+a.cta.primary::after{content:"";position:absolute;right:-8px;top:28%;width:6px;height:44%;border-radius:0 3px 3px 0;background:#22D3EE}
+a.cta.primary:hover{background-image:repeating-linear-gradient(115deg,rgba(255,255,255,.2) 0 8px,transparent 8px 16px),linear-gradient(90deg,#0E8C86,#1FB6C9)!important;background-size:28px 100%,100% 100%!important;animation:bchg .8s linear infinite}
+@media (prefers-reduced-motion:reduce){a.cta.primary:hover{animation:none}}
 </style>
 </head>
 <body>
 <nav class="topnav" aria-label="Main"><div class="in">
   <a class="brand" href="#home"><span class="mark" aria-hidden="true"></span>BESS-Twin <span class="ver">quick checker</span></a>
-  <div class="navlinks"><a href="#home" id="nav-home">Overview</a><a href="#checker" id="nav-checker">Module checker</a><a href="./" id="nav-studio">Open the full Studio</a></div>
+  <div class="navlinks"><a href="#home" id="nav-home">Overview</a><a href="#checker" id="nav-checker">Module checker</a><a href="studio.html" id="nav-studio">Open the full Studio</a><a href="lab.html" id="nav-lab" class="lablink">3D Lab</a></div>
 </div></nav>
 
 <main id="view-home" class="wrap home">
@@ -224,7 +244,7 @@ tr.sel td{background:color-mix(in srgb,var(--ink) 7%,transparent)}
       <h1>Check a battery module <em>before</em> you build it.</h1>
       <p class="lead">Choose the cell, the series and parallel count, busbar, cooling, balancing and BMS. BESS-Twin runs the duty cycle at 25&nbsp;°C, on a 40&nbsp;°C day and at end of life. It checks 12 requirements and 12 interface rules, and links each result to the bench test that would confirm it.</p>
       <div class="ctas"><a class="cta primary" href="#check">Check this design (R-B)</a><a class="cta" href="#checker">Open the module checker</a><a class="cta" href="#how" id="to-how">How it works</a></div>
-      <p class="chk-banner">This is the <b>quick module checker</b>: one or two designs at a time. The 640-design search, the 40&nbsp;°C battery-age comparison, the what-ifs and the AI co-pilot are in the <a href="./">full BESS-Twin Studio</a>.</p>
+      <p class="chk-banner">This is the <b>quick module checker</b>: one or two designs at a time. The 640-design search, the 40&nbsp;°C battery-age comparison, the what-ifs and the AI co-pilot are in the <a href="studio.html">full BESS-Twin Studio</a>.</p>
       <p class="meta">TELIPORT Season 4 · Case Study 2<br>Worked example: a 14.4&nbsp;V burst-power module for a heavy-lift drone or a hybrid-vehicle auxiliary supply. Duty cycle M1: 140&nbsp;A for 20&nbsp;s every 300&nbsp;s on a 60&nbsp;A base load.</p>
     </div>
     <figure class="stage" style="margin:0">
@@ -2068,8 +2088,11 @@ function heroDraw() {
   $("#ro-t").textContent = fmt(p[0]); $("#ro-T").textContent = fmt(p[1], 1); $("#ro-V").textContent = fmt(p[2], 2);
   $("#ro-bar").style.width = (100 * p[0] / HERO.curve[HERO.curve.length - 1][0]) + "%";
 }
+let heroVisible = true;
+if ("IntersectionObserver" in window) new IntersectionObserver(es => { heroVisible = es[0].isIntersecting; }).observe(document.getElementById("hero3d"));
 function heroTick(ts) {
-  if (!$("#view-home").hidden && !document.hidden) {
+  if (HERO.last && ts - HERO.last < 45) { HERO.raf = requestAnimationFrame(heroTick); return; }   // about 20 frames a second is plenty for a slow spin
+  if (!$("#view-home").hidden && !document.hidden && heroVisible && !window.__bessHidden) {
     const dt = HERO.last ? Math.min(0.1, (ts - HERO.last) / 1000) : 0;
     if (!HERO.dragging) HERO.yaw += dt * 0.18;
     HERO.i += dt * 60;                                   // about 12 s for the 760 s mission
@@ -2237,6 +2260,43 @@ let rz = null; window.addEventListener("resize", () => { clearTimeout(rz); rz = 
 heroInit();
 window.addEventListener("hashchange", route);
 route();
+})();
+</script>
+<script>
+// Opened as a single downloaded file: sibling pages are not next to it, so send those links to the live site.
+(function () { if (location.protocol !== "file:") return; const live = "https://rahulkumar200410.github.io/BESS-Twin/";
+  const pages = ["studio", "checker", "lab"].map(n => n + ".html").concat(["./"]);
+  document.querySelectorAll("a[href]").forEach(a => { const h = a.getAttribute("href"); if (pages.includes(h)) a.href = live + (h === "./" ? "" : h); }); })();
+</script>
+<style id="fx3d-css">
+/* ---- tactile 3D buttons (shared by all BESS-Twin pages) ---- */
+.fx3d{position:relative;transform-style:preserve-3d;transform:perspective(600px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px));
+  box-shadow:0 var(--d,4px) 0 rgba(0,0,0,.38),0 calc(var(--d,4px) * 2.2) 16px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -2px 0 rgba(0,0,0,.18)!important;
+  transition:transform .12s cubic-bezier(.2,.8,.2,1),box-shadow .12s cubic-bezier(.2,.8,.2,1),background-size .55s cubic-bezier(.2,.8,.2,1)!important;will-change:transform}
+.fx3d::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:var(--glow,0);transition:opacity .2s;
+  background:radial-gradient(120px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.28),transparent 60%);mix-blend-mode:screen;z-index:1}
+.fx3d:hover{--d:6px;--ty:-2px;--glow:1}
+.fx3d:active,.fx3d.pressed{--d:1px;--ty:3px;--rx:0deg!important;--ry:0deg!important}
+.fx3d>*{position:relative;z-index:2}
+@media (prefers-reduced-motion:reduce){.fx3d{transform:none!important}}
+</style>
+<script id="fx3d-js">
+(function () {
+  var SEL = "button.run, .cellbtn, .btn.pri, .btn, a.cta, nav button, .chips button, .seg button, .tb, .play, .run, .fem-cases button, .partlist button, .speed button";
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function tag(root) { (root || document).querySelectorAll(SEL).forEach(function (b) { if (!b.classList.contains("fx3d") && !b.closest(".grp")) b.classList.add("fx3d"); }); }
+  var pend = null, last = null;
+  document.addEventListener("pointermove", function (e) {
+    var b = e.target.closest && e.target.closest(".fx3d"); if (last && last !== b) { last.style.removeProperty("--rx"); last.style.removeProperty("--ry"); }
+    last = b; if (!b) return; pend = e; if (pend.q) return; pend.q = 1;
+    requestAnimationFrame(function () { var ev = pend; pend = null; if (!ev) return; var r = b.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
+      b.style.setProperty("--mx", (x * 100).toFixed(1) + "%"); b.style.setProperty("--my", (y * 100).toFixed(1) + "%");
+      if (!reduce && r.width < 420) { b.style.setProperty("--ry", ((x - .5) * 14).toFixed(1) + "deg"); b.style.setProperty("--rx", ((.5 - y) * 14).toFixed(1) + "deg"); } });
+  }, {passive: true});
+  document.addEventListener("pointerleave", function () { if (last) { last.style.removeProperty("--rx"); last.style.removeProperty("--ry"); } }, true);
+  document.addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && document.activeElement && document.activeElement.classList.contains("fx3d")) { var b = document.activeElement; b.classList.add("pressed"); setTimeout(function () { b.classList.remove("pressed"); }, 140); } });
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { tag(); }); else tag();
+  var sched = 0; new MutationObserver(function (m) { if (sched) return; for (var i = 0; i < m.length; i++) if (m[i].addedNodes.length) { sched = setTimeout(function () { sched = 0; tag(); }, 250); break; } }).observe(document.body || document.documentElement, {childList: true, subtree: true});
 })();
 </script>
 </body>
