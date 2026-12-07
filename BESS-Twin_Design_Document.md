@@ -65,7 +65,7 @@ A checker then compares the results with 12 requirements and 12 rules. It says w
    - Checks: every requirement and every rule is met, with no FAIL and no WARN. One MARGINAL remains: on a 40 °C day the hot cell peaks at 58.2 °C, inside the 3 K uncertainty band. The derate rule covers it.
    - At 25 °C: 187 Wh over the 760 s mission.
    - At end of life: 142 Wh.
-   - Module: 1434 g, ₹18,216, 0.84 L.
+   - Module: 1434 g, ₹18,216, 0.82 L.
    - The result needs the coolant to return within 5 K of ambient. That becomes the radiator specification.
 
 Three further checks back the choice of R-B as the design to study:
@@ -290,7 +290,7 @@ Rule C5 checks the hot cell at the end of a 1C charge on a 40 °C day against th
 
 ### 4.8 Geometry
 
-Cells stand in the squarest grid that fits N (4 × 4 for 16, 5 × 4 for 20). The cell pitch is the diameter plus 1.5 mm (ASM). Layers on top of the cells: 4 mm busbar and holder at each end, plus a 12 mm BMS board (ASM). Liquid designs add two 6 mm cold plates and 2 mm walls; air designs have 1.5 mm holder rims. The PCM block of Option 1 sits on one side, sized at 0.77 g/cm³ (molten paraffin) plus a 20 % container (ASM). For foam and PCM between the cells, the free volume is the grid volume minus the cells, times 90 % foam porosity (ASM). Anything that does not fit becomes a layer on top, and C12 warns.
+Cells stand in the squarest grid that fits N (4 × 4 for 16, 5 × 4 for 20). The cell pitch is the diameter plus 1.5 mm (ASM). Layers on top of the cells: 4 mm busbar and holder at each end, plus a 12 mm BMS board (ASM). Liquid designs add 2 mm walls and two 4 mm cold plates, one under the cells and one over the busbars (axial cooling; the 3D FEM showed side plates cannot carry the heat across five cells, Annexure 26); air designs have 1.5 mm holder rims. The PCM block of Option 1 sits on one side, sized at 0.77 g/cm³ (molten paraffin) plus a 20 % container (ASM). For foam and PCM between the cells, the free volume is the grid volume minus the cells, times 90 % foam porosity (ASM). Anything that does not fit becomes a layer on top, and C12 warns.
 
 Check by hand for 16 P28A cells: the grid is 4 × 20.1 mm by 4 × 20.1 mm by 65.2 mm, which is 421.5 cm³. The cells take 16 × π × 0.93² × 6.52 = 283.4 cm³. The gaps are therefore 138.1 cm³, and 90 % of that is 124.3 cm³. 100 g of molten PCM needs 100 / 0.77 = 129.9 cm³, so 5.6 cm³ does not fit (CALC).
 
@@ -375,9 +375,9 @@ The fifth parallel cell lowers the index about as much as adding the PCM does. I
 | Time to balance 5 % | 7.5 h | 7.5 h | 0.56 h | 0.56 h |
 | Module mass | 961 g | 1161 g | 1324 g | 1201 g |
 | Module cost | ₹10,545 | ₹11,495 | ₹17,385 | ₹15,960 |
-| Envelope | 83 × 83 × 85 mm | 116 × 83 × 85 mm | 96 × 84 × 86 mm | 96 × 84 × 85 mm |
-| Volume | 0.59 L | 0.83 L | 0.70 L | 0.69 L |
-| Nominal Wh/kg, Wh/L | 168, 272 | 139, 195 | 122, 230 | 134, 233 |
+| Envelope | 83 × 83 × 85 mm | 116 × 83 × 85 mm | 84 × 84 × 94 mm | 84 × 84 × 93 mm |
+| Volume | 0.59 L | 0.83 L | 0.67 L | 0.66 L |
+| Nominal Wh/kg, Wh/L | 168, 272 | 139, 195 | 122, 241 | 134, 243 |
 
 The PCM block costs Option 1 39 % more volume than the baseline and buys 17 Wh of mission energy. Liquid cooling costs 17 % more volume and buys 106 Wh.
 
@@ -391,7 +391,7 @@ All of these use nickel-clad copper busbars, liquid cooling, active balancing an
 | 40 °C: run time | 310 s | 760 s | 760 s | 297 s | 900 s | 619 s |
 | End of life: energy, time | 110 Wh, 472 s | 142 Wh, 600 s | 142 Wh, 600 s | 78 Wh, 314 s | 171 Wh, 719 s | 139 Wh, 600 s |
 | k at 40 °C, 3 K margin | 0.77 | 0.96 | 0.99 | 0.67 | 0.88 | 0.88 |
-| Mass, cost, volume | 1201 g, ₹15,960, 0.69 L | 1439 g, ₹18,691, 0.84 L | 1592 g, ₹20,473, 0.85 L | 1251 g, ₹13,799, 0.72 L | 1585 g, ₹16,720, 0.95 L | 1479 g, ₹19,641, 0.82 L |
+| Mass, cost, volume | 1201 g, ₹15,960, 0.66 L | 1439 g, ₹18,691, 0.82 L | 1592 g, ₹20,473, 0.83 L | 1251 g, ₹13,799, 0.70 L | 1585 g, ₹16,720, 0.92 L | 1479 g, ₹19,641, 0.81 L |
 | What fails | R4, R11 | nothing | R6, R7 | R4, R11, C2, C5 | C5, R6 | R4, C2, R7 |
 
 What we learned:
@@ -416,7 +416,7 @@ R-A still carries the C4 warning: 29 W in the BMS at 140 A. R-B swaps in the low
 | P1, 140 A constant | 66 s | 120 s | 120 s |
 | Balance 5 % | 0.56 h | 0.70 h | 9.3 h |
 | Mass, cost (module) | 1201 g, ₹15,960 | 1439 g, ₹18,691 | 1434 g, ₹18,216 |
-| Envelope | 0.69 L, 233 Wh/L | 0.84 L, 241 Wh/L | 0.84 L, 241 Wh/L (116 × 84 × 85 mm) |
+| Envelope | 0.66 L, 243 Wh/L | 0.82 L, 245 Wh/L | 0.82 L, 245 Wh/L (104.5 × 84.4 × 93.2 mm) |
 | Checker | 2 FAIL, 2 WARN | 0 FAIL, 1 WARN, 1 MARGINAL | **0 FAIL, 0 WARN, 1 MARGINAL** |
 
 **Proposed next step: prototype R-B (the closest design, not an approved one),** on these conditions:
@@ -714,7 +714,7 @@ These show the equations are solved correctly and consistently. Whether they mat
 | R8 ≤ 1.5 h | CC-CV charger | CC to 80 %, 0.5 h CV | charge model | 1.30 h | T6 |
 | R9 protection | BQ76920, low-loss FETs, 0.25 mΩ shunt | thresholds in hardware | C4, C11 | 41 mV at peak, 14.7 W | trip-point and FET-drop bench check |
 | R10 sensor fault | dual thermistors, model cross-check | 5 K, 10 s | C7 | flagged at 109 s | T7 |
-| R12 ≤ 1.0 L | 5 × 4 grid, cold plates, enclosure | 1.5 mm gap, 6 mm plates, 2 mm walls | geometry | 0.84 L, 116 × 84 × 85 mm | measure the mock-up |
+| R12 ≤ 1.0 L | 5 × 4 grid, cold plates, enclosure | 1.5 mm gap, 4 mm plates under and over the cells, 2 mm walls | geometry | 0.82 L, 104.5 × 84.4 × 93.2 mm | measure the mock-up |
 
 `results*.json` hold this table for every design, with each line marked `datasheet`, `uncalibrated (ASM)` or `calibrated`. The dashboard shows it live for design A.
 
@@ -792,7 +792,7 @@ The check paid for itself. The first version of the script overestimated τ by 3
 
 ### 9.4 Minimum evidence before any test
 
-Compare the model's discharge voltage with the P28A datasheet curves at 1C, 10 A and 30 A. A non-live mock-up with inert cells (5 × 4 grid, two cold plates, BMS position) checks the 116 × 84 × 85 mm envelope and the mass roll-up. It shows geometry only.
+Compare the model's discharge voltage with the P28A datasheet curves at 1C, 10 A and 30 A. A non-live mock-up with inert cells (5 × 4 grid, cold plates under and over the cells, BMS position) checks the 104.5 × 84.4 × 93.2 mm envelope and the mass roll-up. It shows geometry only.
 
 ### 9.5 External evidence: the model against published P28A data
 
@@ -899,7 +899,7 @@ Limitations:
 2. Resistance, polarization, heat capacity, PCM data, convection, coolant coupling and the end-of-life factors are all ASM until section 9 is done. Absolute temperatures may be off by several kelvin. Rankings and trends are more reliable than absolute values, and the MARGINAL band exists for this reason.
 3. The 40 °C conclusion depends on the coolant offset (section 5.7). No radiator has been sized; 5.6 states the needed 17 W/K.
 4. Low-current tests calibrate the structure, and the jump to 28–35 A per cell relies on I²R scaling.
-5. Geometry is an envelope estimate. Cold plates on two faces may not reach the inner cells as the lumped model assumes. The 3D views draw that geometry. The colours show the lumped model's two temperatures, the hot cell and the module average. They are not a per-cell thermal map, and which cell is drawn as the hot one is illustrative.
+5. Geometry is an envelope estimate. The cold plates sit under and over the cells; the 3D FEM (Annexure 26) gives this layout G = 8.0–10.7 W/K against the twin's assumed 12.5 W/K, with a hottest cell of 55.2–59.4 °C that brackets the twin's 58.19 °C. The 3D views draw that geometry. The colours show the lumped model's two temperatures, the hot cell and the module average. They are not a per-cell thermal map, and which cell is drawn as the hot one is illustrative.
 6. Costs are small-quantity retail, ±30 %. Two cell prices and the low-loss BMS cost are assumptions.
 7. The ageing index is relative and temperature-only. End of life is a fixed 80 % / 1.5 × scenario, not a degradation model.
 8. The 47 °C PCM latent heat (170 kJ/kg) is a guess. PCM leakage, foam compatibility and pump reliability are not modelled.

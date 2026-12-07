@@ -23,9 +23,9 @@
 | Balance 5 % | 0.56 h | 0.70 h | 9.33 h | 9.33 h |
 | Module mass | 1201 g | 1439 g | 1434 g | 1403 g |
 | Module cost | ₹15,960 | ₹18,691 | ₹18,216 | ₹17,148 |
-| Envelope | 96x84x85 mm | 116x84x85 mm | 116x84x85 mm | 116x84x85 mm |
-| Volume | 0.69 L | 0.84 L | 0.84 L | 0.84 L |
-| Wh/kg, Wh/L (nominal) | 134, 233 | 140, 241 | 141, 241 | 144, 241 |
+| Envelope | 84.4 x 84.4 x 93.2 mm | 104.5 x 84.4 x 93.2 mm | 104.5 x 84.4 x 93.2 mm | 104.5 x 84.4 x 93.2 mm |
+| Volume | 0.66 L | 0.82 L | 0.82 L | 0.82 L |
+| Wh/kg, Wh/L (nominal) | 134, 243 | 140, 245 | 141, 245 | 144, 245 |
 | Ageing index | 2.75 | 2.25 | 2.25 | 2.34 |
 
 Verdicts

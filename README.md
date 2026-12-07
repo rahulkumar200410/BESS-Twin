@@ -28,7 +28,7 @@ The twin is a fast lumped model. The same R-B mission was run through open-sourc
 | Module heat paths | 3D FEM (scikit-fem, up to 100,000 nodes) | Side plates give G 0.28–0.51 W/K (twin assumes 12.5). Plates under and over the cells give 8.0–10.7 W/K and a hottest cell of 55.2–57.6 °C. |
 | Coolant channel | OpenFOAM v1912 laminar CFD | Plate-side h 846–1461 W/m²K for an 8 × 3 mm channel at 0.5 L/min; local Nusselt number matches the Leveque solution. |
 
-**Design consequence:** R-B's two cold plates must sit under and over the cells (axial cooling), not on the sides. All of this is simulation with stated assumptions; none of these tools has a P28A parameter set, and the coolant offset still needs the bench test.
+**Design consequence, now built into the twin:** R-B's two 4 mm cold plates sit under and over the cells (axial cooling), not on the sides. The envelope (104.5 × 84.4 × 93.2 mm, 0.82 L), the BOM and every 3D view use this layout. All of this is simulation with stated assumptions; none of these tools has a P28A parameter set, and the coolant offset still needs the bench test.
 
 ## Round 2 final, in one paragraph
 
@@ -194,7 +194,7 @@ The dashboard has two pages. Everything below is computed live in the browser by
 | End of life, 25 °C | 78 s, 23 Wh | 472 s, 110 Wh | **600 s, 142 Wh** |
 | Charge time at 1C | 1.30 h | 1.30 h | 1.30 h |
 | Mass (module) | 961 g | 1201 g | 1434 g |
-| Size | 0.59 L | 0.69 L | 0.84 L, 141 Wh/kg, 241 Wh/L |
+| Size | 0.59 L | 0.66 L | 0.82 L, 141 Wh/kg, 245 Wh/L |
 | Cost (module) | ₹10,545 | ₹15,960 | ₹18,216 |
 | Checker | 4 FAIL, 2 WARN | 2 FAIL, 2 WARN | **0 FAIL, 0 WARN, 1 MARGINAL** |
 

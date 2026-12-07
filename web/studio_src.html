@@ -2260,7 +2260,7 @@ const rgbS = (c, k = 1, a = 1) => `rgba(${Math.min(255, Math.round(c[0] * k))},$
 const avgFromHot = (Th, Tsink, f) => Th > Tsink ? (Th + (f * f - 1) * Tsink) / (f * f) : Th;
 // parts, with the direction each one moves when the view is exploded (mm at full explosion)
 function moduleScene(c0, d) {
-  const g = B.geometry(d), c = d.cell, liq = !!d.cool.sink, wall = liq ? 2 : 1.5, plate = liq ? 6 : 0;
+  const g = B.geometry(d), c = d.cell, liq = !!d.cool.sink, wall = liq ? 2 : 1.5, plate = 0, pt = liq ? 4 : 0;   // liquid: 4 mm plates under and over the cells
   const L = g.L_mm, W = g.W_mm, H = c.H, x0 = -L / 2 + wall + plate, y0 = -W / 2 + wall;
   const cells = [];
   for (let i = 0; i < d.N; i++) cells.push({x: x0 + ((i % g.cols) + 0.5) * g.pitch, y: y0 + (Math.floor(i / g.cols) + 0.5) * g.pitch, r: c.D / 2});
@@ -2269,24 +2269,25 @@ function moduleScene(c0, d) {
   const sc = Math.max(1, Math.sqrt(d.N / 20));   // explode distances grow with the module
   const parts = [];
   const box = (o) => parts.push(o);
-  box({part: "enclosure", x0: -L / 2, x1: L / 2, y0: -W / 2, y1: W / 2, z0: -5, z1: 0, col: [92, 104, 118], ex: [0, 0, -26 * sc]});
+  box({part: "enclosure", x0: -L / 2, x1: L / 2, y0: -W / 2, y1: W / 2, z0: -5 - pt, z1: -pt, col: [92, 104, 118], ex: [0, 0, -26 * sc]});
   const lip = H * 0.28;
   box({part: "enclosure", x0: -L / 2, x1: L / 2, y0: -W / 2, y1: -W / 2 + wall, z0: 0, z1: lip, col: [104, 116, 130], ex: [0, -20 * sc, -26 * sc]});
   box({part: "enclosure", x0: -L / 2, x1: L / 2, y0: W / 2 - wall, y1: W / 2, z0: 0, z1: lip, col: [104, 116, 130], ex: [0, 20 * sc, -26 * sc]});
   if (!liq) { box({part: "enclosure", x0: -L / 2, x1: -L / 2 + wall, y0: -W / 2, y1: W / 2, z0: 0, z1: lip, col: [104, 116, 130], ex: [-20 * sc, 0, -26 * sc]});
               box({part: "enclosure", x0: L / 2 - wall, x1: L / 2, y0: -W / 2, y1: W / 2, z0: 0, z1: lip, col: [104, 116, 130], ex: [20 * sc, 0, -26 * sc]}); }
   if (liq) {
-    box({part: "plate", x0: -L / 2 + wall, x1: -L / 2 + wall + plate, y0: y0, y1: W / 2 - wall, z0: 0, z1: H * 0.92, col: [150, 172, 190], ex: [-30 * sc, 0, 0]});
-    box({part: "plate", x0: L / 2 - wall - plate, x1: L / 2 - wall, y0: y0, y1: W / 2 - wall, z0: 0, z1: H * 0.92, col: [150, 172, 190], ex: [30 * sc, 0, 0]});
-    // coolant ports, so the plates read as liquid cold plates
-    for (const sx of [-1, 1]) { const xc = sx < 0 ? -L / 2 + wall + plate / 2 : L / 2 - wall - plate / 2;
-      box({part: "plate", x0: xc - 2.2, x1: xc + 2.2, y0: -W / 2 - 7, y1: -W / 2 + 1, z0: H * 0.62, z1: H * 0.75, col: [60, 140, 190], ex: [30 * sc * sx, 0, 0]}); }
+    // axial cooling: one plate under the cells, one over the busbars (a side layout cannot carry the heat across 5 cells, see crosscheck/)
+    box({part: "plate", x0: -L / 2 + wall, x1: L / 2 - wall, y0: -W / 2 + wall, y1: W / 2 - wall, z0: -pt, z1: 0, col: [150, 172, 190], ex: [0, 0, -14 * sc]});
+    box({part: "plate", x0: -L / 2 + wall, x1: L / 2 - wall, y0: -W / 2 + wall, y1: W / 2 - wall, z0: H + 2.5, z1: H + 2.5 + pt, col: [150, 172, 190], a: 0.42, ex: [0, 0, 46 * sc]});
+    // coolant ports on one end of each plate, so the plates read as liquid cold plates
+    for (const [z, ez] of [[-pt / 2, -14 * sc], [H + 2.5 + pt / 2, 46 * sc]]) for (const yy of [-W / 4, W / 4])
+      box({part: "plate", x0: L / 2 - wall - 1, x1: L / 2 + 7, y0: yy - 2.2, y1: yy + 2.2, z0: z - 1.6, z1: z + 1.6, col: [60, 140, 190], ex: [0, 0, ez]});
   }
   if (c0.cooling === "pcm") box({part: "pcm", x0: x0 + g.cols * g.pitch + 1, x1: L / 2 - wall, y0: y0, y1: W / 2 - wall, z0: 0, z1: H * 0.95, col: [214, 150, 80], ex: [26 * sc, 0, 0]});
   const strips = [], busCol = c0.busbar === "CuNi" ? [196, 120, 74] : [176, 184, 194];
   for (let r = 0; r < g.rows; r++) { const yc = y0 + (r + 0.5) * g.pitch;
     strips.push({part: "busbar", x0: x0 + 2, x1: x0 + g.cols * g.pitch - 2, y0: yc - c.D * 0.28, y1: yc + c.D * 0.28, z0: H, z1: H + 1.4, col: busCol, ex: [0, 0, 22 * sc]}); }
-  const bms = {part: "bms", x0: x0 + 2, x1: x0 + Math.min(g.cols * g.pitch * 0.38, 36), y0: y0 + 2, y1: y0 + Math.min(g.rows * g.pitch * 0.3, 22), z0: H + 6, z1: H + 7.8, col: [44, 112, 72], ex: [0, 0, 44 * sc]};
+  const bms = {part: "bms", x0: x0 + 2, x1: x0 + Math.min(g.cols * g.pitch * 0.38, 36), y0: y0 + 2, y1: y0 + Math.min(g.rows * g.pitch * 0.3, 22), z0: H + 6 + pt, z1: H + 7.8 + pt, col: [44, 112, 72], ex: [0, 0, (44 + (liq ? 30 : 0)) * sc]};
   const foam = d.cool.foam ? {x0, x1: x0 + g.cols * g.pitch, y0, y1: y0 + g.rows * g.pitch, z1: H * 0.7} : null;
   return {g, cells, hot, parts, strips, bms, foam, H, L, W, f: d.f, sink: liq, d};
 }
@@ -2301,7 +2302,7 @@ function rvDraw() {
   const S = rvSetup(cv); if (!S) { RV.mode2d = true; rvPlan(); return; }
   const [ctx, w, h] = S, sc = RV.sc; ctx.clearRect(0, 0, w, h);
   const e = Math.max(0.1, Math.min(1.52, RV.elev)), ce = Math.cos(e), se = Math.sin(e), cyw = Math.cos(RV.yaw), syw = Math.sin(RV.yaw), ex = RV.ex;
-  const ztop = sc.H + 8 + ex * 44 * Math.max(1, Math.sqrt(sc.d.N / 20)), zbot = -5 - ex * 26;
+  const ztop = sc.H + 8 + (sc.sink ? 4 : 0) + ex * (sc.sink ? 74 : 44) * Math.max(1, Math.sqrt(sc.d.N / 20)), zbot = -5 - (sc.sink ? 4 : 0) - ex * 26;
   const rot = (x, y) => [x * cyw - y * syw, x * syw + y * cyw];
   // fit: project the (exploded) bounding box at unit scale, then scale it into the free area of the viewport
   const xe = sc.L / 2 + ex * 34 * Math.max(1, Math.sqrt(sc.d.N / 20)), ye = sc.W / 2 + 9 + ex * 22;
@@ -2374,10 +2375,10 @@ function rvDraw() {
     const sl = sc.strips[sc.strips.length - 1]; if (sl) items.push({p: at(sl, 0.85, 0.5, 1), t: (c.busbar === "CuNi" ? "Cu-Ni" : "Ni") + " busbars × " + sc.strips.length, u: `${fx(d.ric * 1000, 2)} mΩ per cell joint`, part: "busbar"});
     const pc = sc.cells[sc.cells.length - 1]; items.push({p: P(pc.x, pc.y, sc.H * 0.45), t: `${n} cells · ${c.NS}S${c.NP}P`, u: `${c.cell}, ${fx(d.cell.Q, 1)} Ah each · ${fx(c.NS * d.cell.Vnom, 1)} V`, part: "cells"});
     const hc = sc.cells[sc.hot]; items.push({p: P(hc.x, hc.y, sc.H), t: "Est. hottest cell", u: "position illustrative", part: "hot"});
-    if (pl.length >= 2) { items.push({p: at(pl[0], 0, 0.5, 0.55), t: "Liquid cold plate", u: `coolant ${fx(B.P.sink_offset_liquid)} °C above ambient (ASM)`, part: "plate"}); items.push({p: at(pl[1], 1, 0.5, 0.55), t: "Liquid cold plate", u: `${fx(d.cool.G_ca, 1)} W/K to coolant (both plates)`, part: "plate"}); }
+    if (pl.length >= 2) { items.push({p: at(pl[0], 0, 0.5, 0.55), t: "Cold plate, under the cells", u: `coolant ${fx(B.P.sink_offset_liquid)} °C above ambient (ASM)`, part: "plate"}); items.push({p: at(pl[1], 1, 0.5, 0.55), t: "Cold plate, over the busbars", u: `${fx(d.cool.G_ca, 1)} W/K to coolant (both plates)`, part: "plate"}); }
     if (pl.length >= 4) items.push({p: at(pl[3], 0.5, 0, 0.5), t: "Coolant ports", u: "to the vehicle-side loop", part: "plate"});
     const wl = en[2] || en[1]; if (wl) items.push({p: at(wl, 0.35, 1, 0.6), t: "Side wall", u: "enclosure", part: "enclosure"});
-    items.push({p: at(en[0], 0.8, 0.72, 1), t: "Tray", u: `module ${fx(sc.L)} × ${fx(sc.W)} × ${fx(sc.g.H_mm)} mm`, part: "enclosure"});
+    items.push({p: at(en[0], 0.8, 0.72, 1), t: "Tray", u: `module ${fx(sc.L, 1)} × ${fx(sc.W, 1)} × ${fx(sc.g.H_mm, 1)} mm`, part: "enclosure"});
     RV.callouts = items.map(q => ({x: q.p[0], y: q.p[1], t: q.t, u: q.u, part: q.part}));   // read by the deck-figure script
     if (RV.bare) return;
     const fontA = "600 13px Inter, system-ui, sans-serif", fontB = "12px Inter, system-ui, sans-serif", colW = Math.min(230, w * 0.24), rowH = 40;
@@ -2422,7 +2423,7 @@ function rvPlan() {
     g += `<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="${p.r * k * 0.92}" fill="${rgbS(c)}" stroke="${(RV.sel === "cells" || (RV.sel === "hot" && i === sc.hot)) ? "#e8a37f" : i === sc.hot ? "#fff" : "#0f1d2b"}" stroke-width="${i === sc.hot ? 2 : 1}" data-p="${i === sc.hot ? "hot" : "cells"}"/>`; });
   for (const st of sc.strips) g += `<rect x="${X(st.x0)}" y="${Y(st.y0)}" width="${(st.x1 - st.x0) * k}" height="${(st.y1 - st.y0) * k}" fill="${RV.sel === "busbar" ? "#e8a37f" : rgbS(st.col)}" opacity=".75" data-p="busbar"/>`;
   const b = sc.bms; g += `<rect x="${X(b.x0)}" y="${Y(b.y0)}" width="${(b.x1 - b.x0) * k}" height="${(b.y1 - b.y0) * k}" fill="${RV.sel === "bms" ? "#c98a68" : "#2c7048"}" data-p="bms"/>`;
-  g += `<text x="${X(-sc.L / 2)}" y="${Y(sc.W / 2) + 18}">Plan view (top): ${sc.d.N} cells, ${RV.cfg.NS}S${RV.cfg.NP}P · ${esc(B.COOL_LABEL[RV.cfg.cooling])} · ${fx(sc.L)} × ${fx(sc.W)} mm · white ring: estimated hottest cell (position illustrative)</text>`;
+  g += `<text x="${X(-sc.L / 2)}" y="${Y(sc.W / 2) + 18}">Plan view (top): ${sc.d.N} cells, ${RV.cfg.NS}S${RV.cfg.NP}P · ${esc(B.COOL_LABEL[RV.cfg.cooling])} · ${fx(sc.L, 1)} × ${fx(sc.W, 1)} mm · white ring: estimated hottest cell (position illustrative)</text>`;
   svg.innerHTML = g;
   svg.onclick = ev => { const t = ev.target.closest("[data-p]"); rvSelect(t ? t.dataset.p : null); };
 }
@@ -2579,7 +2580,7 @@ function rvInspector() {
       row("Worst branch current at burst", `${fx(worst, 1)} A against ${fx(cell.Imax)} A cell rating (mean ${fx(RV.mission.burst / c.NP, 1)} A)`, "CALC") + row("Branch spread", `${fx(B.P.branch_sigma * 100)} %`, tagOf("branch_sigma"));
   } else if (sel === "plate") {
     const G = d.cool.G_ca;
-    role = `Liquid cold plates on two faces carry heat to a coolant loop. The coolant temperature is the assumption that moves the hot-day verdict most.`;
+    role = `Two 4 mm liquid cold plates, one under the cells and one over the busbars, carry heat along the cell axis to a coolant loop (side plates could not carry it across five cells: 3D FEM, Annexure 26). The coolant temperature is the assumption that moves the hot-day verdict most.`;
     rows = row("Cooling", esc(B.COOL_LABEL[c.cooling]), "DES") + row("Cell-to-coolant conductance", `${fx(G, 1)} W/K for this module (× ${fx(B.P.cool_scale, 2)} cold-plate multiplier)`, tagOf("cool_scale")) +
       row("Coolant above ambient (assumed)", `${fx(B.P.sink_offset_liquid, 1)} °C, i.e. ${fx(RV.amb + B.P.sink_offset_liquid, 1)} °C coolant on a ${fx(RV.amb)} °C day`, tagOf("sink_offset_liquid")) +
       row("Vehicle-side loop cost", `₹${fx(b.inr_system - b.inr_module)} (outside the module budget)`, "ASM") + row("Evidence that would replace the assumption", "radiator / coolant-loop test, then the cold-plate conductance test", "");

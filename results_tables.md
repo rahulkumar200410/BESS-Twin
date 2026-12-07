@@ -1,52 +1,54 @@
-| | 2a 4S4P (v2 pick) | R-A 4S5P | R-B 4S5P low-loss | R-C 4S5P Ni low-loss |
-|---|---|---|---|---|
-| 25 C: run time | 600 s | 760 s | 760 s | 760 s |
-| Stopped by | undervoltage cutoff | capacity exhausted | capacity exhausted | capacity exhausted |
-| Energy delivered | 143 Wh | 187 Wh | 187 Wh | 185 Wh |
-| Hot cell, maximum | 51.7 C | 45.4 C | 45.4 C | 46.4 C |
-| First above derate line | never | never | never | never |
-| 40 C: run time | 310 s | 760 s | 760 s | 760 s |
-| 40 C: energy | 83 Wh | 190 Wh | 190 Wh | 188 Wh |
-| 40 C: stopped by | hot-cell limit | capacity exhausted | capacity exhausted | capacity exhausted |
-| End of life, 25 C: run time | 472 s | 600 s | 600 s | 600 s |
-| End of life: energy | 110 Wh | 142 Wh | 142 Wh | 141 Wh |
-| End of life: hot cell | 58.6 C | 49.8 C | 49.8 C | 50.7 C |
-| k at 40 C, below limit | 0.86 | 1.00 | 1.00 | 1.00 |
-| k at 40 C, 3 K margin | 0.77 | 0.96 | 0.96 | 0.92 |
-| Max constant current 25 C | 96 A | 118 A | 118 A | 115 A |
-| Max constant current 40 C | 67 A | 83 A | 83 A | 80 A |
-| P1 140 A: time / energy | 66 s / 34 Wh | 120 s / 63 Wh | 120 s / 63 Wh | 106 s / 55 Wh |
-| Current factor (p95) | 1.163 | 1.178 | 1.178 | 1.164 |
-| Charge 1C | 1.30 h | 1.30 h | 1.30 h | 1.30 h |
-| 2C CC rise | 6.0 K | 6.0 K | 6.0 K | 6.2 K |
-| Hot cell end of 1C CC at 40 C | 45.4 C | 45.4 C | 45.4 C | 45.4 C |
-| Balance 5 % | 0.56 h | 0.70 h | 9.33 h | 9.33 h |
-| Module mass | 1201 g | 1439 g | 1434 g | 1403 g |
-| Module cost | ₹15,960 | ₹18,691 | ₹18,216 | ₹17,148 |
-| Envelope | 96x84x85 mm | 116x84x85 mm | 116x84x85 mm | 116x84x85 mm |
-| Volume | 0.69 L | 0.84 L | 0.84 L | 0.84 L |
-| Wh/kg, Wh/L (nominal) | 134, 233 | 140, 241 | 141, 241 | 144, 241 |
-| Ageing index | 2.75 | 2.25 | 2.25 | 2.34 |
+| | Baseline | Option 1 | Option 2 | Option 2b | Ablation 2a |
+|---|---|---|---|---|---|
+| 25 C: run time | 130 s | 203 s | 600 s | 600 s | 600 s |
+| Stopped by | hot-cell limit | hot-cell limit | undervoltage cutoff | undervoltage cutoff | undervoltage cutoff |
+| Energy delivered | 37 Wh | 54 Wh | 143 Wh | 143 Wh | 143 Wh |
+| Hot cell, maximum | 60.0 C | 60.0 C | 44.4 C | 50.4 C | 51.7 C |
+| First above derate line | 98 s | 140 s | never | never | never |
+| 40 C: run time | 58 s | 77 s | 312 s | 600 s | 310 s |
+| 40 C: energy | 20 Wh | 25 Wh | 83 Wh | 145 Wh | 83 Wh |
+| 40 C: stopped by | hot-cell limit | hot-cell limit | hot-cell limit | undervoltage cutoff | hot-cell limit |
+| End of life, 25 C: run time | 78 s | 115 s | 471 s | 472 s | 472 s |
+| End of life: energy | 23 Wh | 32 Wh | 109 Wh | 110 Wh | 110 Wh |
+| End of life: hot cell | 60.0 C | 60.0 C | 48.2 C | 56.8 C | 58.6 C |
+| k at 40 C, below limit | 0.24 | 0.27 | 0.88 | 1.00 | 0.86 |
+| k at 40 C, 3 K margin | 0.21 | 0.24 | 0.79 | 0.80 | 0.77 |
+| Max constant current 25 C | 23 A | 44 A | 98 A | 109 A | 96 A |
+| Max constant current 40 C | 16 A | 19 A | 68 A | 68 A | 67 A |
+| P1 140 A: time / energy | 44 s / 23 Wh | 47 s / 24 Wh | 132 s / 65 Wh | 96 s / 48 Wh | 66 s / 34 Wh |
+| Current factor (p95) | 1.151 | 1.151 | 1.163 | 1.163 | 1.163 |
+| Charge 1C | 1.30 h | 1.30 h | 1.30 h | 1.30 h | 1.30 h |
+| 2C CC rise | 17.9 K | 12.5 K | 6.0 K | 6.0 K | 6.0 K |
+| Hot cell end of 1C CC at 40 C | 49.2 C | 47.9 C | 45.4 C | 45.3 C | 45.4 C |
+| Balance 5 % | 7.47 h | 7.47 h | 0.56 h | 0.56 h | 0.56 h |
+| Module mass | 961 g | 1161 g | 1324 g | 1324 g | 1201 g |
+| Module cost | ₹10,545 | ₹11,495 | ₹17,385 | ₹17,385 | ₹15,960 |
+| Envelope | 83.4 x 83.4 x 85.2 mm | 116.3 x 83.4 x 85.2 mm | 84.4 x 84.4 x 94.1 mm | 84.4 x 84.4 x 94.1 mm | 84.4 x 84.4 x 93.2 mm |
+| Volume | 0.59 L | 0.83 L | 0.67 L | 0.67 L | 0.66 L |
+| Wh/kg, Wh/L (nominal) | 168, 272 | 139, 195 | 122, 241 | 122, 241 | 134, 243 |
+| Ageing index | 3.38* | 3.64* | 2.23 | 2.69 | 2.75 |
 
 Verdicts
 
-| Check | 2a 4S4P (v2 pick) | R-A 4S5P | R-B 4S5P low-loss | R-C 4S5P Ni low-loss |
-|---|---|---|---|---|
-| R3 / C1 | PASS | PASS | PASS | PASS |
-| R4 / C1 | FAIL | MARGINAL | MARGINAL | MARGINAL |
-| R5 | PASS | PASS | PASS | PASS |
-| R11 | FAIL | PASS | PASS | PASS |
-| C2 | WARN | PASS | PASS | PASS |
-| C4 | WARN | WARN | PASS | PASS |
-| C11 | PASS | PASS | PASS | PASS |
-| C5 | PASS | PASS | PASS | PASS |
-| C6 | PASS | PASS | PASS | PASS |
-| C8 | PASS | PASS | PASS | PASS |
-| R6 | PASS | PASS | PASS | PASS |
-| R7 | PASS | PASS | PASS | PASS |
-| R8 | PASS | PASS | PASS | PASS |
-| R12 | PASS | PASS | PASS | PASS |
-| C10 | FAIL | PASS | PASS | PASS |
+| Check | Baseline | Option 1 | Option 2 | Option 2b | Ablation 2a |
+|---|---|---|---|---|---|
+| R3 / C1 | FAIL | FAIL | PASS | PASS | PASS |
+| R4 / C1 | FAIL | FAIL | FAIL | MARGINAL | FAIL |
+| R5 | FAIL | FAIL | PASS | PASS | PASS |
+| R11 | FAIL | FAIL | FAIL | FAIL | FAIL |
+| C2 | WARN | WARN | WARN | WARN | WARN |
+| C4 | WARN | WARN | WARN | WARN | WARN |
+| C11 | PASS | PASS | PASS | PASS | PASS |
+| C5 | PASS | PASS | PASS | PASS | PASS |
+| C6 | PASS | PASS | PASS | PASS | PASS |
+| C8 | PASS | PASS | PASS | PASS | PASS |
+| R6 | PASS | PASS | PASS | PASS | PASS |
+| R7 | PASS | PASS | PASS | PASS | PASS |
+| R8 | PASS | PASS | PASS | PASS | PASS |
+| R12 | PASS | PASS | PASS | PASS | PASS |
+| C10 | FAIL | FAIL | FAIL | FAIL | FAIL |
+| C9 | n/a | FAIL | FAIL | PASS | n/a |
+| C12 | n/a | n/a | WARN | WARN | n/a |
 
 ```
 {
@@ -78,64 +80,64 @@ Verdicts
   }
  },
  "sensitivity": {
-  "design": "R-B 4S5P low-loss",
+  "design": "Ablation 2a",
   "sink_offset": [
    {
     "offset_K": 0.0,
-    "t40": 760.25,
-    "Wh40": 189.06015665731434,
-    "reason": "capacity exhausted",
-    "k3": 1.0
+    "t40": 600.0,
+    "Wh40": 145.23378992060128,
+    "reason": "undervoltage cutoff",
+    "k3": 0.88287353515625
    },
    {
     "offset_K": 2.0,
-    "t40": 760.25,
-    "Wh40": 189.35658781421049,
-    "reason": "capacity exhausted",
-    "k3": 1.0
+    "t40": 316.75,
+    "Wh40": 85.33435257125869,
+    "reason": "hot-cell limit",
+    "k3": 0.84599609375
    },
    {
     "offset_K": 3.0,
-    "t40": 760.25,
-    "Wh40": 189.50202820067412,
-    "reason": "capacity exhausted",
-    "k3": 1.0
+    "t40": 314.75,
+    "Wh40": 84.45778473856109,
+    "reason": "hot-cell limit",
+    "k3": 0.8244262695312499
    },
    {
     "offset_K": 5.0,
-    "t40": 760.25,
-    "Wh40": 189.78746178669311,
-    "reason": "capacity exhausted",
-    "k3": 0.9554687500000001
+    "t40": 310.5,
+    "Wh40": 82.56652176715156,
+    "reason": "hot-cell limit",
+    "k3": 0.7740966796875001
    },
    {
     "offset_K": 8.0,
-    "t40": 319.0,
-    "Wh40": 89.77657168336394,
+    "t40": 304.25,
+    "Wh40": 79.73483185160586,
     "reason": "hot-cell limit",
-    "k3": 0.8392700195312499
+    "k3": 0.63145751953125
    }
   ],
   "current_factor": [
    {
     "f": 1.0,
-    "Thot25": 41.079227435222975,
-    "k3": 1.0
+    "Thot25": 46.007480929150375,
+    "k3": 0.88426513671875
    },
    {
     "f": 1.1,
-    "Thot25": 43.4058651966198,
-    "k3": 1.0
+    "Thot25": 49.36905192427196,
+    "k3": 0.8158447265624998
    },
    {
     "f": 1.15,
-    "Thot25": 44.65227828308238,
-    "k3": 0.9781982421875001
+    "Thot25": 51.16989352880137,
+    "k3": 0.7826782226562499
    },
    {
     "f": 1.2,
-    "Thot25": 45.95408750672108,
-    "k3": 0.93853759765625
+    "Thot25": 53.05077253797654,
+    "k3": 0.7506713867187498
    }
   ]
  }

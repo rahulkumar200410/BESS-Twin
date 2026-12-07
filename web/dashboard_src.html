@@ -557,7 +557,7 @@ function renderCard(k) {
     ["Worst parallel branch", `${fmt(mission().burst / c.NP * r.current_factor, 1)} A (factor ${fmt(r.current_factor, 3)}) vs ${fmt(cell.Imax)} A`],
     ["Mass, module", `${b.mass_module} g` + (b.mass_system > b.mass_module ? ` (+${b.mass_system - b.mass_module} g loop)` : "")],
     ["Cost, module", `₹${B.inr(b.inr_module)}` + (b.inr_system > b.inr_module ? ` (+₹${B.inr(b.inr_system - b.inr_module)} loop)` : "")],
-    ["Envelope", `${fmt(g.L_mm)} × ${fmt(g.W_mm)} × ${fmt(g.H_mm)} mm · ${fmt(g.volume_L, 2)} L`],
+    ["Envelope", `${fmt(g.L_mm, 1)} × ${fmt(g.W_mm, 1)} × ${fmt(g.H_mm, 1)} mm · ${fmt(g.volume_L, 2)} L`],
     ["Energy density", `${fmt(r.Wh_per_kg)} Wh/kg · ${fmt(g.Wh_per_L)} Wh/L`],
     ["Charge 1C · balance 5 %", `${fmt(r.charge1c.hours, 2)} h · ${fmt(r.bal.hours, 1)} h`],
   ];
@@ -775,23 +775,23 @@ function tempColor(T) {
 const rgb = (c, k = 1, a = 1) => `rgba(${Math.min(255, Math.round(c[0] * k))},${Math.min(255, Math.round(c[1] * k))},${Math.min(255, Math.round(c[2] * k))},${a})`;
 function moduleScene(cfg) {
   const d = B.build(cfg), g = B.geometry(d), c = d.cell;
-  const liq = ["liquid", "hbtms", "hbtms47"].includes(cfg.cooling), wall = liq ? 2 : 1.5, plate = liq ? 6 : 0;
+  const liq = ["liquid", "hbtms", "hbtms47"].includes(cfg.cooling), wall = liq ? 2 : 1.5, plate = 0, pt = liq ? 4 : 0;   // liquid: 4 mm plates under and over the cells
   const L = g.L_mm, W = g.W_mm, x0 = -L / 2 + wall + plate, y0 = -W / 2 + wall, H = c.H;
   const cells = [];
   for (let i = 0; i < d.N; i++) cells.push({x: x0 + ((i % g.cols) + 0.5) * g.pitch, y: y0 + (Math.floor(i / g.cols) + 0.5) * g.pitch, r: c.D / 2});
   // hot cell: the one nearest the middle of the grid (the lumped model does not say which; this is illustrative)
   let hot = 0, bd = 1e9; const mx = x0 + g.cols * g.pitch / 2, my = y0 + g.rows * g.pitch / 2;
   cells.forEach((p, i) => { const dd = (p.x - mx) ** 2 + (p.y - my) ** 2; if (dd < bd) { bd = dd; hot = i; } });
-  const boxes = [{x0: -L / 2, x1: L / 2, y0: -W / 2, y1: W / 2, z0: -5, z1: 0, col: [70, 80, 94], kind: "tray"}];
-  if (liq) { boxes.push({x0: -L / 2 + wall, x1: -L / 2 + wall + plate, y0: y0, y1: W / 2 - wall, z0: 0, z1: H * 0.92, col: [40, 170, 168], a: 0.92, kind: "plate"});
-             boxes.push({x0: L / 2 - wall - plate, x1: L / 2 - wall, y0: y0, y1: W / 2 - wall, z0: 0, z1: H * 0.92, col: [40, 170, 168], a: 0.92, kind: "plate"}); }
+  const boxes = [{x0: -L / 2, x1: L / 2, y0: -W / 2, y1: W / 2, z0: -5 - pt, z1: -pt, col: [70, 80, 94], kind: "tray"}];
+  if (liq) { boxes.push({x0: -L / 2 + wall, x1: L / 2 - wall, y0: -W / 2 + wall, y1: W / 2 - wall, z0: -pt, z1: 0, col: [40, 170, 168], a: 0.95, kind: "plate"});
+             boxes.push({x0: -L / 2 + wall, x1: L / 2 - wall, y0: -W / 2 + wall, y1: W / 2 - wall, z0: H + 2.5, z1: H + 2.5 + pt, col: [40, 170, 168], a: 0.5, kind: "plate"}); }
   if (cfg.cooling === "pcm") boxes.push({x0: x0 + g.cols * g.pitch + 1, x1: L / 2 - wall, y0: y0, y1: W / 2 - wall, z0: 0, z1: H * 0.95, col: [226, 150, 70], a: 0.95, kind: "pcm"});
   const foam = (cfg.cooling === "hbtms" || cfg.cooling === "hbtms47") ? {x0: x0, x1: x0 + g.cols * g.pitch, y0: y0, y1: y0 + g.rows * g.pitch, z0: 0, z1: H * 0.7, col: [226, 150, 70], a: 0.55} : null;
   const strips = [];
   const busCol = cfg.busbar === "CuNi" ? [196, 120, 74] : [178, 186, 196];
   for (let r = 0; r < g.rows; r++) { const yc = y0 + (r + 0.5) * g.pitch;
     strips.push({x0: x0 + 2, x1: x0 + g.cols * g.pitch - 2, y0: yc - c.D * 0.28, y1: yc + c.D * 0.28, z0: H, z1: H + 1.2, col: busCol}); }
-  const bms = {x0: x0 + 2, x1: x0 + Math.min(g.cols * g.pitch * 0.38, 36), y0: y0 + 2, y1: y0 + Math.min(g.rows * g.pitch * 0.3, 22), z0: H + 6, z1: H + 7.6,
+  const bms = {x0: x0 + 2, x1: x0 + Math.min(g.cols * g.pitch * 0.38, 36), y0: y0 + 2, y1: y0 + Math.min(g.rows * g.pitch * 0.3, 22), z0: H + 6 + pt, z1: H + 7.6 + pt,
                col: cfg.bms === "lowloss" ? [30, 120, 70] : [36, 104, 64]};
   return {d, g, cells, hot, boxes, foam, strips, bms, H, L, W, f: d.f, sink: liq};
 }
@@ -902,9 +902,9 @@ function heroInit() {
   const cnt = {FAIL: 0, WARN: 0, MARGINAL: 0}; r.verdicts.forEach(v => { if (v[0] !== "C10" && v[2] in cnt) cnt[v[2]]++; });
   const rows = [
     ["grp", "Build"], ["Cells", `${cfg.NS * cfg.NP} × ${cfg.cell} (${c.fmt}), ${cfg.NS}S${cfg.NP}P`], ["Busbar", "nickel-clad copper"],
-    ["Cooling", "liquid cold plates on two faces"], ["BMS", `${b.chip}, low-loss FET path, 0.25 mΩ shunt`], ["Balancing", "passive bleed"],
+    ["Cooling", "liquid cold plates under and over the cells"], ["BMS", `${b.chip}, low-loss FET path, 0.25 mΩ shunt`], ["Balancing", "passive bleed"],
     ["grp", "Rating"], ["Nominal", `${fmt(cfg.NS * c.Vnom, 1)} V · ${fmt(g.E_nom_Wh / (cfg.NS * c.Vnom), 1)} Ah · ${fmt(g.E_nom_Wh)} Wh`],
-    ["Mass, module", `${b.mass_module} g`], ["Envelope", `${fmt(g.L_mm)} × ${fmt(g.W_mm)} × ${fmt(g.H_mm)} mm · ${fmt(g.volume_L, 2)} L`],
+    ["Mass, module", `${b.mass_module} g`], ["Envelope", `${fmt(g.L_mm, 1)} × ${fmt(g.W_mm, 1)} × ${fmt(g.H_mm, 1)} mm · ${fmt(g.volume_L, 2)} L`],
     ["Cost, module", `₹${B.inr(b.inr_module)} (+₹${B.inr(b.inr_system - b.inr_module)} vehicle-side loop)`],
     ["grp", "Duty cycle M1"], ["25 °C", `${fmt(m25.t)} s · ${fmt(m25.Wh)} Wh · hot cell ${fmt(m25.Thot_max, 1)} °C`],
     ["40 °C", `${fmt(m40.t)} s · hot cell ${fmt(m40.Thot_max, 1)} °C · ${m40.t60 === null ? "finishes" : "stops"}`],
