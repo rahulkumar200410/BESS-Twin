@@ -1,0 +1,4 @@
+FoamFile { version 2.0; format ascii; class volScalarField; object T; }
+dimensions [0 0 0 1 0 0 0]; internalField uniform 0;
+// heat flux 1000 W/m2 into the coolant through the cell-side wall: dT/dn = q/k = 1000/0.40
+boundaryField { inlet { type fixedValue; value uniform 0; } outlet { type zeroGradient; } heated { type fixedGradient; gradient uniform 2500; } walls { type zeroGradient; } }

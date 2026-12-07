@@ -1,0 +1,10 @@
+{
+ "cell": "Chen2020 (LG M50 21700) jelly roll, P4D cylindrical, decoupled thermal",
+ "load": "mission pattern at 30 % C-rate (15 A burst, 6.4 A base), one 300 s period",
+ "surface_htc": 300.0,
+ "max_internal_spread_K": 1.1308325653850488,
+ "T_end_max_C": 26.058360547069924,
+ "T_end_min_C": 25.24651998322082,
+ "Vmin": 3.7259513688910415,
+ "n_steps": 300
+}

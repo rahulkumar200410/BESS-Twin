@@ -46,10 +46,10 @@ def main():
     # docs/ is what GitHub Pages serves: the Studio is the home page (index.html) and stays at studio.html for old links.
     # The quick checker is docs/checker.html online and bess_dashboard.html offline.
     if out.count('href="checker.html"') != 1: raise SystemExit("checker link missing")
-    offline = out.replace('href="checker.html"', 'href="bess_dashboard.html"')
-    for rel, page in (("bess_studio.html", offline), (os.path.join("docs", "index.html"), out), (os.path.join("docs", "studio.html"), out)):
+    offline = out.replace('href="checker.html"', 'href="bess_dashboard.html"').replace('href="lab.html"', 'href="bess_lab.html"')
+    for rel, page in (("bess_studio.html", offline), (os.path.join("docs", "studio.html"), out)):   # docs/index.html is the one-page site (build_app.py)
         open(os.path.join(root, rel), "w", encoding="utf-8").write(page)
-    print(f"wrote bess_studio.html, docs/index.html and docs/studio.html ({len(out) // 1024} KB)")
+    print(f"wrote bess_studio.html and docs/studio.html ({len(out) // 1024} KB)")
 
 if __name__ == "__main__":
     main()

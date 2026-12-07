@@ -18,7 +18,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:64px}
 html{overflow-x:clip}
-body{margin:0;background:linear-gradient(180deg,#D3E3F5 0,#E4EEFA 520px,#DCE8F6 100%) fixed;color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
+body{margin:0;background:linear-gradient(180deg,#D3E3F5 0,#E4EEFA 520px,#DCE8F6 100%);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
 h1,h2,h3{font-family:var(--disp);letter-spacing:0;line-height:1.12;margin:0;text-wrap:balance}
 h1{font-size:clamp(32px,4vw,44px);font-weight:650}
 h2{font-size:clamp(24px,2.8vw,32px);font-weight:600}
@@ -57,7 +57,7 @@ a{color:var(--rose)}
 .vbar .dn.r{padding-left:6px}
 .vbarcap{font-size:13px;color:var(--dim);margin:0 8px}
 /* navigation */
-nav{position:sticky;top:0;z-index:6;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+nav{position:sticky;top:0;z-index:6;background:color-mix(in srgb,var(--bg) 94%,transparent);;border-bottom:1px solid var(--rule)}
 nav .wrap{display:flex;align-items:center;gap:4px;padding-block:6px}
 nav a,nav summary{flex:none;color:var(--mute);text-decoration:none;font-size:15px;padding:10px 12px;border-radius:8px;cursor:pointer;list-style:none;min-height:44px;display:inline-flex;align-items:center}
 nav summary::-webkit-details-marker{display:none}
@@ -477,13 +477,37 @@ a{color:var(--rose)}
   #printsheet .foot{font-size:8pt;color:#333;margin-top:6pt}
 }
 @media(max-width:700px){.rgfig{height:380px}.dtabs button{flex:1 1 44%}.deccard table{font-size:12px}}
+
+/* ---- 3D Lab link and interaction polish (Dec 2026) ---- */
+nav a.lablink{color:#fff;background:linear-gradient(135deg,#087E83,#1E63B8);border-radius:9px;margin-left:6px;font-weight:600;transition:transform .18s cubic-bezier(.2,.8,.2,1),filter .2s}
+nav a.lablink:hover,nav a.lablink:focus-visible{color:#fff;background:linear-gradient(135deg,#0A9399,#2A74CC);transform:translateY(-1px)}
+nav a.lablink .new{font-size:10.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;background:#F5B544;color:#0E2A4A;border-radius:5px;padding:1px 5px;margin-left:6px}
+.vplab{position:absolute;right:12px;bottom:12px;z-index:4;padding:8px 12px;border-radius:9px;background:linear-gradient(135deg,#22D3EE,#14B8A6);color:#04121A;font:600 13px/1 var(--sans);text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.25);transition:transform .18s cubic-bezier(.2,.8,.2,1),filter .2s}
+.vplab:hover{transform:translateY(-2px);filter:brightness(1.07)}
+button,.btn,a.btn{transition:transform .15s cubic-bezier(.2,.8,.2,1),box-shadow .2s,background-color .2s,border-color .2s,color .2s}
+button:not(:disabled):hover{transform:translateY(-1px)}
+button:not(:disabled):active{transform:translateY(0) scale(.97)}
+@media (prefers-reduced-motion:reduce){button,nav a.lablink,.vplab{transition:none}button:not(:disabled):hover,button:not(:disabled):active{transform:none}}
+
+html.in-app #tolab,html.in-app .vplab{display:none!important}
+
+/* ---- battery-cell buttons (v3.4): selected options and main actions look like charged cells ---- */
+@keyframes bchg{to{background-position:28px 0,0 0}}
+.chips button{position:relative;margin-right:9px!important;border-radius:8px!important;border-width:2px!important}
+.chips button::after{content:"";position:absolute;right:-7px;top:30%;width:5px;height:40%;border-radius:0 3px 3px 0;background:currentColor;opacity:.45;transition:opacity .2s}
+.chips button[aria-pressed=true]{background:linear-gradient(90deg,#0E8C86,#22C3D6)!important;border-color:#22D3EE!important;color:#04121A!important}
+.chips button[aria-pressed=true]::after{background:#22D3EE;opacity:1}
+.btn.pri{position:relative;margin-right:10px!important;border-radius:9px!important;background:linear-gradient(90deg,#0E8C86,#1FB6C9)!important;border:2px solid #22D3EE!important;color:#04121A!important;font-weight:700!important}
+.btn.pri::after{content:"";position:absolute;right:-8px;top:28%;width:6px;height:44%;border-radius:0 3px 3px 0;background:#22D3EE}
+.btn.pri:hover{background-image:repeating-linear-gradient(115deg,rgba(255,255,255,.2) 0 8px,transparent 8px 16px),linear-gradient(90deg,#0E8C86,#1FB6C9)!important;background-size:28px 100%,100% 100%!important;animation:bchg .8s linear infinite}
+@media (prefers-reduced-motion:reduce){.btn.pri:hover{animation:none}}
 </style>
 </head>
 <body>
 <a class="skip" href="#review">Skip to the design review</a>
 <header class="top"><div class="wrap topbar">
   <div class="brand"><b>BESS-Twin Studio</b><span class="pp" id="hdrprod">Drone / hybrid module</span></div>
-  <nav class="mainnav" aria-label="Main"><a href="#review" aria-current="true">Design review</a><a href="#decide">Decide</a><a href="#compare-age">Compare</a><a href="#evidence">Evidence</a>
+  <nav class="mainnav" aria-label="Main"><a href="#review" aria-current="true">Design review</a><a href="#decide">Decide</a><a href="#compare-age">Compare</a><a href="#evidence">Evidence</a><a href="bess_lab.html" class="lablink" id="tolab">3D Lab <span class="new">new</span></a>
   <details id="more"><summary><span class="m-full">More analyses</span><span class="m-short">More</span></summary><div class="menu">
     <a href="#target">Target finder details<small>counts, cost against headroom, what-ifs</small></a>
     <a href="#design">Design console<small>edit cell, layout, cooling and mission</small></a>
@@ -520,6 +544,7 @@ a{color:var(--rose)}
       <canvas id="v3d" tabindex="0" role="img" aria-label="3D module"></canvas>
       <svg id="v2d" class="plan" hidden role="img" aria-label="2D plan view of the module"></svg>
       <div class="vpid" id="vpid"></div>
+      <a class="vplab" href="bess_lab.html" title="Open the full 3D Lab: exploded parts, live heat map, cross-checks and 3D FEM">Open 3D Lab ↗</a>
       <div class="vptools" role="toolbar" aria-label="3D view controls">
         <button type="button" data-a="zin" aria-label="Zoom in">+</button><button type="button" data-a="zout" aria-label="Zoom out">−</button>
         <button type="button" data-a="iso" aria-pressed="true">Iso</button><button type="button" data-a="front" aria-pressed="false">Front</button><button type="button" data-a="top" aria-pressed="false">Top</button>
@@ -6520,5 +6545,42 @@ setTimeout(() => { update(); tgRun({}); if (hashLoaded) setTimeout(() => $("pass
 
 </script>
 <div id="printsheet" aria-hidden="true"></div>
+<script>
+// Opened as a single downloaded file: sibling pages are not next to it, so send those links to the live site.
+(function () { if (location.protocol !== "file:") return; const live = "https://rahulkumar200410.github.io/BESS-Twin/";
+  const pages = ["studio", "checker", "lab"].map(n => n + ".html").concat(["./"]);
+  document.querySelectorAll("a[href]").forEach(a => { const h = a.getAttribute("href"); if (pages.includes(h)) a.href = live + (h === "./" ? "" : h); }); })();
+</script>
+<style id="fx3d-css">
+/* ---- tactile 3D buttons (shared by all BESS-Twin pages) ---- */
+.fx3d{position:relative;transform-style:preserve-3d;transform:perspective(600px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px));
+  box-shadow:0 var(--d,4px) 0 rgba(0,0,0,.38),0 calc(var(--d,4px) * 2.2) 16px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -2px 0 rgba(0,0,0,.18)!important;
+  transition:transform .12s cubic-bezier(.2,.8,.2,1),box-shadow .12s cubic-bezier(.2,.8,.2,1),background-size .55s cubic-bezier(.2,.8,.2,1)!important;will-change:transform}
+.fx3d::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:var(--glow,0);transition:opacity .2s;
+  background:radial-gradient(120px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.28),transparent 60%);mix-blend-mode:screen;z-index:1}
+.fx3d:hover{--d:6px;--ty:-2px;--glow:1}
+.fx3d:active,.fx3d.pressed{--d:1px;--ty:3px;--rx:0deg!important;--ry:0deg!important}
+.fx3d>*{position:relative;z-index:2}
+@media (prefers-reduced-motion:reduce){.fx3d{transform:none!important}}
+</style>
+<script id="fx3d-js">
+(function () {
+  var SEL = "button.run, .cellbtn, .btn.pri, .btn, a.cta, nav button, .chips button, .seg button, .tb, .play, .run, .fem-cases button, .partlist button, .speed button";
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function tag(root) { (root || document).querySelectorAll(SEL).forEach(function (b) { if (!b.classList.contains("fx3d") && !b.closest(".grp")) b.classList.add("fx3d"); }); }
+  var pend = null, last = null;
+  document.addEventListener("pointermove", function (e) {
+    var b = e.target.closest && e.target.closest(".fx3d"); if (last && last !== b) { last.style.removeProperty("--rx"); last.style.removeProperty("--ry"); }
+    last = b; if (!b) return; pend = e; if (pend.q) return; pend.q = 1;
+    requestAnimationFrame(function () { var ev = pend; pend = null; if (!ev) return; var r = b.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
+      b.style.setProperty("--mx", (x * 100).toFixed(1) + "%"); b.style.setProperty("--my", (y * 100).toFixed(1) + "%");
+      if (!reduce && r.width < 420) { b.style.setProperty("--ry", ((x - .5) * 14).toFixed(1) + "deg"); b.style.setProperty("--rx", ((.5 - y) * 14).toFixed(1) + "deg"); } });
+  }, {passive: true});
+  document.addEventListener("pointerleave", function () { if (last) { last.style.removeProperty("--rx"); last.style.removeProperty("--ry"); } }, true);
+  document.addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && document.activeElement && document.activeElement.classList.contains("fx3d")) { var b = document.activeElement; b.classList.add("pressed"); setTimeout(function () { b.classList.remove("pressed"); }, 140); } });
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { tag(); }); else tag();
+  var sched = 0; new MutationObserver(function (m) { if (sched) return; for (var i = 0; i < m.length; i++) if (m[i].addedNodes.length) { sched = setTimeout(function () { sched = 0; tag(); }, 250); break; } }).observe(document.body || document.documentElement, {childList: true, subtree: true});
+})();
+</script>
 </body>
 </html>

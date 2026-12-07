@@ -1,0 +1,4 @@
+FoamFile { version 2.0; format ascii; class dictionary; object transportProperties; }
+transportModel Newtonian;
+nu 2.5e-06;      // 50/50 ethylene glycol-water near 45 C, m2/s (ASM)
+DT 1.10e-07;     // thermal diffusivity k/(rho cp) = 0.40/(1065*3400), m2/s (ASM)
