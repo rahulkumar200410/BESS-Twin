@@ -30,6 +30,32 @@ def pack(path):
     html = html[:i] + "\n" + BRIDGE + html[i:]
     return base64.b64encode(gzip.compress(html.encode("utf-8"), 9)).decode()
 
+def fill_home(out):
+    """Home-page numbers come from the committed results, so the page cannot drift from the engine."""
+    import json
+    r = json.load(open(os.path.join(ROOT, "results_recommended.json"), encoding="utf-8"))["designs"]["R-B 4S5P low-loss"]
+    a = json.load(open(os.path.join(ROOT, "results_ais156.json"), encoding="utf-8"))
+    pk = r["mission40"]["Thot_max"]; ks = [r["derate40_3K"]] + [x["k3"] for x in a["fem_bounded"]]
+    pct = lambda t: max(0.0, min(100.0, (t - 40.0) / 20.0 * 100.0))
+    vals = {"PEAK40": f"{pk:.1f}", "MARGIN": f"{r['T_MAX'] - pk:.1f}", "PINPCT": f"{pct(pk):.1f}", "LIMPCT": f"{pct(r['T_MAX'] - 3.0):.1f}",
+            "KLO": f"{min(ks) * 100:.0f}", "KHI": f"{min(1.0, max(ks)) * 100:.0f}",
+            "WH": f"{r['mission25']['Wh']:.0f}", "WHEOL": f"{r['mission25_eol']['Wh']:.0f}", "KG": f"{r['bom']['mass_module'] / 1000:.3f}",
+            "INR": f"{r['bom']['inr_module']:,}", "VOL": f"{r['geom']['volume_L']:.2f}", "WHL": f"{r['geom']['Wh_per_L']:.0f}",
+            "OFFSET": f"{a['ais156']['sensor_offset_K']:.1f}"}
+    # replay data: the engine's 40 C run, every 4 s: t, average cell, hottest cell, current (bursts of 140 A for 20 s every 300 s)
+    P = r["mission40"]["curve"]; f = r["current_factor"] if isinstance(r.get("current_factor"), (int, float)) else r["mc"]["p95"]
+    import math
+    sink = 40.0 + 5.0
+    rows = []
+    for t, Th, V in P[3::4]:          # the stored curve is the hottest cell; invert the hot-cell rule for the average
+        Ta = (Th + (f * f - 1.0) * sink) / (f * f) if Th > sink else Th
+        I = 140.0 if (t % 300.0) < 20.0 else 60.0
+        rows.append([round(t), round(Ta, 2), round(Th, 2), I])
+    vals["REPLAY"] = json.dumps(rows, separators=(",", ":"))
+    for k, v in vals.items(): out = out.replace("{{" + k + "}}", v)
+    assert "{{" not in out.split("<!--PAGES-->")[0] if "<!--PAGES-->" in out else True
+    return out
+
 def main():
     shell = open(os.path.join(HERE, "app_src.html"), encoding="utf-8").read()
     blocks = "\n".join(f'<script type="application/octet-stream" id="pg-{n}">{pack(os.path.join(ROOT, "docs", f))}</script>'
@@ -41,6 +67,10 @@ def main():
                   % (n, w, base64.b64encode(open(os.path.join(FD, f), "rb").read()).decode())
                   for n, w, f in [("Inter", 400, "inter-latin-400-normal.woff2"), ("Inter", 600, "inter-latin-600-normal.woff2"), ("Barlow Semi Condensed", 600, "barlow-semi-condensed-latin-600-normal.woff2")])
     out = out.replace("/*FONTS*/", css)
+    out = fill_home(out)
+    eng = open(os.path.join(HERE, "engine.js"), encoding="utf-8").read()
+    assert "</script" not in eng and out.count("/*ENGINE*/") == 1
+    out = out.replace("/*ENGINE*/", eng)
     for rel in (os.path.join("docs", "index.html"), "BESS-Twin.html"):
         open(os.path.join(ROOT, rel), "w", encoding="utf-8").write(out)
     print(f"wrote docs/index.html and BESS-Twin.html ({len(out) // 1024} KB, three tools in one page)")

@@ -786,6 +786,71 @@ def passport(cfg, mission=None, r=None):
                          "WARN": worst.count("WARN"), "FAIL": worst.count("FAIL")},
     }
 
+# ---- Round 9: cooling bounded by the FEM, AIS-156 readiness and sensing offset ------------------------
+# The 3D FEM (crosscheck/fem3d_module.py) gives 8.0-10.7 W/K cell-to-coolant conductance for the 4S5P
+# top+bottom cold-plate layout, against the twin's 12.5 W/K (10 W/K per 16 cells, ASM). FEM_G_RATIO is that
+# range divided by the twin's value; it is applied as a cold-plate multiplier, liquid designs only.
+FEM_G_RANGE = (8.0, 10.7)
+FEM_G_TWIN = 12.5
+FEM_G_RATIO = (FEM_G_RANGE[0] / FEM_G_TWIN, FEM_G_RANGE[1] / FEM_G_TWIN)
+AFE_TS_INPUTS = {"BQ76920": 1, "BQ76930": 2, "BQ76940": 3}   # external thermistor inputs (TI datasheets)
+THERMISTORS_PER_GROUP = 2                                    # design choice, section 8 (two per cell group)
+AIS156_MIN_SENSORS = 4                                       # AIS-156 Phase 2: four temperature sensors in the BMS
+SOC_RESERVE = 0.05                                           # ASM: energy held back for SOC-estimate error
+
+def fem_bounded(cfg, mission=None):
+    """40 C mission with the cold-plate conductance at the FEM's low and high ends. Liquid designs only."""
+    if cfg["cooling"] != "liquid": return None
+    keep = P["cool_scale"]; out = []
+    try:
+        for lab, ratio in (("FEM low", FEM_G_RATIO[0]), ("FEM high", FEM_G_RATIO[1])):
+            P["cool_scale"] = keep * ratio
+            d = build(cfg, mission)
+            m = sim(d, mission_profile(d["mission"]), 40.0)
+            out.append(dict(case=lab, G_W_per_K=round(FEM_G_TWIN * ratio * d["N"] / 20.0, 2), cool_scale=round(P["cool_scale"], 4),
+                            Thot=round(m["Thot_max"], 2), t=round(m["t"]), reason=m["reason"],
+                            level=_level(m, d["T_MAX"]), k3=round(max_derate(d, 40.0, MARGIN_K), 4)))
+    finally:
+        P["cool_scale"] = keep
+    return out
+
+def ais156_readiness(cfg, mission=None, r=None):
+    """Design-stage readiness against AIS-156 (Amd. 2/3) pack and BMS items. MET means the design covers it on
+    paper; GAP means the design lacks it; OPEN means only a test or a supplier document can close it."""
+    r = r or evaluate("ais156", cfg, mission)
+    d = build(cfg, mission); NS = d["NS"]; b = r["bom"]; m40 = r["mission40"]; eol = r["mission25_eol"]
+    chip = b["chip"]; ts = AFE_TS_INPUTS.get(chip, 0); n_th = THERMISTORS_PER_GROUP * NS
+    offset = m40["Thot_max"] - m40["Tavg_max"]
+    fuse = any("fuse" in i["item"].lower() for i in b["items"])
+    usable = eol["Wh"] * (1.0 - SOC_RESERVE)
+    rows = [
+        dict(id="A1", item="Microcontroller BMS with OV, UV, OC, short-circuit and over-temperature cut-off",
+             status="MET" if chip else "GAP", evidence=f"{chip or 'no BQ769x0 fits'} front end + MCU; rule C11 checks the trip thresholds"),
+        dict(id="A2", item=f"At least {AIS156_MIN_SENSORS} temperature sensors in the BMS",
+             status="MET" if n_th >= AIS156_MIN_SENSORS else "GAP",
+             evidence=f"{n_th} thermistors ({THERMISTORS_PER_GROUP} per cell group x {NS})"),
+        dict(id="A3", item="Every thermistor has a BMS input",
+             status="GAP" if n_th > ts else "MET",
+             evidence=f"{chip} has {ts} thermistor input(s); {max(0, n_th - ts)} must go to MCU ADC channels (add a mux or a larger MCU)"),
+        dict(id="A4", item="Sensor reads the hottest cell (sensing vs thermal interface)",
+             status="GAP" if offset > 1.0 else "MET",
+             evidence=f"at 40 °C a sensor on an average cell reads {offset:.1f} K below the hottest cell; trip at {d['T_MAX'] - offset:.1f} °C on the sensor, or put one sensor where the FEM map shows the hottest cell"),
+        dict(id="A5", item="Additional safety fuse in the pack",
+             status="MET" if fuse else "GAP", evidence="fuse in BOM" if fuse else "no fuse in the BOM: add a pack fuse sized above the 140 A burst, and consider cell-level fusing"),
+        dict(id="A6", item="Cell-to-cell spacing", status="MET", evidence="1.5 mm pitch gap between cells (R12 geometry); confirm against the clause value"),
+        dict(id="A7", item="Pack traceability (RFID or BPAN)", status="MET", evidence=f"design reference {design_id(cfg)}; BPAN-ready passport (5.14)"),
+        dict(id="A8", item="Cells tested to IS 16893 at a NABL lab", status="OPEN", evidence=f"{cfg['cell']}: certificate to be requested from the supplier"),
+        dict(id="A9", item="BMS EMC to AIS 004 Part 3", status="OPEN", evidence="needs a lab test of the built BMS"),
+        dict(id="A10", item="Thermal propagation test and warning at least 5 min before fire", status="OPEN",
+             evidence="not simulated; the gap to a class-level runaway onset is context only (5.12)"),
+        dict(id="A11", item="Energy after SOC-estimate reserve (energy management)",
+             status="MET" if usable >= DEFAULT_REQ["R5_Wh"] else "GAP",
+             evidence=f"end of life {eol['Wh']:.0f} Wh, {usable:.0f} Wh after a {SOC_RESERVE*100:.0f} % reserve, against {DEFAULT_REQ['R5_Wh']:.0f} Wh"),
+    ]
+    cnt = {k: sum(1 for x in rows if x["status"] == k) for k in ("MET", "GAP", "OPEN")}
+    return dict(design_id=design_id(cfg), rows=rows, count=cnt, sensor_offset_K=round(offset, 2),
+                note="Design-stage readiness only. Type approval needs the AIS-156 tests at an accredited lab.")
+
 # ---- external evidence: model against the manufacturer's specification and independent tests ------------
 # Molicel INR-18650-P28A product specification, section 5.2: minimum capacity to 2.5 V after a standard
 # charge, single cell at 23 C (and at 2.8 A for 45 C and 0 C). Independent test (Battery Mooch): four cells
@@ -1656,7 +1721,15 @@ def main():
                     "for one design, validated against a 21 x 21 physics sweep")
     ap.add_argument("--climate", metavar="DESIGN", help="India climate check + BPAN-ready passport for one design "
                     "(full mission, 3 K derate and 1C charge at 17 cities' IMD normal and record temperatures)")
+    ap.add_argument("--ais", metavar="DESIGN", help="AIS-156 readiness, FEM-bounded cooling and sensing offset for one design")
     a = ap.parse_args()
+    if a.ais:
+        cfgs = dict(REFERENCE); cfgs.update(json.load(open("configs/recommended.json"))["designs"])
+        res = dict(design=a.ais, ais156=ais156_readiness(cfgs[a.ais]), fem_bounded=fem_bounded(cfgs[a.ais]))
+        json.dump(res, open(a.out if a.out != "results.json" else "results_ais156.json", "w"), indent=1)
+        for x in res["ais156"]["rows"]: print(f"{x['id']:<4}{x['status']:<6}{x['item']}  [{x['evidence']}]")
+        print(res["ais156"]["count"]); print(json.dumps(res["fem_bounded"], indent=1))
+        return
     if a.climate:
         cfgs = dict(REFERENCE); cfgs.update(json.load(open("configs/recommended.json"))["designs"])
         rows = climate_check(cfgs[a.climate])

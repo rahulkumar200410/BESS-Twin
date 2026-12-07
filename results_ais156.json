@@ -1,0 +1,103 @@
+{
+ "design": "R-B 4S5P low-loss",
+ "ais156": {
+  "design_id": "BT-D4B16D25",
+  "rows": [
+   {
+    "id": "A1",
+    "item": "Microcontroller BMS with OV, UV, OC, short-circuit and over-temperature cut-off",
+    "status": "MET",
+    "evidence": "BQ76920 front end + MCU; rule C11 checks the trip thresholds"
+   },
+   {
+    "id": "A2",
+    "item": "At least 4 temperature sensors in the BMS",
+    "status": "MET",
+    "evidence": "8 thermistors (2 per cell group x 4)"
+   },
+   {
+    "id": "A3",
+    "item": "Every thermistor has a BMS input",
+    "status": "GAP",
+    "evidence": "BQ76920 has 1 thermistor input(s); 7 must go to MCU ADC channels (add a mux or a larger MCU)"
+   },
+   {
+    "id": "A4",
+    "item": "Sensor reads the hottest cell (sensing vs thermal interface)",
+    "status": "GAP",
+    "evidence": "at 40 \u00b0C a sensor on an average cell reads 3.7 K below the hottest cell; trip at 56.3 \u00b0C on the sensor, or put one sensor where the FEM map shows the hottest cell"
+   },
+   {
+    "id": "A5",
+    "item": "Additional safety fuse in the pack",
+    "status": "GAP",
+    "evidence": "no fuse in the BOM: add a pack fuse sized above the 140 A burst, and consider cell-level fusing"
+   },
+   {
+    "id": "A6",
+    "item": "Cell-to-cell spacing",
+    "status": "MET",
+    "evidence": "1.5 mm pitch gap between cells (R12 geometry); confirm against the clause value"
+   },
+   {
+    "id": "A7",
+    "item": "Pack traceability (RFID or BPAN)",
+    "status": "MET",
+    "evidence": "design reference BT-D4B16D25; BPAN-ready passport (5.14)"
+   },
+   {
+    "id": "A8",
+    "item": "Cells tested to IS 16893 at a NABL lab",
+    "status": "OPEN",
+    "evidence": "Molicel P28A: certificate to be requested from the supplier"
+   },
+   {
+    "id": "A9",
+    "item": "BMS EMC to AIS 004 Part 3",
+    "status": "OPEN",
+    "evidence": "needs a lab test of the built BMS"
+   },
+   {
+    "id": "A10",
+    "item": "Thermal propagation test and warning at least 5 min before fire",
+    "status": "OPEN",
+    "evidence": "not simulated; the gap to a class-level runaway onset is context only (5.12)"
+   },
+   {
+    "id": "A11",
+    "item": "Energy after SOC-estimate reserve (energy management)",
+    "status": "MET",
+    "evidence": "end of life 142 Wh, 135 Wh after a 5 % reserve, against 100 Wh"
+   }
+  ],
+  "count": {
+   "MET": 5,
+   "GAP": 3,
+   "OPEN": 3
+  },
+  "sensor_offset_K": 3.69,
+  "note": "Design-stage readiness only. Type approval needs the AIS-156 tests at an accredited lab."
+ },
+ "fem_bounded": [
+  {
+   "case": "FEM low",
+   "G_W_per_K": 8.0,
+   "cool_scale": 0.64,
+   "Thot": 60.03,
+   "t": 316,
+   "reason": "hot-cell limit",
+   "level": "FAIL",
+   "k3": 0.8272
+  },
+  {
+   "case": "FEM high",
+   "G_W_per_K": 10.7,
+   "cool_scale": 0.856,
+   "Thot": 59.46,
+   "t": 760,
+   "reason": "capacity exhausted",
+   "level": "MARGINAL",
+   "k3": 0.9116
+  }
+ ]
+}
