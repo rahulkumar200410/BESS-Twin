@@ -57,7 +57,7 @@
  "top_fails": [
   [
    "R12",
-   76
+   80
   ],
   [
    "R6",
@@ -76,7 +76,7 @@
    16
   ]
  ],
- "seconds": 38.4,
+ "seconds": 39.5,
  "closest_air": [
   {
    "cfg": {

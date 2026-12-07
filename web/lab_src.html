@@ -447,7 +447,7 @@ function showVerdict(o) {
   $("k-head").textContent = `${fmt(v.headroom, 2)} K`; $("k-head").style.color = v.headroom_ok ? "var(--green)" : v.headroom > 0 ? "var(--amber)" : "var(--red)";
   $("k-time").textContent = `${fmt(v.t, 0)} s`; $("k-wh").textContent = `${fmt(v.Wh, 1)} Wh`;
   $("k-q").textContent = `${fmt(o.r.Qloss_kJ, 1)} kJ`; $("k-qs").textContent = `≈ ${fmt(o.r.Qloss_kJ * 1000 / o.r.t, 0)} W average`;
-  $("k-m").textContent = `${o.bom.mass_module} g`; $("k-ms").textContent = `${o.geo.L_mm.toFixed(0)} × ${o.geo.W_mm.toFixed(0)} × ${o.geo.H_mm.toFixed(0)} mm`;
+  $("k-m").textContent = `${o.bom.mass_module} g`; $("k-ms").textContent = `${o.geo.L_mm.toFixed(1)} × ${o.geo.W_mm.toFixed(1)} × ${o.geo.H_mm.toFixed(1)} mm`;
 }
 function updateBOM(o) {
   $("bomtab").innerHTML = "<tr><th>Item</th><th style='text-align:right'>g</th><th style='text-align:right'>₹</th></tr>" +
@@ -695,7 +695,7 @@ function makeScene() {
     const NS = d.NS, NP = d.NP, N = NS * NP, D = c.D, H = c.H, R = D / 2, pitch = D + B.P.pitch_gap;
     const cols = Math.ceil(Math.sqrt(N)), rows = Math.ceil(N / cols);
     const bx = cols * pitch, bz = rows * pitch, y0 = 10;            // cells stand on y0 (bottom plate / holder)
-    const coolMode = fem ? fem.cooling : (B.COOL[cfg.cooling].sink ? "sides" : cfg.cooling === "air" ? "none" : "pcm");
+    const coolMode = fem ? fem.cooling : (B.COOL[cfg.cooling].sink ? "topbottom" : cfg.cooling === "air" ? "none" : "pcm");
     const liquid = coolMode !== "none" && coolMode !== "pcm";
     // ---- cells
     const wrapM = new T.MeshStandardMaterial({color: WRAP[cfg.cell] || 0x1F6F8B, map: wrapTex(cfg.cell), metalness: .15, roughness: .32});
@@ -757,7 +757,7 @@ function makeScene() {
       addPart(p, "plate", "Aluminium cold plate (under the cells)", new T.Vector3(0, -45, 0)); plates.push(p);
       if (coolMode === "both" || coolMode === "topbottom") {
         const pad = new T.Mesh(new T.BoxGeometry(bx + 4, 1.5, bz + 4), M.pad); pad.position.set(0, y0 + H + 3.2, 0); addPart(pad, "pad", "Thermal pad, 1.5 mm, electrically insulating (ASM 3 W/m·K)", new T.Vector3(0, 30, 0));
-        const tp = new T.Mesh(new T.BoxGeometry(bx + 8, pt, bz + 8), M.alu); tp.position.set(0, y0 + H + 4 + pt / 2, 0);
+        const tp = new T.Mesh(new T.BoxGeometry(bx + 8, pt, bz + 8), fem ? M.alu : Object.assign(M.alu.clone(), {transparent: true, opacity: .5, depthWrite: false}));   // see-through by default so the busbars stay visible tp.position.set(0, y0 + H + 4 + pt / 2, 0);
         addPart(tp, "plate", "Aluminium cold plate (over the busbars)", new T.Vector3(0, 55, 0)); plates.push(tp);
       }
       if (coolMode === "ribbon" || coolMode === "both") for (let i = 1; i < cols; i++) {
@@ -793,7 +793,7 @@ function makeScene() {
     for (let f = 0; f < 4; f++) { const fet = new T.Mesh(new T.BoxGeometry(5, 1.4, 6), M.chip); fet.position.set(pw / 6 + f * 6.5 - 6, 1.5, pd / 3); pcb.add(fet); }
     const sh = new T.Mesh(new T.BoxGeometry(10, .8, 3), M.gold); sh.position.set(pw / 4, 1.2, -pd / 3); pcb.add(sh);
     for (let f = 0; f < 6; f++) { const p = new T.Mesh(new T.BoxGeometry(1.2, 2.4, 1.2), M.gold); p.position.set(-pw / 2 + 4 + f * 2.6, 1.8, -pd / 2 + 3); pcb.add(p); }
-    const topPlate = fem && (fem.cooling === "both" || fem.cooling === "topbottom");
+    const topPlate = coolMode === "both" || coolMode === "topbottom";
     pcb.position.set(0, y0 + H + (topPlate ? 16 : 9), 0);
     const chip = B.bom(d).chip || "BMS";
     addPart(pcb, "bms", `BMS board (${chip}, ${cfg.bms === "lowloss" ? "low-loss FETs" : "standard FETs"})`, new T.Vector3(0, 95, 0));
@@ -953,7 +953,7 @@ function rebuild() { if (SC) SC.build(); }
 const PART_INFO = {
   cell: () => { const c = B.CELLS[S.cfg.cell]; return {t: `${S.cfg.cell} cell`, rows: [["Format", c.fmt, "DS"], ["Capacity", `${c.Q} Ah`, "DS"], ["Nominal / max voltage", `${c.Vnom} / ${c.Vmax} V`, "DS"], ["DC resistance, 25 °C", `${(c.R25 * 1000).toFixed(0)} mΩ`, c.asm && c.asm.includes("R25") ? "ASM" : "DS"], ["Max continuous discharge", `${c.Imax} A`, "DS"], ["Mass", `${(c.m * 1000).toFixed(0)} g`, "DS"], ["Discharge window", `${c.Tdis[0]} to ${c.Tdis[1]} °C`, "DS"], ["Upper limit refers to", B.TDIS_BASIS[S.cfg.cell] || "–", ""]], note: c.src}; },
   busbar: () => ({t: S.cfg.busbar === "CuNi" ? "Cu-Ni clad busbar" : "Nickel strip busbar", rows: [["Resistance per parallel branch", `${(B.P["R_ic_" + S.cfg.busbar] * 1000).toFixed(1)} mΩ`, "ASM"], ["Effect", "Lower branch resistance means less heat and a more even current split", ""]], note: "Branch resistance spread of 15 % and cell spread of 8 % drive the worst-cell current factor (Monte Carlo, 95th percentile)."}),
-  plate: () => ({t: "Aluminium cold plate", rows: [["Thickness", "6 mm (+2 mm wall)", "ASM"], ["Coolant above ambient", `${S.off.toFixed(1)} K`, "ASM"], ["Module-to-coolant conductance G", `${(B.build(S.cfg).cool.G_ca || 0).toFixed(1)} W/K × ${S.g.toFixed(2)}`, "ASM"]], note: "The 3D FEM tab shows what G a real layout gives. Side plates alone are far below the twin's value; a plate under the cells plus fins between columns gets close."}),
+  plate: () => ({t: "Aluminium cold plate", rows: [["Position", "one under the cells, one over the busbars (axial cooling)", "DES"], ["Thickness", "4 mm each, about 75 g each", "ASM"], ["Coolant above ambient", `${S.off.toFixed(1)} K`, "ASM"], ["Module-to-coolant conductance G", `${(B.build(S.cfg).cool.G_ca || 0).toFixed(1)} W/K × ${S.g.toFixed(2)}`, "ASM"]], note: "The 3D FEM tab shows what G a real layout gives. Side plates alone are far below the twin's value; a plate under the cells plus fins between columns gets close."}),
   fin: () => ({t: "Aluminium fin", rows: [["Thickness", "1 mm", "ASM"], ["Role", "Carries heat from the inner columns down to the cold plate", ""]], note: "Studied in the 3D FEM only (ribbon layout)."}),
   bms: () => { const d = B.build(S.cfg), b = B.bom(d); return {t: "Battery management system", rows: [["Analog front end", b.chip || "–", "DS"], ["FET path", S.cfg.bms === "lowloss" ? "4 parallel FETs per direction, 0.5 mΩ" : "standard", "ASM"], ["Shunt", S.cfg.bms === "lowloss" ? "0.25 mΩ" : "standard", "ASM"], ["Balancing", S.cfg.bal, ""]], note: "Cell voltages, three NTCs, current; protection derates near the 55 °C threshold."}; },
   ntc: () => ({t: "NTC temperature sensors", rows: [["Count", "3", ""], ["Placed on", "corner, centre (worst position), opposite corner", ""]], note: "The twin's plausibility check compares model and sensor every second (5 K threshold, 10 s hold)."}),
@@ -1041,7 +1041,7 @@ function drawXC() {
     const fe = Object.entries(F).map(([k, r]) => [k, r.uniform.G_eff]);
     const side = fe.filter(x => x[0].startsWith("sides")).map(x => x[1]);
     const tb = F["topbottom_air_kr0.3"].uniform.G_eff, tb8 = F["topbottom_air_kr0.3_h850"].uniform.G_eff;
-    $("n-g").textContent = `The twin's one cooling number is G = ${G.G_twin} W/K (an assumption). The 3D FEM says side plates reach only ${Math.min(...side).toFixed(2)}–${Math.max(...side).toFixed(2)} W/K: heat cannot cross five columns of cells. Plates under and over the cells (heat runs along the cell axis) give ${tb8.toFixed(1)}–${tb.toFixed(1)} W/K with the coolant-side h from the CFD, close to the twin's value, using the two 75 g plates already in the BOM.`;
+    $("n-g").textContent = `The twin's one cooling number is G = ${G.G_twin} W/K (an assumption). The 3D FEM says side plates (the earlier layout) reach only ${Math.min(...side).toFixed(2)}–${Math.max(...side).toFixed(2)} W/K: heat cannot cross five columns of cells. Plates under and over the cells (heat runs along the cell axis) give ${tb8.toFixed(1)}–${tb.toFixed(1)} W/K with the coolant-side h from the CFD, close to the twin's value, using the two 75 g plates already in the BOM.`;
   }
 }
 function drawCFD() {
@@ -1066,7 +1066,7 @@ function pickFem(i) {
   $("femnote").innerHTML = `Mesh: ${u.n_el.toLocaleString("en-IN")} elements. Effective conductance <b>${u.G_eff.toFixed(2)} W/K</b> (twin assumes ${XC.gsweep.G_twin}). Cell-to-cell spread at steady state: <b>${u.spread_per_W.toFixed(2)} K per watt per cell</b>. 40 °C mission: module average peaks at <b>${u.Tcell_mean_max.toFixed(1)} °C</b>, hottest cell <b>${u.Tcell_hot_max.toFixed(1)} °C</b>${hh ? `; with the centre cell making 1.25× heat (liionpack p95) <b>${hh.Tcell_hot_max.toFixed(1)} °C</b>` : ""}.`;
   const keysAll = Object.values(XC.fem).map(x => x.uniform), bestG = Math.max(...keysAll.map(x => x.G_eff));
   const F = XC.fem, g = k => F[k].uniform, h = k => (F[k].hot125 || F[k].uniform).Tcell_hot_max;
-  $("femtake").innerHTML = `<p>The twin treats the module as one lump with one conductance G to the coolant (${XC.gsweep.G_twin} W/K, ASM). The FEM tests that number against real layouts, with the coolant-side h taken from the OpenFOAM channel CFD:</p><ul style="padding-left:18px;margin:6px 0"><li><b>Side plates</b> (as the twin's envelope draws them): G ${g("sides_potting_kr0.3").G_eff.toFixed(2)}–${g("sides_gapfiller_kr0.3").G_eff.toFixed(2)} W/K. Heat cannot cross five cells of low radial conductivity; the hot day runs far over 60 °C.</li><li><b>Plates under and over the cells</b> (two 4 mm plates, the mass the BOM already carries): G ${g("topbottom_air_kr0.3_h850").G_eff.toFixed(1)}–${g("topbottom_air_kr0.3").G_eff.toFixed(1)} W/K. Hottest cell ${g("topbottom_air_kr0.3").Tcell_hot_max.toFixed(1)}–${g("topbottom_air_kr0.3_h850").Tcell_hot_max.toFixed(1)} °C, or ${h("topbottom_air_kr0.3").toFixed(1)}–${h("topbottom_air_kr0.3_h850").toFixed(1)} °C with the worst cell making 1.25× heat. The twin's 58.19 °C sits inside this range.</li><li><b>Adding fins and gap filler</b> lowers it to ${g("both_gapfiller_kr0.3").Tcell_hot_max.toFixed(1)}–${g("both_gapfiller_kr0.3_h850").Tcell_hot_max.toFixed(1)} °C but adds roughly half a kilogram, which breaks the 1.5 kg limit (R6).</li></ul><p><b>Design action:</b> put R-B's two cold plates under and over the cells, not on the sides. A finer channel (4 × 2 mm, CFD) raises the plate h and gives the margin. The coolant offset above ambient is still assumed; the bench test (Annexure 24) measures it.</p>`;
+  $("femtake").innerHTML = `<p>The twin treats the module as one lump with one conductance G to the coolant (${XC.gsweep.G_twin} W/K, ASM). The FEM tests that number against real layouts, with the coolant-side h taken from the OpenFOAM channel CFD:</p><ul style="padding-left:18px;margin:6px 0"><li><b>Side plates</b> (the earlier layout): G ${g("sides_potting_kr0.3").G_eff.toFixed(2)}–${g("sides_gapfiller_kr0.3").G_eff.toFixed(2)} W/K. Heat cannot cross five cells of low radial conductivity; the hot day runs far over 60 °C.</li><li><b>Plates under and over the cells</b> (two 4 mm plates, the mass the BOM already carries): G ${g("topbottom_air_kr0.3_h850").G_eff.toFixed(1)}–${g("topbottom_air_kr0.3").G_eff.toFixed(1)} W/K. Hottest cell ${g("topbottom_air_kr0.3").Tcell_hot_max.toFixed(1)}–${g("topbottom_air_kr0.3_h850").Tcell_hot_max.toFixed(1)} °C, or ${h("topbottom_air_kr0.3").toFixed(1)}–${h("topbottom_air_kr0.3_h850").toFixed(1)} °C with the worst cell making 1.25× heat. The twin's 58.19 °C sits inside this range.</li><li><b>Adding fins and gap filler</b> lowers it to ${g("both_gapfiller_kr0.3").Tcell_hot_max.toFixed(1)}–${g("both_gapfiller_kr0.3_h850").Tcell_hot_max.toFixed(1)} °C but adds roughly half a kilogram, which breaks the 1.5 kg limit (R6).</li></ul><p><b>Design decision, now in the twin:</b> R-B's two cold plates sit under and over the cells, not on the sides. The envelope, BOM and every 3D view use this layout. A finer channel (4 × 2 mm, CFD) raises the plate h and gives the margin. The coolant offset above ambient is still assumed; the bench test (Annexure 24) measures it.</p>`;
 }
 
 // ------------------------------------------------------------------ guided tour
@@ -1074,7 +1074,7 @@ const TOUR = [
   ["iso", null, "<b>R-B module</b>: 20 Molicel P28A cells, 4 in series × 5 in parallel, on liquid cold plates. Drag to rotate, scroll to zoom."],
   [null, "cell", "<b>Cells</b>: 18650 power cells, 20 mΩ, 2.8 Ah. The twin runs the 760-second drone mission (140 A bursts, 60 A cruise) through them."],
   [null, "busbar", "<b>Busbars</b>: Cu-Ni clad strips. Lower branch resistance means less heat and a more even current split between the five parallel cells."],
-  [null, "plate", "<b>Cold plates</b>: coolant 5 K above ambient (assumption). The 3D FEM tab shows where the plate must sit for the twin's cooling number to hold."],
+  [null, "plate", "<b>Cold plates</b>: coolant 5 K above ambient (assumption). One plate under the cells and one over the busbars: the 3D FEM tab shows why side plates would not work."],
   [null, "bms", "<b>BMS</b>: BQ76920 front end with low-loss FETs; three NTCs including one at the hottest position."],
   ["iso", null, "Press <b>Run mission</b>: the cells change colour with temperature and the worst-case cell is ringed. Explode, X-ray and Labels are in the toolbar."],
 ];

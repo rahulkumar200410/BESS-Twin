@@ -299,7 +299,7 @@ function geometry(d) {
   const bx = cols * pitch, by = rows * pitch, bh = c.H;
   const liq = ["liquid", "hbtms", "hbtms47"].includes(cfg.cooling);
   const wall = liq ? 2.0 : 1.5;
-  let L = bx + 2 * wall + (liq ? 2 * 6.0 : 0.0), W = by + 2 * wall, H = bh + 2 * 4.0 + 12.0;
+  let L = bx + 2 * wall, W = by + 2 * wall, H = bh + 2 * 4.0 + 12.0 + (liq ? 2 * 4.0 : 0.0);   // liquid: 4 mm plates under and over the cells
   const pcm = {needed_cm3:0.0, gap_cm3:0.0, overflow_cm3:0.0};
   const m_pcm = (d.cool.m || 0.0) * 1000;
   if (cfg.cooling === "pcm") { const vol = m_pcm / P.pcm_rho * 1.2; L += vol * 1000 / (W * H); pcm.needed_cm3 = m_pcm / P.pcm_rho; }
@@ -361,7 +361,7 @@ function verdicts(d, r, REQ) {
   v.push(["R7", `module BOM <= ₹${inr(REQ.R7_inr)}`, b.inr_module <= REQ.R7_inr ? "PASS" : "FAIL", `₹${inr(b.inr_module)} (+₹${inr(b.inr_system - b.inr_module)} loop)`]);
   v.push(["R8", `charge at 1C <= ${REQ.R8_h} h`, ch.hours <= REQ.R8_h ? "PASS" : "FAIL", `${f0(ch.hours,2)} h, CC rise ${f0(ch.dT_cc,1)} K`]);
   v.push(["R12", `module envelope <= ${REQ.R12_L} L`, Math.round(g.volume_L * 1000) / 1000 <= REQ.R12_L ? "PASS" : "FAIL",
-          `${f0(g.L_mm)} x ${f0(g.W_mm)} x ${f0(g.H_mm)} mm = ${f0(g.volume_L,2)} L, ${f0(g.Wh_per_L)} Wh/L`]);
+          `${f0(g.L_mm,1)} x ${f0(g.W_mm,1)} x ${f0(g.H_mm,1)} mm = ${f0(g.volume_L,2)} L, ${f0(g.Wh_per_L)} Wh/L`]);
   const fails = v.filter(x => x[2] === "FAIL").map(x => x[0]);
   v.push(["C10", "all requirements and hard rules met", fails.length ? "FAIL" : "PASS", fails.length ? "fails: " + fails.join(", ") : "no FAIL"]);
   return v;
@@ -382,7 +382,7 @@ function trace(d, r) {
     ["R6", "BOM", "part masses", "roll-up", `${r.bom.mass_module} g`, "weighing the mock-up", "uncalibrated (ASM)"],
     ["R7", "BOM", "retail prices +-30 %", "roll-up", `₹${inr(r.bom.inr_module)}`, "vendor quotes", "uncalibrated (ASM)"],
     ["R8", "CC-CV charger", "CC to 80 %, 0.5 h CV", "charge model", `${f0(r.charge1c.hours,2)} h`, "test T6", "uncalibrated (ASM)"],
-    ["R12", "layout, cold plates, enclosure", "1.5 mm pitch gap, 6 mm plates, 2 mm walls", "geometry roll-up",
+    ["R12", "layout, cold plates, enclosure", "1.5 mm pitch gap, 4 mm plates under and over the cells, 2 mm walls", "geometry roll-up",
      `${f0(r.geom.volume_L,2)} L, ${f0(r.geom.Wh_per_L)} Wh/L`, "measuring the mock-up", "uncalibrated (ASM)"],
   ];
 }

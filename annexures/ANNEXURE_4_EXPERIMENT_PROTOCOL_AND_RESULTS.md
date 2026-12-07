@@ -69,7 +69,7 @@ better.
 | 10 | C8 | A BQ769x0 front end covers NS | NS = 4 → BQ76920 | **PASS** |
 | 11 | R6 | Module mass ≤ 1.5 kg | 1434 g (+310 g vehicle-side loop) | **PASS** |
 | 12 | R7 | Module BOM ≤ ₹19,000 | ₹18,216 (+₹3,325 loop) | **PASS** |
-| 13 | R8 / R12 | Charge ≤ 1.5 h; envelope ≤ 1.0 L | 1.30 h (CC rise 5.3 K); 116×84×85 mm = 0.84 L, 241 Wh/L | **PASS** / **PASS** |
+| 13 | R8 / R12 | Charge ≤ 1.5 h; envelope ≤ 1.0 L | 1.30 h (CC rise 5.3 K); 104.5×84.4×93.2 mm = 0.82 L, 245 Wh/L | **PASS** / **PASS** |
 
 **C10 roll-up: PASS — "no FAIL."** 12 of 13 measurements PASS outright; 1
 (R4/C1) is MARGINAL by design-doc definition (within 3 K of the limit) and

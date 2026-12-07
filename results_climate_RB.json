@@ -581,11 +581,11 @@
    "nominal_energy_Wh": 201.6,
    "mass_g": 1434,
    "dimensions_mm": [
-    116.5,
+    104.5,
     84.4,
-    85.2
+    93.2
    ],
-   "volume_L": 0.838,
+   "volume_L": 0.822,
    "cooling": "liquid cold plates",
    "bms_front_end": "BQ76920",
    "max_continuous_A_25C": 118.1,

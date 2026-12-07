@@ -1472,7 +1472,7 @@
      "R12",
      "module envelope <= 1.0 L",
      "PASS",
-     "83 x 83 x 85 mm = 0.59 L, 272 Wh/L"
+     "83.4 x 83.4 x 85.2 mm = 0.59 L, 272 Wh/L"
     ],
     [
      "C10",
@@ -1566,7 +1566,7 @@
     [
      "R12",
      "layout, cold plates, enclosure",
-     "1.5 mm pitch gap, 6 mm plates, 2 mm walls",
+     "1.5 mm pitch gap, 4 mm plates under and over the cells, 2 mm walls",
      "geometry roll-up",
      "0.59 L, 272 Wh/L",
      "measuring the mock-up",
@@ -3232,7 +3232,7 @@
      "R12",
      "module envelope <= 1.0 L",
      "PASS",
-     "116 x 83 x 85 mm = 0.83 L, 195 Wh/L"
+     "116.3 x 83.4 x 85.2 mm = 0.83 L, 195 Wh/L"
     ],
     [
      "C10",
@@ -3326,7 +3326,7 @@
     [
      "R12",
      "layout, cold plates, enclosure",
-     "1.5 mm pitch gap, 6 mm plates, 2 mm walls",
+     "1.5 mm pitch gap, 4 mm plates under and over the cells, 2 mm walls",
      "geometry roll-up",
      "0.83 L, 195 Wh/L",
      "measuring the mock-up",
@@ -8075,11 +8075,11 @@
     "chip": "BQ76920"
    },
    "geom": {
-    "L_mm": 96.4,
+    "L_mm": 84.4,
     "W_mm": 84.4,
-    "H_mm": 86.1,
-    "volume_L": 0.7,
-    "Wh_per_L": 230.3,
+    "H_mm": 94.1,
+    "volume_L": 0.67,
+    "Wh_per_L": 240.7,
     "E_nom_Wh": 161.3,
     "grid": "4 x 4",
     "pcm": {
@@ -8199,7 +8199,7 @@
      "R12",
      "module envelope <= 1.0 L",
      "PASS",
-     "96 x 84 x 86 mm = 0.70 L, 230 Wh/L"
+     "84.4 x 84.4 x 94.1 mm = 0.67 L, 241 Wh/L"
     ],
     [
      "C10",
@@ -8293,9 +8293,9 @@
     [
      "R12",
      "layout, cold plates, enclosure",
-     "1.5 mm pitch gap, 6 mm plates, 2 mm walls",
+     "1.5 mm pitch gap, 4 mm plates under and over the cells, 2 mm walls",
      "geometry roll-up",
-     "0.70 L, 230 Wh/L",
+     "0.67 L, 241 Wh/L",
      "measuring the mock-up",
      "uncalibrated (ASM)"
     ]
@@ -14482,11 +14482,11 @@
     "chip": "BQ76920"
    },
    "geom": {
-    "L_mm": 96.4,
+    "L_mm": 84.4,
     "W_mm": 84.4,
-    "H_mm": 86.1,
-    "volume_L": 0.7,
-    "Wh_per_L": 230.3,
+    "H_mm": 94.1,
+    "volume_L": 0.67,
+    "Wh_per_L": 240.7,
     "E_nom_Wh": 161.3,
     "grid": "4 x 4",
     "pcm": {
@@ -14606,7 +14606,7 @@
      "R12",
      "module envelope <= 1.0 L",
      "PASS",
-     "96 x 84 x 86 mm = 0.70 L, 230 Wh/L"
+     "84.4 x 84.4 x 94.1 mm = 0.67 L, 241 Wh/L"
     ],
     [
      "C10",
@@ -14700,9 +14700,9 @@
     [
      "R12",
      "layout, cold plates, enclosure",
-     "1.5 mm pitch gap, 6 mm plates, 2 mm walls",
+     "1.5 mm pitch gap, 4 mm plates under and over the cells, 2 mm walls",
      "geometry roll-up",
-     "0.70 L, 230 Wh/L",
+     "0.67 L, 241 Wh/L",
      "measuring the mock-up",
      "uncalibrated (ASM)"
     ]
@@ -19427,11 +19427,11 @@
     "chip": "BQ76920"
    },
    "geom": {
-    "L_mm": 96.4,
+    "L_mm": 84.4,
     "W_mm": 84.4,
-    "H_mm": 85.2,
-    "volume_L": 0.693,
-    "Wh_per_L": 232.7,
+    "H_mm": 93.2,
+    "volume_L": 0.664,
+    "Wh_per_L": 242.9,
     "E_nom_Wh": 161.3,
     "grid": "4 x 4",
     "pcm": {
@@ -19539,7 +19539,7 @@
      "R12",
      "module envelope <= 1.0 L",
      "PASS",
-     "96 x 84 x 85 mm = 0.69 L, 233 Wh/L"
+     "84.4 x 84.4 x 93.2 mm = 0.66 L, 243 Wh/L"
     ],
     [
      "C10",
@@ -19633,9 +19633,9 @@
     [
      "R12",
      "layout, cold plates, enclosure",
-     "1.5 mm pitch gap, 6 mm plates, 2 mm walls",
+     "1.5 mm pitch gap, 4 mm plates under and over the cells, 2 mm walls",
      "geometry roll-up",
-     "0.69 L, 233 Wh/L",
+     "0.66 L, 243 Wh/L",
      "measuring the mock-up",
      "uncalibrated (ASM)"
     ]

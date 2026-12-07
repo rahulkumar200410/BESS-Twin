@@ -455,9 +455,11 @@ def geometry(d):
     bx, by, bh = cols * pitch, rows * pitch, c["H"]                 # cell block, mm
     liq = cfg["cooling"] in ("liquid", "hbtms", "hbtms47")
     wall = 2.0 if liq else 1.5                                       # enclosure wall or holder rim
-    L = bx + 2 * wall + (2 * 6.0 if liq else 0.0)                   # two 6 mm cold plates
+    L = bx + 2 * wall
     W = by + 2 * wall
-    H = bh + 2 * 4.0 + 12.0                                          # busbar + holder layers, BMS board
+    H = bh + 2 * 4.0 + 12.0 + (2 * 4.0 if liq else 0.0)             # busbar + holder layers, BMS board; liquid: 4 mm
+                                                                     # cold plates under and over the cells (axial
+                                                                     # cooling; side plates cannot reach G, see crosscheck/)
     pcm = dict(needed_cm3=0.0, gap_cm3=0.0, overflow_cm3=0.0)
     m_pcm = d["cool"].get("m", 0.0) * 1000                          # g
     if cfg["cooling"] == "pcm":                                      # separate block on one side
@@ -543,7 +545,7 @@ def verdicts(d, r, REQ):
     v.append(("R8", f"charge at 1C <= {REQ['R8_h']} h", "PASS" if ch["hours"] <= REQ["R8_h"] else "FAIL",
               f"{ch['hours']:.2f} h, CC rise {ch['dT_cc']:.1f} K"))
     v.append(("R12", f"module envelope <= {REQ['R12_L']} L", "PASS" if g["volume_L"] <= REQ["R12_L"] else "FAIL",
-              f"{g['L_mm']:.0f} x {g['W_mm']:.0f} x {g['H_mm']:.0f} mm = {g['volume_L']:.2f} L, {g['Wh_per_L']:.0f} Wh/L"))
+              f"{g['L_mm']:.1f} x {g['W_mm']:.1f} x {g['H_mm']:.1f} mm = {g['volume_L']:.2f} L, {g['Wh_per_L']:.0f} Wh/L"))
     fails = [x[0] for x in v if x[2] == "FAIL"]
     v.append(("C10", "all requirements and hard rules met", "FAIL" if fails else "PASS",
               ("fails: " + ", ".join(fails)) if fails else "no FAIL"))
@@ -592,7 +594,7 @@ def trace(d, r):
         ("R6", "BOM", "part masses", "roll-up", f"{r['bom']['mass_module']} g", "weighing the mock-up", "uncalibrated (ASM)"),
         ("R7", "BOM", "retail prices +-30 %", "roll-up", f"₹{r['bom']['inr_module']:,}", "vendor quotes", "uncalibrated (ASM)"),
         ("R8", "CC-CV charger", "CC to 80 %, 0.5 h CV", "charge model", f"{r['charge1c']['hours']:.2f} h", "test T6", "uncalibrated (ASM)"),
-        ("R12", "layout, cold plates, enclosure", "1.5 mm pitch gap, 6 mm plates, 2 mm walls", "geometry roll-up",
+        ("R12", "layout, cold plates, enclosure", "1.5 mm pitch gap, 4 mm plates under and over the cells, 2 mm walls", "geometry roll-up",
          f"{r['geom']['volume_L']:.2f} L, {r['geom']['Wh_per_L']:.0f} Wh/L", "measuring the mock-up", "uncalibrated (ASM)"),
     ]
 
@@ -1618,7 +1620,7 @@ def tables_md(res, extra):
     row("Balance 5 %", lambda r: f"{r['bal']['hours']:.2f} h")
     row("Module mass", lambda r: f"{r['bom']['mass_module']} g")
     row("Module cost", lambda r: f"₹{r['bom']['inr_module']:,}")
-    row("Envelope", lambda r: f"{r['geom']['L_mm']:.0f}x{r['geom']['W_mm']:.0f}x{r['geom']['H_mm']:.0f} mm")
+    row("Envelope", lambda r: f"{r['geom']['L_mm']:.1f} x {r['geom']['W_mm']:.1f} x {r['geom']['H_mm']:.1f} mm")
     row("Volume", lambda r: f"{r['geom']['volume_L']:.2f} L")
     row("Wh/kg, Wh/L (nominal)", lambda r: f"{r['Wh_per_kg']:.0f}, {r['geom']['Wh_per_L']:.0f}")
     row("Ageing index", lambda r: f"{r['ageing_index']:.2f}" + ("" if r["ageing_comparable"] else "*"))

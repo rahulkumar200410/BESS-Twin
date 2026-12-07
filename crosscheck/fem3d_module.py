@@ -2,7 +2,7 @@
 built with scikit-fem (open source). It checks the twin's single lumped conductance (cells to coolant)
 and shows the cell-to-cell temperature spread the lumped model cannot see.
 Geometry from the twin (pitch 20.1 mm, cell height 65.2 mm). Cooling either on the two long sides
-(as the twin's envelope assumes) or under the cells (axial path). Material values are assumptions (ASM)."""
+(the earlier layout) or under and over the cells (axial path). Material values are assumptions (ASM)."""
 import os, sys, json, time, numpy as np, scipy.sparse as sp, scipy.sparse.linalg as sla
 from skfem import MeshHex, ElementHex1, Basis, FacetBasis, BilinearForm, LinearForm, asm
 from skfem.helpers import dot, grad
