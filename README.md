@@ -348,6 +348,10 @@ python3 web/finder_check/check_finder.py                   # finder and what-ifs
 python3 web/release_check/check_release.py [--server]      # real-browser release checks, incl. defects A-D and the demo replay
 python3 bom_sensitivity.py                                 # dated listings vs estimated BOM -> results_bom_sensitivity.json, tables_bom_sensitivity.md
 python3 bench/validate_external.py selftest                # held-out comparison pipeline (synthetic self-test only)
+python3 extra_studies.py                                   # extra stress tests on R-B -> results_extra.json
+python3 coolant_offset_literature.py                       # coolant offset bounded with published radiator tests -> results_coolant_lit.json
+node web/test_quickcal.js                                  # in-browser bench calibration vs bench/calibrate.py (synthetic set)
+python3 literature_calibration.py                          # cell R fitted to a published independent test -> literature_calibration.json
 open bess_studio.html                                      # the demo: offline, any browser; press "Find a design that meets my target"
 ```
 
@@ -367,7 +371,15 @@ Open `bess_studio.html` for the Studio, or `bess_dashboard.html` (online: `docs/
 | `lfp_study.py`, `results_lfp.json`, `web/test_parity_lfp.js` | LFP added as data: the backup-mission study and its Python-browser parity check. |
 | `paired_study.py`, `results_paired.json` | Paired comparison of designs on the same Monte Carlo draws. The designs share draws, so the right test is exact McNemar, not an independent z-test. |
 | `web/finder_check/` | Independent brute-force references (Node) and the browser check of the target finder and what-if actions. |
-| `deck/` | `Arthav_BESS TWIN_NIT Raipur.pptx` and `.pdf`: the 10-slide submission deck (title included), each under 5 MB. `BESS-Twin_Technical_Appendix.pptx` and `.pdf`: the earlier main slides (A1–A10) and Annexures 1–22, kept as a separate file because the slide-count rule for annexures is not confirmed. |
+| `deck/` | **Submit only `Arthav_BESS_TWIN_NIT_Raipur_Final_11_9.pdf` (or its `.pptx`)**: 20 pages, solution slides 1–11 and Appendix A1–A9 on pages 12–20; PDF 3.0 MB, PPTX 4.6 MB (both under 5 MB). Older decks in this folder (`Final_10_10`, the 10-slide deck and `BESS-Twin_Technical_Appendix`) are superseded and must not be submitted. |
+| `extra_studies.py`, `results_extra.json` | Extra stress tests on R-B: one open cell in a parallel group, the ageing path and its 40 °C crossing, a hot start after a 1C charge, a ±20 % tornado, and the firmware derate schedule. Shown in the Studio under *Stress tests* and in Appendix A6. |
+| `literature_calibration.py`, `literature_calibration.json` | Electrical-side literature calibration: one-cell energy to 3.2 V at 10–30 A against a published independent test fits cell R at 22.9 mΩ (data sheet 20 mΩ). The engine default stays at 20 mΩ; the fit is reported as a second, more pessimistic bound (slide 10, A6, Studio). The coolant offset stays ASM. |
+| `coolant_offset_literature.py`, `results_coolant_lit.json` | Coolant offset (the top driver) bounded with published 240 mm radiator tests: R-B's ~84 W gives 2–6 °C above ambient (new cells), so the model's 3–7 °C range is supported; keeping the 3 °C headroom needs a radiator of about 25 W/K. Still a bound from other hardware; the loop test decides. |
+| Studio *Your own cell or mission* | `#mine` in the Studio: add a cylindrical NMC/NCA or LFP cell from its data sheet (range-checked, with plausibility warnings) and it joins the review and the target finder; or describe your own product (series count, mission, six limits) and it becomes a fourth product, *My product*. Everything entered is tagged user-entered (ASM) and kept in that browser only. |
+| `web/quickcal.js`, `web/test_quickcal.js` | In-browser bench calibration (Studio, *Your own cell, mission or bench data* → 3): load T1/T3/T4 CSV logs or a `calib.json` from `bench/calibrate.py`; capacity, R25, its rise at low charge and its fall with temperature are fitted with the same method as `calibrate.py` (`node web/test_quickcal.js`: 0 differences on the synthetic set) and every verdict re-runs. Synthetic data is labelled as such; nothing is stored. |
+| Studio compare picker | *Compare two designs* can now set this design against any preset, the same design with another cell or cooling, or one more / one fewer cell in parallel. |
+| Studio *Download mission data (CSV)* | Design console: the simulated hottest-cell temperature and pack voltage at 40 °C and 25 °C ambient, 1 s steps, with the design, mission and any calibration in the header. |
+| Studio *Judge tour* | Button in the Studio menu (or open `docs/studio.html#tour`), in English or Hindi: an 8-step guided walk through finder → R-B on a hot day → aged pack → derate fix → stress tests → evidence. |
 | `bess_studio.html` | BESS-Twin Studio: the redesigned single-page console (live design editor, 640-design map, Monte Carlo with confidence intervals and Holm comparison, cycle life, runaway-onset context (not a check), traceability). Built from `web/studio_src.html` + `web/engine.js`; works offline. |
 | `docs/screenshots/` | The screenshots on this page. |
 | `web/` | Studio and checker sources (`studio_src.html`, `dashboard_src.html`), JavaScript engine, parity tests, build scripts, embedded fonts. |

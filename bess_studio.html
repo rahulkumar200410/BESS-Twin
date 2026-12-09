@@ -534,14 +534,27 @@ h2#lifeh::before{content:"";display:inline-block;width:.92em;height:.92em;margin
 .menu a[href="#passport"]::before{content:"";display:inline-block;width:16px;height:16px;margin-right:0;vertical-align:-.12em;background:var(--lgreen,#1A5FB4);-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221%22/%3E%3Crect%20x%3D%2214%22%20y%3D%223%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221%22/%3E%3Crect%20x%3D%223%22%20y%3D%2214%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221%22/%3E%3Cpath%20d%3D%22M14%2014h3v3M21%2014v7h-7M17%2021v-1%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221%22/%3E%3Crect%20x%3D%2214%22%20y%3D%223%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221%22/%3E%3Crect%20x%3D%223%22%20y%3D%2214%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221%22/%3E%3Cpath%20d%3D%22M14%2014h3v3M21%2014v7h-7M17%2021v-1%22/%3E%3C/svg%3E") center/contain no-repeat;position:absolute;left:10px;top:11px}
 .menu a[href="#ais"]::before{content:"";display:inline-block;width:16px;height:16px;margin-right:0;vertical-align:-.12em;background:var(--lgreen,#1A5FB4);-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%229%22%20r%3D%226%22/%3E%3Cpath%20d%3D%22M8.5%2014L7%2022l5-3%205%203-1.5-8%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%229%22%20r%3D%226%22/%3E%3Cpath%20d%3D%22M8.5%2014L7%2022l5-3%205%203-1.5-8%22/%3E%3C/svg%3E") center/contain no-repeat;position:absolute;left:10px;top:11px}
 .menu a[href="#life"]::before{content:"";display:inline-block;width:16px;height:16px;margin-right:0;vertical-align:-.12em;background:var(--lgreen,#1A5FB4);-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2012h4l2-5%204%2010%202-5h6%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2012h4l2-5%204%2010%202-5h6%22/%3E%3C/svg%3E") center/contain no-repeat;position:absolute;left:10px;top:11px}
+
+/* ---- judge tour ---- */
+#tourcard{position:fixed;right:18px;bottom:18px;z-index:9999;width:min(400px,calc(100vw - 36px));background:var(--panel);color:var(--ink);border:2px solid var(--blue);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.35);padding:14px 16px 12px;font-size:15px;line-height:1.45}
+#tourcard[hidden]{display:none}
+#tourcard .tstep{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
+#tourcard h3{margin:4px 0 6px;font-size:18px}
+#tourcard p{margin:0 0 10px}
+#tourcard .tbar{height:5px;background:var(--panel2);border-radius:3px;overflow:hidden;margin:0 0 10px}
+#tourcard .tbar i{display:block;height:100%;background:var(--blue);transition:width .3s}
+#tourcard .tact{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+#tourcard .tact .auto{margin-right:auto;font-size:13px;display:flex;align-items:center;gap:6px;color:var(--mute)}
+.tourhi{outline:3px solid var(--blue)!important;outline-offset:4px;border-radius:10px;transition:outline-color .3s}
 </style>
 </head>
 <body>
 <a class="skip" href="#review">Skip to the design review</a>
 <header class="top"><div class="wrap topbar">
   <div class="brand"><b>BESS-Twin Studio</b><span class="pp" id="hdrprod">Drone / hybrid module</span></div>
-  <nav class="mainnav" aria-label="Main"><a href="#review" aria-current="true"><svg class="nvi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>Design review</a><a href="#decide"><svg class="nvi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Decide</a><a href="#compare-age"><svg class="nvi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M6 16v-5M11 16V6M16 16v-8M20 16v-3"/></svg>Compare</a><a href="#evidence"><svg class="nvi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Evidence</a><a href="bess_lab.html" class="lablink" id="tolab"><svg class="nvi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>3D Lab <span class="new">new</span></a>
+  <nav class="mainnav" aria-label="Main"><a href="#review" aria-current="true"><svg class="nvi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>Design review</a><a href="#decide"><svg class="nvi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Decide</a><a href="#compare-age"><svg class="nvi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M6 16v-5M11 16V6M16 16v-8M20 16v-3"/></svg>Compare</a><a href="#stress"><svg class="nvi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/></svg>Stress tests</a><a href="#evidence"><svg class="nvi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Evidence</a><a href="#" id="tourbtn" role="button" class="tourlink"><svg class="nvi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z"/></svg>Judge tour &middot; 2 min</a><a href="bess_lab.html" class="lablink" id="tolab"><svg class="nvi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>3D Lab <span class="new">new</span></a>
   <details id="more"><summary><span class="m-full">More analyses</span><span class="m-short">More</span></summary><div class="menu">
+    <a href="#mine">Your own cell, mission or bench data<small>add a cell, describe your product, calibrate the twin</small></a>
     <a href="#target">Target finder details<small>counts, cost against headroom, what-ifs</small></a>
     <a href="#design">Design console<small>edit cell, layout, cooling and mission</small></a>
     <a href="#compare">R-B against R-C<small>two designs on one mission</small></a>
@@ -559,9 +572,9 @@ h2#lifeh::before{content:"";display:inline-block;width:.92em;height:.92em;margin
 </div></header>
 <main>
 <section id="review" class="review" aria-label="Design review"><div class="wrap">
-  <div class="qrow"><h1 id="rvq">Does this module meet my mission on a 40 °C day?</h1><span class="src">TELIPORT Season 4 · Case Study 2 · Team BESS TWIN · every number below is a simulation, nothing is measured on hardware</span></div>
+  <div class="qrow"><p id="calnote" hidden style="margin:0 0 6px;display:inline-block;background:var(--warn);color:#fff;font-weight:600;padding:3px 10px;border-radius:6px;font-size:13px"></p><h1 id="rvq">Does this module meet my mission on a 40 °C day?</h1><span class="src">TELIPORT Season 4 · Case Study 2 · Team BESS TWIN · every number below is a simulation, nothing is measured on hardware</span></div>
   <form class="mbar" id="mbar" autocomplete="off" onsubmit="return false" aria-label="Mission and target">
-    <div class="mf"><span class="lbl">Product</span><div class="chips" id="prodseg" role="group" aria-label="Product"><button type="button" data-v="drone" aria-pressed="true">Drone module</button><button type="button" data-v="scooter" aria-pressed="false">E-scooter pack</button><button type="button" data-v="backup" aria-pressed="false">Home backup</button></div></div>
+    <div class="mf"><span class="lbl">Product</span><div class="chips" id="prodseg" role="group" aria-label="Product"><button type="button" data-v="drone" aria-pressed="true">Drone module</button><button type="button" data-v="scooter" aria-pressed="false">E-scooter pack</button><button type="button" data-v="backup" aria-pressed="false">Home backup</button><button type="button" data-v="custom" aria-pressed="false">My product</button></div></div>
     <div class="mf"><label for="tg_amb">Ambient</label><div class="unit"><input type="number" id="tg_amb" min="-10" max="55" step="1" inputmode="decimal"><span>°C</span></div></div>
     <div class="mf"><span class="lbl">Battery age</span><div class="chips" id="tg_age" role="group" aria-label="Battery age"><button type="button" data-v="new" aria-pressed="true">New</button><button type="button" data-v="eol" aria-pressed="false">End-of-life</button></div></div>
     <div class="mf"><label for="tg_bud">Module budget</label><div class="unit wide"><span>₹</span><input type="number" id="tg_bud" min="1000" step="500" inputmode="numeric"></div></div>
@@ -591,7 +604,7 @@ h2#lifeh::before{content:"";display:inline-block;width:.92em;height:.92em;margin
     <div class="rvside">
       <div class="herofind" id="herofind" role="status" aria-live="polite"><div class="cond">Searching every design for the nominal target…</div></div>
       <div class="panel deccard" id="deccard" aria-live="polite"><p class="sub">Calculating the decision for this design…</p></div>
-      <div class="rvacts"><button type="button" class="btn pri" id="goage">Compare new vs aged R-B</button><button type="button" class="btn" id="gowi">Explore a what-if</button></div>
+      <div class="rvacts"><button type="button" class="btn pri" id="goage">Compare new vs aged R-B</button><button type="button" class="btn" id="gowi">Explore a what-if</button><button type="button" class="btn" id="gomine">Try your own cell or mission</button></div>
       <div class="panel rvchart"><div class="ph" style="margin-bottom:4px"><h3 id="rvch" style="font-size:17px">Mission temperature</h3><span class="sub" id="rvchsub"></span></div>
         <div class="fig rvfig"><svg id="rvfig" role="img" aria-label="Estimated hottest-cell temperature over the mission"></svg><div class="tip"></div></div>
         <div class="legend" id="rvleg" style="font-size:13px"></div>
@@ -675,6 +688,62 @@ h2#lifeh::before{content:"";display:inline-block;width:.92em;height:.92em;margin
   </div>
 </div></section>
 
+<section id="mine" class="band"><div class="wrap">
+  <h2 id="mineh" tabindex="-1">Your own cell, your own mission, your own bench data</h2>
+  <p class="lede">Add a cell from its data sheet, or describe your own product's mission and limits. The same engine, checker and target finder then run on them. Everything you enter is tagged <b>user-entered (ASM)</b>: it is not checked against any data sheet, and the model was built for cylindrical NMC/NCA and LFP cells.</p>
+  <div class="cols even">
+    <form class="panel" id="ucform" autocomplete="off" onsubmit="return false" aria-label="Add your own cell">
+      <div class="ph"><h3>1 · Add your cell</h3><span class="sub">from its data sheet</span></div>
+      <div class="f"><label for="uc_name">Cell name</label><input id="uc_name" type="text" maxlength="28" placeholder="e.g. Brand X 21700 45A"></div>
+      <div class="row2">
+        <div class="f"><label for="uc_chem">Chemistry</label><select id="uc_chem"><option value="NMC">NMC / NCA (4.2 V – 2.5 V)</option><option value="LFP">LFP (3.6 V – 2.0 V)</option></select></div>
+        <div class="f"><label for="uc_fmt">Format</label><select id="uc_fmt"><option>18650</option><option selected>21700</option><option>26650</option></select></div>
+        <div class="f"><label for="uc_Q">Capacity, Ah</label><input id="uc_Q" type="number" step="0.05" value="4.5"></div>
+        <div class="f"><label for="uc_R">DC resistance, mΩ (10 A / 1 s)</label><input id="uc_R" type="number" step="0.5" value="15"></div>
+        <div class="f"><label for="uc_Imax">Max continuous discharge, A</label><input id="uc_Imax" type="number" step="1" value="45"></div>
+        <div class="f"><label for="uc_Ichg">Max charge current, A</label><input id="uc_Ichg" type="number" step="0.1" value="4.5"></div>
+        <div class="f"><label for="uc_m">Mass, g</label><input id="uc_m" type="number" step="1" value="70"></div>
+        <div class="f"><label for="uc_inr">Price per cell, ₹</label><input id="uc_inr" type="number" step="10" value="520"></div>
+        <div class="f"><label for="uc_Tdis">Upper discharge temperature, °C</label><input id="uc_Tdis" type="number" step="1" value="60"></div>
+        <div class="f"><label for="uc_Tchg">Upper charge temperature, °C</label><input id="uc_Tchg" type="number" step="1" value="45"></div>
+        <div class="f"><label for="uc_cyc">Cycles to 80 % (data sheet)</label><input id="uc_cyc" type="number" step="50" value="500"></div>
+      </div>
+      <p class="err" id="ucerr" role="status"></p>
+      <div class="actions" style="margin:6px 0 0"><button type="button" class="btn pri" id="ucadd">Add the cell and review it</button><button type="button" class="btn" id="ucclear">Remove my cells</button></div>
+      <p class="sub" id="uclist" style="margin:8px 0 0"></p>
+      <p class="sub" style="margin:6px 0 0">Not entered, taken from the library: heat capacity, the voltage curve (NMC default, or the A123 curve for LFP), how resistance falls with temperature and the cell-to-cell spread. Your cell joins the target finder's search next to the four library cells.</p>
+    </form>
+    <form class="panel" id="umform" autocomplete="off" onsubmit="return false" aria-label="Your own mission">
+      <div class="ph"><h3>2 · Describe your product</h3><span class="sub">mission and limits</span></div>
+      <div class="row2">
+        <div class="f"><label for="um_NS">Cells in series (S)</label><select id="um_NS"></select></div>
+        <div class="f"><span class="lbl">Pack voltage</span><p class="sub" id="um_V" style="margin:6px 0 0"></p></div>
+        <div class="f"><label for="um_burst">Burst current, A</label><input id="um_burst" type="number" step="1" value="60"></div>
+        <div class="f"><label for="um_base">Base current, A</label><input id="um_base" type="number" step="1" value="20"></div>
+        <div class="f"><label for="um_bs">Burst length, s</label><input id="um_bs" type="number" step="1" value="10"></div>
+        <div class="f"><label for="um_ps">Repeats every, s</label><input id="um_ps" type="number" step="5" value="120"></div>
+        <div class="f"><label for="um_min">Must run at least, min</label><input id="um_min" type="number" step="1" value="30"></div>
+        <div class="f"><label for="um_Wh">Must deliver at least, Wh</label><input id="um_Wh" type="number" step="10" value="200"></div>
+        <div class="f"><label for="um_kg">Mass at most, kg</label><input id="um_kg" type="number" step="0.1" value="3"></div>
+        <div class="f"><label for="um_inr">Module budget, ₹</label><input id="um_inr" type="number" step="500" value="30000"></div>
+        <div class="f"><label for="um_h">Charge time at most, h</label><input id="um_h" type="number" step="0.1" value="2"></div>
+        <div class="f"><label for="um_L">Size at most, L</label><input id="um_L" type="number" step="0.1" value="3"></div>
+      </div>
+      <p class="err" id="umerr" role="status"></p>
+      <div class="actions" style="margin:6px 0 0"><button type="button" class="btn pri" id="umgo">Find a design for my product</button><button type="button" class="btn" id="umback">Back to the drone module</button></div>
+      <p class="sub" style="margin:8px 0 0">This becomes a fourth product, <b>My product</b>, in the bar at the top: the review, the target finder (on a 40 °C day by default), ageing, what-ifs and the decision record all follow it. A steady load: set burst equal to base.</p>
+    </form>
+  </div>
+  <form class="panel" id="cbform" autocomplete="off" onsubmit="return false" aria-label="Calibrate with your bench data" style="margin-top:18px">
+    <div class="ph"><h3>3 · Calibrate the twin with your bench data</h3><span class="sub">Molicel P28A, tests T1 / T3 / T4 of the bench guide</span></div>
+    <p class="sub" style="margin:0 0 10px;max-width:95ch">Load the CSV logs from the bench day (<code>T1_capacity.csv</code>, <code>T4_soc50.csv</code>, <code>T4_soc10.csv</code>, <code>T4_soc50_35C.csv</code>, …) or the <code>calib.json</code> that <code>bench/calibrate.py</code> writes. The page fits capacity, resistance, its rise at low charge and its fall with temperature with the same method as <code>calibrate.py</code> (checked: 0 differences on the synthetic set), then re-runs every verdict with the fitted values. Files stay in your browser.</p>
+    <div class="actions" style="margin:0 0 8px"><label class="btn pri" for="cbfiles">Load bench logs or calib.json</label><input type="file" id="cbfiles" accept=".csv,.json,text/csv,application/json" multiple hidden>
+      <button type="button" class="btn" id="cbsample">Try the synthetic example</button><button type="button" class="btn" id="cbreset">Back to data-sheet values</button></div>
+    <p class="err" id="cberr" role="status"></p>
+    <div id="cbres"></div>
+  </form>
+</div></section>
+
 <section id="compare-age" class="band"><div class="wrap">
   <h2 id="ageh" tabindex="-1">Follow the same module as it ages</h2>
   <p class="lede" id="agelede"></p>
@@ -717,6 +786,7 @@ h2#lifeh::before{content:"";display:inline-block;width:.92em;height:.92em;margin
     <div class="row2" style="margin-top:10px">
       <button type="button" class="btn" id="reset">Reset to R-B</button>
       <button type="button" class="btn" id="copy">Copy summary</button>
+      <button type="button" class="btn" id="tracecsv">Download mission data (CSV)</button>
     </div>
   </form>
 
@@ -746,7 +816,7 @@ h2#lifeh::before{content:"";display:inline-block;width:.92em;height:.92em;margin
 <section id="compare" class="band"><div class="wrap">
   <h2 id="cmph" tabindex="-1">Compare two designs on one mission</h2>
   <p class="lede" id="cmplede"></p>
-  <div class="cmpbar"><button type="button" class="btn pri big" id="cmpgo">Compare R-B and R-C</button></div>
+  <div class="cmpbar"><button type="button" class="btn pri big" id="cmpgo">Compare R-B and R-C</button><label class="sub" for="cmpvs" style="margin-left:14px">Or compare this design against <select id="cmpvs"></select></label></div>
   <div id="cmpbody" hidden>
     <p class="takeaway" id="cmptake" role="status" aria-live="polite"></p>
     <div class="panel" style="margin-bottom:16px">
@@ -766,7 +836,7 @@ h2#lifeh::before{content:"";display:inline-block;width:.92em;height:.92em;margin
   <div class="panel tgform">
     <div class="f" style="margin:0 0 10px">
       <div class="chips" id="tgprod" role="group" aria-label="Product for the target finder" style="margin:4px 0 0" hidden>
-        <button type="button" data-v="drone" aria-pressed="true">Drone / hybrid module</button><button type="button" data-v="scooter" aria-pressed="false">E-scooter pack</button><button type="button" data-v="backup" aria-pressed="false">Home backup</button>
+        <button type="button" data-v="drone" aria-pressed="true">Drone / hybrid module</button><button type="button" data-v="scooter" aria-pressed="false">E-scooter pack</button><button type="button" data-v="backup" aria-pressed="false">Home backup</button><button type="button" data-v="custom" aria-pressed="false">My product</button>
       </div></div>
     <p class="sub" id="tgmission" style="margin:0 0 12px;max-width:80ch"></p>
     <p class="tempnote" id="tgtemps"><b>Three temperatures, kept apart.</b> <b>Ambient</b> is the air around the module (your input). <b>Coolant</b> is the liquid loop, assumed 5&nbsp;°C above ambient (ASM). <b>Hottest cell</b> is the model's estimate for the worst cell; it is screened against a <b>60&nbsp;°C hottest-cell ceiling chosen by the team (DES)</b>. The P28A data sheet's 60&nbsp;°C is an <i>ambient</i> discharge limit, not a cell-temperature limit. The 3&nbsp;°C headroom is the project's preferred screening margin. <b>End-of-life</b> uses the engine's assumption of 80&nbsp;% capacity and 1.5× resistance; requirement R11 still checks end of life at 25&nbsp;°C, so an aged module at 40&nbsp;°C is an additional combined stress test.</p>
@@ -1009,6 +1079,21 @@ h2#lifeh::before{content:"";display:inline-block;width:.92em;height:.92em;margin
   </div>
 </div></section>
 
+<section id="stress" class="band"><div class="wrap">
+  <h2>Extra stress tests on R-B</h2>
+  <p class="lede">Four questions the main checks do not ask, run with the same engine (v3.2) and committed as <code>results_extra.json</code> (<code>python3 extra_studies.py</code>). All are simulation, not measurement. Verdicts use the first 480 s, which is what R5 asks for.</p>
+  <div class="cols even">
+    <div class="panel" id="st-fault"></div>
+    <div class="panel" id="st-age"></div>
+  </div>
+  <div class="cols even" style="margin-top:18px">
+    <div class="panel" id="st-torn"></div>
+    <div class="panel" id="st-post"></div>
+  </div>
+  <div class="panel" id="st-cal" style="margin-top:18px"></div>
+  <div class="panel" id="st-cool" style="margin-top:18px"></div>
+</div></section>
+
 <section id="evidence" class="band"><div class="wrap">
   <h2>What backs each number</h2>
   <p class="lede">Three different kinds of evidence, kept apart. The first has been checked in full, the second anchors the inputs, and the third has not started: nothing here has been measured on hardware yet.</p>
@@ -1027,6 +1112,7 @@ h2#lifeh::before{content:"";display:inline-block;width:.92em;height:.92em;margin
 <div class="toast" id="toast" role="status"></div>
 
 
+<div id="tourcard" role="dialog" aria-modal="false" aria-labelledby="tourh" hidden><div class="tstep" id="tourn"></div><h3 id="tourh"></h3><div class="tbar"><i id="tourbar"></i></div><p id="tourp"></p><div class="tact"><label class="auto"><input type="checkbox" id="tourauto" checked> Auto-play</label><button type="button" class="btn" id="tourlang" aria-label="Switch tour language">हिंदी</button><button type="button" class="btn" id="tourback">Back</button><button type="button" class="btn pri" id="tournext">Next</button><button type="button" class="btn" id="tourx" aria-label="Close the tour">Close</button></div></div>
 <script id="engine">
 /* BESS-Twin engine v3.0, JavaScript port of bess_platform.py (same equations, same order).
    test_parity.js runs both and compares. Works in the browser (window.BESS) and in node (require). */
@@ -4511,7 +4597,94 @@ var qrcode = function() {
 }));
 </script>
 <script id="results">
-window.BESS_RESULTS = {"uq":{"design":"R-B","battery":"new","ambient_C":40.0,"mission":"original (140 A / 60 A)","samples":300,"meaning":"Fractions of simulated scenarios under stated assumption ranges, not measured probabilities.","nominal":{"coolant_offset_range_K":[3.0,7.0],"below_ceiling":0.7866666666666666,"keep_full_3C_headroom":0.31666666666666665,"source":"results_uq_RB.json"},"wider_literature":{"coolant_offset_range_K":[3.0,15.0],"below_ceiling":0.32666666666666666,"keep_full_3C_headroom":0.10666666666666667,"top_driver":["sink_offset_liquid",0.6929698919761084],"source":"results_uq_RB_lit_conservative.json"},"other_ranges":{"cp_cell":[850.0,1050.0],"R_T_slope":[0.01,0.02],"soc_gain":[0.3,0.9],"R_p":[0.005,0.011],"tau_p":[20.0,40.0],"R_ic_CuNi":[0.0005,0.0012],"R_ic_Ni":[0.002,0.004],"cell_sigma":[0.05,0.11],"cool_scale":[0.75,1.25],"R25_scale":[0.9,1.1]},"aged_or_revised_mission":"not computed: the uncertainty study covers new cells on the original mission only"},"cost":{"R-B":{"headroom_40C_raw":1.813533531628778,"module_inr":18216,"module_kg":1.434,"module_plus_vehicle_loop_inr":21541,"module_plus_vehicle_loop_kg":1.744,"headroom_40C":1.81},"R-C":{"headroom_40C_raw":0.7580605057353225,"module_inr":17148,"module_kg":1.403,"module_plus_vehicle_loop_inr":20473,"module_plus_vehicle_loop_kg":1.713,"headroom_40C":0.76},"R-B_minus_R-C":{"extra_inr":1068,"extra_headroom_C":1.055},"note":"The Rs 19,000 target (R7) applies to the module. Whether the vehicle already provides a coolant loop is a question for the vehicle integration / thermal lead in a design review; if it must be bought, the system figure applies."},"four":[{"battery":"new","ambient_C":25.0,"current_scale":1.0,"runtime_s":760.25,"energy_Wh":187.04,"hottest_cell_peak_C":45.38,"headroom_to_ceiling_C":14.62,"stop_reason":"capacity exhausted","reached_ceiling_at_s":null,"outcome":"met","outcome_text":"Capacity exhausted after meeting the minimum mission"},{"battery":"new","ambient_C":40.0,"current_scale":1.0,"runtime_s":760.25,"energy_Wh":189.79,"hottest_cell_peak_C":58.19,"headroom_to_ceiling_C":1.81,"stop_reason":"capacity exhausted","reached_ceiling_at_s":null,"outcome":"marginal","outcome_text":"Meets minimum duration and energy, misses preferred thermal margin"},{"battery":"eol","ambient_C":25.0,"current_scale":1.0,"runtime_s":600.0,"energy_Wh":141.74,"hottest_cell_peak_C":49.83,"headroom_to_ceiling_C":10.17,"stop_reason":"undervoltage cutoff","reached_ceiling_at_s":null,"outcome":"met","outcome_text":"Voltage cutoff after meeting the minimum mission"},{"battery":"eol","ambient_C":40.0,"current_scale":1.0,"runtime_s":314.75,"energy_Wh":83.84,"hottest_cell_peak_C":60.0,"headroom_to_ceiling_C":0.0,"stop_reason":"hot-cell limit","reached_ceiling_at_s":314.75,"outcome":"thermal_cutoff","outcome_text":"Thermal cutoff before 480 s and 100 Wh"}],"ai":{"tool":"BESS-Twin equal-budget AI comparison","target_C":57.0,"inputs":{"cool_scale":[0.5,2.0],"sink_offset_liquid":[2.0,15.0]},"training_runs_each":21,"reference_grid":"21 x 21","note":"Simulation only: agreement with the physics engine, not with hardware.","designs":{"R-B 4S5P low-loss":{"reference_points_meeting_57C":105,"reference_points_missing_57C":336,"fixed_3x7":{"reference_runs":441,"agree":438,"agreement":0.9931972789115646,"false_passes":1,"false_fails":2,"rmse_C":0.2720058272406504,"largest_threshold_miss_C":0.433,"disagreements":[{"kind":"false_fail","cool_scale":0.875,"coolant_offset_K":2.0,"physics_peak_C":56.705,"model_peak_C":57.518,"physics_distance_from_57C":-0.295},{"kind":"false_fail","cool_scale":0.95,"coolant_offset_K":2.65,"physics_peak_C":56.567,"model_peak_C":57.186,"physics_distance_from_57C":-0.433},{"kind":"false_pass","cool_scale":1.475,"coolant_offset_K":6.55,"physics_peak_C":57.008,"model_peak_C":56.972,"physics_distance_from_57C":0.008}],"training_runs":21,"length_scales":[0.4,0.25]},"active_learning_21":{"reference_runs":441,"agree":441,"agreement":1.0,"false_passes":0,"false_fails":0,"rmse_C":0.8678989719887584,"largest_threshold_miss_C":0.0,"disagreements":[],"training_runs":21,"length_scales":[0.4,0.4]}},"R-C 4S5P Ni low-loss":{"reference_points_meeting_57C":80,"reference_points_missing_57C":361,"fixed_3x7":{"reference_runs":441,"agree":440,"agreement":0.9977324263038548,"false_passes":1,"false_fails":0,"rmse_C":0.23653391079219563,"largest_threshold_miss_C":0.064,"disagreements":[{"kind":"false_pass","cool_scale":1.7,"coolant_offset_K":6.55,"physics_peak_C":57.064,"model_peak_C":56.997,"physics_distance_from_57C":0.064}],"training_runs":21,"length_scales":[0.4,0.25]},"active_learning_21":{"reference_runs":441,"agree":441,"agreement":1.0,"false_passes":0,"false_fails":0,"rmse_C":0.5445989548889475,"largest_threshold_miss_C":0.0,"disagreements":[],"training_runs":21,"length_scales":[0.6,0.25]}}}},"sources":{"uq":"results_uq_RB.json + results_uq_RB_lit_conservative.json (via results_scenarios.json)","ai":"results_ai_baseline.json"}};
+window.BESS_RESULTS = {"uq":{"design":"R-B","battery":"new","ambient_C":40.0,"mission":"original (140 A / 60 A)","samples":300,"meaning":"Fractions of simulated scenarios under stated assumption ranges, not measured probabilities.","nominal":{"coolant_offset_range_K":[3.0,7.0],"below_ceiling":0.7866666666666666,"keep_full_3C_headroom":0.31666666666666665,"source":"results_uq_RB.json"},"wider_literature":{"coolant_offset_range_K":[3.0,15.0],"below_ceiling":0.32666666666666666,"keep_full_3C_headroom":0.10666666666666667,"top_driver":["sink_offset_liquid",0.6929698919761084],"source":"results_uq_RB_lit_conservative.json"},"other_ranges":{"cp_cell":[850.0,1050.0],"R_T_slope":[0.01,0.02],"soc_gain":[0.3,0.9],"R_p":[0.005,0.011],"tau_p":[20.0,40.0],"R_ic_CuNi":[0.0005,0.0012],"R_ic_Ni":[0.002,0.004],"cell_sigma":[0.05,0.11],"cool_scale":[0.75,1.25],"R25_scale":[0.9,1.1]},"aged_or_revised_mission":"not computed: the uncertainty study covers new cells on the original mission only"},"cost":{"R-B":{"headroom_40C_raw":1.813533531628778,"module_inr":18216,"module_kg":1.434,"module_plus_vehicle_loop_inr":21541,"module_plus_vehicle_loop_kg":1.744,"headroom_40C":1.81},"R-C":{"headroom_40C_raw":0.7580605057353225,"module_inr":17148,"module_kg":1.403,"module_plus_vehicle_loop_inr":20473,"module_plus_vehicle_loop_kg":1.713,"headroom_40C":0.76},"R-B_minus_R-C":{"extra_inr":1068,"extra_headroom_C":1.055},"note":"The Rs 19,000 target (R7) applies to the module. Whether the vehicle already provides a coolant loop is a question for the vehicle integration / thermal lead in a design review; if it must be bought, the system figure applies."},"four":[{"battery":"new","ambient_C":25.0,"current_scale":1.0,"runtime_s":760.25,"energy_Wh":187.04,"hottest_cell_peak_C":45.38,"headroom_to_ceiling_C":14.62,"stop_reason":"capacity exhausted","reached_ceiling_at_s":null,"outcome":"met","outcome_text":"Capacity exhausted after meeting the minimum mission"},{"battery":"new","ambient_C":40.0,"current_scale":1.0,"runtime_s":760.25,"energy_Wh":189.79,"hottest_cell_peak_C":58.19,"headroom_to_ceiling_C":1.81,"stop_reason":"capacity exhausted","reached_ceiling_at_s":null,"outcome":"marginal","outcome_text":"Meets minimum duration and energy, misses preferred thermal margin"},{"battery":"eol","ambient_C":25.0,"current_scale":1.0,"runtime_s":600.0,"energy_Wh":141.74,"hottest_cell_peak_C":49.83,"headroom_to_ceiling_C":10.17,"stop_reason":"undervoltage cutoff","reached_ceiling_at_s":null,"outcome":"met","outcome_text":"Voltage cutoff after meeting the minimum mission"},{"battery":"eol","ambient_C":40.0,"current_scale":1.0,"runtime_s":314.75,"energy_Wh":83.84,"hottest_cell_peak_C":60.0,"headroom_to_ceiling_C":0.0,"stop_reason":"hot-cell limit","reached_ceiling_at_s":314.75,"outcome":"thermal_cutoff","outcome_text":"Thermal cutoff before 480 s and 100 Wh"}],"ai":{"tool":"BESS-Twin equal-budget AI comparison","target_C":57.0,"inputs":{"cool_scale":[0.5,2.0],"sink_offset_liquid":[2.0,15.0]},"training_runs_each":21,"reference_grid":"21 x 21","note":"Simulation only: agreement with the physics engine, not with hardware.","designs":{"R-B 4S5P low-loss":{"reference_points_meeting_57C":105,"reference_points_missing_57C":336,"fixed_3x7":{"reference_runs":441,"agree":438,"agreement":0.9931972789115646,"false_passes":1,"false_fails":2,"rmse_C":0.2720058272406504,"largest_threshold_miss_C":0.433,"disagreements":[{"kind":"false_fail","cool_scale":0.875,"coolant_offset_K":2.0,"physics_peak_C":56.705,"model_peak_C":57.518,"physics_distance_from_57C":-0.295},{"kind":"false_fail","cool_scale":0.95,"coolant_offset_K":2.65,"physics_peak_C":56.567,"model_peak_C":57.186,"physics_distance_from_57C":-0.433},{"kind":"false_pass","cool_scale":1.475,"coolant_offset_K":6.55,"physics_peak_C":57.008,"model_peak_C":56.972,"physics_distance_from_57C":0.008}],"training_runs":21,"length_scales":[0.4,0.25]},"active_learning_21":{"reference_runs":441,"agree":441,"agreement":1.0,"false_passes":0,"false_fails":0,"rmse_C":0.8678989719887584,"largest_threshold_miss_C":0.0,"disagreements":[],"training_runs":21,"length_scales":[0.4,0.4]}},"R-C 4S5P Ni low-loss":{"reference_points_meeting_57C":80,"reference_points_missing_57C":361,"fixed_3x7":{"reference_runs":441,"agree":440,"agreement":0.9977324263038548,"false_passes":1,"false_fails":0,"rmse_C":0.23653391079219563,"largest_threshold_miss_C":0.064,"disagreements":[{"kind":"false_pass","cool_scale":1.7,"coolant_offset_K":6.55,"physics_peak_C":57.064,"model_peak_C":56.997,"physics_distance_from_57C":0.064}],"training_runs":21,"length_scales":[0.4,0.25]},"active_learning_21":{"reference_runs":441,"agree":441,"agreement":1.0,"false_passes":0,"false_fails":0,"rmse_C":0.5445989548889475,"largest_threshold_miss_C":0.0,"disagreements":[],"training_runs":21,"length_scales":[0.6,0.25]}}}},"extra":{"engine":"3.2.0","design":"R-B 4S5P P28A, Cu-Ni, liquid, low-loss BMS","note":"simulation only","fault_open_cell":{"method":"Bound: all groups as 4P (the faulty group sets run time and is the hottest), cooling unchanged","mean_cell_A_5P":28.0,"mean_cell_A_4P":35.0,"worst_cell_A_5P":33.0,"worst_cell_A_4P":40.7,"p95_factor_4P":1.163,"cell_limit_A":35.0,"extra_sag_mV_at_burst_25C":146.0,"runs":{"new_25C":{"healthy":{"t":760.25,"Wh":187.04,"Thot":45.38,"reason":"capacity exhausted","headroom":14.62,"task_Wh480":124.66,"task_peak480":44.82,"task_headroom":15.18,"meets_R5":true,"verdict":"PASS"},"one_open_cell":{"t":600.0,"Wh":143.14,"Thot":49.29,"reason":"undervoltage cutoff","headroom":10.71,"task_Wh480":119.49,"task_peak480":49.29,"task_headroom":10.71,"meets_R5":true,"verdict":"PASS"}},"new_40C":{"healthy":{"t":760.25,"Wh":189.79,"Thot":58.19,"reason":"capacity exhausted","headroom":1.81,"task_Wh480":126.38,"task_peak480":57.7,"task_headroom":2.3,"meets_R5":true,"verdict":"MARGINAL"},"one_open_cell":{"t":315.75,"Wh":84.97,"Thot":60.05,"reason":"hot-cell limit","headroom":-0.05,"task_Wh480":84.97,"task_peak480":60.05,"task_headroom":-0.05,"meets_R5":false,"verdict":"FAIL"}},"eol_25C":{"healthy":{"t":600.0,"Wh":141.74,"Thot":49.83,"reason":"undervoltage cutoff","headroom":10.17,"task_Wh480":118.32,"task_peak480":49.83,"task_headroom":10.17,"meets_R5":true,"verdict":"PASS"},"one_open_cell":{"t":469.75,"Wh":109.23,"Thot":55.68,"reason":"undervoltage cutoff","headroom":4.32,"task_Wh480":109.23,"task_peak480":55.68,"task_headroom":4.32,"meets_R5":false,"verdict":"FAIL"}}}},"ageing_path":[{"capacity":1.0,"R_factor":1.0,"cycles_est":0,"at25":{"t":760.25,"Wh":187.04,"Thot":45.38,"reason":"capacity exhausted","headroom":14.62,"task_Wh480":124.66,"task_peak480":44.82,"task_headroom":15.18,"meets_R5":true,"verdict":"PASS"},"at40":{"t":760.25,"Wh":189.79,"Thot":58.19,"reason":"capacity exhausted","headroom":1.81,"task_Wh480":126.38,"task_peak480":57.7,"task_headroom":2.3,"meets_R5":true,"verdict":"MARGINAL"}},{"capacity":0.975,"R_factor":1.062,"cycles_est":8,"at25":{"t":739.25,"Wh":181.46,"Thot":46.18,"reason":"capacity exhausted","headroom":13.82,"task_Wh480":123.9,"task_peak480":45.46,"task_headroom":14.54,"meets_R5":true,"verdict":"PASS"},"at40":{"t":739.25,"Wh":184.3,"Thot":58.85,"reason":"capacity exhausted","headroom":1.15,"task_Wh480":125.72,"task_peak480":58.23,"task_headroom":1.77,"meets_R5":true,"verdict":"MARGINAL"}},{"capacity":0.95,"R_factor":1.125,"cycles_est":31,"at25":{"t":718.25,"Wh":175.91,"Thot":47.04,"reason":"capacity exhausted","headroom":12.96,"task_Wh480":123.14,"task_peak480":46.1,"task_headroom":13.9,"meets_R5":true,"verdict":"PASS"},"at40":{"t":718.25,"Wh":178.83,"Thot":59.56,"reason":"capacity exhausted","headroom":0.44,"task_Wh480":125.05,"task_peak480":58.76,"task_headroom":1.24,"meets_R5":true,"verdict":"MARGINAL"}},{"capacity":0.925,"R_factor":1.188,"cycles_est":70,"at25":{"t":697.25,"Wh":170.4,"Thot":47.99,"reason":"capacity exhausted","headroom":12.01,"task_Wh480":122.37,"task_peak480":46.74,"task_headroom":13.26,"meets_R5":true,"verdict":"PASS"},"at40":{"t":619.0,"Wh":158.32,"Thot":60.01,"reason":"hot-cell limit","headroom":-0.01,"task_Wh480":124.37,"task_peak480":59.28,"task_headroom":0.72,"meets_R5":true,"verdict":"MARGINAL"}},{"capacity":0.9,"R_factor":1.25,"cycles_est":125,"at25":{"t":618.25,"Wh":154.03,"Thot":48.33,"reason":"undervoltage cutoff","headroom":11.67,"task_Wh480":121.58,"task_peak480":47.37,"task_headroom":12.63,"meets_R5":true,"verdict":"PASS"},"at40":{"t":616.75,"Wh":156.24,"Thot":60.05,"reason":"hot-cell limit","headroom":-0.05,"task_Wh480":123.67,"task_peak480":59.8,"task_headroom":0.2,"meets_R5":true,"verdict":"MARGINAL"}},{"capacity":0.875,"R_factor":1.312,"cycles_est":195,"at25":{"t":607.5,"Wh":148.55,"Thot":47.99,"reason":"undervoltage cutoff","headroom":12.01,"task_Wh480":120.79,"task_peak480":47.99,"task_headroom":12.01,"meets_R5":true,"verdict":"PASS"},"at40":{"t":319.0,"Wh":87.27,"Thot":60.0,"reason":"hot-cell limit","headroom":-0.0,"task_Wh480":87.27,"task_peak480":60.0,"task_headroom":-0.0,"meets_R5":false,"verdict":"FAIL"}},{"capacity":0.85,"R_factor":1.375,"cycles_est":281,"at25":{"t":600.0,"Wh":144.43,"Thot":48.61,"reason":"undervoltage cutoff","headroom":11.39,"task_Wh480":119.98,"task_peak480":48.61,"task_headroom":11.39,"meets_R5":true,"verdict":"PASS"},"at40":{"t":317.5,"Wh":86.08,"Thot":60.02,"reason":"hot-cell limit","headroom":-0.02,"task_Wh480":86.08,"task_peak480":60.02,"task_headroom":-0.02,"meets_R5":false,"verdict":"FAIL"}},{"capacity":0.825,"R_factor":1.438,"cycles_est":383,"at25":{"t":600.0,"Wh":143.17,"Thot":49.22,"reason":"undervoltage cutoff","headroom":10.78,"task_Wh480":119.16,"task_peak480":49.22,"task_headroom":10.78,"meets_R5":true,"verdict":"PASS"},"at40":{"t":316.25,"Wh":85.02,"Thot":60.07,"reason":"hot-cell limit","headroom":-0.07,"task_Wh480":85.02,"task_peak480":60.07,"task_headroom":-0.07,"meets_R5":false,"verdict":"FAIL"}},{"capacity":0.8,"R_factor":1.5,"cycles_est":500,"at25":{"t":600.0,"Wh":141.74,"Thot":49.83,"reason":"undervoltage cutoff","headroom":10.17,"task_Wh480":118.32,"task_peak480":49.83,"task_headroom":10.17,"meets_R5":true,"verdict":"PASS"},"at40":{"t":314.75,"Wh":83.84,"Thot":60.0,"reason":"hot-cell limit","headroom":-0.0,"task_Wh480":83.84,"task_peak480":60.0,"task_headroom":-0.0,"meets_R5":false,"verdict":"FAIL"}}],"ageing_first_fail_40C":{"capacity":0.875,"cycles_est":195},"post_charge_40C":{"charge_hours":1.3,"module_rise_at_CC_end":5.26,"hot_cell_at_CC_end":45.36,"note":"CV phase (0.5 h, low current) treated as no further heating; conservative start","runs":{"rest_0min":{"t":760.25,"Wh":189.91,"Thot":58.19,"reason":"capacity exhausted","headroom":1.81,"task_Wh480":126.51,"task_peak480":57.75,"task_headroom":2.25,"meets_R5":true,"verdict":"MARGINAL"},"rest_10min":{"t":760.25,"Wh":189.91,"Thot":58.19,"reason":"capacity exhausted","headroom":1.81,"task_Wh480":126.5,"task_peak480":57.75,"task_headroom":2.25,"meets_R5":true,"verdict":"MARGINAL"},"rest_30min":{"t":760.25,"Wh":189.91,"Thot":58.19,"reason":"capacity exhausted","headroom":1.81,"task_Wh480":126.5,"task_peak480":57.75,"task_headroom":2.25,"meets_R5":true,"verdict":"MARGINAL"}},"reference_cold_start":{"t":760.25,"Wh":189.79,"Thot":58.19,"reason":"capacity exhausted","headroom":1.81,"task_Wh480":126.38,"task_peak480":57.7,"task_headroom":2.3,"meets_R5":true,"verdict":"MARGINAL"},"thermal_time_constant_s":69.9},"tornado_40C":{"base_peak":58.19,"items":[{"param":"R25","label":"Cell DC resistance 20 m\u03a9 (DS)","minus20":-1.824,"plus20":1.772,"span":3.596},{"param":"cool_scale","label":"Cold-plate conductance (ASM)","minus20":1.881,"plus20":-1.298,"span":3.179},{"param":"cp_cell","label":"Cell heat capacity (ASM)","minus20":1.125,"plus20":-0.779,"span":1.904},{"param":"cell_sigma","label":"Cell-to-cell spread 8 % (ASM)","minus20":-0.868,"plus20":0.932,"span":1.8},{"param":"sink_offset_liquid","label":"Coolant above ambient (5 \u00b0C, ASM)","minus20":-0.866,"plus20":0.868,"span":1.734},{"param":"R_T_slope","label":"Resistance vs temperature (ASM)","minus20":0.749,"plus20":-0.68,"span":1.429},{"param":"R_p","label":"Polarisation resistance (ASM)","minus20":-0.584,"plus20":0.585,"span":1.169},{"param":"R_ic_CuNi","label":"Busbar contact resistance (ASM)","minus20":-0.077,"plus20":0.069,"span":0.146},{"param":"soc_gain","label":"Low-SOC resistance rise (ASM)","minus20":-0.071,"plus20":0.071,"span":0.142}]},"ageing_crossing_40C":{"capacity":0.8904,"R_factor":1.274,"cycles_est":150,"note":"last capacity where the first 480 s still finish below 60 degC on a 40 degC day; R growth linear in fade (ASM), sqrt-cycle law anchored at 500 cycles (ASM)"},"ageing_fixes":{"derate_schedule":{"rule":"highest current (1 % steps) that still finishes 480 s with >= 100 Wh below the 60 degC ceiling on a 40 degC day","note":"firmware only, no hardware cost; the 3 degC preferred margin at end of life still needs about 80-83 % current; any derate is a revised mission the owner must accept","steps":[{"capacity":1.0,"cycles_est":0,"pass_band":[0.77,1.0],"schedule_k":1.0,"burst_A":140.0,"peak480":57.7,"Wh480":126.38},{"capacity":0.95,"cycles_est":31,"pass_band":[0.77,1.0],"schedule_k":1.0,"burst_A":140.0,"peak480":58.76,"Wh480":125.05},{"capacity":0.9,"cycles_est":125,"pass_band":[0.78,1.0],"schedule_k":1.0,"burst_A":140.0,"peak480":59.8,"Wh480":123.67},{"capacity":0.875,"cycles_est":195,"pass_band":[0.79,0.98],"schedule_k":0.98,"burst_A":137.2,"peak480":59.76,"Wh480":120.94},{"capacity":0.85,"cycles_est":281,"pass_band":[0.79,0.97],"schedule_k":0.97,"burst_A":135.8,"peak480":59.97,"Wh480":119.24},{"capacity":0.825,"cycles_est":383,"pass_band":[0.8,0.95],"schedule_k":0.95,"burst_A":133.0,"peak480":59.87,"Wh480":116.54},{"capacity":0.8,"cycles_est":500,"pass_band":[0.8,0.93],"schedule_k":0.93,"burst_A":130.2,"peak480":59.75,"Wh480":113.87}]},"hardware_alternatives":[{"design":"4S6P, Cu-Ni (one more cell per group)","eol40_peak480":57.22,"eol40_Wh480":124.79,"eol40_meets":true,"mass_g":1672,"inr":20948,"volume_L":1.018,"breaks":["R6 mass","R7 cost","R12 volume"]},{"design":"4S6P, Ni strip","eol40_peak480":57.91,"eol40_Wh480":123.88,"eol40_meets":true,"mass_g":1634,"inr":19665,"volume_L":1.018,"breaks":["R6 mass","R7 cost","R12 volume"]},{"design":"R-B, cold plates 40 % better","eol40_peak480":59.15,"eol40_Wh480":120.54,"eol40_meets":true,"note":"3D FEM already puts real plates below the twin's 12.5 W/K, so this is not credible without a plate test"}]}},"litcal":{"title":"Literature calibration of the P28A electrical model (electrical side only; coolant offset stays ASM)","data":{"independent_energy":{"values_Wh":{"10":7.9,"15":7.0,"20":6.4,"30":4.6},"cutoff_V":3.2,"source":"Battery Mooch E-scores for the P28A (Wh delivered at 10/15/20/30 A), as quoted on the Dampf-Piraten forum '18650 thread' p.37; the forum post states Mooch's 3.2 V basis. Secondary quote of a published test, not our measurement."},"independent_capacity_056A":{"measured_Ah":[2.745,2.787],"model_Ah":2.8,"source":"Battery Mooch, 4 cells at 0.56 A to 2.5 V (Budget Light Forum)"},"datasheet":{"DCIR_mOhm":20,"note":"10 A / 1 s; model R25 was set from this value"}},"fit":{"parameter":"R25 (cell DC resistance at 25 degC)","datasheet_mOhm":20.0,"fitted_mOhm":22.88,"change_pct":14.4,"rms_err_datasheetR_pct":8.9,"rms_err_fittedR_pct":6.6,"rows":[{"I_A":10,"indep_Wh_to3V2":7.9,"model_datasheetR_Wh":8.5158,"err_datasheetR_pct":7.7947,"model_fittedR_Wh":8.3535,"err_fittedR_pct":5.7405},{"I_A":15,"indep_Wh_to3V2":7.0,"model_datasheetR_Wh":7.846,"err_datasheetR_pct":12.0859,"model_fittedR_Wh":7.6315,"err_fittedR_pct":9.021},{"I_A":20,"indep_Wh_to3V2":6.4,"model_datasheetR_Wh":6.9903,"err_datasheetR_pct":9.2233,"model_fittedR_Wh":6.7013,"err_fittedR_pct":4.7079},{"I_A":30,"indep_Wh_to3V2":4.6,"model_datasheetR_Wh":4.8292,"err_datasheetR_pct":4.9817,"model_fittedR_Wh":4.3189,"err_fittedR_pct":-6.1101}],"note":"one-parameter least-squares fit of model Wh-to-3.2V against the four independent values; bare cell, 23 degC ambient, natural air cooling"},"rb_impact":{"datasheet_R25":{"25C":{"Tpeak":44.82,"Wh":124.7,"Vmin":12.486,"t":480.0,"t60":null},"40C":{"Tpeak":57.7,"Wh":126.4,"Vmin":12.81,"t":480.0,"t60":null},"EOL25":{"Tpeak":49.83,"Wh":118.3,"Vmin":11.423,"t":480.0,"t60":null},"EOL40":{"Tpeak":60.0,"Wh":83.8,"Vmin":11.919,"t":314.75,"t60":314.75}},"fitted_R25":{"25C":{"Tpeak":46.32,"Wh":123.5,"Vmin":12.262,"t":480.0,"t60":null},"40C":{"Tpeak":58.93,"Wh":125.4,"Vmin":12.623,"t":480.0,"t60":null},"EOL25":{"Tpeak":51.92,"Wh":116.6,"Vmin":11.123,"t":480.0,"t60":null},"EOL40":{"Tpeak":60.03,"Wh":81.1,"Vmin":11.688,"t":311.0,"t60":311.0}}},"ageing_and_derate":{"datasheet_R25":{"crossing":0.8904,"cycles":150,"sched":[{"capacity":0.9,"k":1.0,"band":[0.78,1.0],"peak":59.8,"Wh":123.7},{"capacity":0.875,"k":0.98,"band":[0.79,0.98],"peak":59.76,"Wh":120.9},{"capacity":0.85,"k":0.97,"band":[0.79,0.97],"peak":59.97,"Wh":119.2},{"capacity":0.825,"k":0.95,"band":[0.8,0.95],"peak":59.87,"Wh":116.5},{"capacity":0.8,"k":0.93,"band":[0.8,0.93],"peak":59.75,"Wh":113.9}]},"fitted_R25":{"crossing":0.9553,"cycles":25,"sched":[{"capacity":0.9,"k":0.95,"band":[0.79,0.95],"peak":59.83,"Wh":117.4},{"capacity":0.875,"k":0.93,"band":[0.79,0.93],"peak":59.77,"Wh":114.7},{"capacity":0.85,"k":0.92,"band":[0.8,0.92],"peak":59.98,"Wh":113.0},{"capacity":0.825,"k":0.9,"band":[0.8,0.9],"peak":59.87,"Wh":110.3},{"capacity":0.8,"k":0.88,"band":[0.81,0.88],"peak":59.72,"Wh":107.7}]}},"verdict":"Engine default kept at the data-sheet 20 mOhm. With the literature-fitted value, new R-B still passes on a 40 degC day, but the derate schedule must start much earlier. Bench test remains the real calibration."},"coolit":{"title":"Coolant offset bounded with published 240 mm radiator tests (steady state, conservative)","module_heat_W":{"new_40C":83.9,"eol_40C":115.8,"pump":5.0,"note":"average heat over the first 480 s (new) and 315 s (end of life), 40 degC day, R-B"},"assumed_range_K":[3.0,7.0],"assumed_nominal_K":5.0,"textbook_range_K":[10.0,15.0],"radiators":[{"name":"Slim 240 (XSPC RS240, 21 mm), ultra-slow fans","W_per_K":15.0,"basis":"about one third of the high-speed result (review: high-speed fans give nearly triple the ultra-slow performance)","src":"Martin's Liquid Lab, XSPC RS240 review (TechPowerUp)","offset_new_K":5.93,"offset_eol_K":8.05},{"name":"Slim 240 (XSPC RS240, 21 mm), 1350 rpm fans","W_per_K":23.0,"basis":"about 115 W at a 5 \u00b0C delta","src":"Martin's Liquid Lab, XSPC RS240 review (TechPowerUp)","offset_new_K":3.87,"offset_eol_K":5.25},{"name":"Thick 240 (EK-CoolStream XE 240, 60 mm), 1800 rpm push","W_per_K":35.0,"basis":"350 W per 10 \u00b0C","src":"EKWB, Radiators Part 2 - Performance","offset_new_K":2.54,"offset_eol_K":3.45},{"name":"Slim 240 (XSPC RS240), 2400+ rpm fans","W_per_K":40.0,"basis":"about 200 W at a 5 \u00b0C delta","src":"Martin's Liquid Lab, XSPC RS240 review (TechPowerUp)","offset_new_K":2.22,"offset_eol_K":3.02}],"requirement":{"offset_for_3K_headroom_K":3.63,"radiator_W_per_K_needed":24.5,"radiator_W_per_10K_needed":245.0},"verdict":"For this module's ~84 W, published 240 mm radiators give 2-6 degC (new cells) and 3-8 degC (end of life), depending on fan speed. The model's 3-7 degC range is supported; the 10-15 degC textbook range is for industrial air coolers and is pessimistic here. To meet the 3 degC headroom the radiator must reach about 25 W/K (250 W per 10 degC): a slim 240 needs fans of about 1350-1500 rpm or more. Still a bound from other hardware: the loop test (W1-W2) decides."},"synthcal":{"R_T_slope":0.013377513192542665,"soc_gain":0.43314750459860885,"R25":0.021727656416595832,"tau_p":23.828233964545582,"R_p":0.006469632588829898,"Q_cell":2.7197270888887113,"OCV":[[0.0,3.0197],[0.05,3.2682],[0.1,3.3991],[0.2,3.5198],[0.4,3.6499],[0.5,3.7103],[0.6,3.7901],[0.8,3.9797],[0.9,4.08],[1.0,4.1896]],"cp_cell":1021.241053746929,"R_ic_Ni":0.002263},"sources":{"uq":"results_uq_RB.json + results_uq_RB_lit_conservative.json (via results_scenarios.json)","ai":"results_ai_baseline.json"}};
+</script>
+<script id="quickcal">
+// Quick calibration from bench logs in the browser. Same method as bench/calibrate.py for the
+// parameters it fits here (Q_cell from T1, R25 / soc_gain / R_T_slope from T4 and T3 current edges);
+// polarisation, OCV, heat capacity and the cell spread stay at their model values unless a calib.json
+// from calibrate.py is loaded instead. Pure function: no DOM, no engine state.
+function quickCalib(files, defaults) {
+  const D = Object.assign({R_T_slope: 0.015, soc_width: 0.08, soc_gain: 0.6, Q_datasheet: 2.8}, defaults || {});
+  const mean = x => x.reduce((a, b) => a + b, 0) / x.length;
+  const std = x => { const m = mean(x); return Math.sqrt(x.reduce((a, b) => a + (b - m) * (b - m), 0) / Math.max(1, x.length - 1)); };
+  const linfit = (x, y) => { const mx = mean(x), my = mean(y); let sxy = 0, sxx = 0; for (let i = 0; i < x.length; i++) { sxy += (x[i] - mx) * (y[i] - my); sxx += (x[i] - mx) * (x[i] - mx); } const b = sxx ? sxy / sxx : 0; return [my - b * mx, b]; };
+  const parse = text => {
+    const rows = []; let header = null, synthetic = false, first = true;
+    for (const raw of String(text).split(/\r?\n/)) {
+      const line = raw.trim();
+      if (first && /SYNTHETIC/i.test(line)) synthetic = true;
+      first = false;
+      if (!line || line.startsWith("#")) continue;
+      const parts = line.split(",").map(s => s.trim());
+      if (!header) { header = parts; continue; }
+      const r = {}; header.forEach((h, i) => { r[h] = parseFloat(parts[i]); }); rows.push(r);
+    }
+    const ok = header && ["t_s", "V", "I_A"].every(h => header.includes(h));
+    return {rows, synthetic, ok, header: header || []};
+  };
+  const pulses = rows => {
+    const t = rows.map(r => r.t_s), V = rows.map(r => r.V), I = rows.map(r => r.I_A), T = rows.map(r => isFinite(r.T_C) ? r.T_C : 25);
+    const edges = []; for (let i = 1; i < I.length; i++) if (Math.abs(I[i] - I[i - 1]) > 0.5) edges.push(i);
+    const qcum = [0]; for (let k = 1; k < t.length; k++) qcum.push(qcum[k - 1] + (Math.abs(I[k - 1]) > 0.05 ? I[k - 1] : 0) * (t[k] - t[k - 1]) / 3600);
+    const R0 = [];
+    for (const i of edges) {
+      const dI = I[i] - I[i - 1], te = 0.5 * (t[i] + t[i - 1]);
+      const bw = [], aw = [];
+      for (let j = Math.max(0, i - 40); j < i; j++) if (te - t[j] <= 1.0) bw.push(j);
+      for (let j = i; j < Math.min(t.length, i + 40); j++) if (t[j] - te <= 1.0 && Math.abs(I[j] - I[i]) < 0.3) aw.push(j);
+      if (bw.length < 3 || aw.length < 3) continue;
+      const pre = linfit(bw.map(j => t[j] - te), bw.map(j => V[j]))[0], post = linfit(aw.map(j => t[j] - te), aw.map(j => V[j]))[0];
+      R0.push({R: (pre - post) / dI, dI: Math.abs(dI), q: qcum[i], T: T[i]});
+    }
+    const bigE = R0.filter(x => x.dI >= 4.0), use = bigE.length ? bigE : R0;
+    if (!use.length) return null;
+    const big = use.map(x => x.R);
+    return {R0: mean(big), R0_sd: big.length > 1 ? std(big) / Math.sqrt(big.length) : NaN, n_edges: big.length, T: mean(T), edges: use};
+  };
+  const out = {fit: {}, notes: [], synthetic: false, errors: []};
+  let Qref = D.Q_datasheet, t1 = null;
+  const t4 = [];
+  for (const f of files) {
+    const p = parse(f.text); if (p.synthetic) out.synthetic = true;
+    if (!p.ok) { out.errors.push(`${f.name}: needs the columns t_s, V, I_A (and T_C), as in BENCH_TEST_GUIDE.md.`); continue; }
+    if (/T1_capacity/i.test(f.name)) t1 = p.rows;
+    else { const m = f.name.match(/T4_soc(\d+)(?:_(\d+)C)?/i); if (m) { const a = pulses(p.rows); if (a) t4.push(Object.assign({soc: +m[1] / 100, amb: m[2] ? +m[2] : 25}, a)); else out.errors.push(`${f.name}: no current steps above 0.5 A found.`); }
+      else out.errors.push(`${f.name}: name it T1_capacity.csv or T4_soc<NN>.csv (T4_soc<NN>_<TT>C.csv for another ambient).`); }
+  }
+  if (t1 && t1.length > 10) {
+    let Ah = 0; for (let k = 1; k < t1.length; k++) Ah += t1[k - 1].I_A * (t1[k].t_s - t1[k - 1].t_s) / 3600;
+    Qref = Ah; out.fit.Q_cell = Ah;
+    out.notes.push({k: "Q_cell", test: "T1", value: Ah, pass: Math.abs(Ah / D.Q_datasheet - 1) <= 0.05, note: `${(Ah / D.Q_datasheet - 1) * 100 >= 0 ? "+" : ""}${((Ah / D.Q_datasheet - 1) * 100).toFixed(1)} % vs ${D.Q_datasheet} Ah data sheet (criterion ±5 %)`});
+  }
+  if (t4.length) {
+    let slope = D.R_T_slope, gain = D.soc_gain; const w = D.soc_width;
+    const at = (s, a) => t4.find(x => Math.abs(x.soc - s) < 1e-9 && x.amb === a);
+    const hot = t4.find(x => x.amb !== 25 && at(x.soc, 25));
+    if (hot) {
+      const ref = at(hot.soc, 25), s = -Math.log(hot.R0 / ref.R0) / (hot.T - ref.T);
+      const se = Math.hypot(hot.R0_sd / hot.R0, ref.R0_sd / ref.R0) / Math.abs(hot.T - ref.T);
+      slope = s; out.fit.R_T_slope = s;
+      out.notes.push({k: "R_T_slope", test: "T3", value: s, pass: se / Math.abs(s) < 0.3, note: `${(ref.R0 * 1e3).toFixed(2)} mΩ at ${ref.T.toFixed(1)} °C vs ${(hot.R0 * 1e3).toFixed(2)} at ${hot.T.toFixed(1)} °C`});
+    }
+    const mid = t4.filter(x => x.amb === 25 && x.soc >= 0.5);
+    if (mid.length) {
+      const Rmid = mean(mid.map(v => v.R0 * Math.exp(slope * (v.T - 25))));
+      const low = t4.filter(x => x.amb === 25 && x.soc <= 0.2).sort((a, b) => a.soc - b.soc);
+      if (low.length) {
+        const v = low[0], gs = v.edges.map(e => { const se = v.soc - e.q / Qref, r = e.R * Math.exp(slope * (e.T - 25)) / Rmid; return (r - 1) / (Math.exp(-se / w) - r * Math.exp(-0.5 / w)); });
+        const g = mean(gs), rel = std(gs) / Math.sqrt(gs.length) / Math.max(Math.abs(g), 1e-9);
+        if (rel < 0.3) { gain = g; out.fit.soc_gain = g; }
+        out.notes.push({k: "soc_gain", test: "T4", value: g, pass: rel < 0.3, note: `${gs.length} edges near ${Math.round(v.soc * 100)} % SOC; relative uncertainty ${Math.round(rel * 100)} %`});
+      }
+      const R25 = Rmid / (1 + gain * Math.exp(-0.5 / w));
+      out.fit.R25 = R25;
+      out.notes.push({k: "R25", test: "T4", value: R25, pass: true, note: `${mid.reduce((a, v) => a + v.n_edges, 0)} current edges ≥ 4 A at ≥ 50 % SOC`});
+    } else out.errors.push("R25 needs at least one T4 file at 50 % SOC or more, at 25 °C.");
+  }
+  return out;
+}
+if (typeof module !== "undefined") module.exports = {quickCalib};
 </script>
 <script>
 {
@@ -4603,10 +4776,55 @@ const refName = () => PRODUCTS[product].ref;
 const toast = t => { const el = $("toast"); el.textContent = t; el.style.opacity = 1; clearTimeout(toast.t); toast.t = setTimeout(() => el.style.opacity = 0, 2200); };
 const reduceMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const goTo = el => el.scrollIntoView({behavior: reduceMotion() ? "auto" : "smooth", block: "start"});
+// ---------- your own cell and your own product (user-entered, ASM) ----------
+const MYCFG = {cell: "Molicel P28A", NS: 4, NP: 4, busbar: "CuNi", cooling: "liquid", bal: "passive", bms: "lowloss"};
+PRODUCTS.custom = {name: "My product", ref: "starting design", cfg: MYCFG, mission: {burst: 60, base: 20, burst_s: 10, period_s: 120},
+  REQ: {R5_s: 1800, R5_Wh: 200, R6_kg: 3, R7_inr: 30000, R8_h: 2, R12_L: 3},
+  presets: [pre("Starting design: P28A, Cu-Ni, liquid", "starting design", MYCFG), pre("Air-cooled variant", "air-cooled variant", Object.assign({}, MYCFG, {cooling: "air"}))],
+  pair: [pre("", "starting design", MYCFG), pre("", "air-cooled variant", Object.assign({}, MYCFG, {cooling: "air"}))],
+  note: "Your own mission and limits (user-entered, ASM): set them under “Your own cell and your own mission”."};
+const UC_KEY = "bess-usercells-v1", USERCELLS = {};
+let CALOBJ = null, calV = 0, CALSYN = false;   // bench calibration loaded in this session (P28A), shared with the workers
+const UC_FMT = {"18650": [18.6, 65.2, 46], "21700": [21.7, 70.2, 70], "26650": [26.0, 65.0, 85]};
+const UC_LIM = {Q: [0.5, 6.5, "Capacity", "Ah"], R: [3, 80, "DC resistance", "mΩ"], Imax: [1, 70, "Max discharge", "A"], Ichg: [0.2, 15, "Max charge", "A"],
+  m: [15, 130, "Mass", "g"], inr: [50, 3000, "Price", "₹"], Tdis: [45, 80, "Upper discharge temperature", "°C"], Tchg: [35, 60, "Upper charge temperature", "°C"], cyc: [100, 5000, "Cycles to 80 %", ""]};
+function ucCell(u) {
+  const lfp = u.chem === "LFP", [D, H] = UC_FMT[u.fmt];
+  const c = {fmt: u.fmt, Q: u.Q, Vnom: lfp ? 3.3 : 3.6, Vmax: lfp ? 3.6 : 4.2, Vmin: lfp ? 2.0 : 2.5, R25: u.R / 1000, Imax: u.Imax, Ichg_max: u.Ichg,
+    m: u.m / 1000, D, H, Tchg: [0, u.Tchg], Tdis: [-20, u.Tdis], usd: u.inr / B.P.usd_inr, asm: ["user-entered"], user: true};
+  if (lfp) { c.chem = "LFP"; c.ocv = B.CELLS["A123 ANR26650M1B"].ocv.map(p => p.slice()); }
+  return c;
+}
+function ucCheck(u) {
+  const errs = [], warns = [];
+  if (!u.name || u.name.length < 2) errs.push("Give the cell a name.");
+  else if (B.CELLS[u.name] && !USERCELLS[u.name]) errs.push("That name is already a library cell.");
+  for (const k in UC_LIM) { const [lo, hi, lab, un] = UC_LIM[k]; if (!(isFinite(u[k]) && u[k] >= lo && u[k] <= hi)) errs.push(`${lab} must be between ${lo} and ${hi}${un ? " " + un : ""}.`); }
+  if (errs.length) return {errs, warns};
+  if (u.Ichg > u.Imax) errs.push("Max charge current cannot be above max discharge current.");
+  const whkg = u.Q * (u.chem === "LFP" ? 3.3 : 3.6) / (u.m / 1000), mt = UC_FMT[u.fmt][2];
+  if (whkg > 300) warns.push(`${fx(whkg, 0)} Wh/kg is above any cylindrical cell sold today: check capacity and mass.`);
+  if (whkg < 70) warns.push(`${fx(whkg, 0)} Wh/kg is unusually low: check capacity and mass.`);
+  if (Math.abs(u.m - mt) / mt > 0.3) warns.push(`${fx(u.m)} g is far from a typical ${u.fmt} (about ${mt} g).`);
+  if (u.Imax / u.Q > 15) warns.push(`${fx(u.Imax / u.Q, 1)}C continuous is beyond published cylindrical cells.`);
+  if (u.R * u.Q < 20) warns.push("Resistance this low for this capacity is rare: use the DC value at 10 A / 1 s, not the 1 kHz AC value.");
+  return {errs, warns};
+}
+function ucRegister(name, u) {
+  const c = ucCell(u);
+  B.CELLS[name] = c; B.CYCLE_LIFE_ANCHOR[name] = {n: u.cyc, retention: 0.80}; B.TDIS_BASIS[name] = "user-entered (not verified)";
+  ANCHOR_COND[name] = "user-entered data sheet value"; CELL_COL[name] = "#7B3FA0";
+  if (!B.SEARCH_CELLS.includes(name)) B.SEARCH_CELLS.push(name);
+  USERCELLS[name] = {u, cell: c, anchor: B.CYCLE_LIFE_ANCHOR[name], tdis: B.TDIS_BASIS[name]};
+}
+function ucPersist() { try { localStorage.setItem(UC_KEY, JSON.stringify(Object.values(USERCELLS).map(x => x.u))); } catch (e) {} }
+try { (JSON.parse(localStorage.getItem(UC_KEY) || "[]") || []).forEach(u => { if (u && !ucCheck(u).errs.length) ucRegister(u.name, u); }); } catch (e) {}
+const ucWorkerCells = () => { const o = {}; for (const k in USERCELLS) o[k] = {cell: USERCELLS[k].cell, anchor: USERCELLS[k].anchor, tdis: USERCELLS[k].tdis}; return o; };
+
 loadState();
 
 // ---------- background lanes: each long calculation has its own worker that can be cancelled ----------
-const wsrc = $("engine").textContent + "\n" + finderSearch.toString() + "\nself.onmessage=function(e){var d=e.data,out;try{if(d.fn==='uq')out=BESS.uncertainty.apply(null,d.args);else if(d.fn==='climate')out=BESS.climateCheck.apply(null,d.args);else if(d.fn==='finder')out=finderSearch.apply(null,d.args);else if(d.fn==='call')out=BESS[d.args[0]].apply(null,d.args[1]);else if(d.fn==='aitruth'){var c=d.args[0],m=d.args[1],n=d.args[2];out=[];for(var i=0;i<n;i++)for(var j=0;j<n;j++){var x=BESS.AI_SPACE;out.push(BESS.aiT40(c,x.cool_scale[0]+i/(n-1)*(x.cool_scale[1]-x.cool_scale[0]),x.sink_offset_liquid[0]+j/(n-1)*(x.sink_offset_liquid[1]-x.sink_offset_liquid[0]),m));}}else{var s=BESS.designSearch.apply(null,d.args);out={n:s.n,n_pass:s.n_pass,n_clean:s.n_clean,front:s.front,fail_count:s.fail_count,rows:s.rows};}self.postMessage({id:d.id,out:out});}catch(err){self.postMessage({id:d.id,err:String(err)});}};";
+const wsrc = $("engine").textContent + "\n" + finderSearch.toString() + "\nself.onmessage=function(e){var d=e.data,out;try{if(d.calV!==undefined&&self._cv!==d.calV){BESS.loadCalibration(d.calib||{});self._cv=d.calV;}if(d.cells){for(var k in d.cells){BESS.CELLS[k]=d.cells[k].cell;BESS.CYCLE_LIFE_ANCHOR[k]=d.cells[k].anchor;BESS.TDIS_BASIS[k]=d.cells[k].tdis;}}if(d.search){BESS.SEARCH_CELLS.length=0;for(var i=0;i<d.search.length;i++)BESS.SEARCH_CELLS.push(d.search[i]);}if(d.fn==='uq')out=BESS.uncertainty.apply(null,d.args);else if(d.fn==='climate')out=BESS.climateCheck.apply(null,d.args);else if(d.fn==='finder')out=finderSearch.apply(null,d.args);else if(d.fn==='call')out=BESS[d.args[0]].apply(null,d.args[1]);else if(d.fn==='aitruth'){var c=d.args[0],m=d.args[1],n=d.args[2];out=[];for(var i=0;i<n;i++)for(var j=0;j<n;j++){var x=BESS.AI_SPACE;out.push(BESS.aiT40(c,x.cool_scale[0]+i/(n-1)*(x.cool_scale[1]-x.cool_scale[0]),x.sink_offset_liquid[0]+j/(n-1)*(x.sink_offset_liquid[1]-x.sink_offset_liquid[0]),m));}}else{var s=BESS.designSearch.apply(null,d.args);out={n:s.n,n_pass:s.n_pass,n_clean:s.n_clean,front:s.front,fail_count:s.fail_count,rows:s.rows};}self.postMessage({id:d.id,out:out});}catch(err){self.postMessage({id:d.id,err:String(err)});}};";
 let wurl = null; try { wurl = URL.createObjectURL(new Blob([wsrc], {type: "text/javascript"})); } catch (e) {}
 const local = (fn, args) => fn === "call" ? B[args[0]](...args[1]) : fn === "finder" ? finderSearch(...args) : fn === "uq" ? B.uncertainty(...args) : fn === "climate" ? B.climateCheck(...args) : fn === "aitruth" ? (() => { const [c, m, n] = args, X = B.AI_SPACE, o = [];
   for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) o.push(B.aiT40(c, X.cool_scale[0] + i / (n - 1) * (X.cool_scale[1] - X.cool_scale[0]), X.sink_offset_liquid[0] + j / (n - 1) * (X.sink_offset_liquid[1] - X.sink_offset_liquid[0]), m)); return o; })() : B.designSearch(...args);
@@ -4624,7 +4842,7 @@ function job(name, fn, args) {
           L.w.onmessage = e => { if (!L.p || L.p.id !== e.data.id) return; const p = L.p; L.p = null; e.data.err ? p.rej(e.data.err) : p.res(e.data.out); };
           L.w.onerror = () => { L.w = null; const p = L.p; if (p) { L.p = null; setTimeout(() => { try { p.res(local(fn, args)); } catch (x) { p.rej(x); } }, 10); } };
         }
-        L.w.postMessage({id, fn, args}); return;
+        L.w.postMessage({id, fn, args, cells: ucWorkerCells(), search: B.SEARCH_CELLS.slice(), calib: CALOBJ, calV}); return;
       } catch (e) { L.w = null; }
     }
     setTimeout(() => { if (!L.p || L.p.id !== id) return; L.p = null; try { res(local(fn, args)); } catch (x) { rej(x); } }, 30);
@@ -4705,7 +4923,7 @@ function lineChart(svg, o) {
 
 
 // ---------- controls ----------
-const SEG = {NS: [3, 4, 5, 6, 13], NP: [3, 4, 5, 6, 8, 10, 12, 14, 16, 18], busbar: [["Ni", "Ni strip"], ["CuNi", "Cu-Ni clad"]], bal: [["passive", "Passive"], ["active", "Active"]], bms: [["standard", "Standard"], ["lowloss", "Low-loss"]]};
+const SEG = {NS: [3, 4, 5, 6, 7, 8, 10, 12, 13, 14, 16], NP: [3, 4, 5, 6, 8, 10, 12, 14, 16, 18], busbar: [["Ni", "Ni strip"], ["CuNi", "Cu-Ni clad"]], bal: [["passive", "Passive"], ["active", "Active"]], bms: [["standard", "Standard"], ["lowloss", "Low-loss"]]};
 for (const k in SEG) {
   const el = document.querySelector(`.seg[data-k="${k}"]`);
   el.innerHTML = SEG[k].map(v => { const [val, lab] = Array.isArray(v) ? v : [v, v]; return `<button type="button" data-v="${val}" aria-pressed="false">${lab}</button>`; }).join("");
@@ -5243,7 +5461,7 @@ function renderAis() {
 }
 // ---------- life & safety ----------
 function renderLife() {
-  const sel = R.config.cell, series = CELLS_ALL.map(c => {
+  const sel = R.config.cell, series = Object.keys(B.CELLS).filter(c => B.CYCLE_LIFE_ANCHOR[c]).map(c => {
     const a = B.CYCLE_LIFE_ANCHOR[c], frac = (1 - a.retention) / Math.sqrt(a.n), pts = [];
     for (let n = 0; n <= 1200; n += 10) { const r = 1 - frac * Math.sqrt(n); if (r < 0.5) break; pts.push([n, r * 100]); }
     return {name: c, s: c.split(" ")[1], c: CELL_COL[c], pts, w: c === sel ? 3 : 1.5, op: c === sel ? 1 : 0.55};
@@ -5251,11 +5469,11 @@ function renderLife() {
   const ctr = Math.round(B.cyclesToRetention(sel, 0.8));
   $("lifeh").textContent = `${sel} reaches 80 % capacity after about ${fx(ctr)} cycles; the simulated hot-cell peak sits ${fx(B.thermalRunawayMargin(R.mission40.Thot_max), 1)} °C below a published runaway onset (context only)`;
   lineChart($("cyc"), {series, x0: 0, x1: 1200, y0: 50, y1: 100, hl: [{y: 80, label: "80 % end of life", s: "80 %", c: "var(--crit)"}],
-    dots: CELLS_ALL.map(c => ({x: B.CYCLE_LIFE_ANCHOR[c].n, y: B.CYCLE_LIFE_ANCHOR[c].retention * 100, c: CELL_COL[c]})),
+    dots: Object.keys(B.CELLS).filter(c => B.CYCLE_LIFE_ANCHOR[c]).map(c => ({x: B.CYCLE_LIFE_ANCHOR[c].n, y: B.CYCLE_LIFE_ANCHOR[c].retention * 100, c: CELL_COL[c]})),
     yf: v => v + "%", xlab: "cycles", ylab: "capacity retained", vf: v => fx(v, 1) + " %", xtip: v => `<b>${fx(Math.max(0, v))} cycles</b>`});
   $("cycleg").innerHTML = series.map(z => `<span><i style="background:${z.c}"></i>${esc(z.name)}${z.name === sel ? " (this design)" : ""}</span>`).join("") + `<span>Dots are the measured points</span>`;
   $("cyctab").innerHTML = `<thead><tr><th>Cell</th><th>Measured point</th><th>Test conditions</th><th class="num">Cycles to 80 %</th></tr></thead><tbody>` +
-    CELLS_ALL.map(c => { const a = B.CYCLE_LIFE_ANCHOR[c]; return `<tr${c === sel ? ' style="background:var(--panel2)"' : ""}><td>${esc(c)}</td><td>${a.n} cycles at ${fx(a.retention * 100)} %</td><td>${esc(ANCHOR_COND[c])}</td><td class="num">${fx(Math.round(B.cyclesToRetention(c, 0.8)))}</td></tr>`; }).join("") + `</tbody>`;
+    Object.keys(B.CELLS).filter(c => B.CYCLE_LIFE_ANCHOR[c]).map(c => { const a = B.CYCLE_LIFE_ANCHOR[c]; return `<tr${c === sel ? ' style="background:var(--panel2)"' : ""}><td>${esc(c)}</td><td>${a.n} cycles at ${fx(a.retention * 100)} %</td><td>${esc(ANCHOR_COND[c])}</td><td class="num">${fx(Math.round(B.cyclesToRetention(c, 0.8)))}</td></tr>`; }).join("") + `</tbody>`;
   const peak = R.mission40.Thot_max, onset = B.THERMAL_RUNAWAY_ONSET_C, mar = B.thermalRunawayMargin(peak), T = R.T_MAX, P = v => (v - 20) / 210 * 100;
   $("trbig").innerHTML = `${fx(mar, 1)}<small>°C gap (context only)</small>`;
   $("trsub").textContent = `The hottest cell peaks at ${fx(peak, 1)} °C on a 40 °C day; the lowest published runaway onset is ${fx(onset)} °C. The BMS cuts off at ${fx(T)} °C, long before that.`;
@@ -5280,7 +5498,8 @@ function renderEvidence() {
 // The search space is every configuration the engine supports for the product: 4 cells x its parallel counts x 2 busbars x 5 cooling
 // options x 2 balancing x 2 BMS stages. Drone: 4S, NP 3-6 (640, the same space as the Design Search). Scooter and backup: 13S.
 const FSPACE = {drone: {NS: 4, NP: [3, 4, 5, 6]}, scooter: {NS: 13, NP: [6, 8, 10, 12, 14, 16]}, backup: {NS: 13, NP: [8, 10, 12, 14, 16, 18, 20]}};
-const SHORT = {drone: "Drone", scooter: "E-scooter", backup: "Home backup"};
+Object.defineProperty(FSPACE, "custom", {get: () => ({NS: product === "custom" ? cfg.NS : designs.custom.cfg.NS, NP: [2, 3, 4, 5, 6, 8, 10, 12]}), enumerable: true});
+const SHORT = {drone: "Drone", scooter: "E-scooter", backup: "Home backup", custom: "My product"};
 // The search itself. It uses only the engine (BESS): quickEval screens every design with the real checker, then the winner and the
 // closest design are re-run at full time resolution (evaluate, 0.25 s step) before anything is reported. It also runs inside a worker,
 // so it must not touch anything else in this file.
@@ -5312,13 +5531,13 @@ function renderTgHead() {
   $("tgmission").innerHTML = `Mission for ${esc(PRODUCTS[product].name)}: ${esc(ms)}, at least ${fx(REQ.R5_Wh)} Wh over ${fx(REQ.R5_s / 60, REQ.R5_s % 60 ? 1 : 0)} min. Change it in the design console; this search follows it. ` +
     `Your budget replaces the ${rs(REQ.R7_inr)} limit (R7); every other requirement stays a hard requirement.`;
   const sp = FSPACE[product];
-  $("tgscope").textContent = `Search space: 4 cells × ${sp.NP.length} parallel counts (${sp.NP.join(", ")}) × 2 busbars × 5 cooling options × 2 balancing × 2 BMS stages = ${fx(4 * sp.NP.length * 2 * 5 * 2 * 2)} ${sp.NS}S designs.`;
+  $("tgscope").textContent = `Search space: ${B.SEARCH_CELLS.length} cells × ${sp.NP.length} parallel counts (${sp.NP.join(", ")}) × 2 busbars × 5 cooling options × 2 balancing × 2 BMS stages = ${fx(B.SEARCH_CELLS.length * sp.NP.length * 2 * 5 * 2 * 2)} ${sp.NS}S designs${Object.keys(USERCELLS).length ? " (incl. your cell, user-entered)" : ""}.`;
 }
 function tgRun(opts = {}) {
   const i = tgInputs(), err = tgValid(i); $("tgerr").textContent = err; if (err) return;
   tgOpen = true; $("tgbody").hidden = false; clearWI();
   const k = tgKey(product, i), tok = ++tgTok, p = product, m = Object.assign({}, mission), q = Object.assign({}, REQ, {R7_inr: i.bud});
-  $("target").classList.add("pending"); $("tgbusy").textContent = `Searching ${fx(4 * FSPACE[p].NP.length * 2 * 5 * 2 * 2)} designs with the engine and checker, ${AGE_TXT[i.age]}…`;
+  $("target").classList.add("pending"); $("tgbusy").textContent = `Searching ${fx(B.SEARCH_CELLS.length * FSPACE[p].NP.length * 2 * 5 * 2 * 2)} designs with the engine and checker, ${AGE_TXT[i.age]}…`;
   $("tgverdict").textContent = ""; TG = null;
   $("tgcount").innerHTML = ""; renderHeroFind();
   const hz = HZ; job("finder", "finder", [FSPACE[p], m, q, i.amb, i.head, i.age, hz]).then(res => {
@@ -5648,7 +5867,7 @@ function runWI(kind) {
           rowW("Formal hot-day check R4 (40 °C, new cells)", `<span class="chip ${vo.R4}">${SMETA[vo.R4]}</span>`, `<span class="chip ${vr.R4}">${SMETA[vr.R4]}</span>`) +
           rowW("Cost of the cooling change", "in the bill of materials", `<b>unknown</b>`) + rowW("Budget feasibility", `within ${rs(c.i.bud)}: ${c.x.inr <= c.i.bud ? "yes" : "no"}`, `<b>unverified</b>`) +
           `</tbody></table></div>
-          <p class="note"><b>Cost unknown.</b> Holding the coolant ${fx(delta, 1)} °C closer to ambient needs a larger radiator or a colder source. The ${rs(loop)} vehicle-side loop in the bill of materials is sized for the assumed ${fx(cur, 1)} °C offset, and no evidenced price exists for the upgrade, so its cost is not estimated and the budget check for the revised cooling is unverified. The module cost of ${rs(c.x.inr)} is unchanged.</p>`;
+          <p class="note"><b>Cost unknown.</b> Holding the coolant ${fx(delta, 1)} °C closer to ambient needs a larger radiator or a colder source. The ${rs(loop)} vehicle-side loop in the bill of materials is sized for the assumed ${fx(cur, 1)} °C offset, and its real offset with a bigger radiator is not measured, so its cost is not estimated here and the budget check for the revised cooling is unverified. Price reference only: a bare 240 mm radiator lists at ₹5,060 (MD Computers, Dec 2026). The module cost of ${rs(c.x.inr)} is unchanged.</p>`;
         data = {action: "keep_current_cooling", battery: c.age, ambient_C: amb, supported_solution: true, reachable: true, coolant_above_ambient_original_C: cur, coolant_above_ambient_required_C: s, supported_range_C: SUPPORT, inside_supported_range: inRange,
           original: {peak_C: orig.Thot_max, runtime_s: orig.t, energy_Wh: orig.Wh, outcome: oco.text}, revised: {peak_C: rev.Thot_max, runtime_s: rev.t, energy_Wh: rev.Wh, outcome: ocOf(c, rev).text}, cost_of_cooling_change: "unknown", budget_feasibility: "unverified"};
       }
@@ -5685,7 +5904,26 @@ function renderIndCtx() {
 
 // ---------- compare two designs ----------
 let CMP = null, cmpOpen = false, cmpDay = "40";
+let cmpVs = "auto";
+function cmpChoices() {
+  const P = PRODUCTS[product], o = [["auto", `${P.pair[0].s} (reference pair)`]];
+  P.presets.forEach((x, i) => { if (key(x.cfg) !== key(cfg)) o.push(["preset:" + i, x.n || x.s]); });
+  Object.keys(B.CELLS).forEach(c => { if (c !== cfg.cell && cfg.NS * B.CELLS[c].Vnom > 0) o.push(["cell:" + c, `this design with ${c}${USERCELLS[c] ? " (yours)" : ""}`]); });
+  ["air", "pcm", "liquid", "hbtms"].forEach(c => { if (c !== cfg.cooling && B.COOL_LABEL[c]) o.push(["cool:" + c, `this design with ${B.COOL_LABEL[c]}`]); });
+  [cfg.NP - 1, cfg.NP + 1].forEach(np => { if (np >= 1) o.push(["np:" + np, `this design as ${cfg.NS}S${np}P`]); });
+  return o;
+}
 function cmpPair() {
+  if (cmpVs !== "auto") {
+    const P = PRODUCTS[product], me = {s: "this design", cfg: Object.assign({}, cfg)}, [kind, v] = [cmpVs.slice(0, cmpVs.indexOf(":")), cmpVs.slice(cmpVs.indexOf(":") + 1)];
+    let other = null;
+    if (kind === "preset" && P.presets[+v]) other = {s: P.presets[+v].s, cfg: Object.assign({bms: "standard"}, P.presets[+v].cfg)};
+    if (kind === "cell" && B.CELLS[v]) other = {s: `${cfg.NS}S${cfg.NP}P with ${v}`, cfg: Object.assign({}, cfg, {cell: v})};
+    if (kind === "cool" && B.COOL_LABEL[v]) other = {s: `${cfg.NS}S${cfg.NP}P with ${B.COOL_LABEL[v]}`, cfg: Object.assign({}, cfg, {cooling: v})};
+    if (kind === "np" && +v >= 1) other = {s: `${cfg.NS}S${v}P`, cfg: Object.assign({}, cfg, {NP: +v})};
+    if (other && key(other.cfg) !== key(cfg)) return [me, other];
+    cmpVs = "auto";
+  }
   const P = PRODUCTS[product], A = P.pair[0], V = P.pair[1], k = key(cfg);
   if (k === key(A.cfg) || k === key(V.cfg)) return [A, V];
   return [A, {s: "this design", cfg: Object.assign({}, cfg)}];
@@ -5730,6 +5968,7 @@ function openCompare() {
 $("cmpbtn").onclick = openCompare; $("cmpgo").onclick = openCompare;
 $("cmpday").onclick = e => { const b = e.target.closest("button"); if (!b) return; cmpDay = b.dataset.v; syncSeg($("cmpday"), cmpDay); renderCompare(); };
 function renderCompare() {
+  { const ch = cmpChoices(); if (!ch.some(x => x[0] === cmpVs)) cmpVs = "auto"; $("cmpvs").innerHTML = ch.map(([v, l]) => `<option value="${esc(v)}"${v === cmpVs ? " selected" : ""}>${esc(l)}</option>`).join(""); }
   const lab = cmpLabel(); $("cmpbtn").textContent = lab; $("cmpgo").textContent = lab;
   const [A0, V0] = cmpPair(), dk = Object.keys(A0.cfg).filter(k => A0.cfg[k] !== V0.cfg[k]);
   $("cmplede").textContent = `${cap(A0.s)} and ${V0.s} differ in ${dk.length ? dk.map(k => `${NMF[k] || k} (${VAL(k, A0.cfg[k])} against ${VAL(k, V0.cfg[k])})`).join(", ") : "nothing"}. The comparison replays the same ${PRODUCTS[product].name.replace(/^./, ch => ch.toLowerCase())} mission for both and overlays the hottest-cell temperature against the ceiling.`;
@@ -5792,6 +6031,72 @@ function renderStudies() {
     <p class="sub" style="margin:8px 0 0;max-width:90ch"><b>21 runs fit each model; 441 reference simulations evaluate agreement.</b> With the same budget, active learning classified every reference point correctly for R-B and R-C; the even grid made ${fx(rb.fixed_3x7.false_passes + rb.fixed_3x7.false_fails)} mistakes on R-B${fp ? `, including one point it called "meets the simulated thermal target" whose physics peak is ${fx(fp.physics_peak_C, 3)} °C, only ${fx(fp.physics_distance_from_57C, 3)} °C over the line` : ""}. Every disagreement sits within ${fx(rb.fixed_3x7.largest_threshold_miss_C, 2)} °C of the 57 °C line, so the gain is at the boundary. The even grid fits the whole map better on average (lower RMSE), because active learning spends its runs near the boundary on purpose. Agreement here is with the physics engine, not with hardware, and "meets the simulated thermal target" is not a safety claim.</p>`;
 }
 renderStudies();
+
+// ---------- committed extra stress tests (results_extra.json; simulation only) ----------
+function renderCoolLit() {
+  const C = window.BESS_RESULTS && window.BESS_RESULTS.coolit; if (!C || !$("st-cool")) return;
+  const rows = C.radiators.map(r => `<tr><td>${esc(r.name)}</td><td class="num">${fx(r.W_per_K, 0)} W/K</td><td class="num"><b>${fx(r.offset_new_K, 1)} °C</b></td><td class="num">${fx(r.offset_eol_K, 1)} °C</td><td class="sub">${esc(r.basis)}; ${esc(r.src)}</td></tr>`).join("");
+  $("st-cool").innerHTML = `<div class="ph"><h3>Coolant offset checked against published radiator tests</h3><span class="sub">the top driver of the hot-day peak; still an assumption until the loop test</span></div>
+    <p class="sub" style="margin:0 0 8px;max-width:90ch">R-B puts about <b>${fx(C.module_heat_W.new_40C, 0)} W</b> into the coolant on a 40 °C day (new cells; ${fx(C.module_heat_W.eol_40C, 0)} W at end of life) plus about ${fx(C.module_heat_W.pump, 0)} W of pump heat. Steady-state coolant offset = heat ÷ radiator conductance, from published 240 mm radiator tests. Steady state is conservative: the real loop starts at ambient.</p>
+    <div class="scroll"><table class="dtab"><tr><th>Radiator (published test)</th><th>Conductance</th><th>Offset, new</th><th>Offset, end of life</th><th>Basis</th></tr>${rows}</table></div>
+    <p class="sub" style="margin:8px 0 0">The model's ${C.assumed_range_K[0]}–${C.assumed_range_K[1]} °C range is supported; the ${C.textbook_range_K[0]}–${C.textbook_range_K[1]} °C textbook range is for industrial air coolers. To keep the 3 °C headroom (offset ≤ ${fx(C.requirement.offset_for_3K_headroom_K, 2)} °C) the radiator needs about <b>${fx(C.requirement.radiator_W_per_K_needed, 0)} W/K (${fx(C.requirement.radiator_W_per_10K_needed, 0)} W per 10 °C)</b>. Script: <code>coolant_offset_literature.py</code>.</p>`;
+}
+function renderCal() {
+  const C = window.BESS_RESULTS && window.BESS_RESULTS.litcal; if (!C || !$("st-cal")) return;
+  const f = C.fit, rb = C.rb_impact, ag = C.ageing_and_derate, sg = v => (v > 0 ? "+" : "") + fx(v, 1) + " %";
+  const rows = f.rows.map(r => `<tr><td class="num">${r.I_A} A</td><td class="num">${fx(r.indep_Wh_to3V2, 1)} Wh</td><td class="num">${fx(r.model_datasheetR_Wh, 2)} Wh (${sg(r.err_datasheetR_pct)})</td><td class="num">${fx(r.model_fittedR_Wh, 2)} Wh (${sg(r.err_fittedR_pct)})</td></tr>`).join("");
+  const e80 = x => x.sched[x.sched.length - 1];
+  $("st-cal").innerHTML = `<div class="ph"><h3>Literature calibration of the cell (electrical side only)</h3><span class="sub">fit to published independent tests; the coolant offset stays an assumption (ASM)</span></div>
+    <p class="sub" style="margin:0 0 8px;max-width:90ch">Energy delivered by one bare P28A cell down to 3.2&nbsp;V, independent test (Battery Mooch) against the model. With the data-sheet resistance (${fx(f.datasheet_mOhm, 0)}&nbsp;mΩ) the model is <b>${fx(f.rms_err_datasheetR_pct, 1)} %</b> optimistic (rms). A one-parameter fit gives <b>${fx(f.fitted_mOhm, 1)}&nbsp;mΩ</b> (${sg(f.change_pct)}), rms error ${fx(f.rms_err_fittedR_pct, 1)} %.</p>
+    <div class="scroll"><table class="dtab"><tr><th>Current</th><th>Independent test</th><th>Model, data-sheet R</th><th>Model, fitted R</th></tr>${rows}</table></div>
+    <table class="dtab" style="margin-top:10px"><tr><th>What changes for R-B</th><th>Data-sheet R (default)</th><th>Literature-fitted R</th></tr>
+      <tr><td>New cells, 40 °C, peak in the first 480 s</td><td class="num">${fx(rb.datasheet_R25["40C"].Tpeak, 2)} °C</td><td class="num"><b>${fx(rb.fitted_R25["40C"].Tpeak, 2)} °C</b> (still below 60 °C)</td></tr>
+      <tr><td>Hot-day ageing limit without derate</td><td class="num">${Math.round(ag.datasheet_R25.crossing * 100)} % capacity (≈${ag.datasheet_R25.cycles} cycles)</td><td class="num">${Math.round(ag.fitted_R25.crossing * 100)} % capacity (≈${ag.fitted_R25.cycles} cycles)</td></tr>
+      <tr><td>Derate at end of life (80 %)</td><td class="num">${Math.round(e80(ag.datasheet_R25).k * 100)} % current, peak ${fx(e80(ag.datasheet_R25).peak, 2)} °C</td><td class="num">${Math.round(e80(ag.fitted_R25).k * 100)} % current, peak ${fx(e80(ag.fitted_R25).peak, 2)} °C</td></tr></table>
+    <p class="sub" style="margin:8px 0 0">The engine keeps the data-sheet value as its default. The fit is a second, more pessimistic bound: the derate fix still works, but has to start almost from new. Source values are a secondary quote of a published test, so the bench test stays the real calibration. Script: <code>literature_calibration.py</code>.</p>`;
+}
+function renderStress() {
+  const X = window.BESS_RESULTS && window.BESS_RESULTS.extra; if (!X || !$("st-fault")) return;
+  const V = v => `<span class="chip ${v}">${v === "PASS" ? "✓" : v === "FAIL" ? "✕" : "!"} ${v}</span>`;
+  const F = X.fault_open_cell, R = F.runs;
+  const fr = (lab, k) => `<tr><td>${lab}</td><td>${V(R[k].healthy.verdict)} ${fx(R[k].healthy.task_peak480, 2)} °C · ${fx(R[k].healthy.t, 0)} s</td><td>${V(R[k].one_open_cell.verdict)} ${fx(R[k].one_open_cell.task_peak480, 2)} °C · ${fx(R[k].one_open_cell.t, 0)} s</td></tr>`;
+  $("st-fault").innerHTML = `<div class="ph"><h3>One cell fails open in a parallel group</h3><span class="sub">bound: every group treated as 4P, cooling hardware unchanged</span></div>
+    <table class="dtab"><tr><th>Case</th><th>Healthy (5P)</th><th>One cell open</th></tr>
+    <tr><td>Worst cell at the 140 A burst</td><td class="num">${fx(F.worst_cell_A_5P, 1)} A</td><td class="num"><b>${fx(F.worst_cell_A_4P, 1)} A</b> (limit ${fx(F.cell_limit_A)} A)</td></tr>
+    ${fr("New cells, 25 °C", "new_25C")}${fr("New cells, 40 °C", "new_40C")}${fr("End of life, 25 °C (R11)", "eol_25C")}</table>
+    <p class="sub" style="margin:8px 0 0">An open cell pushes the remaining cells above their 35 A rating and fails the hot day and end-of-life runs. The BMS can see it: the faulty group sags about <b>${fx(F.extra_sag_mV_at_burst_25C, 0)} mV</b> more than the others at each burst, so a group-voltage spread alarm should trigger a derate or a landing.</p>`;
+  const A = X.ageing_path, ac = X.ageing_crossing_40C, W = 520, H = 220, L = 46, B = 34, T = 14, Rr = 14;
+  const xs = i => L + i * (W - L - Rr) / (A.length - 1), ys = v => T + (60.5 - v) * (H - T - B) / 4.5;
+  let g = "";
+  for (let v = 56; v <= 60; v++) g += `<line x1="${L}" x2="${W - Rr}" y1="${ys(v)}" y2="${ys(v)}" stroke="#D5E3F3"/><text x="${L - 6}" y="${ys(v) + 4}" text-anchor="end" font-size="11" fill="currentColor" opacity=".7">${v}</text>`;
+  g += `<line x1="${L}" x2="${W - Rr}" y1="${ys(60)}" y2="${ys(60)}" stroke="#AF3538" stroke-width="1.5"/><text x="${W - Rr}" y="${ys(60) - 4}" text-anchor="end" font-size="11" fill="#AF3538">60 °C ceiling</text>`;
+  g += `<line x1="${L}" x2="${W - Rr}" y1="${ys(57)}" y2="${ys(57)}" stroke="#946000" stroke-dasharray="5 4"/><text x="${W - Rr}" y="${ys(57) + 13}" text-anchor="end" font-size="11" fill="#946000">57 °C target</text>`;
+  g += `<polyline fill="none" stroke="#1E63B8" stroke-width="2.5" points="${A.map((p, i) => xs(i) + "," + ys(p.at40.task_peak480)).join(" ")}"/>`;
+  A.forEach((p, i) => { g += `<circle cx="${xs(i)}" cy="${ys(p.at40.task_peak480)}" r="4.5" fill="${p.at40.verdict === "FAIL" ? "#AF3538" : "#1E63B8"}"><title>${fx(p.capacity * 100, 1)} % capacity (≈ ${p.cycles_est} cycles): ${fx(p.at40.task_peak480, 2)} °C, ${p.at40.verdict}</title></circle><text x="${xs(i)}" y="${H - B + 16}" text-anchor="middle" font-size="11" fill="currentColor" opacity=".7">${fx(p.capacity * 100, 1)}</text>`; });
+  g += `<text x="${(L + W - Rr) / 2}" y="${H - 3}" text-anchor="middle" font-size="11" fill="currentColor" opacity=".7">capacity left, % (new → end of life)</text>`;
+  $("st-age").innerHTML = `<div class="ph"><h3>Ageing path on a 40 °C day</h3><span class="sub">hottest cell over the first 480 s · resistance rises linearly with fade (ASM)</span></div>
+    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Hot-day peak against remaining capacity" style="width:100%;height:auto">${g}</svg>
+    <p class="sub" style="margin:6px 0 0">R-B still finishes the 480 s task on a 40 °C day down to <b>${fx(ac.capacity * 100, 0)} % capacity (≈ ${fx(ac.cycles_est)} cycles</b>, square-root fade anchored at 500 cycles to 80 %, ASM). Below that it reaches 60 °C. At 25 °C it passes all the way to 80 % (R11). Hot-day use of an ageing pack therefore needs a derate rule or better cooling.</p>
+    ${X.ageing_fixes ? `<h3 style="margin-top:14px">Fix: an ageing-aware derate rule (firmware only)</h3>
+    <div class="scroll"><table class="dtab"><tr><th>Capacity left</th><th class="num">≈ cycles</th><th class="num">Current on a 40 °C day</th><th class="num">Burst</th><th class="num">Peak, first 480 s</th><th class="num">Energy, 480 s</th></tr>
+    ${X.ageing_fixes.derate_schedule.steps.map(r => `<tr><td>${fx(r.capacity * 100, 1)} %</td><td class="num">${fx(r.cycles_est)}</td><td class="num"><b>${fx(r.schedule_k * 100)} %</b></td><td class="num">${fx(r.burst_A, 1)} A</td><td class="num">${fx(r.peak480, 2)} °C</td><td class="num">${fx(r.Wh480, 1)} Wh</td></tr>`).join("")}</table></div>
+    <p class="sub" style="margin:6px 0 0">The BMS lowers current a little as the cells age (never below ${fx(Math.min(...X.ageing_fixes.derate_schedule.steps.map(r => r.schedule_k)) * 100)} %), so the 480 s mission stays below the 60 °C ceiling to end of life. It stays MARGINAL: the 3 °C margin at end of life needs about 80–83 % current. Any derate is a revised mission the owner must accept.
+    Hardware alternatives: ${X.ageing_fixes.hardware_alternatives.map(a => esc(a.design) + (a.breaks ? ` passes (${fx(a.eol40_peak480, 1)} °C) but breaks ${esc(a.breaks.join(", "))}` : ` passes (${fx(a.eol40_peak480, 1)} °C) but is not credible until the plate test`)).join("; ")}.</p>` : ""}`;
+  const tn = X.tornado_40C.items.slice(0, 7), mx = Math.max(...tn.map(t => Math.max(Math.abs(t.minus20), Math.abs(t.plus20))));
+  $("st-torn").innerHTML = `<div class="ph"><h3>Which input moves the hot-day peak most?</h3><span class="sub">each value ±20 % · R-B, new cells, 40 °C · base ${fx(X.tornado_40C.base_peak, 2)} °C</span></div>
+    <table class="dtab">${tn.map(t => { const w = v => (Math.abs(v) / mx * 46).toFixed(1) + "%"; return `<tr><td style="width:38%">${esc(t.label)}</td><td style="width:62%"><div style="position:relative;height:16px;background:linear-gradient(90deg,transparent 49.6%,#B7CCE6 49.6%,#B7CCE6 50.4%,transparent 50.4%)">
+      <div style="position:absolute;height:100%;background:#2F6FA8;${t.minus20 < 0 ? "right:50%" : "left:50%"};width:${w(t.minus20)}" title="−20 %: ${fx(t.minus20, 2)} °C"></div>
+      <div style="position:absolute;height:100%;background:#AF3538;opacity:.85;${t.plus20 < 0 ? "right:50%" : "left:50%"};width:${w(t.plus20)}" title="+20 %: ${fx(t.plus20, 2)} °C"></div></div>
+      <span class="sub">−20 %: ${t.minus20 > 0 ? "+" : ""}${fx(t.minus20, 2)} °C · +20 %: ${t.plus20 > 0 ? "+" : ""}${fx(t.plus20, 2)} °C</span></td></tr>`; }).join("")}</table>
+    <p class="sub" style="margin:6px 0 0">Cell resistance and cold-plate conductance dominate, so the T4 pulse test and the cold-plate test come first on the bench.</p>`;
+  const P = X.post_charge_40C, pr = P.runs;
+  $("st-post").innerHTML = `<div class="ph"><h3>Fly straight after a 1C charge at 40 °C?</h3><span class="sub">start from the charge-end temperature (+${fx(P.module_rise_at_CC_end, 2)} °C module rise)</span></div>
+    <table class="dtab"><tr><th>Start</th><th class="num">Peak, first 480 s</th><th class="num">Peak, full run</th><th>Verdict</th></tr>
+    <tr><td>Cold start (reference)</td><td class="num">${fx(P.reference_cold_start.task_peak480, 2)} °C</td><td class="num">${fx(P.reference_cold_start.Thot, 2)} °C</td><td>${V(P.reference_cold_start.verdict)}</td></tr>
+    ${[0, 10, 30].map(m => { const r = pr["rest_" + m + "min"]; return `<tr><td>${m ? "After " + m + " min rest" : "Straight after charging"}</td><td class="num">${fx(r.task_peak480, 2)} °C</td><td class="num">${fx(r.Thot, 2)} °C</td><td>${V(r.verdict)}</td></tr>`; }).join("")}</table>
+    <p class="sub" style="margin:6px 0 0">Almost no effect: the model's module time constant is about ${fx(P.thermal_time_constant_s, 0)} s, so the charge heat is gone within minutes and the peak is set late in the mission. The CV phase is treated as adding no heat (conservative start).</p>`;
+}
+renderStress(); renderCal(); renderCoolLit();
 
 new MutationObserver(() => { for (const c of document.querySelectorAll(".stack td:not([data-l])")) { let i = 0, p = c; while ((p = p.previousElementSibling)) i += p.colSpan; c.dataset.l = c.closest("table").rows[0].cells[i]?.textContent || ""; } }).observe(document.body, {childList: true, subtree: true});
 const nav = $("more");
@@ -6255,7 +6560,7 @@ function ageExport() {
 const LIMIT_TXT = {"thermal ceiling": "hot-cell ceiling (R4 / C1)", "duration": "mission duration (R5)", "energy": "mission energy (R5)", "thermal headroom": "preferred thermal headroom (R4 margin)"};
 const SCOPE_TXT = {module: "module only (what R7 checks)", installed: "module + dedicated cooling loop", host: "module, loop supplied by the host vehicle"};
 const HZ_NAME = (h, q) => h === "task" ? `first ${fx((q || REQ).R5_s)} s` : "full run to cutoff";
-const PROD_SHORT = {drone: "drone module", scooter: "e-scooter pack", backup: "home-backup module"};
+const PROD_SHORT = {drone: "drone module", scooter: "e-scooter pack", backup: "home-backup module", custom: "product"};
 const SC_DEFAULTS = () => { const o = {}; for (const p in PRODUCTS) o[p] = {cfg: PRODUCTS[p].cfg, mission: PRODUCTS[p].mission, req: PRODUCTS[p].REQ}; return o; };
 function scenarioNow() {
   const i = rvInp();
@@ -6466,7 +6771,7 @@ function renderSmallHead() { const s = DEC.s; $("smsub").textContent = `${cap(DE
 $("smgo").onclick = () => {
   const s = DEC.s, locks = [...$("smlocks").querySelectorAll("input:checked")].map(x => x.value), capv = $("smcap").value === "" ? null : +$("smcap").value;
   const sp = FSPACE[s.product], o = {locks, scope: SMSCOPE, maxExtra: capv, horizon: s.horizon, space: {NP: sp.NP}}, tok = ++smTok, d0 = DEC.id;
-  $("smbusy").textContent = `Checking single-component substitutions, then every supported ${sp.NS}S design (${fx(4 * sp.NP.length * 40)} before locks)…`; $("smres").innerHTML = "";
+  $("smbusy").textContent = `Checking single-component substitutions, then every supported ${sp.NS}S design (${fx(B.SEARCH_CELLS.length * sp.NP.length * 40)} before locks)…`; $("smres").innerHTML = "";
   job("small", "call", ["smallestChange", [s.cfg, s.mission, s.req, s.amb, s.age, s.head, o]]).then(res => { if (tok !== smTok) return; $("smbusy").textContent = "";
     DECX.small = Object.assign({scenario_id: d0, review_key: B.reviewCanonical(Object.assign({}, reviewNow(), {installed_budget_inr: null, app_min_burst_A: null}))}, res); drawSmall(res); }).catch(quiet);
 };
@@ -6663,6 +6968,175 @@ window.addEventListener("hashchange", () => { const m = location.hash.match(/^#s
 syncSeg($("prodseg"), product); syncSeg($("cmpday"), cmpDay);
 setTimeout(() => { update(); tgRun({}); if (hashLoaded) setTimeout(() => $("passport").scrollIntoView(), 500);
   const sm = location.hash.match(/^#s=([A-Za-z0-9_-]+)/); if (sm) { if (applyScenarioInput(sm[1])) { const rv = hashReview(); if (rv) applyReview(rv); } setTimeout(() => goTo($("review")), 200); } }, 0);
+
+// ---------- your own cell / your own product: form handlers ----------
+(function () {
+  const LIB = ["Molicel P28A", "Molicel P42A", "Samsung 30Q", "Samsung 40T"];
+  const v = id => $(id).value.trim(), n = id => parseFloat($(id).value);
+  const refreshCells = () => {
+    const cur = cfg.cell;
+    $("cell").innerHTML = Object.keys(B.CELLS).map(c => `<option value="${esc(c)}">${esc(c)}${USERCELLS[c] ? " (yours, ASM)" : ""}</option>`).join("");
+    $("cell").value = B.CELLS[cur] ? cur : "Molicel P28A";
+    const names = Object.keys(USERCELLS);
+    $("uclist").innerHTML = names.length ? "Your cells: " + names.map(k => { const c = USERCELLS[k].cell; return `<b>${esc(k)}</b> (${c.chem || "NMC"}, ${c.fmt}, ${fx(c.Q, 2)} Ah, ${fx(c.R25 * 1000, 1)} mΩ)`; }).join(" · ") + ". They stay in this browser only." : "";
+    umVolt();
+  };
+  const umVolt = () => { const c = B.CELLS[cfg.cell] || B.CELLS["Molicel P28A"], ns = +$("um_NS").value || 4; $("um_V").textContent = `${ns} × ${fx(c.Vnom, 1)} V = ${fx(ns * c.Vnom, 1)} V nominal (${esc(cfg.cell)})`; };
+  $("um_NS").innerHTML = SEG.NS.map(x => `<option${x === 4 ? " selected" : ""}>${x}</option>`).join("");
+  $("um_NS").onchange = umVolt;
+  $("ucadd").onclick = () => {
+    const u = {name: v("uc_name"), chem: $("uc_chem").value, fmt: $("uc_fmt").value, Q: n("uc_Q"), R: n("uc_R"), Imax: n("uc_Imax"), Ichg: n("uc_Ichg"), m: n("uc_m"), inr: n("uc_inr"), Tdis: n("uc_Tdis"), Tchg: n("uc_Tchg"), cyc: n("uc_cyc")};
+    if (u.name && !/^Yours: /.test(u.name)) u.name = "Yours: " + u.name;
+    const chk = ucCheck(u);
+    if (chk.errs.length) { $("ucerr").textContent = chk.errs.join(" "); return; }
+    ucRegister(u.name, u); ucPersist();
+    save(); cfg.cell = u.name; refreshCells();
+    $("ucerr").textContent = chk.warns.length ? "Added, but check: " + chk.warns.join(" ") : "";
+    update(); tgRun({}); goTo($("review"));
+    toast(`${u.name} added: the review and the finder now include it (user-entered, ASM)`);
+  };
+  $("ucclear").onclick = () => {
+    const names = Object.keys(USERCELLS); if (!names.length) { toast("No cells of yours to remove"); return; }
+    save();
+    for (const k of names) { delete B.CELLS[k]; delete B.CYCLE_LIFE_ANCHOR[k]; delete B.TDIS_BASIS[k]; delete USERCELLS[k]; }
+    B.SEARCH_CELLS.length = 0; LIB.forEach(c => B.SEARCH_CELLS.push(c));
+    for (const p in designs) if (!B.CELLS[designs[p].cfg.cell]) designs[p] = refDesign(p);
+    activate(product); ucPersist(); persist(); refreshCells(); $("ucerr").textContent = "";
+    update(); tgRun({}); toast("Your cells were removed; the library is back to its four cells");
+  };
+  const UM = {burst: [1, 300, "Burst current", "A"], base: [0.5, 300, "Base current", "A"], bs: [1, 600, "Burst length", "s"], ps: [10, 3600, "Repeat time", "s"],
+    min: [1, 120, "Run time", "min"], Wh: [5, 20000, "Energy", "Wh"], kg: [0.1, 100, "Mass", "kg"], inr: [500, 1000000, "Budget", "₹"], h: [0.2, 12, "Charge time", "h"], L: [0.05, 100, "Size", "L"]};
+  $("umgo").onclick = () => {
+    const x = {burst: n("um_burst"), base: n("um_base"), bs: n("um_bs"), ps: n("um_ps"), min: n("um_min"), Wh: n("um_Wh"), kg: n("um_kg"), inr: n("um_inr"), h: n("um_h"), L: n("um_L")}, NS = +$("um_NS").value;
+    const errs = [];
+    for (const k in UM) { const [lo, hi, lab, un] = UM[k]; if (!(isFinite(x[k]) && x[k] >= lo && x[k] <= hi)) errs.push(`${lab} must be between ${lo} and ${hi} ${un}.`); }
+    if (!errs.length && x.base > x.burst) errs.push("Base current cannot be above the burst current.");
+    if (!errs.length && x.burst > x.base && x.bs >= x.ps) errs.push("The burst must be shorter than the repeat time.");
+    if (errs.length) { $("umerr").textContent = errs.join(" "); return; }
+    $("umerr").textContent = "";
+    const steady = x.burst === x.base, m = {burst: x.burst, base: x.base, burst_s: steady ? 10 : x.bs, period_s: steady ? 60 : x.ps};
+    const req = {R5_s: Math.round(x.min * 60), R5_Wh: x.Wh, R6_kg: x.kg, R7_inr: x.inr, R8_h: x.h, R12_L: x.L};
+    save();
+    const base = designs.custom && designs.custom.cfg ? designs.custom.cfg : MYCFG;
+    designs.custom = {cfg: Object.assign({}, base, {NS, cell: cfg.cell}), mission: m, req};
+    PRODUCTS.custom.REQ = Object.assign({}, req); PRODUCTS.custom.mission = Object.assign({}, m);
+    PRODUCTS.custom.note = `Your product (user-entered, ASM): ${NS}S, ${steady ? `a steady ${fx(x.base)} A` : `${fx(x.burst)} A for ${fx(x.bs)} s every ${fx(x.ps)} s on a ${fx(x.base)} A base`}. Limits: at least ${fx(x.Wh)} Wh and ${fx(x.min)} min, ${fx(x.kg, 1)} kg, ${rs(x.inr)}, ${fx(x.h, 1)} h charge, ${fx(x.L, 1)} L.`;
+    activate("custom"); persist(); update(); tgRun({}); goTo($("review"));
+    toast("My product: the review and the finder now use your mission and limits");
+  };
+  $("umback").onclick = () => { if (product === "drone") { goTo($("review")); return; } save(); activate("drone"); update(); goTo($("review")); toast("Back to the drone module"); };
+  $("gomine").onclick = () => goTo($("mine"));
+  refreshCells();
+})();
+
+// ---------- bench calibration, compare picker, mission data download ----------
+(function () {
+  const PNAME = {Q_cell: "Cell capacity", R25: "Cell DC resistance at 25 °C", soc_gain: "Resistance rise at low charge", R_T_slope: "Resistance fall with temperature",
+    R_p: "Polarisation resistance", tau_p: "Polarisation time constant", cp_cell: "Cell heat capacity", R_ic_Ni: "Ni busbar contact resistance", R_ic_CuNi: "Cu-Ni busbar contact resistance", cell_sigma: "Cell-to-cell spread", OCV: "Voltage curve (OCV)"};
+  const unit = (k, v) => k === "Q_cell" ? `${fx(v, 3)} Ah` : k === "R25" || k === "R_p" || k.startsWith("R_ic") ? `${fx(v * 1000, 2)} mΩ` : k === "tau_p" ? `${fx(v, 1)} s` : k === "cp_cell" ? `${fx(v, 0)} J/kg/K` : k === "OCV" ? `${v.length} points` : fx(v, 4);
+  const before = k => k === "Q_cell" ? B.CELLS["Molicel P28A"].Q : k === "R25" ? B.CELLS["Molicel P28A"].R25 : k === "OCV" ? null : B.PARAMS[k] ? B.PARAMS[k][0] : null;
+  const rbRun = () => { const r = B.evaluate(RB, B.DEFAULT_MISSION, B.DEFAULT_REQ, {}); return {pk: r.mission40.Thot_max, eolT: r.mission25_eol.t, eolWh: r.mission25_eol.Wh, Wh: r.mission25.Wh}; };
+  const invalidate = () => { rbKey = ""; searchKey = ""; indKey = ""; IND = null; UQ = null; CMP = null; };
+  const calNote = () => { const n = $("calnote"); if (!CALOBJ) { n.hidden = true; return; }
+    n.hidden = false; n.textContent = `${CALSYN ? "SYNTHETIC calibration (not a measurement)" : "Calibrated with your bench data"} · Molicel P28A · ${Object.keys(CALOBJ).length} parameters`; };
+  function apply(obj, syn, notes, src) {
+    const b0 = rbRun();
+    B.loadCalibration(obj); CALOBJ = Object.keys(obj).length ? obj : null; CALSYN = !!syn; calV++;
+    const b1 = rbRun(); invalidate(); calNote();
+    const rows = Object.keys(obj).map(k => { const n = (notes || []).find(x => x.k === k); const b = before(k);
+      return `<tr><td>${esc(PNAME[k] || k)}</td><td class="num">${b === null || b === undefined ? "model" : unit(k, b)}</td><td class="num"><b>${unit(k, obj[k])}</b></td><td>${n ? esc(n.test) : "calib.json"}</td><td class="sub">${n ? esc(n.note) : "from calibrate.py"}</td></tr>`; }).join("");
+    const skipped = (notes || []).filter(n => !(n.k in obj)).map(n => `${PNAME[n.k] || n.k} (${esc(n.note)}; criterion not met, kept at the model value)`);
+    $("cbres").innerHTML = (syn ? `<p style="margin:0 0 8px;display:inline-block;background:var(--crit);color:#fff;font-weight:600;padding:4px 10px;border-radius:6px">SYNTHETIC DATA: generated by bench/make_synthetic.py to test the method. Not a measurement of any cell.</p>` : "") +
+      `<p class="sub" style="margin:0 0 6px">Source: ${esc(src)}. Applies to every design that uses the Molicel P28A; other cells keep their data-sheet values.</p>` +
+      `<div class="scroll"><table class="dtab"><tr><th>Parameter</th><th>Before</th><th>Fitted</th><th>Test</th><th>Note</th></tr>${rows}</table></div>` +
+      (skipped.length ? `<p class="sub" style="margin:6px 0 0">Not applied: ${skipped.join("; ")}.</p>` : "") +
+      `<table class="dtab" style="margin-top:10px"><tr><th>R-B on the drone mission</th><th>Before</th><th>After calibration</th></tr>
+        <tr><td>Hottest cell, 40 °C day (full run)</td><td class="num">${fx(b0.pk, 2)} °C</td><td class="num"><b>${fx(b1.pk, 2)} °C</b></td></tr>
+        <tr><td>Energy delivered, 25 °C</td><td class="num">${fx(b0.Wh, 1)} Wh</td><td class="num"><b>${fx(b1.Wh, 1)} Wh</b></td></tr>
+        <tr><td>End of life, 25 °C (R11: ≥ 480 s, ≥ 100 Wh)</td><td class="num">${fx(b0.eolT, 0)} s, ${fx(b0.eolWh, 1)} Wh</td><td class="num"><b>${fx(b1.eolT, 0)} s, ${fx(b1.eolWh, 1)} Wh</b></td></tr></table>
+      <p class="sub" style="margin:6px 0 0">Every panel on the page now uses these values; the traceability table marks them “calibrated”. The coolant offset and cold-plate conductance still need the cooling-loop test.</p>`;
+    update(); tgRun({});
+  }
+  $("cbfiles").onchange = async e => {
+    const fs = [...e.target.files]; e.target.value = ""; $("cberr").textContent = ""; if (!fs.length) return;
+    try {
+      const js = fs.filter(f => /\.json$/i.test(f.name)), cs = fs.filter(f => /\.csv$/i.test(f.name));
+      let obj = {}, notes = [], syn = false, src = [];
+      for (const f of js) { const o = JSON.parse(await f.text()); for (const k in o) if (k in B.P || ["Q_cell", "R25", "OCV"].includes(k)) obj[k] = o[k]; src.push(f.name); }
+      if (cs.length) {
+        const r = quickCalib(await Promise.all(cs.map(async f => ({name: f.name, text: await f.text()}))), {R_T_slope: B.P.R_T_slope, soc_gain: B.P.soc_gain, soc_width: B.P.soc_width, Q_datasheet: B.CELLS["Molicel P28A"].Q});
+        if (r.errors.length) $("cberr").textContent = r.errors.join(" ");
+        notes = r.notes; syn = r.synthetic;
+        for (const n of r.notes) if (n.pass && isFinite(n.value)) obj[n.k] = n.value;
+        src.push(cs.map(f => f.name).join(", "));
+      }
+      if (!Object.keys(obj).length) { if (!$("cberr").textContent) $("cberr").textContent = "Nothing could be fitted from these files."; return; }
+      apply(obj, syn, notes, src.join(" + ")); goTo($("cbform")); toast("Calibration applied: every verdict was re-run");
+    } catch (x) { $("cberr").textContent = "Could not read the files: " + x; }
+  };
+  $("cbsample").onclick = () => { const o = Object.assign({}, window.BESS_RESULTS.synthcal); apply(o, true, [], "bench/synthetic_calib.json (calibrate.py on the synthetic set)"); toast("Synthetic example loaded: not a measurement"); };
+  $("cbreset").onclick = () => { if (!CALOBJ) { toast("Already on data-sheet values"); return; } B.loadCalibration({}); CALOBJ = null; CALSYN = false; calV++; invalidate(); calNote(); $("cbres").innerHTML = ""; $("cberr").textContent = ""; update(); tgRun({}); toast("Back to data-sheet and model values"); };
+  $("cmpvs").onchange = e => { cmpVs = e.target.value; CMP = null; openCompare(); };
+  $("tracecsv").onclick = () => {
+    if (!R) return;
+    const m40 = R.mission40.curve || [], m25 = R.mission25.curve || [], n = Math.max(m40.length, m25.length), g = (a, i, j) => a[i] ? a[i][j] : "";
+    const ms = mission.burst === mission.base ? `steady ${mission.base} A` : `${mission.burst} A for ${mission.burst_s} s every ${mission.period_s} s on ${mission.base} A`;
+    const head = [`# BESS-Twin Studio, engine ${B.ENGINE_VERSION}: SIMULATION, not a measurement`, `# design: ${cfg.NS}S${cfg.NP}P ${cfg.cell}, ${cfg.busbar} busbar, ${B.COOL_LABEL[cfg.cooling]}, ${cfg.bal} balancing, ${cfg.bms || "standard"} BMS`,
+      `# mission: ${ms}; product: ${PRODUCTS[product].name}; coolant offset ${B.P.sink_offset_liquid} C above ambient (ASM)${CALOBJ ? "; calibrated: " + Object.keys(CALOBJ).join(" ") + (CALSYN ? " (SYNTHETIC)" : "") : ""}`,
+      "time_s,hottest_cell_C_at_40C_ambient,pack_V_at_40C_ambient,hottest_cell_C_at_25C_ambient,pack_V_at_25C_ambient"];
+    const rows = []; for (let i = 0; i < n; i++) rows.push([m40[i] ? m40[i][0] : m25[i][0], g(m40, i, 1), g(m40, i, 2), g(m25, i, 1), g(m25, i, 2)].join(","));
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([head.concat(rows).join("\n") + "\n"], {type: "text/csv"}));
+    a.download = `bess-twin_${cfg.NS}S${cfg.NP}P_mission.csv`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    toast("Mission data downloaded (simulation, 1 s steps)");
+  };
+})();
+
+// ---------- Judge tour: a guided two-minute walk through the main story ----------
+(function () {
+  const T = {i: -1, timer: null, hi: null, lang: false};
+  const press = (segId, v) => { const b = document.querySelector(`#${segId} button[data-v="${v}"]`); if (b && b.getAttribute("aria-pressed") !== "true") b.click(); };
+  const mark = el => { if (T.hi) T.hi.classList.remove("tourhi"); T.hi = el || null; if (el) { el.classList.add("tourhi"); goTo(el); } };
+  const later = (fn, ms) => setTimeout(fn, reduceMotion() ? 0 : ms);
+  const STEPS = [
+    {hh: "सवाल", ph: "क्या 4S5P बैटरी मॉड्यूल 40 °C की भारतीय गर्मी में ड्रोन मिशन पूरा कर सकता है, सेल को 60 °C से नीचे रखते हुए और ₹19,000 के मॉड्यूल बजट में? इस पेज का हर नंबर सिमुलेशन है, हार्डवेयर पर मापा हुआ नहीं।", h: "The question", p: "Can a 4S5P battery module carry a drone mission on a 40 °C Indian summer day, stay below the 60 °C cell limit and stay inside the ₹19,000 module budget? Everything on this page is a simulation, not a hardware measurement.",
+      go: () => { press("prodseg", "drone"); press("tg_age", "new"); mark($("rvq").closest(".qrow")); }},
+    {hh: "1 · टारगेट फाइंडर", ph: "फाइंडर हर समर्थित डिज़ाइन (सेल, बसबार, कूलिंग, BMS) को एक ही सिमुलेटर और नियम-जाँच से चलाता है और हर नियम पूरा करने वाला सबसे सस्ता डिज़ाइन चुनता है। चुना गया डिज़ाइन R-B है: Molicel P28A, Cu-Ni बसबार, लिक्विड कोल्ड प्लेट, लो-लॉस BMS।", h: "1 · Target finder", p: "The finder runs every supported design (cell, busbar, cooling, BMS) through the same simulator and rule checker, then picks the cheapest design that meets every rule. The pick is R-B: Molicel P28A, Cu-Ni busbar, liquid cold plates, low-loss BMS.",
+      go: () => { tgRun({}); later(() => mark($("herofind")), 150); }},
+    {hh: "2 · गर्म दिन पर R-B", ph: "Play दबाइए: 3D मॉड्यूल हर सेल को मिशन के दौरान उसके सिमुलेटेड तापमान से रंगता है। नया R-B 40 °C के दिन 480 s का मिशन 60 °C से नीचे पूरा करता है, और बजट में लगभग ₹780 बचते हैं।", h: "2 · R-B on a hot day", p: "Press play: the 3D module colours each cell by its simulated temperature through the mission. New R-B finishes the 480 s mission below 60 °C on a 40 °C day, with about ₹780 of budget left.",
+      go: () => { mark($("deccard")); later(() => { if (!RV.playing) $("rvplay").click(); }, 700); }},
+    {hh: "3 · वही पैक, पुराना होने पर", ph: "अब सेल अपनी उम्र के अंत पर हैं: 80 % क्षमता और 1.5× रेज़िस्टेंस। 40 °C के दिन पुराना पैक मिशन खत्म होने से पहले 60 °C की सीमा छू लेता है। यही इस डिज़ाइन की ईमानदार कमज़ोरी है।", h: "3 · The same pack, aged", p: "Now the cells are at end of life: 80 % capacity and 1.5× resistance. On the 40 °C day the aged pack reaches the 60 °C limit before the mission ends. This is the honest weak point.",
+      go: () => { if (RV.playing) $("rvplay").click(); $("goage").click(); later(() => { mark($("compare-age")); $("agecut").click(); }, 500); }},
+    {hh: "4 · समाधान", ph: "फर्मवेयर का डिरेट शेड्यूल पैक के पुराने होने के साथ बर्स्ट करंट को कदम-दर-कदम घटाता है (कोई अतिरिक्त हार्डवेयर खर्च नहीं)। फाइंडर वह सबसे ऊँचा करंट खोजता है जिस पर मिशन 60 °C से नीचे पूरा हो। पुराने पैक की खोज अभी चल रही है।", h: "4 · The fix", p: "A firmware derate schedule lowers the burst current step by step as the pack ages (no extra hardware cost). The finder searches for the highest current that still finishes below 60 °C. The aged-pack search is running now.",
+      go: () => { press("tg_age", "eol"); tgRun({}); later(() => { const wp = $("wipanel"); if (wp && !wp.hidden) { $("wi_cur").click(); mark(wp); } else mark($("stress")); }, 1600); }},
+    {hh: "5 · स्ट्रेस टेस्ट", ph: "डिज़ाइन को तोड़ने की कोशिश करने वाले अतिरिक्त रन: एक ग्रुप में एक सेल खुला (open), पूरी उम्र का रास्ता, चार्ज के तुरंत बाद गर्म शुरुआत, और हर मॉडल अनुमान का ±20 % स्वीप (टॉरनेडो चार्ट)।", h: "5 · Stress tests", p: "Extra runs that try to break the design: one open cell in a group, the full ageing path, a hot start right after charging, and a ±20 % sweep of every model assumption (tornado chart).",
+      go: () => { mark($("stress")); }},
+    {hh: "6 · सबूत", ph: "हर नंबर अपने स्रोत से जुड़ा है: डेटा शीट, स्वतंत्र सेल टेस्ट, लिटरेचर फिट, या ASM लिखा अनुमान। हार्डवेयर बेंच टेस्ट अभी बाकी हैं और “अभी सत्यापित नहीं” में लिखे हैं।", h: "6 · Evidence", p: "Every number links to its source: the data sheet, the independent cell tests, the literature fit, or an assumption marked ASM. Hardware bench tests are still pending and are listed as not yet validated.",
+      go: () => { mark($("evidence")); }},
+    {hh: "टूर समाप्त", ph: "पेज वापस नए R-B डिज़ाइन पर है। ऊपर की पट्टी में प्रोडक्ट, तापमान या बैटरी की उम्र बदलिए, हर पैनल दोबारा गणना करेगा। या अपना सेल, अपना मिशन या अपना बेंच डेटा जोड़िए: More analyses → Your own cell, mission or bench data।", h: "End of tour", p: "The page is back to the new R-B design. Change the product, the ambient temperature or the battery age in the bar at the top and every panel recalculates. Or add your own cell or your own mission: More analyses → Your own cell or mission.",
+      go: () => { press("tg_age", "new"); tgRun({}); if (T.hi) T.hi.classList.remove("tourhi"); T.hi = null; goTo($("review")); }}
+  ];
+  const DWELL = 15000;
+  const show = i => {
+    clearTimeout(T.timer); T.i = Math.max(0, Math.min(STEPS.length - 1, i)); const s = STEPS[T.i];
+    $("tourn").textContent = T.lang ? `चरण ${T.i + 1} / ${STEPS.length}` : `Step ${T.i + 1} of ${STEPS.length}`; $("tourh").textContent = T.lang ? s.hh : s.h; $("tourp").textContent = T.lang ? s.ph : s.p; $("tourlang").textContent = T.lang ? "English" : "हिंदी"; $("tourcard").lang = T.lang ? "hi" : "en";
+    $("tourbar").style.width = ((T.i + 1) / STEPS.length * 100).toFixed(0) + "%";
+    $("tourback").disabled = T.i === 0; $("tournext").textContent = T.i === STEPS.length - 1 ? "Finish" : "Next";
+    try { s.go(); } catch (e) { console.warn("tour step", e); }
+    if ($("tourauto").checked && T.i < STEPS.length - 1) T.timer = setTimeout(() => show(T.i + 1), DWELL);
+  };
+  const close = () => { clearTimeout(T.timer); if (T.hi) T.hi.classList.remove("tourhi"); T.hi = null; $("tourcard").hidden = true; T.i = -1; $("tourbtn").focus({preventScroll: true}); };
+  const open = () => { $("tourcard").hidden = false; show(0); $("tournext").focus({preventScroll: true}); };
+  $("tourbtn").onclick = e => { e.preventDefault(); open(); };
+  $("tournext").onclick = () => { if (T.i >= STEPS.length - 1) close(); else show(T.i + 1); };
+  $("tourback").onclick = () => show(T.i - 1);
+  $("tourx").onclick = close;
+  $("tourlang").onclick = () => { T.lang = !T.lang; if (T.i >= 0) { const s = STEPS[T.i]; $("tourh").textContent = T.lang ? s.hh : s.h; $("tourp").textContent = T.lang ? s.ph : s.p; $("tourn").textContent = T.lang ? `चरण ${T.i + 1} / ${STEPS.length}` : `Step ${T.i + 1} of ${STEPS.length}`; $("tourlang").textContent = T.lang ? "English" : "हिंदी"; $("tourcard").lang = T.lang ? "hi" : "en"; } };
+  $("tourauto").onchange = () => { clearTimeout(T.timer); if ($("tourauto").checked && T.i >= 0 && T.i < STEPS.length - 1) T.timer = setTimeout(() => show(T.i + 1), DWELL); };
+  document.addEventListener("keydown", e => { if (T.i < 0) return; if (e.key === "Escape") close(); });
+  if (/[#&]tour\b/.test(location.hash)) setTimeout(open, 2500);
+  window.BESS_TOUR = {open, close, show};
+})();
+
 }
 
 </script>
