@@ -16,7 +16,8 @@ bench logs (CSV)  ->  python3 calibrate.py data/  ->  calib.json  ->  python3 be
 - Use only 1 cell at a time for T1–T4, at most 5 A. Never short a cell or a busbar.
 - Work in a fire-resistant tray (a metal tray with sand). Keep an ABC dry-powder extinguisher within reach.
 - Fit an in-line fuse (10 A for T1–T4, 15 A for the T5 busbar test) and a thermal cut-out or a logger alarm at 60 °C.
-- Stop at 4.25 V per cell on charge, 2.5 V on discharge, or 60 °C. Never leave a test running unattended.
+- Charge with a CC-CV charger set to **4.20 V** per cell (Molicel P28A data sheet v1.3: 4.2 V, 2.8 A standard charge). Stop discharge at 2.5 V and any test at 60 °C. The logger relay at 4.25 V is only a separate backup trip (the upper edge of the 4.20 ± 0.05 V end-of-charge tolerance in Molicel's cell specification) and should never be reached in normal use. Never leave a test running unattended.
+- Supervisor review: have a lab supervisor check this procedure, the fuse and the tray before the first powered test.
 - Use cells with no dents or torn sleeves, and charge them on a proper CC-CV Li-ion charger.
 
 ## 2. Kit

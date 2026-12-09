@@ -1,6 +1,6 @@
 # Bench logger: parts and wiring
 
-This logger produces the CSV files that `calibrate.py` reads, at 10 samples per second, and opens a relay if the cell goes above 4.25 V, below 2.5 V or above 60 °C. **The firmware has not yet been tested on hardware.** Check the voltage, current and temperature readings against a multimeter and a thermometer before the first real test.
+This logger produces the CSV files that `calibrate.py` reads, at 10 samples per second, and opens a relay if the cell goes above 4.25 V, below 2.5 V or above 60 °C. The 4.25 V trip is a backup only: the charger must be set to 4.20 V, the Molicel data-sheet setpoint. **The firmware has not yet been tested on hardware.** Check the voltage, current and temperature readings against a multimeter and a thermometer before the first real test.
 
 ## Parts (approximate Indian retail; check local listings)
 

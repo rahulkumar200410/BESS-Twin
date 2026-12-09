@@ -21,7 +21,7 @@ const float    R_SHUNT    = 0.010;     // ohm, the shunt you fitted (measure it 
 const float    I_SIGN     = 1.0;       // set to -1.0 if discharge reads negative
 const int      PIN_NTC    = 34, PIN_AMB = 35, PIN_RELAY = 26;
 const float    R_PULL     = 10000.0, NTC_R25 = 10000.0, NTC_B = 3950.0;
-const float    V_MAX = 4.25, V_MIN = 2.50, T_MAX = 60.0;   // stop limits from the bench guide
+const float    V_MAX = 4.25, V_MIN = 2.50, T_MAX = 60.0;   // backup trips; the charger itself is set to 4.20 V
 const uint32_t PERIOD_MS  = 100;       // 10 samples per second
 
 uint32_t t0, next_ms;
