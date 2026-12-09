@@ -19,6 +19,7 @@ import json, math, sys, argparse
 # ---- cell library -----------------------------------------------------------------------
 # Values from manufacturer data sheets (DS) unless the cell's "asm" list says otherwise.
 CELLS = {
+    # P28A Ichg_max 6.0 A is a conservative team limit; data sheet v1.3 gives 8.4 A max (23-45 C), 2.8 A standard.
     "Molicel P28A": dict(fmt="18650", Q=2.8, Vnom=3.6, Vmax=4.2, Vmin=2.5, R25=0.020, Imax=35.0,
                          Ichg_max=6.0, m=0.046, D=18.6, H=65.2, Tchg=[0, 60], Tdis=[-40, 60], usd=4.5,
                          asm=["usd"],
@@ -101,7 +102,7 @@ def cycles_to_retention(cell_name, target=0.80, shape_p=0.5):
     anchor point (n_anchor, retention_anchor) per cell, under a square-root-of-cycles fade law:
         retention(n) = 1 - a * n**shape_p
     The sqrt-of-time/cycles form is a widely used empirical approximation for SEI-growth-dominated
-    capacity fade in Li-ion cells (see e.g. J. Electrochem. Soc. 167, 090519 (2020), DOI
+    capacity fade in Li-ion cells (see e.g. Attia et al., J. Electrochem. Soc. 167, 090535 (2020), DOI
     10.1149/1945-7111/ab8ce4, and the aging-model literature it surveys). This is a *single-anchor*
     extrapolation, not a fitted curve across many measured points, and the anchor's own test current
     does not match this platform's mission profile -- treat the result as an order-of-magnitude
@@ -165,8 +166,8 @@ BQ_SCALE_ERR = 0.10        # +-10 % scale error, +2.5 mV offset
 # THERMAL_RUNAWAY_ONSET_C is the most conservative (lowest) measured onset found in the
 # literature for a cylindrical cell in this size class: Shelke et al. (J. Power Sources, 2022),
 # combined numerical/experimental ARC study of a large-format 21700 Li-ion cell, found the
-# thermal-runaway onset at 131-132 C. A wider literature range (150-220 C) is reported across
-# 18650 NMC/NCA/LFP chemistries (US Patent 11,387,507, citing ARC tests at ~2 C/min heat rate),
+# thermal-runaway onset at 131-132 C. A wider literature range (150-220 C, depending on
+# chemistry) is reported by Mallarapu et al., J. Electrochem. Soc. 171, 040514 (2024), NREL,
 # and NCA cells are reported to enter runaway somewhat earlier than NMC (Ohneseit et al., 2023).
 # Neither of our four cells' own manufacturer datasheets publishes an ARC onset temperature, so
 # this stays a class-level literature bound (ASM), not a per-cell measured value -- using the

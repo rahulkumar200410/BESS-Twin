@@ -92,8 +92,12 @@ checks = {
     "AI runs": "21 (4.8 %)",
 }
 for k, v in checks.items(): ok(v in flat, f"{k}: '{v}' on the slides")
-stale = {"per-cell nodes planned (W4)": "roadmap says W5", "~₹1,300 (ASM)": "bench day is ₹2,300–5,400 (slide 7)", "Final_11_9": "working file name"}
+stale = {"per-cell nodes planned (W4)": "roadmap says W5", "~₹1,300 (ASM)": "bench day is ₹2,300–5,400 (slide 7)", "Final_11_9": "working file name",
+         "full power in 16": "India counts: 8 of 17 meet 57 °C, 9 need < 100 % current", "Stop at 4.25 V on charge": "charge setpoint is 4.20 V; 4.25 V is the backup trip",
+         "59.5–60.0": "10.7 W/K gives 59.46 °C; 8.0 W/K hits the cutoff at ~316 s", "passes cleanly": "none of the 7 meets every target",
+         "AI cuts runs 21×": "21 runs; 441 used to check", "match our simulator on all": "equal-budget grid gets 438/441"}
 for s_, why in stale.items(): ok(s_ not in flat, f"stale text '{s_}' gone ({why})")
+for s_ in ["grid 438", "4.20 V", "59.46", "team limit"]: ok(s_ in flat, f"round-3 wording present: '{s_}'")
 ok("per-cell nodes planned (W5)" in flat and "W5" in flat, "per-cell thermal nodes are W5 on A2 and the roadmap")
 
 print("\n".join(notes + fails))

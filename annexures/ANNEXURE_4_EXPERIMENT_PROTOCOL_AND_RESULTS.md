@@ -65,7 +65,7 @@ better.
 | 6 | C4 | BMS FET + shunt dissipation ≤ 15 W | 15 W at 140 A (cleared by the low-loss BMS option — see Annexure 3, challenge #5) | **PASS** |
 | 7 | C11 | BQ769x0 OCD threshold (max 100 mV) above burst current + 10% sense error | needs 41 mV across 0.25 mΩ shunt | **PASS** |
 | 8 | C5 | Cell inside charge window (0–60 °C), 1C charge at 40 °C | hot cell 45.4 °C at end of CC phase | **PASS** |
-| 9 | C6 | Charge current ≤ 6.0 A/cell at 1C | 2.8 A/cell | **PASS** |
+| 9 | C6 | Charge current ≤ 6.0 A/cell (team limit; DS v1.3 max 8.4 A) at 1C | 2.8 A/cell | **PASS** |
 | 10 | C8 | A BQ769x0 front end covers NS | NS = 4 → BQ76920 | **PASS** |
 | 11 | R6 | Module mass ≤ 1.5 kg | 1434 g (+310 g vehicle-side loop) | **PASS** |
 | 12 | R7 | Module BOM ≤ ₹19,000 | ₹18,216 (+₹3,325 loop) | **PASS** |

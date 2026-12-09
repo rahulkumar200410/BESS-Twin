@@ -2,12 +2,14 @@
 """
 Re-run every published result and compare it with the committed file.
 
-    python3 reproduce.py            all studies listed in STUDIES and SCRIPTS below (about 4 minutes)
+    python3 reproduce.py            all studies listed in STUDIES and SCRIPTS below (about 10 minutes)
     python3 reproduce.py --quick    skip the slow ones (640-design search, uncertainty studies, LFP and reuse studies)
 
 Coverage, stated precisely: every committed results_*.json file EXCEPT results_test_value_RB.json (the test-value ranking,
-regenerated only by hand with bess_platform.test_value_ranking) is regenerated and compared, plus the three
-browser-against-Python parity tests. results_tables.md / tables_*.md are written but not compared, and numbers typed into
+regenerated only by hand with bess_platform.test_value_ranking) is regenerated and compared, plus
+literature_calibration.json and the four browser-against-Python parity tests. Not covered here: the FEM / CFD
+cooling runs (cfd/ with OpenFOAM and crosscheck/, separate solvers; results quoted in the design doc) and bench/calibrate.py (needs real
+or synthetic bench CSV files; its self-test is bench/validation_selftest). results_tables.md / tables_*.md are written but not compared, and numbers typed into
 the deck, README and docs are checked by the test suite only where a test names them.
 
 Each study is run into a temporary folder. Strings, booleans and integers must match exactly; floats must
@@ -45,6 +47,9 @@ SCRIPTS = [  # (what, script, file it writes, slow?) -- run in a temporary folde
     ("one engine, three products", "reuse_study.py", "results_reuse.json", True),
     ("decision study: horizons, current range, coolant crossing, smallest change, two named verdicts, scenario and review IDs", "decision_study.py", "results_decision.json", False),
     ("BOM price sensitivity with dated listings (R-B vs R-C)", "bom_sensitivity.py", "results_bom_sensitivity.json", False),
+    ("extra studies: aged-cell current derate, R-B vs R-C trade", "extra_studies.py", "results_extra.json", False),
+    ("coolant offset from published radiator conductances (refs 31, 32)", "coolant_offset_literature.py", "results_coolant_lit.json", False),
+    ("P28A resistance fitted to published discharge data (Battery Mooch)", "literature_calibration.py", "literature_calibration.json", False),
 ]
 NODE_TESTS = ["test_parity.js", "test_parity_lfp.js", "test_parity_finder.js", "test_parity_decision.js"]
 

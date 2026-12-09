@@ -22,7 +22,7 @@ The twin is a fast lumped model. The same R-B mission was run through open-sourc
 
 | Check | Tool | Result |
 |---|---|---|
-| Electrochemistry, one cell | PyBaMM DFN and SPMe, four published power-cell sets scaled to 2.8 Ah | Hot-day peak 58.0–60.6 °C with resistance matched to the 20 mΩ data sheet; twin 58.19 °C is inside. Run time 712–744 s vs twin 760 s. Energy cells cannot run the mission. |
+| Electrochemistry, one cell | PyBaMM DFN and SPMe, four published power-cell sets scaled to 2.8 Ah (analogue cells: no public P28A set). PyBaMM's cell heat is fed into the twin's own thermal network, so this checks heat generation, not the cooling model | Hot-day peak 58.0–60.6 °C with resistance matched to the 20 mΩ data sheet; twin 58.19 °C is inside. Run time 712–744 s vs twin 760 s. Energy cells cannot run the mission. |
 | Full 4S5P circuit | liionpack, 40 random packs | Worst-cell heat factor p95 1.25 vs the twin's static 1.39: the twin is conservative. |
 | Second electrochemical code | BattMo.jl P2D vs PyBaMM | 23 mV RMS on the same cell and pattern. |
 | Module heat paths | 3D FEM (scikit-fem, up to 100,000 nodes) | Side plates give G 0.28–0.51 W/K (twin assumes 12.5). Plates under and over the cells give 8.0–10.7 W/K and a hottest cell of 55.2–57.6 °C. |
@@ -78,11 +78,11 @@ Everything below is software-only simulation (engine v3.1). Screenshots `docs/sc
 
 ![What-if for end-of-life cells at 40 °C: 81.3 % current completes the mission; the new-cell 95.6 % stops at 318.5 s](docs/screenshots/14-whatif-aged.png)
 
-**New in the Studio: India summer check and battery passport.** The same engine runs R-B's full mission, 3 °C-margin derate and 1C charge at 17 Indian cities' hottest-month average and all-time record temperatures (IMD climate tables). On an average hottest-month day R-B keeps full power in 16 of 17 cities; on record days 15 of 17 need derating, down to 46 % in Jaipur. None of the 640 searched designs survives 49.0 °C at full power, so the BMS derate per city is the answer, not a bigger battery. The passport section fills the design-side fields of India's draft Battery Pack Aadhaar (MoRTH, 30 Dec 2025): descriptor data and a dynamic-data baseline, with a QR code that reopens the design; the BPAN itself is left to the producer. CLI: `python3 bess_platform.py --climate "R-B 4S5P low-loss"`.
+**New in the Studio: India summer check and battery passport.** The same engine runs R-B's full mission, 3 °C-margin derate and 1C charge at 17 Indian cities' hottest-month average and all-time record temperatures (IMD climate tables). On an average day (hottest month's mean daily maximum) at full mission current, 8 of 17 cities stay ≤ 57 °C, 8 more stay under 60 °C inside the 3 °C margin and 1 (Nagpur) reaches 60 °C, so 9 need a mission current scale below 100 %. On record days all 17 need a scale below 100 % (down to 46 % in Jaipur), and 15 reach 60 °C at full current. None of the 640 searched designs stays under 60 °C at 49.0 °C and full mission current, so the BMS derate per city is the answer, not a bigger battery. The passport section fills the design-side fields of India's draft Battery Pack Aadhaar (MoRTH, 30 Dec 2025): descriptor data and a dynamic-data baseline, with a QR code that reopens the design; the BPAN itself is left to the producer. CLI: `python3 bess_platform.py --climate "R-B 4S5P low-loss"`.
 
 **New: live mission simulator on the home page.** The site opens on a home page that runs the same engine (`web/engine.js`) in the browser: pick R-B, R-C, 2a or the air-cooled baseline, the ambient temperature, new or end-of-life cells, the cold-plate conductance (twin 12.5 W/K or the FEM's 10.7 / 8.0 W/K), the mission current and the coolant offset, and the 140 A burst mission is re-simulated and replayed with a verdict, the peak, run time, energy and the current that keeps 3 °C headroom.
 
-**New: AIS-156 readiness, FEM-bounded cooling and the sensing offset (design doc 5.15).** At the 3D FEM's cooling values (8.0–10.7 W/K instead of the twin's 12.5 W/K) R-B on a 40 °C day goes from 58.2 °C to 59.5–60.0 °C, so the BMS must derate the mission current to 83–91 % instead of 96 %. Against eleven AIS-156 pack and BMS items the design has 5 MET, 3 GAP and 3 OPEN. The three gaps are cheap fixes: the BQ76920 reads only one of the eight thermistors (route the rest to the MCU), a sensor on an average cell reads 3.7 K below the hottest cell (trip at 56.3 °C on the sensor), and there is no pack fuse in the BOM. CLI: `python3 bess_platform.py --ais "R-B 4S5P low-loss"`.
+**New: AIS-156 readiness, FEM-bounded cooling and the sensing offset (design doc 5.15).** At the 3D FEM's cooling values (8.0–10.7 W/K instead of the twin's 12.5 W/K) new R-B on a 40 °C day peaks at 59.46 °C at 10.7 W/K and reaches the 60 °C cutoff at about 316 s at 8.0 W/K (twin, 12.5 W/K: 58.19 °C). Keeping the 3 °C margin then needs a mission current scale of 83–91 % instead of 96 %. Against eleven AIS-156 pack and BMS items the design has 5 MET, 3 GAP and 3 OPEN. The three gaps are cheap fixes: the BQ76920 reads only one of the eight thermistors (route the rest to the MCU), a sensor on an average cell reads 3.7 K below the hottest cell (trip at 56.3 °C on the sensor), and there is no pack fuse in the BOM. CLI: `python3 bess_platform.py --ais "R-B 4S5P low-loss"`.
 
 **Target finder and what-if actions (software only).** *Find a design that meets my target* takes a product, an ambient temperature, a battery condition (new or end-of-life), a module budget (₹) and the thermal headroom you need, searches every supported configuration (640 drone, 960 scooter, 1,120 backup designs) with the same engine and checker (`targetFinder` in web/engine.js, `target_finder` in bess_platform.py; `web/test_parity_finder.js` compares them) and reports the counts within budget, without hard failure, both, completing the mission, and meeting every selected target, then the lowest-cost qualifying design or the closest one. Regression values are in `tests/test_scenarios.py` and `web/finder_check/check_finder.py`.
 
@@ -159,7 +159,7 @@ The dashboard has two pages. Everything below is computed live in the browser by
 - **No licences, no installs.** `bess_platform.py` is pure Python. The dashboard is one HTML file that works offline.
 - **Fast.** On the machine used: five designs in about 3 s, the 640-design search in about 14 s in Python (about 2 s in the browser), 300 uncertainty samples in about 25 s in Python (about 2 s in the browser).
 - **Achievable validation.** One day, one cell at a time, 5 A or less, with student-lab kit: [`bench/BENCH_TEST_GUIDE.md`](bench/BENCH_TEST_GUIDE.md), an ESP32 + INA226 logger with its own safety relay ([`bench/logger/`](bench/logger/WIRING.md)), and `calibrate.py` to turn the logs into calibrated values.
-- **Safe.** The logger opens a relay at 4.25 V, 2.5 V or 60 °C. Bench procedure: fuse, fire-resistant tray, never unattended. The simulation raises warnings only; hardware protection (BQ76920 thresholds, checked by rule C11) is the safety layer. Design doc §8.
+- **Safe.** Charging uses the manufacturer's 4.20 V setpoint; the logger is a separate backup trip that opens a relay above 4.25 V (end of the 4.20 ± 0.05 V tolerance), below 2.5 V or above 60 °C. Bench procedure: fuse, fire-resistant tray, never unattended. The simulation raises warnings only; hardware protection (BQ76920 thresholds, checked by rule C11) is the safety layer. Design doc §8.
 - **Affordable.** R-B module ₹18,216 and 1.434 kg, within the ₹19,000 module budget; with the vehicle-side cooling loop ₹21,541 and 1.744 kg. Whether the vehicle already supplies a loop is a design-review question for the vehicle integration / thermal lead.
 
 ### 4. Engineering quality (15 %)
@@ -222,47 +222,52 @@ Only the hot-day verdict is genuinely uncertain. It is driven by the coolant off
 #### Repeatable: how to check it yourself
 
 ```
-python3 reproduce.py            # about 7.5 min (450 s here): regenerates and compares every committed results_*.json except results_test_value_RB.json, then 4 parity tests
+python3 reproduce.py            # about 10 min (630 s here): regenerates and compares every committed results_*.json except results_test_value_RB.json, plus literature_calibration.json, then 4 parity tests
 python3 reproduce.py --quick    # skips the slow studies (640-design search, uncertainty, LFP, reuse)
 ```
 
-Output on a clean run (verified, 3 Dec 2026; per-study times from the 2 Dec run except where updated):
+Output on a clean run (verified, 9 Dec 2026, this release):
 
 ```
 PASS   five reference designs (section 5.2-5.4)  [2.5 s]
-PASS   design-space exploration (5.5)  [2.6 s]
-PASS   recommended candidates (5.6, 5.7)  [2.0 s]
-PASS   model against published P28A data (9.5)  [0.6 s]
-PASS   640-design search (5.8)  [11.9 s]
-PASS   uncertainty study, R-B, 300 samples (5.9)  [16.3 s]
-PASS   AI co-pilot, R-B cooling region meeting the 57 C target, validated on 441 runs (5.13)  [1.4 s]
-PASS   India climate check + BPAN-ready passport, R-B, 17 cities (5.14)  [8.5 s]
-PASS   uncertainty, R-B, wider literature coolant range  [16.1 s]
-PASS   uncertainty study, R-C, 300 samples  [16.0 s]
-PASS   uncertainty study, 2a, 300 samples  [12.9 s]
-PASS   paired McNemar / Holm comparison  [45.2 s]
-PASS   scenario study: finder, new vs end-of-life, what-ifs, cost boundary  [24.0 s]
-PASS   equal-budget AI comparison (21 runs each, 441 reference)  [2.6 s]
+PASS   design-space exploration (5.5)  [2.5 s]
+PASS   recommended candidates (5.6, 5.7)  [2.1 s]
+PASS   model against published P28A data (9.5)  [0.7 s]
+PASS   640-design search (5.8)  [12.7 s]
+PASS   uncertainty study, R-B, 300 samples (5.9)  [17.2 s]
+PASS   AI co-pilot, R-B cooling region meeting the 57 C target, validated on 441 runs (5.13)  [1.3 s]
+PASS   India climate check + BPAN-ready passport, R-B, 17 cities (5.14)  [8.6 s]
+PASS   AIS-156 readiness, FEM-bounded cooling, sensing offset, R-B (5.15)  [0.5 s]
+PASS   uncertainty, R-B, wider literature coolant range  [16.2 s]
+PASS   uncertainty study, R-C, 300 samples  [17.1 s]
+PASS   uncertainty study, 2a, 300 samples  [13.6 s]
+PASS   paired McNemar / Holm comparison  [48.0 s]
+PASS   scenario study: finder, new vs end-of-life, what-ifs, cost boundary  [24.9 s]
+PASS   equal-budget AI comparison (21 runs each, 441 reference)  [2.7 s]
 PASS   LFP as data, home backup  [41.0 s]
-PASS   one engine, three products  [103.4 s]
-PASS   decision study: horizons, current range, coolant crossing, smallest change, scenario IDs  [54.9 s]
+PASS   one engine, three products  [111.0 s]
+PASS   decision study: horizons, current range, coolant crossing, smallest change, two named verdicts, scenario and review IDs  [61.8 s]
+PASS   BOM price sensitivity with dated listings (R-B vs R-C)  [0.5 s]
+PASS   extra studies: aged-cell current derate, R-B vs R-C trade  [60.9 s]
+PASS   coolant offset from published radiator conductances (refs 31, 32)  [0.3 s]
+PASS   P28A resistance fitted to published discharge data (Battery Mooch)  [85.4 s]
 PASS   test_parity.js
-         10 designs, 1003 numeric comparisons, largest relative difference 4.38e-4, verdict mismatches 0
+         10 designs, 1045 numeric comparisons, largest relative difference 4.38e-4, verdict mismatches 0
 PASS   test_parity_lfp.js
-         LFP parity: 2 designs, 31 numeric comparisons, largest relative difference 2.79e-4, verdict mismatches 0
+         LFP parity: 2 designs, 31 numeric comparisons, largest relative difference 1.22e-4, verdict mismatches 0
 PASS   test_parity_finder.js
          finder / scenario parity: 35 comparisons, 0 mismatches
 PASS   test_parity_decision.js
-         decision parity: 139 comparisons, 0 mismatches
+         decision parity: 163 comparisons, 0 mismatches
 
-ALL RESULTS REPRODUCED in 450 s
+ALL RESULTS REPRODUCED in 630 s
 ```
 
 | Why the results repeat | Evidence |
 |---|---|
 | Deterministic engine | Two consecutive runs write byte-identical `results.json` (and tables) |
 | Seeded randomness | Monte Carlo seed 1 (20,000 draws per design), uncertainty seed 7 (300 samples). The same generator is implemented in Python and JavaScript, so both give the same numbers |
-| Two independent implementations agree | Python and browser engines: 1,003 core values (largest relative difference 4.4e-4), 31 LFP values, 35 finder / scenario values and 139 decision values; every verdict identical, and the search, uncertainty study and finder identical |
+| Two independent implementations agree | Python and browser engines: 1,045 core values (largest relative difference 4.4e-4), 31 LFP values, 35 finder / scenario values and 163 decision values; every verdict identical, and the search, uncertainty study and finder identical |
 | Built-in physics checks | Thermal node against its closed-form solution: 41.7432 °C against 41.7424 °C (0.001 K). Time step 0.25 s against 0.05 s: 143.42 Wh against 143.41 Wh. Energy balance: 0.12 Wh residual on 19.05 Wh of losses. 4S8P against 4S4P: 308 Wh against 143 Wh, 36.6 °C against 51.7 °C, as it must be |
 | Checked against published data | At 0.56 A the model gives 2.800 Ah; an independent test of four P28A cells measured 2.745–2.787 Ah. With every cell at the manufacturer's **minimum guaranteed** 2.50 Ah, R-B still meets R5 and R11 (167 Wh; 128 Wh at end of life) |
 | Calibration method checked | On synthetic bench logs (labelled synthetic, not measurements), `calibrate.py` recovers hidden values: capacity 0.0 %, R25 +1.1 %, R_p −0.5 %, τ −0.7 %, heat capacity +0.1 %, soc_gain −3.7 % |

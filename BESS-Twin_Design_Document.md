@@ -10,11 +10,11 @@ Files that go with this document:
 |---|---|
 | `bess_platform.py` | The engine: electro-thermal model, cell-variation Monte Carlo, end-of-life scenario, geometry, bill of materials, checker, traceability and sensitivity sweeps. Runs any design given as JSON. Pure Python, no packages, about 8 s for five designs. |
 | `bess_dashboard.html` | The same engine in the browser, as one offline file with two pages. **Home** shows a rotating 3D model of the closest design, R-B, with its cells coloured by simulated temperature as a 40 °C mission plays back, plus the key results and how the platform works. **Module checker** configures two designs (cell, series and parallel counts, busbar, cooling, balancing, BMS) and the mission. It compares curves, rule checks, 3D module views, traceability and bill of materials, searches all 640 designs, runs the uncertainty study and loads a calibration file. |
-| `web/engine.js`, `web/test_parity.js` | The dashboard engine and a test that runs it against the Python engine. On 10 designs, 202 numbers agree (1,003 values across all 8 studies in `reproduce.py`) to within 0.05 %, and all verdicts match. The uncertainty study and the 640-design search give identical results in both engines. |
+| `web/engine.js`, `web/test_parity.js` | The dashboard engine and a test that runs it against the Python engine. On 10 designs, 202 numbers agree (1,045 values across all 8 studies in `reproduce.py`) to within 0.05 %, and all verdicts match. The uncertainty study and the 640-design search give identical results in both engines. |
 | `configs/*.json` | Design files: the design-space exploration and the final candidates. |
 | `reproduce.py` | Re-runs the five studies behind sections 5 and 9.5, the 640-design search and the uncertainty study, and the browser parity test, and compares each with the committed results. Exit code 0 means everything reproduced. |
 | `bench/calibrate.py`, `bench/BENCH_TEST_GUIDE.md`, `bench/make_synthetic.py` | The bench-to-model loop. CSV logs go in, `calib.json` comes out, and the platform tags the replaced values as calibrated. |
-| `bench/logger/` | ESP32 + INA226 logger firmware that writes those CSV files at 10 samples/s and opens a relay at 4.25 V, 2.5 V or 60 °C, with a serial-to-CSV script and the wiring. Not yet tested on hardware. |
+| `bench/logger/` | ESP32 + INA226 logger firmware that writes those CSV files at 10 samples/s and opens a backup relay above 4.25 V (the charger itself is set to the data sheet's 4.20 V), below 2.5 V or above 60 °C, with a serial-to-CSV script and the wiring. Not yet tested on hardware. |
 | `INTERVIEW_KIT.md` | Script, timed tasks and pricing questions to test desirability and willingness to pay. |
 | Pitch deck (published separately) | 14 slides for the judges: problem, scope, platform, models, what the checker found, search, recommendation, confidence, evidence, prototype, validation, business, limits and next steps. Speaker notes map each slide to the evaluation criteria. |
 | `results*.json`, `*tables*.md` | Output of the runs quoted here. Every number in sections 5, 6 and 9.5 is in these files. |
@@ -189,13 +189,13 @@ Datasheet operating window for the P28A (DS): charge 0 to 60 °C, discharge −4
 | Capacity (typ.) | 2.8 Ah | 4.2 Ah | 3.0 Ah | 4.0 Ah |
 | Max continuous discharge | 35 A | 45 A | 15 A | 35 A (45 A with an 80 °C cut) |
 | DC resistance used | 20 mΩ (10 A, 1 s) | 16 mΩ (10 A, 1 s) | 26 mΩ (AC 1 kHz max; **ASM** as DC) | 12 mΩ (AC 1 kHz, DS; independently bench-measured at 12 ± 0.5 mΩ DC) |
-| Max charge current used | 6.0 A | 4.2 A (standard; **ASM** as max) | 4.0 A | 6.0 A (rated fast charge) |
+| Max charge current used | 6.0 A (team limit; DS v1.3: 8.4 A max, 2.8 A standard) | 4.2 A (standard; **ASM** as max) | 4.0 A | 6.0 A (rated fast charge) |
 | Charge window | 0–60 °C | 0–45 °C | 0–50 °C | 0–45 °C |
 | Mass | 46 g | 70 g (max) | 48 g (max) | 70 g (max) |
 | Size (max) | 18.6 × 65.2 mm | 21.7 × 70.2 mm | 18.4 × 65.0 mm | 21.22 × 70.3 mm |
 | Price used | ₹428 ($4.50, **ASM**) | ₹475 ($5.00, **ASM**) | ₹475 ($5.00, **ASM**) | ₹570 ($6.00, **ASM** — estimated from comparable Samsung 21700 cells on robu.in; no direct 40T listing price was found) |
 
-The values come from the manufacturers' data sheets (sources 1–3, and 4 for the 40T). Revisions of the P28A sheet disagree on maximum charge current (6 A or 8.4 A), so we use the lower figure. Retail listings in India price the P28A at about ₹397–529 per cell (checked again in late 2026 across four sellers; see 5.10). The Samsung 40T (added in round 2 to test whether a broader cell library changes the recommendation — it does not; see 5.8 and 5.10) was found to fail C5 (its narrower charge window) in every 4S configuration searched.
+The values come from the manufacturers' data sheets (sources 1–3, and 4 for the 40T). Revisions of the P28A sheet disagree on maximum charge current (6 A or 8.4 A). The current public sheet (v1.3) gives a 4.2 V charge voltage, 2.8 A standard and 8.4 A maximum charge, and Molicel's cell specification allows 8.4 A only between 23 and 45 °C. We keep 6 A as a conservative **team design limit**, not a data-sheet value; the mission charges at 2.8 A (1C), so rule C6 passes either way. Retail listings in India price the P28A at about ₹397–529 per cell (checked again in late 2026 across four sellers; see 5.10). The Samsung 40T (added in round 2 to test whether a broader cell library changes the recommendation — it does not; see 5.8 and 5.10) was found to fail C5 (its narrower charge window) in every 4S configuration searched.
 
 Module R-B: 4 × 3.6 = 14.4 V; 5 × 2.8 = 14.0 Ah; 14.4 × 14.0 = 201.6 Wh (CALC).
 
@@ -567,7 +567,7 @@ R11 (section 4.1, 5.1–5.9) already checks "still meets the mission spec at end
 
 Where a cell's own datasheet and an independent review disagreed on condition (P28A: datasheet's 10 A vs. a reviewer's harsher 20 A; 30Q: the reviewer's 15 A vs. Samsung's own harsher 22 A condition), the milder, more standard condition was kept as the anchor and the harsher one is named here rather than silently dropped.
 
-**What is modelled, and tagged as a modelling choice, not a measurement.** The four anchors are at three different retention levels (80 %, 80 %, 70 %, 60 %) and three different test currents, so they cannot be read off side by side as-is. To put them on one footing — "cycles to reach R11's own 80 % threshold" — each cell's anchor is run through a square-root-of-cycles fade law, `retention(n) = 1 − a·√n`, a widely used empirical approximation for SEI-growth-dominated capacity fade (see e.g. *J. Electrochem. Soc.* 167, 090519 (2020), DOI 10.1149/1945-7111/ab8ce4, and the aging-model literature it surveys), with `a` solved from each cell's own single anchor. This is a **single-anchor extrapolation**, not a curve fitted to multiple measured points, and the anchor's own test current does not match this platform's actual mission profile. The result:
+**What is modelled, and tagged as a modelling choice, not a measurement.** The four anchors are at three different retention levels (80 %, 80 %, 70 %, 60 %) and three different test currents, so they cannot be read off side by side as-is. To put them on one footing — "cycles to reach R11's own 80 % threshold" — each cell's anchor is run through a square-root-of-cycles fade law, `retention(n) = 1 − a·√n`, a widely used empirical approximation for SEI-growth-dominated capacity fade (see e.g. Attia, Chueh, Harris, *J. Electrochem. Soc.* 167, 090535 (2020), DOI 10.1149/1945-7111/ab8ce4, and the aging-model literature it surveys), with `a` solved from each cell's own single anchor. This is a **single-anchor extrapolation**, not a curve fitted to multiple measured points, and the anchor's own test current does not match this platform's actual mission profile. The result:
 
 | Cell | Anchor (as measured) | Projected cycles to 80 % |
 |---|---|---|
@@ -582,7 +582,7 @@ The two Molicel cells' anchors are already at the 80 % target, so the projection
 
 R9 (hardware protection) already requires OV/UV/OC/short-circuit/over-temperature protection, checked against the cell's own datasheet operating limits (60 °C). That check answers "does the BMS cut off before the cell's rated limit." It does not answer the separate, more serious question: how far is the simulated worst-case cell temperature from the point where a cell could actually enter thermal runaway — the failure mode the BMS's over-temperature cutoff exists to prevent in the first place.
 
-None of the four cells' own manufacturer datasheets publish an ARC-measured runaway onset temperature (unsurprising — that is a destructive abuse test, not a routine datasheet spec), so this cannot be a per-cell number the way the cycle-life anchors in 5.11 are. Instead, a conservative literature bound is used: a combined numerical/experimental accelerating-rate-calorimetry (ARC) study of a large-format 21700 cell found the thermal-runaway onset at 131–132 °C. A wider literature survey across 18650 NMC/NCA/LFP chemistries puts the onset range at 150–220 °C, and NCA cells (a chemistry close to some of ours) are reported to enter runaway somewhat earlier than NMC. The lowest of these published figures, 131 °C, is used as a deliberately conservative, class-level bound — not a measurement of any of our four specific cells.
+None of the four cells' own manufacturer datasheets publish an ARC-measured runaway onset temperature (unsurprising — that is a destructive abuse test, not a routine datasheet spec), so this cannot be a per-cell number the way the cycle-life anchors in 5.11 are. Instead, a conservative literature bound is used: a combined numerical/experimental accelerating-rate-calorimetry (ARC) study of a large-format 21700 cell found the thermal-runaway onset at 131–132 °C. A wider literature range is about 150–220 °C, depending on chemistry (Mallarapu et al., J. Electrochem. Soc. 171, 040514 (2024), NREL), and NCA cells (a chemistry close to some of ours) are reported to enter runaway somewhat earlier than NMC. The lowest of these published figures, 131 °C, is used as a deliberately conservative, class-level bound — not a measurement of any of our four specific cells.
 
 | | R-B's simulated 40 °C-mission hot-cell peak | Conservative literature onset bound | Margin |
 |---|---|---|---|
@@ -622,11 +622,11 @@ This turns the vaguest assumption in the model into a measurable acceptance test
 
 ### 5.14 Round 8: India summer check and a BPAN-ready battery passport
 
-**Question.** R4 is defined at 40 °C. Where in India does R-B keep full power, and what should the BMS do where it does not?
+**Question.** R4 is defined at 40 °C. In which Indian cities does R-B keep the 3 °C margin at full mission current, and what mission current scale does the BMS need elsewhere?
 
 **Method.** `climate_check()` runs the full mission (`sim()`), the 3 K-margin derate (`max_derate()`) and a 1C charge at 17 cities, each at its hottest-month mean daily maximum and at its all-time record, from India Meteorological Department climate tables (1991-2020 normals; extremes as listed, read 28 Nov 2026). Verdict levels follow R4: PASS keeps 3 K margin, MARGINAL stays under 60 °C inside 3 K, FAIL reaches 60 °C. `record_heat_scan()` runs all 640 designs of the search space at 49.0 °C. A unit test checks that a city at exactly 40.0 °C reproduces the R4 run.
 
-**Result.** Hottest-month average: 8 PASS, 8 MARGINAL, 1 FAIL (Nagpur needs 83 % power). Record days: 0 PASS, 2 MARGINAL, 15 FAIL, down to 46 % power in Jaipur. 1C charging stays inside the P28A window everywhere. 0 of 640 designs survive 49.0 °C at full power, so derating, not oversizing, is the engineering answer.
+**Result.** Average day (hottest month's mean daily maximum), full mission current: 8 cities stay ≤ 57 °C, 8 more stay under 60 °C inside the 3 °C margin, 1 (Nagpur) reaches 60 °C; so 9 of 17 need a mission current scale below 100 % (Nagpur 83 %). Record days: all 17 need a scale below 100 % for the 3 °C margin (down to 46 % in Jaipur); 15 reach 60 °C at full current, a separate count. 1C charging stays inside the P28A window everywhere. 0 of 640 designs survive 49.0 °C at full power, so derating, not oversizing, is the engineering answer.
 
 **Passport.** `passport()` organises what the design knows into the six sections of MoRTH's draft Battery Pack Aadhaar guidelines (BMI, BDS, BI, BMCS, BCF, BDD). It fills the descriptor and a dynamic-data baseline (mission energy new and at end of life, hot-cell peaks, cycles to 80 %), gives BOM masses for materials, and leaves the manufacturer code, serial and carbon footprint to the producer and supplier. It never issues a BPAN. The design reference is an FNV-1a hash of the configuration, identical in Python and the browser.
 
@@ -959,7 +959,7 @@ Later: per-cell thermal nodes, a PyBaMM cross-check of the electrical model, and
 
 Check each against the current manufacturer document before quoting.
 
-1. Molicel, INR-18650-P28A product data sheet (revisions differ on max charge current: 6 A and 8.4 A).
+1. Molicel, INR-18650-P28A Product Data Sheet v1.3 (80093): 4.2 V charge, 2.8 A standard, 8.4 A maximum charge; earlier revisions list 6 A. https://www.molicel.com/wp-content/uploads/INR18650P28A_1.3_Product-Data-Sheet-of-INR-18650-P28A-80093.pdf
 2. Molicel, INR-21700-P42A product data sheet (4.2 Ah, 45 A, 16 mΩ DC at 10 A / 1 s, 70 g max, charge 0–45 °C).
 3. Samsung SDI, INR18650-30Q specification v1.0 (15 A, ≤ 26 mΩ AC 1 kHz, 48 g max, max rapid charge 4 A).
 4. Texas Instruments, BQ76920/BQ76930/BQ76940 datasheet, SLUSBK2.

@@ -993,10 +993,10 @@ h2#lifeh::before{content:"";display:inline-block;width:.92em;height:.92em;margin
     <div class="panel">
       <div class="ph"><h3 id="indmaph">17 cities</h3><span class="sub">placed by latitude and longitude; no boundaries drawn</span></div>
       <div class="indmap"><svg id="indmap" role="img" aria-label="Cities placed by latitude and longitude, coloured by verdict"></svg><div class="tip"></div></div>
-      <div class="legend"><span><span class="sw" style="background:var(--good)"></span>✓ PASS: 3&nbsp;°C margin kept at full power</span><span><span class="sw" style="background:var(--warn)"></span>! MARGINAL: under 60&nbsp;°C, inside 3&nbsp;°C of it</span><span><span class="sw" style="background:var(--crit)"></span>✕ FAIL: hits 60&nbsp;°C, BMS must derate</span></div>
+      <div class="legend"><span><span class="sw" style="background:var(--good)"></span>✓ PASS: ≤ 57&nbsp;°C (3&nbsp;°C margin) at full mission current</span><span><span class="sw" style="background:var(--warn)"></span>! MARGINAL: under 60&nbsp;°C at full current, inside the 3&nbsp;°C margin</span><span><span class="sw" style="background:var(--crit)"></span>✕ FAIL: reaches 60&nbsp;°C at full current</span></div>
     </div>
     <div class="panel">
-      <div class="ph"><h3>Power each city allows</h3><span class="sub">most derating first</span></div>
+      <div class="ph"><h3>Mission current scale (%) for a 3&nbsp;°C margin</h3><span class="sub">lowest first</span></div>
       <div class="scroll" style="max-height:470px;overflow-y:auto"><table class="ctab" id="indtab"></table></div>
       <div class="mine"><div class="f" style="margin:0"><label for="mycity">Your site</label><input id="mycity" type="text" value="Test track" ></div>
         <div class="f" style="margin:0"><label for="mytemp">Ambient,&nbsp;°C</label><input id="mytemp" type="number" min="-10" max="55" step="0.5" value="45"></div>
@@ -1065,7 +1065,7 @@ h2#lifeh::before{content:"";display:inline-block;width:.92em;height:.92em;margin
       <p class="sub" id="trsub" style="margin-top:6px"></p>
       <div class="strip" id="strip" aria-label="Temperature scale from 20 to 230&nbsp;°C"></div>
       <ul class="plain">
-        <li>The 131&nbsp;°C onset is the lowest value measured by accelerating-rate calorimetry for a 21700 cell (Shelke et al., 2022). Tests on 18650 NMC, NCA and LFP cells put the onset at 150–220&nbsp;°C (US Patent 11,387,507).</li>
+        <li>The 131&nbsp;°C onset is the lowest value measured by accelerating-rate calorimetry for a 21700 cell (Shelke et al., 2022). Onset is usually about 150–220&nbsp;°C, depending on chemistry (Mallarapu et al., J. Electrochem. Soc. 171, 040514, 2024).</li>
         <li>None of the cells' datasheets give an onset temperature, so this is a class-level bound (ASM), not a measurement of our cell.</li>
         <li>The number is plain arithmetic: published onset minus simulated peak. It is contextual information, not a pass/fail check, and it does not demonstrate pack safety.</li>
       </ul>
@@ -1805,13 +1805,13 @@ async function runIndia() {
 function renderIndia() {
   if (!IND) return;
   const rows = IND.filter(r => r.scenario === indScen), sm = B.climateSummary(IND)[indScen], nm = designName();
-  const w = rows.reduce((a, b) => (b.k3 < a.k3 ? b : a));
+  const w = rows.reduce((a, b) => (b.k3 < a.k3 ? b : a)), nDer = rows.filter(r => r.k3 < 1).length;
   $("indh").textContent = indScen === "normal"
-    ? `On an average hottest-month day, ${nm} keeps full power in ${sm.PASS + sm.MARGINAL} of ${sm.n} cities` + (sm.FAIL ? `; ${w.city} needs ${fx(w.k3 * 100)} % power` : "")
-    : `On record days, ${nm} needs derating in ${sm.FAIL} of ${sm.n} cities, down to ${fx(w.k3 * 100)} % power in ${w.city}`;
+    ? `Average day (hottest month's mean daily maximum), ${nm} at full mission current: ${sm.PASS} of ${sm.n} cities stay ≤ 57 °C, ${sm.MARGINAL} more stay under 60 °C, ${sm.FAIL} reach 60 °C. ${nDer} need a mission current scale below 100 %, down to ${fx(w.k3 * 100)} % in ${w.city}`
+    : `Record day, ${nm}: ${nDer} of ${sm.n} cities need a mission current scale below 100 % for the 3 °C margin, down to ${fx(w.k3 * 100)} % in ${w.city}; ${sm.FAIL} reach 60 °C at full current`;
   $("indmaph").textContent = indScen === "normal" ? "Hottest-month average daily maximum" : "All-time record high";
-  $("indfacts").innerHTML = [[sm.PASS, "PASS: full power with 3 °C margin"], [sm.MARGINAL, "MARGINAL: full power, inside 3 °C"], [sm.FAIL, "FAIL: BMS must derate"],
-    [`${fx(w.k3 * 100)} %`, `power for a 3 °C margin in ${w.city} (${fx(w.T_amb, 1)} °C)`]].map(f => `<div class="fact"><div class="v">${f[0]}</div><div class="n">${f[1]}</div></div>`).join("");
+  $("indfacts").innerHTML = [[sm.PASS, "PASS: ≤ 57 °C at full current"], [sm.MARGINAL, "MARGINAL: under 60 °C, inside 3 °C margin"], [sm.FAIL, "FAIL: reaches 60 °C at full current"],
+    [`${fx(w.k3 * 100)} %`, `mission current scale for a 3 °C margin in ${w.city} (weather input ${fx(w.T_amb, 1)} °C)`]].map(f => `<div class="fact"><div class="v">${f[0]}</div><div class="n">${f[1]}</div></div>`).join("");
   const svg = $("indmap"), fig = svg.parentElement, tip = fig.querySelector(".tip");
   mount(svg, () => {
     const W = svg.clientWidth, H = svg.clientHeight; if (!W || !H) return;
@@ -1831,21 +1831,21 @@ function renderIndia() {
     svg.innerHTML = g;
     svg.querySelectorAll(".cd").forEach(el => { const r = rows[+el.dataset.i];
       el.onpointerenter = el.onfocus = e => { const bx = svg.getBoundingClientRect(), c = el.querySelector("circle");
-        tipAt(tip, fig, +c.getAttribute("cx"), +c.getAttribute("cy"), `<b>${esc(r.city)}, ${fx(r.T_amb, 1)} °C</b> (${indScen === "normal" ? r.month + " average max" : "record"})<div>Hot cell ${r.level === "FAIL" ? "reaches the 60 °C ceiling" : fx(r.Thot, 1) + " °C, " + fx(r.margin_K, 1) + " °C of headroom"}</div><div>${r.k3 >= 1 ? "Full power keeps the 3 °C margin" : `Needs ${fx(r.k3 * 100)} % power for a 3 °C margin`}</div><div>1C charge: ${r.charge_ok ? "inside the cell's window" : "outside the window"}</div>`); };
+        tipAt(tip, fig, +c.getAttribute("cx"), +c.getAttribute("cy"), `<b>${esc(r.city)}, ${fx(r.T_amb, 1)} °C</b> (${indScen === "normal" ? r.month + " average max" : "record"})<div>Hot cell ${r.level === "FAIL" ? "reaches the 60 °C ceiling" : fx(r.Thot, 1) + " °C, " + fx(r.margin_K, 1) + " °C of headroom"}</div><div>${r.k3 >= 1 ? "Full mission current keeps the 3 °C margin" : `Needs ${fx(r.k3 * 100)} % mission current scale for a 3 °C margin`}</div><div>1C charge: ${r.charge_ok ? "inside the cell's window" : "outside the window"}</div>`); };
       el.onpointerleave = () => tip.style.opacity = 0; });
   });
   const sorted = rows.slice().sort((a, b) => a.k3 - b.k3 || b.Thot - a.Thot);
-  $("indtab").innerHTML = `<thead><tr><th>City</th><th class="num">°C</th><th class="num">Hot cell</th><th>Verdict</th><th>Power, 3 °C margin</th></tr></thead><tbody>` +
+  $("indtab").innerHTML = `<thead><tr><th>City</th><th class="num">°C</th><th class="num">Hot cell</th><th>Verdict</th><th>Mission current scale (%), 3 °C margin</th></tr></thead><tbody>` +
     sorted.map(r => `<tr><td>${esc(r.city)}</td><td class="num">${fx(r.T_amb, 1)}</td><td class="num">${r.level === "FAIL" ? "60 ceiling" : fx(r.Thot, 1)}</td><td><span class="chip ${r.level}">${SMETA[r.level]}</span></td><td class="num" style="text-align:left;padding-right:2px"><span class="pw"><i style="width:${r.k3 * 100}%"></i></span>${fx(r.k3 * 100)} %</td></tr>`).join("") + "</tbody>";
   $("indscan").textContent = isRef() && product === "drone" && mission.burst === B.DEFAULT_MISSION.burst && mission.base === B.DEFAULT_MISSION.base && mission.burst_s === B.DEFAULT_MISSION.burst_s && mission.period_s === B.DEFAULT_MISSION.period_s
-    ? "A bigger battery is not the fix: the Python engine ran all 640 designs of the search space through the full mission at Jaipur's 49.0 °C record, and none keeps the hottest cell under 60 °C at full power (results_climate_RB.json). Derating by the BMS is the engineering answer, and this table is its setting per city." : "";
+    ? "A bigger battery is not the fix: the Python engine ran all 640 designs of the search space through the full mission at Jaipur's 49.0 °C record, and none keeps the hottest cell under 60 °C at full mission current (results_climate_RB.json). Derating by the BMS is the engineering answer, and this table is its setting per city." : "";
 }
 $("indscen").onclick = e => { const b = e.target.closest("button"); if (!b) return; indScen = b.dataset.v; syncSeg($("indscen"), indScen); renderIndCtx(); renderIndia(); };
 $("mygo").onclick = () => { const T = parseFloat($("mytemp").value), n = $("mycity").value.trim() || "Your site";
   if (!(T >= -10 && T <= 55)) { $("myres").textContent = "Enter an ambient between −10 and 55 °C."; return; }
   const r = B.climateAt(cfg, T, mission);
   $("myres").innerHTML = `<span class="chip ${r.level}">${SMETA[r.level]}</span> ${esc(n)} at ${fx(T, 1)} °C: hot cell ${r.level === "FAIL" ? "reaches the 60 °C ceiling" : fx(r.Thot, 1) + " °C"}. ` +
-    (r.k3 >= 1 ? "Full power keeps the 3 °C margin." : `Run at ${fx(r.k3 * 100)} % power to keep the 3 °C margin.`) + (r.charge_ok ? "" : " Charging is outside the cell's window here."); };
+    (r.k3 >= 1 ? "Full mission current keeps the 3 °C margin." : `Run at ${fx(r.k3 * 100)} % mission current scale to keep the 3 °C margin.`) + (r.charge_ok ? "" : " Charging is outside the cell's window here."); };
 
 // ---------- battery passport ----------
 const SITE = "https://rahulkumar200410.github.io/BESS-Twin/studio.html"; // online only: the QR and "Copy passport link" point to the hosted copy
@@ -2421,7 +2421,7 @@ function renderCompare() {
     ["Hottest-cell peak, 25 °C ambient", a.mission25.Thot_max, b.mission25.Thot_max, 3, "°C", true],
     [`Headroom to the ${fx(T)} °C ceiling, 40 °C ambient`, T - a.mission40.Thot_max, T - b.mission40.Thot_max, 3, "°C", false],
     [`Headroom to the ${fx(T - K)} °C preferred ceiling, 40 °C ambient`, T - K - a.mission40.Thot_max, T - K - b.mission40.Thot_max, 3, "°C", false],
-    [`Power that keeps the ${fx(K)} °C margin, 40 °C ambient`, a.derate40_3K * 100, b.derate40_3K * 100, 0, "%", false],
+    [`Mission current scale that keeps the ${fx(K)} °C margin, 40 °C ambient`, a.derate40_3K * 100, b.derate40_3K * 100, 0, "%", false],
     ["Energy delivered, 25 °C", a.mission25.Wh, b.mission25.Wh, 1, "Wh", false],
     ["Module mass", a.bom.mass_module / 1000, b.bom.mass_module / 1000, 2, "kg", true],
     ["Module cost", a.bom.inr_module, b.bom.inr_module, 0, "₹", true],

@@ -2,13 +2,37 @@
 
 Software only; every number is a simulation. Rerun on this exact release:
 
+## Round 3 update (9 Dec 2026): what changed and what was re-verified
+
+Changes (software and wording only; no engine number changed):
+- **India check:** Studio, README, design doc and deck now give exact counts with the threshold: average day (hottest month's mean daily maximum) 8 of 17 cities ≤ 57 °C at full current, 8 more under 60 °C, 1 at 60 °C, so 9 need a mission current scale below 100 %; record day all 17 need it, and 15 reach 60 °C. "Power" is now "mission current scale (%)".
+- **Cooling:** 12.5 W/K → 58.19 °C; 10.7 W/K → 59.46 °C; 8.0 W/K → 60 °C cutoff at ≈ 316 s (`results_ais156.json`).
+- **Cell spec:** charge setpoint 4.20 V (Molicel P28A data sheet v1.3); the logger's 4.25 V relay is labelled a backup trip. P28A 6 A max charge is labelled a conservative team limit (data sheet v1.3: 8.4 A, 2.8 A standard).
+- **AI:** equal-budget result shown with the active-learning number (grid 438/441, active learning 441/441, same 21 runs).
+- **reproduce.py:** now also regenerates `results_extra.json`, `results_coolant_lit.json` and `literature_calibration.json`; the docstring says what is not covered.
+- **Landing page:** "Energy per mission" relabelled "Full-run energy, new cells, 25 °C"; the requirement is ≥ 100 Wh in the first 480 s.
+- **Deck (11 + 9 pages kept):** wording above, search-plot legend (hard failure or over budget / no hard failure), R-B and R-C labelled on the plot, competitor grid ✕ → ◐ where PyBaMM can do it with own scripting, links added for refs 6, 7, 9, 12, 14, 15, 17, 19, 26, so every reference is now clickable. Ref 29 opens (not a 404). Ref 14's article number was a typo: its DOI 10.1149/1945-7111/ab8ce4 is Attia, Chueh, Harris, JES 167, 090535 (2020). In ref 15 the unconfirmed US patent was replaced by Mallarapu et al., JES 171, 040514 (2024, NREL) for the 150–220 °C onset range (also in the Studio, design doc, annexure 6 and code comments). Appendix A7's record-day map is a fresh Studio screenshot with the new labels.
+- **Video script:** re-timed to the six segments of the brief; no "derate fixes it" or "all 441" claim.
+
+Re-verified on this release (9 Dec 2026, Linux, Python 3.13, Node, LibreOffice):
+
+| Check | Result |
+|---|---|
+| `python3 -m pytest -q tests/` | 118 passed |
+| `python3 reproduce.py` | ALL RESULTS REPRODUCED in 630 s, 26 PASS |
+| parity (`test_parity*.js`) | 1,045 / 31 / 35 / 163 comparisons, 0 verdict mismatches |
+| `python3 web/release_check/check_release.py` | 47 PASS, 0 FAIL (offline files) |
+| `python3 deck/verify_deck.py` | 40 PASS, 0 FAIL |
+
+Submit (team leader): `deck/Arthav_BESS TWIN_NIT Raipur.pdf` (20 pages, < 5 MB) and, if asked, the matching `.pptx`. Remaining human actions: confirm with the organiser that 11 main + 9 appendix pages is acceptable (the brief asked for exactly 10 main slides), record the presenter video, run the three-user usability task, ask the application owner the four questions, bench day, and the git push.
+
 ## 0. Commands and counts (v3.2.0)
 
 | Command | Result |
 |---|---|
 | `python3 -m pytest -q tests/` | **118 passed** (6 new: mission vs fixed verdicts, C10 and MARGINAL handling, no NaN in the fast rule check, derate null-or-number, review IDs) |
-| `python3 reproduce.py` | **ALL RESULTS REPRODUCED in 440 s**: 22 checks (18 result files incl. new `results_bom_sensitivity.json`, 4 parity scripts) |
-| `node web/test_parity.js` / `_lfp.js` / `_finder.js` | 1,003 / 31 / 35 comparisons, 0 mismatches |
+| `python3 reproduce.py` | **ALL RESULTS REPRODUCED in 630 s** (re-run 9 Dec 2026): 26 checks = 21 `results_*.json` files (all except `results_test_value_RB.json`) + `literature_calibration.json` + 4 parity scripts. `results_extra.json`, `results_coolant_lit.json` and `literature_calibration.json` were added to the manifest on 9 Dec. Not covered: FEM/CFD runs in `cfd/` and `crosscheck/`, and `bench/calibrate.py` (self-test in `bench/validation_selftest`). |
+| `node web/test_parity.js` / `_lfp.js` / `_finder.js` / `_decision.js` | 1,045 / 31 / 35 / 163 comparisons, 0 verdict mismatches |
 | `node web/test_parity_decision.js` | **163 comparisons, 0 mismatches** (24 new: two named verdicts in 4 cases, derate value, review IDs and canonical text) |
 | `python3 web/release_check/check_release.py` (offline `file://`) | **47 PASS, 0 FAIL** |
 | `python3 web/release_check/check_release.py --server` (docs/ on a local static server) | **47 PASS, 0 FAIL** |
@@ -43,10 +67,10 @@ Software only. Every number below is a simulation of the BESS-Twin engine v3.1; 
 |---|---|
 | `python3 -m pytest -q tests/` | **118 passed** (89 earlier + 29 added), 250 s |
 | `python3 reproduce.py` | **ALL RESULTS REPRODUCED in 450 s**: 17 result files (16 historical, unchanged, + `results_decision.json`) and 4 parity tests |
-| `node web/test_parity.js` | 1,003 values, largest relative difference 4.38e-4, 0 verdict mismatches |
+| `node web/test_parity.js` | 1,045 values, largest relative difference 4.38e-4, 0 verdict mismatches |
 | `node web/test_parity_lfp.js` | 31 values, 0 mismatches |
 | `node web/test_parity_finder.js` | 35 values, 0 mismatches |
-| `node web/test_parity_decision.js` (new) | **139 comparisons, 0 mismatches** (horizons, finder counts by horizon, current range, coolant crossing, R-C → R-B delta, smallest change in 4 cases, cost scope, scenario IDs, scenario validation) |
+| `node web/test_parity_decision.js` (new) | **163 comparisons, 0 mismatches** (horizons, finder counts by horizon, current range, coolant crossing, R-C → R-B delta, smallest change in 4 cases, cost scope, scenario IDs, scenario validation) |
 | `python3 web/finder_check/check_finder.py` (offline Chrome) | all finder checks passed, no console errors, no network requests |
 | `python3 web/release_check/check_release.py` (new, offline `file://`) | **32 PASS, 0 FAIL** |
 | `python3 web/release_check/check_release.py --server` (docs/index.html + docs/checker.html on a local static server) | **32 PASS, 0 FAIL** |
