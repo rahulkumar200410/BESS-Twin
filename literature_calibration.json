@@ -1,0 +1,247 @@
+{
+ "title": "Literature calibration of the P28A electrical model (electrical side only; coolant offset stays ASM)",
+ "data": {
+  "independent_energy": {
+   "values_Wh": {
+    "10": 7.9,
+    "15": 7.0,
+    "20": 6.4,
+    "30": 4.6
+   },
+   "cutoff_V": 3.2,
+   "source": "Battery Mooch E-scores for the P28A (Wh delivered at 10/15/20/30 A), as quoted on the Dampf-Piraten forum '18650 thread' p.37; the forum post states Mooch's 3.2 V basis. Secondary quote of a published test, not our measurement."
+  },
+  "independent_capacity_056A": {
+   "measured_Ah": [
+    2.745,
+    2.787
+   ],
+   "model_Ah": 2.8,
+   "source": "Battery Mooch, 4 cells at 0.56 A to 2.5 V (Budget Light Forum)"
+  },
+  "datasheet": {
+   "DCIR_mOhm": 20,
+   "note": "10 A / 1 s; model R25 was set from this value"
+  }
+ },
+ "fit": {
+  "parameter": "R25 (cell DC resistance at 25 degC)",
+  "datasheet_mOhm": 20.0,
+  "fitted_mOhm": 22.88,
+  "change_pct": 14.4,
+  "rms_err_datasheetR_pct": 8.9,
+  "rms_err_fittedR_pct": 6.6,
+  "rows": [
+   {
+    "I_A": 10,
+    "indep_Wh_to3V2": 7.9,
+    "model_datasheetR_Wh": 8.5158,
+    "err_datasheetR_pct": 7.7947,
+    "model_fittedR_Wh": 8.3535,
+    "err_fittedR_pct": 5.7405
+   },
+   {
+    "I_A": 15,
+    "indep_Wh_to3V2": 7.0,
+    "model_datasheetR_Wh": 7.846,
+    "err_datasheetR_pct": 12.0859,
+    "model_fittedR_Wh": 7.6315,
+    "err_fittedR_pct": 9.021
+   },
+   {
+    "I_A": 20,
+    "indep_Wh_to3V2": 6.4,
+    "model_datasheetR_Wh": 6.9903,
+    "err_datasheetR_pct": 9.2233,
+    "model_fittedR_Wh": 6.7013,
+    "err_fittedR_pct": 4.7079
+   },
+   {
+    "I_A": 30,
+    "indep_Wh_to3V2": 4.6,
+    "model_datasheetR_Wh": 4.8292,
+    "err_datasheetR_pct": 4.9817,
+    "model_fittedR_Wh": 4.3189,
+    "err_fittedR_pct": -6.1101
+   }
+  ],
+  "note": "one-parameter least-squares fit of model Wh-to-3.2V against the four independent values; bare cell, 23 degC ambient, natural air cooling"
+ },
+ "rb_impact": {
+  "datasheet_R25": {
+   "25C": {
+    "Tpeak": 44.82,
+    "Wh": 124.7,
+    "Vmin": 12.486,
+    "t": 480.0,
+    "t60": null
+   },
+   "40C": {
+    "Tpeak": 57.7,
+    "Wh": 126.4,
+    "Vmin": 12.81,
+    "t": 480.0,
+    "t60": null
+   },
+   "EOL25": {
+    "Tpeak": 49.83,
+    "Wh": 118.3,
+    "Vmin": 11.423,
+    "t": 480.0,
+    "t60": null
+   },
+   "EOL40": {
+    "Tpeak": 60.0,
+    "Wh": 83.8,
+    "Vmin": 11.919,
+    "t": 314.75,
+    "t60": 314.75
+   }
+  },
+  "fitted_R25": {
+   "25C": {
+    "Tpeak": 46.32,
+    "Wh": 123.5,
+    "Vmin": 12.262,
+    "t": 480.0,
+    "t60": null
+   },
+   "40C": {
+    "Tpeak": 58.93,
+    "Wh": 125.4,
+    "Vmin": 12.623,
+    "t": 480.0,
+    "t60": null
+   },
+   "EOL25": {
+    "Tpeak": 51.92,
+    "Wh": 116.6,
+    "Vmin": 11.123,
+    "t": 480.0,
+    "t60": null
+   },
+   "EOL40": {
+    "Tpeak": 60.03,
+    "Wh": 81.1,
+    "Vmin": 11.688,
+    "t": 311.0,
+    "t60": 311.0
+   }
+  }
+ },
+ "ageing_and_derate": {
+  "datasheet_R25": {
+   "crossing": 0.8904,
+   "cycles": 150,
+   "sched": [
+    {
+     "capacity": 0.9,
+     "k": 1.0,
+     "band": [
+      0.78,
+      1.0
+     ],
+     "peak": 59.8,
+     "Wh": 123.7
+    },
+    {
+     "capacity": 0.875,
+     "k": 0.98,
+     "band": [
+      0.79,
+      0.98
+     ],
+     "peak": 59.76,
+     "Wh": 120.9
+    },
+    {
+     "capacity": 0.85,
+     "k": 0.97,
+     "band": [
+      0.79,
+      0.97
+     ],
+     "peak": 59.97,
+     "Wh": 119.2
+    },
+    {
+     "capacity": 0.825,
+     "k": 0.95,
+     "band": [
+      0.8,
+      0.95
+     ],
+     "peak": 59.87,
+     "Wh": 116.5
+    },
+    {
+     "capacity": 0.8,
+     "k": 0.93,
+     "band": [
+      0.8,
+      0.93
+     ],
+     "peak": 59.75,
+     "Wh": 113.9
+    }
+   ]
+  },
+  "fitted_R25": {
+   "crossing": 0.9553,
+   "cycles": 25,
+   "sched": [
+    {
+     "capacity": 0.9,
+     "k": 0.95,
+     "band": [
+      0.79,
+      0.95
+     ],
+     "peak": 59.83,
+     "Wh": 117.4
+    },
+    {
+     "capacity": 0.875,
+     "k": 0.93,
+     "band": [
+      0.79,
+      0.93
+     ],
+     "peak": 59.77,
+     "Wh": 114.7
+    },
+    {
+     "capacity": 0.85,
+     "k": 0.92,
+     "band": [
+      0.8,
+      0.92
+     ],
+     "peak": 59.98,
+     "Wh": 113.0
+    },
+    {
+     "capacity": 0.825,
+     "k": 0.9,
+     "band": [
+      0.8,
+      0.9
+     ],
+     "peak": 59.87,
+     "Wh": 110.3
+    },
+    {
+     "capacity": 0.8,
+     "k": 0.88,
+     "band": [
+      0.81,
+      0.88
+     ],
+     "peak": 59.72,
+     "Wh": 107.7
+    }
+   ]
+  }
+ },
+ "verdict": "Engine default kept at the data-sheet 20 mOhm. With the literature-fitted value, new R-B still passes on a 40 degC day, but the derate schedule must start much earlier. Bench test remains the real calibration."
+}

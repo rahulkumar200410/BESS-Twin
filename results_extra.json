@@ -1,0 +1,622 @@
+{
+ "engine": "3.2.0",
+ "design": "R-B 4S5P P28A, Cu-Ni, liquid, low-loss BMS",
+ "note": "simulation only",
+ "fault_open_cell": {
+  "method": "Bound: all groups as 4P (the faulty group sets run time and is the hottest), cooling unchanged",
+  "mean_cell_A_5P": 28.0,
+  "mean_cell_A_4P": 35.0,
+  "worst_cell_A_5P": 33.0,
+  "worst_cell_A_4P": 40.7,
+  "p95_factor_4P": 1.163,
+  "cell_limit_A": 35.0,
+  "extra_sag_mV_at_burst_25C": 146.0,
+  "runs": {
+   "new_25C": {
+    "healthy": {
+     "t": 760.25,
+     "Wh": 187.04,
+     "Thot": 45.38,
+     "reason": "capacity exhausted",
+     "headroom": 14.62,
+     "task_Wh480": 124.66,
+     "task_peak480": 44.82,
+     "task_headroom": 15.18,
+     "meets_R5": true,
+     "verdict": "PASS"
+    },
+    "one_open_cell": {
+     "t": 600.0,
+     "Wh": 143.14,
+     "Thot": 49.29,
+     "reason": "undervoltage cutoff",
+     "headroom": 10.71,
+     "task_Wh480": 119.49,
+     "task_peak480": 49.29,
+     "task_headroom": 10.71,
+     "meets_R5": true,
+     "verdict": "PASS"
+    }
+   },
+   "new_40C": {
+    "healthy": {
+     "t": 760.25,
+     "Wh": 189.79,
+     "Thot": 58.19,
+     "reason": "capacity exhausted",
+     "headroom": 1.81,
+     "task_Wh480": 126.38,
+     "task_peak480": 57.7,
+     "task_headroom": 2.3,
+     "meets_R5": true,
+     "verdict": "MARGINAL"
+    },
+    "one_open_cell": {
+     "t": 315.75,
+     "Wh": 84.97,
+     "Thot": 60.05,
+     "reason": "hot-cell limit",
+     "headroom": -0.05,
+     "task_Wh480": 84.97,
+     "task_peak480": 60.05,
+     "task_headroom": -0.05,
+     "meets_R5": false,
+     "verdict": "FAIL"
+    }
+   },
+   "eol_25C": {
+    "healthy": {
+     "t": 600.0,
+     "Wh": 141.74,
+     "Thot": 49.83,
+     "reason": "undervoltage cutoff",
+     "headroom": 10.17,
+     "task_Wh480": 118.32,
+     "task_peak480": 49.83,
+     "task_headroom": 10.17,
+     "meets_R5": true,
+     "verdict": "PASS"
+    },
+    "one_open_cell": {
+     "t": 469.75,
+     "Wh": 109.23,
+     "Thot": 55.68,
+     "reason": "undervoltage cutoff",
+     "headroom": 4.32,
+     "task_Wh480": 109.23,
+     "task_peak480": 55.68,
+     "task_headroom": 4.32,
+     "meets_R5": false,
+     "verdict": "FAIL"
+    }
+   }
+  }
+ },
+ "ageing_path": [
+  {
+   "capacity": 1.0,
+   "R_factor": 1.0,
+   "cycles_est": 0,
+   "at25": {
+    "t": 760.25,
+    "Wh": 187.04,
+    "Thot": 45.38,
+    "reason": "capacity exhausted",
+    "headroom": 14.62,
+    "task_Wh480": 124.66,
+    "task_peak480": 44.82,
+    "task_headroom": 15.18,
+    "meets_R5": true,
+    "verdict": "PASS"
+   },
+   "at40": {
+    "t": 760.25,
+    "Wh": 189.79,
+    "Thot": 58.19,
+    "reason": "capacity exhausted",
+    "headroom": 1.81,
+    "task_Wh480": 126.38,
+    "task_peak480": 57.7,
+    "task_headroom": 2.3,
+    "meets_R5": true,
+    "verdict": "MARGINAL"
+   }
+  },
+  {
+   "capacity": 0.975,
+   "R_factor": 1.062,
+   "cycles_est": 8,
+   "at25": {
+    "t": 739.25,
+    "Wh": 181.46,
+    "Thot": 46.18,
+    "reason": "capacity exhausted",
+    "headroom": 13.82,
+    "task_Wh480": 123.9,
+    "task_peak480": 45.46,
+    "task_headroom": 14.54,
+    "meets_R5": true,
+    "verdict": "PASS"
+   },
+   "at40": {
+    "t": 739.25,
+    "Wh": 184.3,
+    "Thot": 58.85,
+    "reason": "capacity exhausted",
+    "headroom": 1.15,
+    "task_Wh480": 125.72,
+    "task_peak480": 58.23,
+    "task_headroom": 1.77,
+    "meets_R5": true,
+    "verdict": "MARGINAL"
+   }
+  },
+  {
+   "capacity": 0.95,
+   "R_factor": 1.125,
+   "cycles_est": 31,
+   "at25": {
+    "t": 718.25,
+    "Wh": 175.91,
+    "Thot": 47.04,
+    "reason": "capacity exhausted",
+    "headroom": 12.96,
+    "task_Wh480": 123.14,
+    "task_peak480": 46.1,
+    "task_headroom": 13.9,
+    "meets_R5": true,
+    "verdict": "PASS"
+   },
+   "at40": {
+    "t": 718.25,
+    "Wh": 178.83,
+    "Thot": 59.56,
+    "reason": "capacity exhausted",
+    "headroom": 0.44,
+    "task_Wh480": 125.05,
+    "task_peak480": 58.76,
+    "task_headroom": 1.24,
+    "meets_R5": true,
+    "verdict": "MARGINAL"
+   }
+  },
+  {
+   "capacity": 0.925,
+   "R_factor": 1.188,
+   "cycles_est": 70,
+   "at25": {
+    "t": 697.25,
+    "Wh": 170.4,
+    "Thot": 47.99,
+    "reason": "capacity exhausted",
+    "headroom": 12.01,
+    "task_Wh480": 122.37,
+    "task_peak480": 46.74,
+    "task_headroom": 13.26,
+    "meets_R5": true,
+    "verdict": "PASS"
+   },
+   "at40": {
+    "t": 619.0,
+    "Wh": 158.32,
+    "Thot": 60.01,
+    "reason": "hot-cell limit",
+    "headroom": -0.01,
+    "task_Wh480": 124.37,
+    "task_peak480": 59.28,
+    "task_headroom": 0.72,
+    "meets_R5": true,
+    "verdict": "MARGINAL"
+   }
+  },
+  {
+   "capacity": 0.9,
+   "R_factor": 1.25,
+   "cycles_est": 125,
+   "at25": {
+    "t": 618.25,
+    "Wh": 154.03,
+    "Thot": 48.33,
+    "reason": "undervoltage cutoff",
+    "headroom": 11.67,
+    "task_Wh480": 121.58,
+    "task_peak480": 47.37,
+    "task_headroom": 12.63,
+    "meets_R5": true,
+    "verdict": "PASS"
+   },
+   "at40": {
+    "t": 616.75,
+    "Wh": 156.24,
+    "Thot": 60.05,
+    "reason": "hot-cell limit",
+    "headroom": -0.05,
+    "task_Wh480": 123.67,
+    "task_peak480": 59.8,
+    "task_headroom": 0.2,
+    "meets_R5": true,
+    "verdict": "MARGINAL"
+   }
+  },
+  {
+   "capacity": 0.875,
+   "R_factor": 1.312,
+   "cycles_est": 195,
+   "at25": {
+    "t": 607.5,
+    "Wh": 148.55,
+    "Thot": 47.99,
+    "reason": "undervoltage cutoff",
+    "headroom": 12.01,
+    "task_Wh480": 120.79,
+    "task_peak480": 47.99,
+    "task_headroom": 12.01,
+    "meets_R5": true,
+    "verdict": "PASS"
+   },
+   "at40": {
+    "t": 319.0,
+    "Wh": 87.27,
+    "Thot": 60.0,
+    "reason": "hot-cell limit",
+    "headroom": -0.0,
+    "task_Wh480": 87.27,
+    "task_peak480": 60.0,
+    "task_headroom": -0.0,
+    "meets_R5": false,
+    "verdict": "FAIL"
+   }
+  },
+  {
+   "capacity": 0.85,
+   "R_factor": 1.375,
+   "cycles_est": 281,
+   "at25": {
+    "t": 600.0,
+    "Wh": 144.43,
+    "Thot": 48.61,
+    "reason": "undervoltage cutoff",
+    "headroom": 11.39,
+    "task_Wh480": 119.98,
+    "task_peak480": 48.61,
+    "task_headroom": 11.39,
+    "meets_R5": true,
+    "verdict": "PASS"
+   },
+   "at40": {
+    "t": 317.5,
+    "Wh": 86.08,
+    "Thot": 60.02,
+    "reason": "hot-cell limit",
+    "headroom": -0.02,
+    "task_Wh480": 86.08,
+    "task_peak480": 60.02,
+    "task_headroom": -0.02,
+    "meets_R5": false,
+    "verdict": "FAIL"
+   }
+  },
+  {
+   "capacity": 0.825,
+   "R_factor": 1.438,
+   "cycles_est": 383,
+   "at25": {
+    "t": 600.0,
+    "Wh": 143.17,
+    "Thot": 49.22,
+    "reason": "undervoltage cutoff",
+    "headroom": 10.78,
+    "task_Wh480": 119.16,
+    "task_peak480": 49.22,
+    "task_headroom": 10.78,
+    "meets_R5": true,
+    "verdict": "PASS"
+   },
+   "at40": {
+    "t": 316.25,
+    "Wh": 85.02,
+    "Thot": 60.07,
+    "reason": "hot-cell limit",
+    "headroom": -0.07,
+    "task_Wh480": 85.02,
+    "task_peak480": 60.07,
+    "task_headroom": -0.07,
+    "meets_R5": false,
+    "verdict": "FAIL"
+   }
+  },
+  {
+   "capacity": 0.8,
+   "R_factor": 1.5,
+   "cycles_est": 500,
+   "at25": {
+    "t": 600.0,
+    "Wh": 141.74,
+    "Thot": 49.83,
+    "reason": "undervoltage cutoff",
+    "headroom": 10.17,
+    "task_Wh480": 118.32,
+    "task_peak480": 49.83,
+    "task_headroom": 10.17,
+    "meets_R5": true,
+    "verdict": "PASS"
+   },
+   "at40": {
+    "t": 314.75,
+    "Wh": 83.84,
+    "Thot": 60.0,
+    "reason": "hot-cell limit",
+    "headroom": -0.0,
+    "task_Wh480": 83.84,
+    "task_peak480": 60.0,
+    "task_headroom": -0.0,
+    "meets_R5": false,
+    "verdict": "FAIL"
+   }
+  }
+ ],
+ "ageing_first_fail_40C": {
+  "capacity": 0.875,
+  "cycles_est": 195
+ },
+ "post_charge_40C": {
+  "charge_hours": 1.3,
+  "module_rise_at_CC_end": 5.26,
+  "hot_cell_at_CC_end": 45.36,
+  "note": "CV phase (0.5 h, low current) treated as no further heating; conservative start",
+  "runs": {
+   "rest_0min": {
+    "t": 760.25,
+    "Wh": 189.91,
+    "Thot": 58.19,
+    "reason": "capacity exhausted",
+    "headroom": 1.81,
+    "task_Wh480": 126.51,
+    "task_peak480": 57.75,
+    "task_headroom": 2.25,
+    "meets_R5": true,
+    "verdict": "MARGINAL"
+   },
+   "rest_10min": {
+    "t": 760.25,
+    "Wh": 189.91,
+    "Thot": 58.19,
+    "reason": "capacity exhausted",
+    "headroom": 1.81,
+    "task_Wh480": 126.5,
+    "task_peak480": 57.75,
+    "task_headroom": 2.25,
+    "meets_R5": true,
+    "verdict": "MARGINAL"
+   },
+   "rest_30min": {
+    "t": 760.25,
+    "Wh": 189.91,
+    "Thot": 58.19,
+    "reason": "capacity exhausted",
+    "headroom": 1.81,
+    "task_Wh480": 126.5,
+    "task_peak480": 57.75,
+    "task_headroom": 2.25,
+    "meets_R5": true,
+    "verdict": "MARGINAL"
+   }
+  },
+  "reference_cold_start": {
+   "t": 760.25,
+   "Wh": 189.79,
+   "Thot": 58.19,
+   "reason": "capacity exhausted",
+   "headroom": 1.81,
+   "task_Wh480": 126.38,
+   "task_peak480": 57.7,
+   "task_headroom": 2.3,
+   "meets_R5": true,
+   "verdict": "MARGINAL"
+  },
+  "thermal_time_constant_s": 69.9
+ },
+ "tornado_40C": {
+  "base_peak": 58.19,
+  "items": [
+   {
+    "param": "R25",
+    "label": "Cell DC resistance 20 mΩ (DS)",
+    "minus20": -1.824,
+    "plus20": 1.772,
+    "span": 3.596
+   },
+   {
+    "param": "cool_scale",
+    "label": "Cold-plate conductance (ASM)",
+    "minus20": 1.881,
+    "plus20": -1.298,
+    "span": 3.179
+   },
+   {
+    "param": "cp_cell",
+    "label": "Cell heat capacity (ASM)",
+    "minus20": 1.125,
+    "plus20": -0.779,
+    "span": 1.904
+   },
+   {
+    "param": "cell_sigma",
+    "label": "Cell-to-cell spread 8 % (ASM)",
+    "minus20": -0.868,
+    "plus20": 0.932,
+    "span": 1.8
+   },
+   {
+    "param": "sink_offset_liquid",
+    "label": "Coolant above ambient (5 °C, ASM)",
+    "minus20": -0.866,
+    "plus20": 0.868,
+    "span": 1.734
+   },
+   {
+    "param": "R_T_slope",
+    "label": "Resistance vs temperature (ASM)",
+    "minus20": 0.749,
+    "plus20": -0.68,
+    "span": 1.429
+   },
+   {
+    "param": "R_p",
+    "label": "Polarisation resistance (ASM)",
+    "minus20": -0.584,
+    "plus20": 0.585,
+    "span": 1.169
+   },
+   {
+    "param": "R_ic_CuNi",
+    "label": "Busbar contact resistance (ASM)",
+    "minus20": -0.077,
+    "plus20": 0.069,
+    "span": 0.146
+   },
+   {
+    "param": "soc_gain",
+    "label": "Low-SOC resistance rise (ASM)",
+    "minus20": -0.071,
+    "plus20": 0.071,
+    "span": 0.142
+   }
+  ]
+ },
+ "ageing_crossing_40C": {
+  "capacity": 0.8904,
+  "R_factor": 1.274,
+  "cycles_est": 150,
+  "note": "last capacity where the first 480 s still finish below 60 degC on a 40 degC day; R growth linear in fade (ASM), sqrt-cycle law anchored at 500 cycles (ASM)"
+ },
+ "ageing_fixes": {
+  "derate_schedule": {
+   "rule": "highest current (1 % steps) that still finishes 480 s with >= 100 Wh below the 60 degC ceiling on a 40 degC day",
+   "note": "firmware only, no hardware cost; the 3 degC preferred margin at end of life still needs about 80-83 % current; any derate is a revised mission the owner must accept",
+   "steps": [
+    {
+     "capacity": 1.0,
+     "cycles_est": 0,
+     "pass_band": [
+      0.77,
+      1.0
+     ],
+     "schedule_k": 1.0,
+     "burst_A": 140.0,
+     "peak480": 57.7,
+     "Wh480": 126.38
+    },
+    {
+     "capacity": 0.95,
+     "cycles_est": 31,
+     "pass_band": [
+      0.77,
+      1.0
+     ],
+     "schedule_k": 1.0,
+     "burst_A": 140.0,
+     "peak480": 58.76,
+     "Wh480": 125.05
+    },
+    {
+     "capacity": 0.9,
+     "cycles_est": 125,
+     "pass_band": [
+      0.78,
+      1.0
+     ],
+     "schedule_k": 1.0,
+     "burst_A": 140.0,
+     "peak480": 59.8,
+     "Wh480": 123.67
+    },
+    {
+     "capacity": 0.875,
+     "cycles_est": 195,
+     "pass_band": [
+      0.79,
+      0.98
+     ],
+     "schedule_k": 0.98,
+     "burst_A": 137.2,
+     "peak480": 59.76,
+     "Wh480": 120.94
+    },
+    {
+     "capacity": 0.85,
+     "cycles_est": 281,
+     "pass_band": [
+      0.79,
+      0.97
+     ],
+     "schedule_k": 0.97,
+     "burst_A": 135.8,
+     "peak480": 59.97,
+     "Wh480": 119.24
+    },
+    {
+     "capacity": 0.825,
+     "cycles_est": 383,
+     "pass_band": [
+      0.8,
+      0.95
+     ],
+     "schedule_k": 0.95,
+     "burst_A": 133.0,
+     "peak480": 59.87,
+     "Wh480": 116.54
+    },
+    {
+     "capacity": 0.8,
+     "cycles_est": 500,
+     "pass_band": [
+      0.8,
+      0.93
+     ],
+     "schedule_k": 0.93,
+     "burst_A": 130.2,
+     "peak480": 59.75,
+     "Wh480": 113.87
+    }
+   ]
+  },
+  "hardware_alternatives": [
+   {
+    "design": "4S6P, Cu-Ni (one more cell per group)",
+    "eol40_peak480": 57.22,
+    "eol40_Wh480": 124.79,
+    "eol40_meets": true,
+    "mass_g": 1672,
+    "inr": 20948,
+    "volume_L": 1.018,
+    "breaks": [
+     "R6 mass",
+     "R7 cost",
+     "R12 volume"
+    ]
+   },
+   {
+    "design": "4S6P, Ni strip",
+    "eol40_peak480": 57.91,
+    "eol40_Wh480": 123.88,
+    "eol40_meets": true,
+    "mass_g": 1634,
+    "inr": 19665,
+    "volume_L": 1.018,
+    "breaks": [
+     "R6 mass",
+     "R7 cost",
+     "R12 volume"
+    ]
+   },
+   {
+    "design": "R-B, cold plates 40 % better",
+    "eol40_peak480": 59.15,
+    "eol40_Wh480": 120.54,
+    "eol40_meets": true,
+    "note": "3D FEM already puts real plates below the twin's 12.5 W/K, so this is not credible without a plate test"
+   }
+  ]
+ }
+}

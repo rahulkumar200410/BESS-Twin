@@ -21,6 +21,10 @@ def main():
     if out.count("<script id=\"qrlib\">/*QRLIB*/</script>") != 1 or "</script" in qr:
         raise SystemExit("QR library marker missing or library not inlinable")
     out = out.replace("<script id=\"qrlib\">/*QRLIB*/</script>", "<script id=\"qrlib\">\n" + qr.rstrip("\n") + "\n</script>")
+    qc = open(os.path.join(HERE, "quickcal.js"), encoding="utf-8").read()   # in-browser calibration, checked by web/test_quickcal.js
+    if out.count("<script id=\"quickcal\">/*QUICKCAL*/</script>") != 1 or "</script" in qc:
+        raise SystemExit("quick-calibration marker missing or file not inlinable")
+    out = out.replace("<script id=\"quickcal\">/*QUICKCAL*/</script>", "<script id=\"quickcal\">\n" + qc.rstrip("\n") + "\n</script>")
     root = os.path.dirname(HERE)
     # committed study results the page shows but cannot re-run itself (labelled as such on the page)
     import json
@@ -29,6 +33,10 @@ def main():
     for d in ai["designs"].values():
         for k in ("fixed_3x7", "active_learning_21"): d[k].pop("training_points", None)
     res = dict(uq=sc["uncertainty_cooling_assumption"], cost=sc["cost_boundary"], four=sc["rb_four_cases"], ai=ai,
+               extra=json.load(open(os.path.join(root, "results_extra.json"), encoding="utf-8")),
+               litcal=json.load(open(os.path.join(root, "literature_calibration.json"), encoding="utf-8")),
+               coolit=json.load(open(os.path.join(root, "results_coolant_lit.json"), encoding="utf-8")),
+               synthcal=json.load(open(os.path.join(root, "bench", "synthetic_calib.json"), encoding="utf-8")),
                sources=dict(uq="results_uq_RB.json + results_uq_RB_lit_conservative.json (via results_scenarios.json)", ai="results_ai_baseline.json"))
     RMARK = "<script id=\"results\">/*RESULTS*/</script>"
     if out.count(RMARK) != 1: raise SystemExit("results marker missing")
