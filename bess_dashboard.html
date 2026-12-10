@@ -467,7 +467,7 @@ a.cta.primary:hover{background-image:repeating-linear-gradient(115deg,rgba(255,2
 </template>
 
 <script>
-/* BESS-Twin engine v3.0, JavaScript port of bess_platform.py (same equations, same order).
+/* BESS-Twin engine v3.2.0, JavaScript port of bess_platform.py (same equations, same order).
    test_parity.js runs both and compares. Works in the browser (window.BESS) and in node (require). */
 (function (root) {
 "use strict";
@@ -1894,9 +1894,9 @@ function renderSearch() {
     searchPts.push([px, py, r]);
   }
   const lg = $("#search-legend"); lg.innerHTML = "";
-  for (const [c, t] of [["--na", `fails a requirement (${SEARCH.n - SEARCH.n_pass})`], ["--warn", `passes with a warning (${SEARCH.n_pass - SEARCH.n_clean})`], ["--pass", `passes cleanly (${SEARCH.n_clean})`], ["--ink", "ring: trade-off front"], ["--a", "ring: design A"]]) {
+  for (const [c, t] of [["--na", `hard failure or over budget (${SEARCH.n - SEARCH.n_pass})`], ["--warn", `no hard failure, with a warning (${SEARCH.n_pass - SEARCH.n_clean})`], ["--pass", `no hard failure, no warning (${SEARCH.n_clean}; ${SEARCH.n_meet_every_target} keep the 3 °C headroom)`], ["--ink", "ring: trade-off front"], ["--a", "ring: design A"]]) {
     const sp = document.createElement("span"), i = document.createElement("i"); i.style.background = css(c); sp.append(i, t); lg.appendChild(sp); }
-  const sm = $("#search-summary"); sm.replaceChildren(pill("PASS", `${SEARCH.n_pass} of ${SEARCH.n} meet every requirement`), pill(SEARCH.n_clean ? "PASS" : "FAIL", `${SEARCH.n_clean} with no warning`));
+  const sm = $("#search-summary"); sm.replaceChildren(pill("PASS", `${SEARCH.n_pass} of ${SEARCH.n} within budget, no hard failure`), pill(SEARCH.n_meet_every_target ? "PASS" : "FAIL", `${SEARCH.n_meet_every_target} meet every selected target`));
   const tb = $("#front tbody"); tb.replaceChildren();
   for (const r of SEARCH.front) { const tr = document.createElement("tr");
     const a = document.createElement("td"); a.textContent = B.label(r.cfg);

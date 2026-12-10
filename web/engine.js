@@ -1,4 +1,4 @@
-/* BESS-Twin engine v3.0, JavaScript port of bess_platform.py (same equations, same order).
+/* BESS-Twin engine v3.2.0, JavaScript port of bess_platform.py (same equations, same order).
    test_parity.js runs both and compares. Works in the browser (window.BESS) and in node (require). */
 (function (root) {
 "use strict";

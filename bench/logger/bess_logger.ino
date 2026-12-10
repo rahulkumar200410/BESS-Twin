@@ -21,7 +21,7 @@ const float    R_SHUNT    = 0.010;     // ohm, the shunt you fitted (measure it 
 const float    I_SIGN     = 1.0;       // set to -1.0 if discharge reads negative
 const int      PIN_NTC    = 34, PIN_AMB = 35, PIN_RELAY = 26;
 const float    R_PULL     = 10000.0, NTC_R25 = 10000.0, NTC_B = 3950.0;
-const float    V_MAX = 4.25, V_MIN = 2.50, T_MAX = 60.0;   // backup trips; the charger itself is set to 4.20 V
+const float    V_MAX = 4.25, V_MIN = 2.50, T_MAX = 60.0, T_MIN = -20.0;   // backup trips; the charger itself is set to 4.20 V
 const uint32_t PERIOD_MS  = 100;       // 10 samples per second
 
 uint32_t t0, next_ms;
@@ -40,7 +40,10 @@ float ntcC(int pin) {
   uint32_t mv = 0;
   for (int i = 0; i < 16; i++) mv += analogReadMilliVolts(pin);   // factory-calibrated ADC reading
   float v = mv / 16.0 / 1000.0;
-  if (v <= 0.01 || v >= 3.29) return NAN;                          // open or shorted sensor
+  // Open or shorted sensor. The ESP32 ADC saturates near 3.1 V at 11 dB, so an open NTC (pin pulled to 3.3 V)
+  // reads about 3.1 V, not 3.3 V. 3.0 V corresponds to about -19 C with this divider (10k pull-up, B3950),
+  // far below any bench condition, so anything above it is treated as a fault. Below 0.10 V (about +120 C) = short.
+  if (v <= 0.10 || v >= 3.0) return NAN;
   float r = R_PULL * v / (3.3 - v);
   return 1.0 / (1.0 / 298.15 + log(r / NTC_R25) / NTC_B) - 273.15;
 }
@@ -54,8 +57,10 @@ void setup() {
   Serial.begin(115200);
   Wire.begin(21, 22);
   analogSetAttenuation(ADC_11db);
-  // INA226: average 16, bus and shunt conversion 1.1 ms each, continuous -> about 35 ms per result
-  inaWrite(0x00, 0x4927);
+  // INA226 config 0x4527: AVG = 16 (bits 11-9 = 010), VBUSCT = VSHCT = 1.1 ms, continuous
+  // -> 16 x (1.1 + 1.1) ms = about 35 ms per result, fast enough for the 10 Hz log and the T4 pulse steps.
+  // (0x4927 would set AVG = 128, about 282 ms per result, which smears the pulse edges.)
+  inaWrite(0x00, 0x4527);
   delay(200);
   Serial.println("# BESS-Twin bench logger. Relay closes 3 s after start; send 's' to open it at any time.");
   Serial.println("t_s,V,I_A,T_C,Tamb_C");
@@ -80,6 +85,6 @@ void loop() {
   if (tripped) return;
   if (V > V_MAX) trip("cell above 4.25 V");
   else if (V < V_MIN && I > 0.05) trip("cell below 2.5 V");
-  else if (isnan(T)) trip("cell thermistor open or shorted");
+  else if (isnan(T) || T < T_MIN) trip("cell thermistor open, shorted or implausible");
   else if (T > T_MAX) trip("cell above 60 C");
 }

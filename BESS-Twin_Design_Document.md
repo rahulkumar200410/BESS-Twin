@@ -16,7 +16,7 @@ Files that go with this document:
 | `bench/calibrate.py`, `bench/BENCH_TEST_GUIDE.md`, `bench/make_synthetic.py` | The bench-to-model loop. CSV logs go in, `calib.json` comes out, and the platform tags the replaced values as calibrated. |
 | `bench/logger/` | ESP32 + INA226 logger firmware that writes those CSV files at 10 samples/s and opens a backup relay above 4.25 V (the charger itself is set to the data sheet's 4.20 V), below 2.5 V or above 60 °C, with a serial-to-CSV script and the wiring. Not yet tested on hardware. |
 | `INTERVIEW_KIT.md` | Script, timed tasks and pricing questions to test desirability and willingness to pay. |
-| Pitch deck (published separately) | 14 slides for the judges: problem, scope, platform, models, what the checker found, search, recommendation, confidence, evidence, prototype, validation, business, limits and next steps. Speaker notes map each slide to the evaluation criteria. |
+| Submission deck (`deck/Arthav_BESS TWIN_NIT Raipur.pdf`) | 20 pages: cover and solution slides 1–11, appendix A1–A9 on pages 12–20. |
 | `results*.json`, `*tables*.md` | Output of the runs quoted here. Every number in sections 5, 6 and 9.5 is in these files. |
 
 Each number carries a tag. **DS** means it is from a datasheet, **CALC** means we calculated it, and **ASM** means it is our assumption and nobody has measured it yet. Results that rest on ASM values are good for ranking designs against each other. They do not predict real temperatures until the bench tests in section 9 have run. **None of those tests has been run yet.** The calibration pipeline that will absorb them has been built and checked on synthetic data (section 9.3).
@@ -25,7 +25,7 @@ Each number carries a tag. **DS** means it is from a datasheet, **CALC** means w
 
 > **Round 2 final corrections (December 2026). These supersede any older wording below.**
 > - **Finder result, nominal target** (40 °C ambient, ₹19,000 module budget, 3 °C preferred headroom, 140 A / 60 A mission, new cells): of 640 designs searched, seven meet the module budget and avoid hard failures. Zero meet every selected target. R-B comes closest, with a simulated peak of 58.19 °C and 1.81 °C headroom. It misses the requested margin by 1.19 °C. "Recommended design" below means *the closest design selected for study*, not a design that meets every target. The historical count "3 clean" means no FAIL and no WARN; those three are still thermally MARGINAL.
-> - **End of life at 40 °C** (80 % capacity, 1.5× resistance) is an additional combined stress test; R11 still checks end of life at 25 °C. R-B: new 25 °C 760.25 s / 187.04 Wh / 45.38 °C; end-of-life 25 °C 600.00 s / 141.74 Wh / 49.83 °C; new 40 °C 760.25 s / 189.79 Wh / 58.19 °C; end-of-life 40 °C 314.75 s / 83.84 Wh / about 60.00 °C, thermal cutoff before 480 s and 100 Wh. What-ifs for that case: 81.3 % current completes it (revised mission; the new-cell 95.6 % stops at 318.5 s); no supported coolant offset does (`scenario_study.py`).
+> - **End of life at 40 °C** (80 % capacity, 1.5× resistance) is an additional combined stress test; R11 still checks end of life at 25 °C. R-B: new 25 °C 760.25 s / 187.04 Wh / 45.38 °C; end-of-life 25 °C 600.00 s / 141.74 Wh / 49.83 °C; new 40 °C 760.25 s / 189.79 Wh / 58.19 °C; end-of-life 40 °C 314.75 s / 83.84 Wh / about 60.00 °C, thermal cutoff before 480 s and 100 Wh. What-ifs for that case: 81.3 % current completes the full run to cutoff (over the first 480 s the band is 79.5–83.3 %) (revised mission; the new-cell 95.6 % stops at 318.5 s); no supported coolant offset does (`scenario_study.py`).
 > - **Temperatures.** The P28A data sheet's 60 °C is an *ambient* discharge limit. The engine's 60 °C is a *hottest-cell screening ceiling* chosen by the team (DES); the 3 °C headroom is the preferred screening margin; the 55 °C derate indicator is an estimated hottest-cell temperature. Wherever this document says "cell limit", read "hottest-cell screening ceiling".
 > - **Uncertainty** results are fractions of simulated scenarios under stated ranges (R-B, new cells, 40 °C, original mission, 300 draws): 78.7 % below the ceiling and 31.7 % keeping 3 °C with the 3–7 °C coolant range; 32.7 % and 10.7 % with the 3–15 °C range.
 > - **AI at equal budget** (`ai_baseline_study.py`): with 21 runs each, an even 3 × 7 grid called 438 of 441 reference points correctly on R-B (1 false pass, 0.008 °C over the 57 °C line; 2 false fails), active learning 441 of 441; R-C 440 vs 441. "Safe" below means "met the simulated thermal target".
@@ -62,16 +62,16 @@ A checker then compares the results with 12 requirements and 12 rules. It says w
 4. **One last rule took one more change.** A low-loss BMS power path closes C4. Its cost is covered by dropping active balancing, which no requirement depends on.
 5. **Closest design, proposed for prototyping (R-B):** 4S5P P28A, nickel-clad copper busbar, liquid cold plates, low-loss BMS, passive balancing.
    - Rating: 14.4 V, 14.0 Ah, 202 Wh.
-   - Checks: every requirement and every rule is met, with no FAIL and no WARN. One MARGINAL remains: on a 40 °C day the hot cell peaks at 58.2 °C, inside the 3 K uncertainty band. The derate rule covers it.
+   - Checks: 13 PASS, 1 MARGINAL, no FAIL and no WARN. The MARGINAL is R4: on a 40 °C day the hot cell peaks at 58.2 °C, 1.19 K short of the preferred 3 K headroom. So R-B is the closest design, not one that meets every selected target; a derate to 95.6 % of the mission current closes the gap (a revised mission).
    - At 25 °C: 187 Wh over the 760 s mission.
    - At end of life: 142 Wh.
    - Module: 1434 g, ₹18,216, 0.82 L.
-   - The result needs the coolant to return within 5 K of ambient. That becomes the radiator specification.
+   - The model assumes the coolant returns 5 K above ambient; keeping the 3 K headroom at full current needs it within 3.63 K (new cells, full run). That becomes the radiator specification (about 25 W/K).
 
 Three further checks back the choice of R-B as the design to study:
 
-- **Automatic search:** of all 640 combinations of cell, parallel count, busbar, cooling, balancing and BMS at 4S (480 in round 1, with a 3-cell library; 640 in round 2, after adding a 4th cell), only 7 meet every requirement. All 7 are 4S5P P28A with liquid cooling. R-B sits on the cost, mass and hot-day-margin trade-off front (5.8).
-- **Uncertainty:** every assumption was drawn across its plausible range, 300 times. R-B meets R3, R5 and R11 in 100 % of samples and finishes the 40 °C mission in 79 %. The v2 pick meets all four in 0.7 %. The cheaper nickel-busbar point on the front (R-C, ₹17,148) finishes the 40 °C mission in only 64 %. The search and uncertainty study also rank which tests matter most: coolant offset, cooling strength and cell spread drive the hot-day risk (5.9).
+- **Automatic search:** of all 640 combinations of cell, parallel count, busbar, cooling, balancing and BMS at 4S (480 in round 1, with a 3-cell library; 640 in round 2, after adding a 4th cell), 7 fit the ₹19,000 module budget with no hard failure, and 0 meet every selected target (all 7 miss the 3 K headroom). All 7 are 4S5P P28A with liquid cooling. R-B sits on the cost, mass and hot-day-margin trade-off front (5.8).
+- **Uncertainty:** every assumption was drawn across its plausible range, 300 times. R-B meets R3, R5 and R11 in 100 % of samples and stays under the 60 °C ceiling on the 40 °C mission in 78.7 % (keeps the 3 K headroom in 31.7 %). The v2 pick meets all four in 0.7 %. The cheaper nickel-busbar point on the front (R-C, ₹17,148) finishes the 40 °C mission in only 64 %. The search and uncertainty study also rank which tests matter most: coolant offset, cooling strength and cell spread drive the hot-day risk (5.9).
 - **External evidence:** the model predicts 2.80 Ah at 0.56 A. An independent test measured 2.745–2.787 Ah on four cells, so the model is within 2 %. The model does not lose capacity at high current, so we re-ran R-B with only the manufacturer's guaranteed minimum of 2.50 Ah per cell. It still meets R5 and R11, with 167 Wh and 128 Wh (9.5).
 
 We do not claim liquid cooling, PCM or active balancing as new ideas. What is new is the workflow around them:
@@ -206,6 +206,7 @@ Cell terminal voltage: `V = OCV(SOC) − I_cell × R_eff − v_p`, with `R_eff =
 - `R(T) = R25 × exp(−0.015 (T − 25))`, floor 8 mΩ (ASM).
 - `f(SOC) = 1 + 0.6 × exp(−SOC / 0.08)` (ASM), so resistance rises near empty.
 - `v_p` is the polarization voltage on one RC branch, `dv_p/dt = (I_cell × R_p − v_p) / τ`, with R_p = 8 mΩ and τ = 30 s (ASM). The heat in that branch, `v_p² / R_p`, is counted.
+- Heat into the cell thermal node is `q = N × (I_cell² × (R_eff) + v_p² / R_p)`, with `R_eff` including the busbar share. The BMS FET and shunt dissipation (`I² × (R_shunt + R_FET)`, 14.7 W at the 140 A burst for the low-loss path, about 3.5 W averaged over M1) is checked separately by rule C4 and is not added to the cell node; the BMS board sits above the top cold plate. Adding it would raise the hot-day peak slightly, so this is listed as a known limitation.
 - OCV is a generic NMC table (ASM). Test T1 replaces it.
 - Interconnect resistance per branch (ASM): nickel strip 3.0 mΩ, nickel-clad copper 0.8 mΩ.
 - End of life: capacity × 0.80, R25 × 1.5 (ASM).
@@ -344,7 +345,7 @@ What this table shows:
 
 - At 25 °C the liquid designs meet R3 and R5. The 143 Wh is 89 % of the 161 Wh nominal; the rest is lost as voltage sag. All three stop at exactly 600 s because the third burst starts then and pulls the voltage below 2.5 V per cell. The mission is defined as "until a limit trips", so this is the mission's length for this pack, not a fixed target.
 - At 40 °C, Option 2 and 2a stop at the limit around 310 s. Option 2b's 47 °C PCM still has latent capacity when the 35 °C PCM is already molten, and it finishes. But the hot cell peaks 0.04 K below the limit. The checker therefore reports MARGINAL: inside the 3 K model uncertainty, never shown as PASS. Its 170 kJ/kg latent heat is our own guess. We do not rely on this result.
-- **At end of life every 4S4P design fails R11.** The liquid designs run 471–472 s against the 480 s requirement: 20 % less capacity runs out just before the third burst. v2 did not check end of life, so it recommended a module that would stop meeting its own requirement as it aged.
+- **At end of life all 40 P28A 4S4P designs fail R11.** (Across the 640-row search, 112 of the 160 four-parallel designs fail R11; the other 48, 24 P42A and 24 Samsung 40T, avoid that failure but fail other requirements.) The P28A liquid designs run 471–472 s against the 480 s requirement (the earlier pick: 471.5 s): 20 % less capacity runs out just before the third burst. v2 did not check end of life, so it recommended a module that would stop meeting its own requirement as it aged.
 
 ### 5.3 Derating, constant current, ageing
 
@@ -422,7 +423,7 @@ R-A still carries the C4 warning: 29 W in the BMS at 140 A. R-B swaps in the low
 **Proposed next step: prototype R-B (the closest design, not an approved one),** on these conditions:
 
 1. **Keep the hot-day derate rule.** At 40 °C the hot cell peaks at 58.2 °C, 1.8 K below the limit. That is inside model uncertainty, so the BMS cuts the burst when the hot-cell estimate passes 55 °C. With a 3 K margin the module still serves 96 % of M1 (k = 0.96).
-2. **Specify the radiator from this model.** The average heat on a 40 °C mission is 64.9 kJ over 760 s, which is 85 W (CALC from the run). R-B finishes the 40 °C mission as long as the coolant returns within 5 K of ambient (section 5.7). The vehicle-side loop therefore needs about 85 / 5 = 17 W/K from coolant to air. That is the first item to agree with the vehicle side.
+2. **Specify the radiator from this model.** The average heat on a 40 °C mission is 64.9 kJ over 760 s, which is 85 W (CALC from the run). At the assumed 5 K coolant offset R-B finishes the 40 °C mission but only MARGINAL (1.81 K headroom). Keeping the 3 K headroom at full current needs the coolant within 3.63 K of ambient (section 5.7), so the vehicle-side loop needs about 85 / 3.63 ≈ 25 W/K from coolant to air (17 W/K only holds the 5 K assumption). That is the first item to agree with the vehicle side.
 3. **Confirm the low-loss power path on the bench.** It has 14.7 W against a 15 W budget, which is the tightest PASS in the design. Measure the FET and shunt drop at 10–20 A and scale by I².
 4. **Close the remaining ASM values with the one-day bench plan (section 9), in the order the uncertainty study gives (5.9):** the radiator offset, then T2 (heating), T5 (cell spread on 30+ cells) and T4 (pulses). Only the hot-day verdict is uncertain, and these four inputs drive it.
 5. **Add active balancing back as an option** if the module will be cycled several times a day, so that the 9.3 h passive balance never catches up. The cost is ₹1,235 and 15 g.
@@ -469,7 +470,7 @@ R-B's 25 °C verdict and its end-of-life verdict hold across both sweeps. Its 40
 | R5, mission energy | 228 |
 | R7, cost | 200 |
 
-**7 designs meet every requirement, and all 7 are still 4S5P P28A with liquid cooling** — none of the 160 new Samsung 40T combinations passes (every one fails C5, the 40T's narrower 0–45 °C charge window versus P28A's 0–60 °C; see the round-2 note). The 7 differ only in busbar, balancing and BMS path. Four of them carry the C4 warning (standard BMS), which leaves three clean designs. Two of those form the trade-off front on cost, mass and 40 °C margin:
+**7 designs fit the budget with no hard failure (0 meet every selected target), and all 7 are still 4S5P P28A with liquid cooling** — none of the 160 new Samsung 40T combinations passes (every one fails C5, the 40T's narrower 0–45 °C charge window versus P28A's 0–60 °C; see the round-2 note). The 7 differ only in busbar, balancing and BMS path. Four of them carry the C4 warning (standard BMS), which leaves three clean designs. Two of those form the trade-off front on cost, mass and 40 °C margin:
 
 | Front design | Cost | Mass | 40 °C margin |
 |---|---|---|---|
@@ -540,7 +541,7 @@ Round 1 (sections 5.1–5.9) tested and documented the existing engine. Round 2 
 
 **1. Broadening the cell library (3 → 4 cells) did not change the winner.** We added a fourth cell, the Samsung SDI INR21700-40T, from its own manufacturer spec (4000 mAh standard / 3900 mAh rated, 12 mΩ AC-1kHz impedance, 35 A continuous without a thermal cut, 70 g max, 0–45 °C charge window) cross-checked against an independent bench review that measured 12 ± 0.5 mΩ DC internal resistance at 4 A — the datasheet and an outside measurement agree. It is a plausible competitor: higher per-cell capacity (4.0 vs 2.8 Ah) and a similar continuous-discharge rating to P28A. Searching all 640 combinations with it included (5.8) found that **every single Samsung 40T configuration at 4S fails C5** — its narrower 0–45 °C charge window cannot absorb a 1C charge at 40 °C ambient without the hot cell exceeding 45 °C by end of charge, something P28A's wider 0–60 °C window tolerates — and 112 of the 160 configurations also fail R6 (module mass), because the 40T is roughly 50 % heavier per cell than P28A. The recommendation is unchanged, and it is unchanged for a disclosed, checkable reason rather than because the cell was never tried.
 
-**2. A current India BOM pricing check (late 2026) confirmed the figures already in the BOM, it did not need to correct them.** We re-queried retail listings for the Molicel P28A across four independent Indian sellers (hubtronics.in ₹459, indianhobbycenter.com ₹397, zbotic.in ₹424.80, st.robu.in ₹529, all GST-inclusive, single-unit pricing). The engine's existing $4.50/cell assumption (×₹95/USD = ₹427.50) sits inside that spread, so the BOM figures in 4.9 and 5.6–5.8 stand unchanged. This is a genuine check, not a rubber stamp: it would have been reported as a correction if the listings had disagreed.
+**2. A current India BOM pricing check (late 2026) confirmed the figures already in the BOM, it did not need to correct them.** We re-queried retail listings for the Molicel P28A across Indian sellers. Three listings are dated and published with links in `tables_bom_sensitivity.md` (read 6 Dec 2026: indianhobbycenter.com ₹397, zbotic.in ₹424.80, hubtronics.in ₹459, all GST-inclusive, single-unit). A fourth reading (st.robu.in ₹529) has no saved date or link, so it is no longer quoted. The engine's existing $4.50/cell assumption (×₹95/USD = ₹427.50) sits inside the dated range; R-B stays within the ₹19,000 module budget up to ₹466.70 per cell, and at ₹529 the module would cost ₹20,246, so the BOM figures in 4.9 and 5.6–5.8 stand unchanged. This is a genuine check, not a rubber stamp: it would have been reported as a correction if the listings had disagreed.
 
 **3. Stress-testing the liquid-cooling sink-offset assumption against outside literature materially erodes R-B's hot-day confidence, and this is the main actionable finding of round 2.** `sink_offset_liquid` (how far the coolant return runs above ambient) was an ASM-tagged engineering guess of 5 K, swept 3–7 K in the 5.9 uncertainty study — with no outside source behind either number. *Rules of Thumb for Chemical Engineers* (S. Hall, 5th ed., Butterworth-Heinemann, 2012) gives 10–15 °C as the typical approach temperature for a generic air-cooled heat exchanger — a more conservative, industrial-scale figure than our small-loop guess. We did not quietly swap in the pessimistic number; instead the engine now carries a second, explicitly labelled range (`UQ_RANGES_LIT_CONSERVATIVE`, sink offset widened to 3–15 K, available via `--uq-lit-conservative`) and we re-ran the same 300-sample study R-B was scored on in 5.9:
 
@@ -659,6 +660,49 @@ This turns the vaguest assumption in the model into a measurable acceptance test
 **What changes.** Three cheap design actions follow: route the extra thermistors to the MCU, set the over-temperature trip on the sensor 3.7 K below the cell limit (or move one sensor to the hottest position), and add a pack fuse. None is in the BOM or the cost yet; they are listed as next steps, not claimed as done.
 
 **Limits.** Readiness is on paper only. AIS-156 type approval needs the tests at an accredited lab. The clause values for spacing and fuse rating were not copied into the tool; the items say what to confirm.
+
+### 5.16 Round 10: a per-cell thermal network checks the lumped hot-cell rule
+
+**Question.** The twin has one lumped cell node and estimates the hottest cell as `T_avg + (f² − 1)(T_avg − T_sink)` with the p95 branch factor f = 1.1783. Is that rule optimistic or conservative, and does it change any verdict?
+
+**Method.** `thermal_network_study.py` builds R-B as 20 thermal nodes, one per cell, on the same grid as the 3D Lab and FEM. Each cell gets its own DC resistance (8 % spread) and busbar branch resistance (15 % spread), its own polarisation branch and heat capacity, and its own path to the plates (12.5 W/K / 20). The five cells of a series group share one terminal voltage, so current follows 1 / R_eff(T, SOC) every 0.25 s step and a hotter cell takes more current. Neighbours exchange heat through the holder (G_cc = 0, 0.1, 0.3 W/K, ASM). 300 seeded draws (seed 7), 40 °C, original mission. **Self-check:** with no spread and G_cc = 0 the network reproduces the twin's average-cell peak (54.497 °C) to 0.000 K and its run time (760.25 s).
+
+| Case (R-B, 40 °C, new cells unless noted) | Twin (lumped rule) | Per-cell network, p50 / p95 |
+|---|---|---|
+| G 12.5 W/K, G_cc 0 / 0.1 / 0.3 | 58.19 °C | 55.43 / 56.03, 55.23 / 55.75, 55.06 / 55.46 °C |
+| FEM G 10.7 W/K | 59.46 °C | 56.19 / 56.73 °C; keeps 3 K in 98.7 % |
+| FEM G 8.0 W/K | 60 °C cutoff at 316.0 s | 58.33 / 58.91 °C; none reach 60 °C, none keep 3 K |
+| End of life, G 12.5 W/K | 60 °C cutoff at 314.75 s | 58.22 / 59.0 °C; all draws run 600 s |
+| + BMS FET and shunt heat in the cells (3.5 W average, 14.7 W at 140 A) | not in the node (rule C4) | 55.66 / 56.18 °C |
+
+**Answer.** The lumped rule is conservative by about 2.4 K at the p95. Two physical effects the rule ignores pull the hot cell back: a hot cell's own polarisation voltage rises and pushes current to its neighbours within the 30 s time constant, and the burst lasts 20 s of every 300 s, so the worst cell's extra heat is averaged by the module's thermal mass. This agrees in direction with liionpack (worst-cell heat factor p95 1.25 against the twin's 1.39, section 5.10) and in level with the 3D FEM (hottest cell 55.2–57.6 °C at 8.0–10.7 W/K).
+
+**What changes.** No verdict is changed. R-B stays MARGINAL and the aged 40 °C case stays a thermal cutoff, because the published verdicts use the conservative lumped rule until bench tests T2 (heat capacity) and T5 (cell and busbar spread) measure the inputs. The network shows the margin we are not claiming: with per-cell physics the aged module completes the 40 °C mission at about 59 °C instead of stopping at 314.75 s, so the derate rule is a safety margin rather than the only thing keeping the pack under the ceiling. The BMS heat raises the network p95 by about 0.4 K, so leaving it out of the lumped node is smaller than the lumped rule's own conservatism. All values are simulation with ASM spreads and conductances.
+
+### 5.17 Round 11: what makes R-B pass depends on the cold plates (10 Dec 2026)
+
+`cooling_bounds_study.py` reruns R-B (new cells, 40 °C, full run) at the twin's plate conductance and at the 3D FEM's two values for the same plates, and solves for the current scale and the coolant rise that keep 3 K headroom (`results_cooling_bounds.json`).
+
+| Cell-to-coolant (plate) conductance | Peak, full current | Current that keeps 3 K | Coolant rise that keeps 3 K at full current |
+|---|---|---|---|
+| 12.5 W/K (twin, ASM) | 58.19 °C, MARGINAL | 95.6 % | ≤ 3.63 °C |
+| 10.7 W/K (FEM, high end) | 59.46 °C, MARGINAL | 91.2 % | ≤ 2.12 °C |
+| 8.0 W/K (FEM, low end) | 60 °C at 316 s, FAIL | 82.7 % | none, not even 0 °C |
+
+The 3.63 °C coolant spec is therefore conditional on the plates reaching 12.5 W/K. Plate conductance (cells to coolant) and radiator conductance (coolant to air, about 25 W/K for the quoted load) are separate numbers. The next gate measures both on the loop and reruns the same decision; it does not assume R-B passes because the radiator reaches 3.6 °C.
+
+Other corrections in this round (all in the deck, this document and `tests/test_round5_claims.py`):
+
+* R11 and four-parallel designs: of the 160 4P designs in the 640-row search, 112 fail R11; the other 48 (24 P42A, 24 Samsung 40T) avoid that failure but fail other requirements. All 40 P28A 4S4P designs fail R11; the earlier pick runs 471.5 s against 480 s.
+* No design that keeps the 3 °C margin avoids a hard failure. The cheapest that keeps it, P42A 4S5P (₹17,338), fails R6 (1.87 kg), R12 (1.14 L) and C5.
+* BattMo.jl vs PyBaMM (Chen2020, scaled pattern): 16.29 / 23.24 / 669.54 mV RMS at 20 / 30 / 50 % of the mission C-rate. At 50 % both codes reach the 2.5 V cutoff; the cause of the large gap is not yet demonstrated, so agreement is claimed only at the lower loads. The PyBaMM peaks reuse the twin's thermal network and proxy cells.
+* FEM, plates under and over: 55.2–57.6 °C under uniform heating; 57.0–59.4 °C in the hot125 case.
+* Literature-fitted resistance: 58.93 °C against 57.70 °C with the data-sheet value, both over the first 480 s.
+* C4 is 14.70 W against 15 W (0.30 W spare). The 78.7 / 31.7 % shares are nominal simulated shares (32.7 / 10.7 % on the wider coolant range).
+* Price check: three dated listings (₹397–459, 6 Dec 2026). R-B stays within budget up to ₹466.70 per cell; at ₹529 it would cost ₹20,246.
+* Bench: T5 needs at least 30 cells (about ₹11,910 at ₹397), so it is priced as a separate follow-on, not part of the ≤ ₹5,400 bench day.
+* Business: market categories are kept separate; ₹12.3 lakh/yr scenario = 16 × ₹42.75k + 20 × ₹15k + 10 × ₹25k; calibration margin 78.4 % before labour, equipment, acquisition and support. ₹15,960 is the BOM of a rejected simulated design, not a realised saving.
+* AIS-156 table is a design-stage self-assessment; A7 means design hash and passport fields, with serial and batch records only at manufacture.
 
 ## 6. Conflict and limit checker
 
@@ -880,6 +924,8 @@ These figures are context, not our addressable market:
 
 The comparable commercial tool is MATLAB with Simscape Battery. Its academic annual licence lists MATLAB at USD 330 and Simscape Battery at USD 330 (about ₹31,350 each at ₹95/USD), and Simscape Battery also needs Simulink and Simscape (sources 15, 16). Open-source solvers such as PyBaMM are free. So paid value has to come from the workflow (checker, traceability, calibration, browser access), not from the solver.
 
+**Market sizing (10 Dec 2026, hypothesis with sources).** India's battery-simulation software market is estimated at US$42.5 million in 2025, growing to US$109 million by 2030 ([MarketsandMarkets, India battery simulation software](https://www.marketsandmarkets.com/Market-Reports/geography/battery-simulation-software-market/India)). Reachable users today: 222 e-2W makers (source 3), 95 Indian drone makers holding DGCA type certificates by December 2025 ([NIIR drone market note, citing DGCA](https://www.niir.org/market-research/drone-market)) and 90 eBAJA teams (source 4). At the top of the start-up and team price hypotheses (₹57k and ₹20k a year) that is about ₹2.0 crore a year. A three-year goal of 16 firms, 20 teams and 10 calibrations gives about ₹12 lakh a year. Running cost is close to zero (static page on the user's laptop); a calibration at ₹25k against a bench day of at most ₹5,400 leaves about 78 % gross margin. None of these prices has been tested with a buyer.
+
 ### 10.3 Offer
 
 | Tier | Who | What | Price |
@@ -923,9 +969,9 @@ The baseline cannot finish the mission at all, so the extra cost buys the abilit
 
 Limitations:
 
-1. The thermal model is lumped. Temperature differences between cells come from the Monte Carlo current factor, not from geometry.
+1. The thermal model is lumped. Temperature differences between cells come from the Monte Carlo current factor, not from geometry. A 20-node per-cell network (5.16) shows this rule is about 2.4 K conservative; verdicts keep the lumped rule until bench data exist.
 2. Resistance, polarization, heat capacity, PCM data, convection, coolant coupling and the end-of-life factors are all ASM until section 9 is done. Absolute temperatures may be off by several kelvin. Rankings and trends are more reliable than absolute values, and the MARGINAL band exists for this reason.
-3. The 40 °C conclusion depends on the coolant offset (section 5.7). No radiator has been sized; 5.6 states the needed 17 W/K.
+3. The 40 °C conclusion depends on the coolant offset (section 5.7). No radiator has been measured; 17 W/K holds the assumed 5 K offset and about 25 W/K is needed for the 3 K headroom (3.63 K offset).
 4. Low-current tests calibrate the structure, and the jump to 28–35 A per cell relies on I²R scaling.
 5. Geometry is an envelope estimate. The cold plates sit under and over the cells; the 3D FEM (Annexure 26) gives this layout G = 8.0–10.7 W/K against the twin's assumed 12.5 W/K, with a hottest cell of 55.2–59.4 °C that brackets the twin's 58.19 °C. The 3D views draw that geometry. The colours show the lumped model's two temperatures, the hot cell and the module average. They are not a per-cell thermal map, and which cell is drawn as the hot one is illustrative.
 6. Costs are small-quantity retail, ±30 %. Two cell prices and the low-loss BMS cost are assumptions.
@@ -934,6 +980,7 @@ Limitations:
 9. The mission and R4–R8, R11, R12 are our assumptions.
 10. The generic OCV table has no knee below 0 % SOC, and the model has no low-temperature capacity loss, so it gives full capacity at any current and temperature (found in 9.5). The finalists are re-checked at the specification's minimum capacity, but below about 15 °C the model should not be used until T1 and T4 are done.
 11. Every result is simulated, synthetic, or checked against published data only. No bench measurement of our own and no user interview has been made yet.
+12. BMS FET and shunt heat (about 3.5 W averaged over M1) is checked by rule C4 but not added to the cell thermal node (section 4.2); the per-cell network (5.16) puts its effect at about +0.4 K on the hot cell.
 
 | Risk | Impact | Mitigation |
 |---|---|---|
@@ -1027,7 +1074,7 @@ Open `bess_dashboard.html` in any browser. It opens on the home page; `bess_dash
 |---|---|---|
 | Hot-cell estimate measured from the sink, not the ambient | v2 multiplied the 5 K coolant offset by 1.32 | liquid designs about 1.3 K cooler; 2b reaches MARGINAL at 40 °C |
 | Current factor from a Monte Carlo per design | v2 used one nickel-busbar value (1.15) for every design | Cu-Ni 4P: 1.163; Cu-Ni 5P: 1.178 |
-| End-of-life requirement R11 | the brief asks how ageing propagates to the system | every 4S4P design fails |
+| End-of-life requirement R11 | the brief asks how ageing propagates to the system | all 40 P28A 4S4P designs fail (112 of 160 four-parallel designs) |
 | Geometry, R12 and C12 | the brief lists size and mechanical | Option 2's PCM does not fit |
 | Cell library, NS/NP and config files | the brief asks for a reusable platform | design-space exploration in 5.5 |
 | C2 FAIL level, C5, C8 chip selection, C10 coded | rules that v2 described but did not code | the 30Q and P42A conflicts are caught |

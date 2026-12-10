@@ -50,6 +50,8 @@ SCRIPTS = [  # (what, script, file it writes, slow?) -- run in a temporary folde
     ("extra studies: aged-cell current derate, R-B vs R-C trade", "extra_studies.py", "results_extra.json", False),
     ("coolant offset from published radiator conductances (refs 31, 32)", "coolant_offset_literature.py", "results_coolant_lit.json", False),
     ("P28A resistance fitted to published discharge data (Battery Mooch)", "literature_calibration.py", "literature_calibration.json", False),
+    ("per-cell thermal network (20 nodes) vs the lumped hot-cell rule, FEM G, end of life, BMS heat", "thermal_network_study.py", "results_thermal_network.json", False),
+    ("R-B at twin vs FEM plate conductance: peak, current and coolant rise for 3 K", "cooling_bounds_study.py", "results_cooling_bounds.json", False),
 ]
 NODE_TESTS = ["test_parity.js", "test_parity_lfp.js", "test_parity_finder.js", "test_parity_decision.js"]
 
