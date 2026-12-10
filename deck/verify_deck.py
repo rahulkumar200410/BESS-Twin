@@ -8,7 +8,7 @@ Checks
   (b) QR codes: every page that should carry a QR decodes with zbarimg at 400 DPI, to a known URL;
   (c) text: key numbers match the committed results, known stale wordings are gone;
   (d) submission: file name follows "Leader's First Name_Team Name_Institute Name", size < 5 MB, 20 pages.
-Needs PyMuPDF (pip install pymupdf) and zbarimg (apt install zbar-tools). Exit code 1 on any failure.
+Needs PyMuPDF (pip install pymupdf) and zbarimg (apt install zbar-tools) or zxing-cpp (pip install zxing-cpp). Exit code 1 on any failure.
 """
 import json, os, re, subprocess, sys, tempfile
 
@@ -63,7 +63,11 @@ QR_PAGES = {1: [SITE], 7: [SITE, "https://github.com/rahulkumar200410/BESS-Twin"
 with tempfile.TemporaryDirectory() as td:
     for pg, want in QR_PAGES.items():
         png = os.path.join(td, f"p{pg}.png"); doc[pg - 1].get_pixmap(dpi=400).save(png)
-        got = subprocess.run(["zbarimg", "-q", "--raw", png], capture_output=True, text=True).stdout.split()
+        try:
+            got = subprocess.run(["zbarimg", "-q", "--raw", png], capture_output=True, text=True).stdout.split()
+        except FileNotFoundError:   # no zbarimg: fall back to zxing-cpp (pip install zxing-cpp pillow)
+            import zxingcpp; from PIL import Image
+            got = [r.text for r in zxingcpp.read_barcodes(Image.open(png))]
         ok(len(got) >= len(want) and all(any(g.startswith(w) for g in got) for w in want), f"page {pg}: QR decodes to {[g[:60] for g in got]}")
         if pg == 19 and got:
             import base64
@@ -92,13 +96,19 @@ checks = {
     "AI runs": "21 (4.8 %)",
 }
 for k, v in checks.items(): ok(v in flat, f"{k}: '{v}' on the slides")
-stale = {"per-cell nodes planned (W4)": "roadmap says W5", "~₹1,300 (ASM)": "bench day is ₹2,300–5,400 (slide 7)", "Final_11_9": "working file name",
+stale = {"per-cell nodes planned (W4)": "roadmap says W5", "per-cell nodes planned (W5)": "network is built (A5)", "~₹1,300 (ASM)": "bench day is ₹2,300–5,400 (slide 7)", "Final_11_9": "working file name",
          "full power in 16": "India counts: 8 of 17 meet 57 °C, 9 need < 100 % current", "Stop at 4.25 V on charge": "charge setpoint is 4.20 V; 4.25 V is the backup trip",
          "59.5–60.0": "10.7 W/K gives 59.46 °C; 8.0 W/K hits the cutoff at ~316 s", "passes cleanly": "none of the 7 meets every target",
-         "AI cuts runs 21×": "21 runs; 441 used to check", "match our simulator on all": "equal-budget grid gets 438/441"}
+         "AI cuts runs 21×": "21 runs; 441 used to check", "match our simulator on all": "equal-budget grid gets 438/441",
+         "R25·(1 − a·": "engine uses R25·e^(−a·ΔT)", "R_shunt + R_FET)": "BMS heat is rule C4, not in the cell node",
+         "every 4S4P design fails R11": "only the 40 P28A 4S4P (112 of 160 four-parallel) fail R11", "Each check passes on its own": "new-cell R4 is MARGINAL",
+         "The two codes agree": "BattMo-PyBaMM 669.5 mV RMS at 50 %", "+ CFD agree": "cross-checks are proxy cells", "₹397–529": "three dated listings ₹397–459",
+         "4 sellers": "three dated listings", "15 W at 140 A": "C4 is 14.70 W against 15 W", "median < 15 min to a passing design": "zero designs pass; task changed"}
 for s_, why in stale.items(): ok(s_ not in flat, f"stale text '{s_}' gone ({why})")
 for s_ in ["grid 438", "4.20 V", "59.46", "team limit"]: ok(s_ in flat, f"round-3 wording present: '{s_}'")
-ok("per-cell nodes planned (W5)" in flat and "W5" in flat, "per-cell thermal nodes are W5 on A2 and the roadmap")
+for s_ in ["all 40 P28A 4S4P", "12.5 W/K", "16 / 23 / 670 mV", "14.70 W", "₹466.70", "91.2 %", "82.7 %", "≤ 2.12 °C", "MarketsandMarkets, Aug 2026", "78.4 %"]:
+    ok(s_ in flat, f"round-5 wording present: '{s_}'")
+ok("per-cell network built (A5)" in flat and "Per-cell thermal network: built" in flat, "per-cell network is reported as built on A2 and the roadmap")
 
 print("\n".join(notes + fails))
 print(f"\n{len(notes)} PASS, {len(fails)} FAIL  ({name})")

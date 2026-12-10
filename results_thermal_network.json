@@ -1,0 +1,119 @@
+{
+ "design": "R-B 4S5P low-loss",
+ "ambient_C": 40.0,
+ "coolant_offset_K": 5.0,
+ "draws": 300,
+ "seed": 7,
+ "assumptions": {
+  "cell_sigma": 0.08,
+  "branch_sigma": 0.15,
+  "G_plate_W_per_K_per_cell": 0.625,
+  "G_cc_W_per_K": "0 / 0.1 / 0.3 (ASM, holder conduction between neighbours)",
+  "tag": "ASM"
+ },
+ "twin_lumped": {
+  "Thot_max": 58.186,
+  "Tavg_max": 54.497,
+  "f_p95": 1.1783
+ },
+ "selfcheck": {
+  "twin_Tavg_max": 54.497,
+  "network_uniform_Tavg_max": 54.497,
+  "difference_K": -0.0,
+  "twin_runtime_s": 760.25,
+  "network_runtime_s": 760.25
+ },
+ "network_nominal_no_spread": {
+  "t": 760.25,
+  "reason": "capacity exhausted",
+  "Wh": 189.79,
+  "Thot_max": 54.497,
+  "Tavg_max": 54.497,
+  "hot_cell": 0,
+  "hot_cell_pos": [
+   0,
+   0
+  ],
+  "hot_cell_group": 1,
+  "t60": null
+ },
+ "network_spread": {
+  "G_cc=0.0": {
+   "p50": 55.43,
+   "p95": 56.03,
+   "max": 56.64,
+   "share_hitting_60C": 0.0,
+   "share_keeping_3K": 1.0,
+   "hottest_in_group": [
+    66,
+    82,
+    82,
+    70
+   ]
+  },
+  "G_cc=0.1": {
+   "p50": 55.23,
+   "p95": 55.75,
+   "max": 56.21,
+   "share_hitting_60C": 0.0,
+   "share_keeping_3K": 1.0,
+   "hottest_in_group": [
+    72,
+    79,
+    71,
+    78
+   ]
+  },
+  "G_cc=0.3": {
+   "p50": 55.06,
+   "p95": 55.46,
+   "max": 55.85,
+   "share_hitting_60C": 0.0,
+   "share_keeping_3K": 1.0,
+   "hottest_in_group": [
+    78,
+    73,
+    65,
+    84
+   ]
+  }
+ },
+ "fem_bounded": {
+  "G=10.7 W/K": {
+   "twin_lumped_Thot": 59.46,
+   "twin_lumped_t": 760.25,
+   "network_p50": 56.19,
+   "network_p95": 56.73,
+   "share_hitting_60C": 0.0,
+   "share_keeping_3K": 0.987
+  },
+  "G=8.0 W/K": {
+   "twin_lumped_Thot": 60.03,
+   "twin_lumped_t": 316.0,
+   "network_p50": 58.33,
+   "network_p95": 58.91,
+   "share_hitting_60C": 0.0,
+   "share_keeping_3K": 0.0
+  }
+ },
+ "end_of_life_40C": {
+  "twin_lumped_t": 314.75,
+  "twin_lumped_reason": "hot-cell limit",
+  "network_runtime_p50": 600.0,
+  "network_runtime_p05": 600.0,
+  "network_peak_p50": 58.22,
+  "network_peak_p95": 59.0,
+  "share_hitting_60C": 0.0,
+  "share_completing_480s": 1.0
+ },
+ "bms_heat": {
+  "W_at_burst": 14.7,
+  "W_mission_average": 3.5,
+  "network_with_bms_heat_G_cc_0_1": {
+   "p50": 55.66,
+   "p95": 56.18,
+   "share_hitting_60C": 0.0
+  }
+ },
+ "seconds": 94.6
+}

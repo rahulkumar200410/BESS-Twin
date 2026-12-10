@@ -824,10 +824,11 @@ function makeScene() {
       wires.add(new T.Mesh(new T.TubeGeometry(cv3, 24, .45, 6, false), new T.MeshStandardMaterial({color: [0xEF4444, 0xF59E0B, 0x22C55E, 0x3B82F6, 0xA855F7][j % 5], roughness: .5})));
     }
     addPart(wires, "wires", "Balance / sense leads", new T.Vector3(0, 80, 0));
-    // NTC sensors on 3 cells
-    const ntcs = new T.Group();
-    [0, hotCellIdx, N - 1].forEach(k => { const cc = cells[k].g.position; const s = new T.Mesh(new T.SphereGeometry(1.6, 16, 12), M.ntc); s.position.set(cc.x + R * .7, y0 + H * .6, cc.z + R * .7); ntcs.add(s); });
-    addPart(ntcs, "ntc", "NTC temperature sensors (3)", new T.Vector3(0, 70, 0));
+    // NTC sensors: 2 per series group (engine THERMISTORS_PER_GROUP = 2): the most enclosed cell and an edge cell of each group
+    const ntcs = new T.Group(), ntcIdx = [];
+    for (let sg = 0; sg < NS; sg++) { const grp = cells.filter(c => c.j % NS === sg).sort((a, b) => a.centreDist - b.centreDist); if (grp.length) { ntcIdx.push(grp[0].k); if (grp.length > 1) ntcIdx.push(grp[grp.length - 1].k); } }
+    ntcIdx.forEach(k => { const cc = cells[k].g.position; const s = new T.Mesh(new T.SphereGeometry(1.6, 16, 12), M.ntc); s.position.set(cc.x + R * .7, y0 + H * .6, cc.z + R * .7); ntcs.add(s); });
+    addPart(ntcs, "ntc", `NTC temperature sensors (${ntcIdx.length}, 2 per series group)`, new T.Vector3(0, 70, 0));
     // power leads and connector
     const lead = (col, z) => { const m = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3([new T.Vector3(-bx / 2 + 6, y0 + H + 2, z), new T.Vector3(-bx / 2 - 18, y0 + H + 14, z), new T.Vector3(-bx / 2 - 48, y0 + H + 8, z * .4)]), 30, 2.2, 10, false), col); return m; };
     const pwr = new T.Group(); pwr.add(lead(M.red, -bz / 2 + pitch * .5)); pwr.add(lead(M.black, bz / 2 - pitch * .5));
@@ -988,7 +989,7 @@ const PART_INFO = {
   plate: () => ({t: "Aluminium cold plate", rows: [["Position", "one under the cells, one over the busbars (axial cooling)", "DES"], ["Thickness", "4 mm each, about 75 g each", "ASM"], ["Coolant above ambient", `${S.off.toFixed(1)} K`, "ASM"], ["Module-to-coolant conductance G", `${(B.build(S.cfg).cool.G_ca || 0).toFixed(1)} W/K × ${S.g.toFixed(2)}`, "ASM"]], note: "The 3D FEM tab shows what G a real layout gives. Side plates alone are far below the twin's value; a plate under the cells plus fins between columns gets close."}),
   fin: () => ({t: "Aluminium fin", rows: [["Thickness", "1 mm", "ASM"], ["Role", "Carries heat from the inner columns down to the cold plate", ""]], note: "Studied in the 3D FEM only (ribbon layout)."}),
   bms: () => { const d = B.build(S.cfg), b = B.bom(d); return {t: "Battery management system", rows: [["Analog front end", b.chip || "–", "DS"], ["FET path", S.cfg.bms === "lowloss" ? "4 parallel FETs per direction, 0.5 mΩ" : "standard", "ASM"], ["Shunt", S.cfg.bms === "lowloss" ? "0.25 mΩ" : "standard", "ASM"], ["Balancing", S.cfg.bal, ""]], note: "Cell voltages, three NTCs, current; protection derates near the 55 °C threshold."}; },
-  ntc: () => ({t: "NTC temperature sensors", rows: [["Count", "3", ""], ["Placed on", "corner, centre (worst position), opposite corner", ""]], note: "The twin's plausibility check compares model and sensor every second (5 K threshold, 10 s hold)."}),
+  ntc: () => ({t: "NTC temperature sensors", rows: [["Count", `${2 * S.cfg.NS} (2 per series group)`, ""], ["Placed on", "the most enclosed cell and an edge cell of each group", ""]], note: "The twin's plausibility check compares model and sensor every second (5 K threshold, 10 s hold)."}),
   wires: () => ({t: "Balance and sense leads", rows: [["One per series node", `${S.cfg.NS + 1} leads`, ""]], note: ""}),
   power: () => ({t: "Main power leads", rows: [["Peak current", `${B.DEFAULT_MISSION.burst * S.k} A burst`, ""], ["Base current", `${B.DEFAULT_MISSION.base * S.k} A`, ""]], note: ""}),
   enclosure: () => { const g = B.geometry(B.build(S.cfg)); return {t: "Enclosure", rows: [["Envelope", `${g.L_mm.toFixed(1)} × ${g.W_mm.toFixed(1)} × ${g.H_mm.toFixed(1)} mm`, "ASM"], ["Volume", `${g.volume_L.toFixed(3)} L`, ""], ["Energy density", `${g.Wh_per_L.toFixed(0)} Wh/L`, ""]], note: ""}; },
@@ -1056,8 +1057,8 @@ function drawXC() {
     ln(tr.t, tr.V, "#22D3EE", 2); ln(tr.tb, tr.Vb, "#F5B544", 1.2);
     ctx.fillStyle = "#22D3EE"; ctx.fillText("PyBaMM DFN", w - 160, 18); ctx.fillStyle = "#F5B544"; ctx.fillText("BattMo.jl P2D", w - 80, 18);
     ctx.fillStyle = "#6F86A8"; ctx.fillText(hi.toFixed(2), 2, 14); ctx.fillText(lo.toFixed(2), 2, h - 24);
-    const r3 = Bm.cmp["0.3"], r2 = Bm.cmp["0.2"];
-    $("n-bm").textContent = `Same Chen2020 cell, same burst-and-base pattern at 30 % of the mission C-rate. The two codes agree within ${r3.rms_mV.toFixed(0)} mV RMS (${r2.rms_mV.toFixed(0)} mV at 20 %), so the PyBaMM numbers above are not one code's artefact. At the full C-rate both codes show this energy cell cannot run the mission.`;
+    const r3 = Bm.cmp["0.3"], r2 = Bm.cmp["0.2"], r5 = Bm.cmp["0.5"];
+    $("n-bm").textContent = `Same Chen2020 cell, same burst-and-base pattern, scaled. RMS voltage difference: ${r2.rms_mV.toFixed(1)} mV at 20 %, ${r3.rms_mV.toFixed(1)} mV at 30 % (plotted), ${r5.rms_mV.toFixed(1)} mV at 50 % of the mission C-rate. At 50 % both codes reach the 2.5 V cutoff and the gap is not yet explained, so agreement is shown only at the lower loads. This is a proxy energy cell, not the P28A.`;
   }
   // 5: G
   {
@@ -1107,7 +1108,7 @@ const TOUR = [
   [null, "cell", "<b>Cells</b>: 18650 power cells, 20 mΩ, 2.8 Ah. The twin runs the 760-second drone mission (140 A bursts, 60 A cruise) through them."],
   [null, "busbar", "<b>Busbars</b>: Cu-Ni clad strips. Lower branch resistance means less heat and a more even current split between the five parallel cells."],
   [null, "plate", "<b>Cold plates</b>: coolant 5 K above ambient (assumption). One plate under the cells and one over the busbars: the 3D FEM tab shows why side plates would not work."],
-  [null, "bms", "<b>BMS</b>: BQ76920 front end with low-loss FETs; three NTCs including one at the hottest position."],
+  [null, "bms", "<b>BMS</b>: BQ76920 front end with low-loss FETs; eight NTCs, two per series group, one of them on the most enclosed (hottest) cell."],
   ["iso", null, "Press <b>Run mission</b>: the cells change colour with temperature and the worst-case cell is ringed. Explode, X-ray and Labels are in the toolbar."],
 ];
 let tourI = -1, tourTimer = null;

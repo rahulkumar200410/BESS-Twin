@@ -2,6 +2,29 @@
 
 Software only; every number is a simulation. Rerun on this exact release:
 
+## Round 4 consistency fixes (10 Dec 2026)
+
+No engine number changed; deck stays 11 + 9 pages.
+
+- **Thermistor count, one number everywhere: 8 (2 per series group).** Deck slide 6 callout was "NTC ×2", the 3D Lab drew and listed 3; both now say 8, matching the engine's AIS-156 check (A8).
+- **Appendix A3 formulas now match `bess_platform.py`:** R(T) = R25·e^(−a·(T−25)); cell-node heat Q = N·[I²(R + R_busbar) + V_pol²/R_p]. BMS FET + shunt heat is rule C4 and is not in the cell node (about 3.5 W averaged over M1); written as a known limitation in the design document (4.2 and section 11). A6 time-step box says the same.
+- **80 % vs 81.3 %:** slide 9 now says the 79.5–83.3 % band is over the first 480 s and the full run needs 81.3 %; README and design document say the same.
+- **Speaker notes** for appendix pages 14, 15, 16 and 19 rewritten to match their own pages (removed "Slide 8/9", "Annex 28", "16 of 17").
+- **Passport QR (page 19)** regenerated from the same studio.html#p= link with a clean quiet zone; it now decodes with zxing-cpp as well as zbarimg. All 6 QR codes (pages 1, 7 ×2, 11, 15, 19) decode.
+- **Quick Checker search panel** said "7 of 640 meet every requirement" and "passes cleanly (3)". Now "7 of 640 within budget, no hard failure" and "0 meet every selected target", same rule as the Studio and the deck.
+- **Docs:** README deck row (20 pages, 11 + 9), Q&A sheet slide references (S1–S11, A1–A9), design-document summary (13 PASS · 1 MARGINAL, 0 meet every target, 3.63 K / ~25 W/K radiator spec, 78.7 %).
+- **Screenshots:** `07-search-480-designs.png` replaced by `07-search-640-designs.png`; `22-module-anatomy.png` is now the slide-6 exploded view (plates under and over, 8 NTCs); stale `17-exploded.png` (side plates, 117 mm) removed.
+- **Bench logger firmware:** INA226 config 0x4927 (AVG 128, ~282 ms per reading) corrected to 0x4527 (AVG 16, ~35 ms). Open-thermistor detection fixed: the ESP32 ADC saturates near 3.1 V, so the old `v >= 3.29` test could miss an open NTC; it now trips at v ≥ 3.0 V (≈ −19 °C) or T < −20 °C. WIRING.md adds an unplug-the-NTC check before any cell is connected. Still not tested on hardware.
+
+| Check (10 Dec) | Result |
+|---|---|
+| `deck/verify_deck.py` | 42 PASS, 0 FAIL (2 new stale-text checks) |
+| `web/release_check/check_release.py` offline / `--server` | 47 / 47 PASS each |
+| parity `test_parity*.js`, `test_quickcal.js` | 1,045 / 163 / 35 / 31 comparisons and 4 calibration parameters, 0 mismatches |
+| Deck PDF | 20 pages, 4.3 MB (< 5 MB); 242 links identical to the previous release, 0 file:// links |
+
+pytest and reproduce.py were not rerun for this round because no Python engine or study file changed (both passed on 9–10 Dec: 118 passed; ALL RESULTS REPRODUCED).
+
 ## Round 3 update (9 Dec 2026): what changed and what was re-verified
 
 Changes (software and wording only; no engine number changed):
@@ -133,3 +156,21 @@ Nominal verdict and ID (S2-f0ccd769, same as Python) · both horizons on the car
 - **Evidence-blocked:** the liquid-cooled R-B module's temperature error; the coolant offset (ASM, 5 °C); the application's minimum burst current (aircraft feasibility of any revised mission is shown as unknown); the cost of improved cooling; every user-session table (blank until real sessions).
 - **Not recorded:** the 3-minute video (script only, `docs/prep/VIDEO_SCRIPT_3MIN.md`, 313 words).
 - Deck PDFs were exported with LibreOffice here; the appendix PDF's images were recompressed to keep it under 5 MB (3.8 MB). Re-export from PowerPoint if the fonts differ.
+
+## Round 5 additions (10 Dec 2026)
+
+| Item | Result |
+|---|---|
+| Per-cell thermal network (`thermal_network_study.py`, 20 nodes, 300 draws) | self-check vs twin average cell 0.000 K; nominal hottest cell p95 55.8 °C vs lumped 58.19 °C, so the lumped rule is about 2.4 K conservative; verdicts unchanged until bench T2/T5 |
+| FEM-bounded cooling (G = 8.0 W/K) | twin cuts off at 316 s; network p95 58.9 °C, no draw reaches 60 °C, none keeps 3 K headroom |
+| BMS heat inside the module | 14.7 W at burst, 3.5 W average; adds about +0.4 K to the network p95 |
+| Business sizing (deck slide 11, design doc §10) | India battery-simulation software US$42.5 M (2025) → US$109 M (2030), MarketsandMarkets; reachable list ≈ ₹2.0 cr/yr; prices untested |
+| Deck | 20 pages (11 + 9), 4.55 MB, 242 links unchanged, 6 QR codes decode, `deck/verify_deck.py` 43 PASS |
+| Demo video | `docs/prep/video/` holds the recording and caption scripts, narration and a presenter-overlay command; the MP4 is shipped outside the repo |
+| pytest | 118 passed |
+| JS parity | 1,045 + 163 + 35 + 31 comparisons, 0 verdict mismatches |
+| `web/release_check/check_release.py` | 47 PASS, 0 FAIL |
+
+## Round 6 corrections (10 Dec 2026, release r6-2026-12-10)
+
+See `CHANGE_EVIDENCE_R6.md` for the item-by-item table. New study `cooling_bounds_study.py` (added to `reproduce.py`), new tests `tests/test_round5_claims.py` (5). pytest 123 passed; parity 1,045 + 163 + 35 + 31, 0 mismatches; release check 47/47 offline and with `--server`; `reproduce.py` on a clean copy: all results reproduced (841 s); `deck/verify_deck.py` 61/61; 6 QR codes decode; 242 links, 38 on A9. Studio footer and engine header now say v3.2.0.

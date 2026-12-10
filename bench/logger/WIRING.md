@@ -1,6 +1,6 @@
 # Bench logger: parts and wiring
 
-This logger produces the CSV files that `calibrate.py` reads, at 10 samples per second, and opens a relay if the cell goes above 4.25 V, below 2.5 V or above 60 °C. The 4.25 V trip is a backup only: the charger must be set to 4.20 V, the Molicel data-sheet setpoint. **The firmware has not yet been tested on hardware.** Check the voltage, current and temperature readings against a multimeter and a thermometer before the first real test.
+This logger produces the CSV files that `calibrate.py` reads, at 10 samples per second, and opens a relay if the cell goes above 4.25 V, below 2.5 V or above 60 °C, or if the cell thermistor reads open, shorted or below −20 °C. The 4.25 V trip is a backup only: the charger must be set to 4.20 V, the Molicel data-sheet setpoint. **The firmware has not yet been tested on hardware.** Check the voltage, current and temperature readings against a multimeter and a thermometer before the first real test.
 
 ## Parts (approximate Indian retail; check local listings)
 
@@ -33,6 +33,7 @@ For charging (T6), connect the charger where the load is. The current then reads
 
 1. Open `bess_logger.ino` in the Arduino IDE with the ESP32 board package and upload it. Set `R_SHUNT` to your shunt's measured value.
 2. Check with no load: V should match a multimeter within 5 mV, I should read under 0.01 A, and both temperatures should read room temperature within 1 K.
+   Then unplug the cell thermistor for a moment: the log must show `# ALARM: cell thermistor open, shorted or implausible` and the relay must open. Reset the board afterwards. This is the T7 sensor-fault check, done before any cell is connected.
 3. Check with a known load: I should match a clamp meter or the electronic load within 2 %. If discharge reads negative, set `I_SIGN = -1.0`.
 4. For each test in `BENCH_TEST_GUIDE.md`: `python3 serial_to_csv.py <port> data/cell1/<file name>.csv`, run the test, then Ctrl+C.
 5. Run `python3 ../calibrate.py data/cell1 --out calib.json`.

@@ -8,7 +8,7 @@
 | **BESS-Twin Studio** (main tool) | https://rahulkumar200410.github.io/BESS-Twin/studio.html | Design review: 3D module, 640-design search, new vs end-of-life comparison, what-ifs, AI co-pilot. Offline copy: [`bess_studio.html`](bess_studio.html) |
 | **3D Lab** (new) | https://rahulkumar200410.github.io/BESS-Twin/lab.html | WebGL module built from the design: explode, X-ray, part inspector, live heat map and flow during the mission, plus the cross-check and 3D FEM results. Offline copy: [`bess_lab.html`](bess_lab.html) |
 | Quick module checker | https://rahulkumar200410.github.io/BESS-Twin/checker.html | One or two designs side by side against 12 requirements and 12 interface rules. Offline copy: [`bess_dashboard.html`](bess_dashboard.html) |
-| Submission deck | [`deck/Arthav_BESS TWIN_NIT Raipur.pdf`](deck/) | 10 slides; technical appendix in the same folder |
+| Submission deck | [`deck/Arthav_BESS TWIN_NIT Raipur.pdf`](deck/) | 20 pages: cover + solution slides 1–11, appendix A1–A9 on pages 12–20, one PDF |
 | Design document | [`BESS-Twin_Design_Document.md`](BESS-Twin_Design_Document.md) | Requirements, models, results, traceability, validation plan |
 | Next real tests | [`bench/QUICK_CELL_TEST.md`](bench/QUICK_CELL_TEST.md) · [`INTERVIEW_KIT.md`](INTERVIEW_KIT.md) | One-cell test with predictions written in advance; user sessions |
 
@@ -26,13 +26,15 @@ The twin is a fast lumped model. The same R-B mission was run through open-sourc
 | Full 4S5P circuit | liionpack, 40 random packs | Worst-cell heat factor p95 1.25 vs the twin's static 1.39: the twin is conservative. |
 | Second electrochemical code | BattMo.jl P2D vs PyBaMM | 23 mV RMS on the same cell and pattern. |
 | Module heat paths | 3D FEM (scikit-fem, up to 100,000 nodes) | Side plates give G 0.28–0.51 W/K (twin assumes 12.5). Plates under and over the cells give 8.0–10.7 W/K and a hottest cell of 55.2–57.6 °C. |
+| Cold-plate bounds (10 Dec) | `cooling_bounds_study.py`: R-B at 12.5 / 10.7 / 8.0 W/K plate conductance | Peak 58.19 / 59.46 °C / cutoff at 316 s; current for 3 K 95.6 / 91.2 / 82.7 %; coolant rise for 3 K ≤ 3.63 / ≤ 2.12 °C / none. The 3.6 °C spec holds only at 12.5 W/K. |
+| Per-cell thermal network (10 Dec) | `thermal_network_study.py`, 20 cell nodes, own resistance, current share and polarisation, 300 draws | Reproduces the twin's average cell exactly; hottest cell p95 55.8 °C against the lumped rule's 58.19 °C (about 2.4 K conservative). At FEM 8.0 W/K: 58.9 °C, no draw reaches 60 °C. Aged cells at 40 °C: 59.0 °C, run 600 s. Verdicts still use the lumped rule. |
 | Coolant channel | OpenFOAM v1912 laminar CFD | Plate-side h 846–1461 W/m²K for an 8 × 3 mm channel at 0.5 L/min; local Nusselt number matches the Leveque solution. |
 
 **Design consequence, now built into the twin:** R-B's two 4 mm cold plates sit under and over the cells (axial cooling), not on the sides. The envelope (104.5 × 84.4 × 93.2 mm, 0.82 L), the BOM and every 3D view use this layout. All of this is simulation with stated assumptions; none of these tools has a P28A parameter set, and the coolant offset still needs the bench test.
 
 ## Round 2 final, in one paragraph
 
-For the nominal drone target (40 °C ambient, ₹19,000 module budget, 3 °C preferred headroom, original 140 A / 60 A mission, new cells): **of 640 designs searched, seven meet the module budget and avoid hard failures. Zero meet every selected target. R-B comes closest, with a simulated peak of 58.19 °C and 1.81 °C headroom. It misses the requested margin by 1.19 °C.** With end-of-life cells (80 % capacity, 1.5× resistance) on the same 40 °C day, R-B stops at the hot-cell ceiling at 314.75 s, before 480 s and 100 Wh; reducing current to 81.3 % completes the mission (a revised mission), and no supported coolant temperature does. All of this is simulation (`python3 scenario_study.py`, `results_scenarios.json`); nothing has been measured on hardware.
+For the nominal drone target (40 °C ambient, ₹19,000 module budget, 3 °C preferred headroom, original 140 A / 60 A mission, new cells): **of 640 designs searched, seven meet the module budget and avoid hard failures. Zero meet every selected target. R-B comes closest, with a simulated peak of 58.19 °C and 1.81 °C headroom. It misses the requested margin by 1.19 °C.** With end-of-life cells (80 % capacity, 1.5× resistance) on the same 40 °C day, R-B stops at the hot-cell ceiling at 314.75 s, before 480 s and 100 Wh; reducing current to 81.3 % completes the full run to cutoff (a revised mission; over the first 480 s the passing band is 79.5–83.3 %, e.g. 80 %), and no supported coolant temperature does. All of this is simulation (`python3 scenario_study.py`, `results_scenarios.json`); nothing has been measured on hardware.
 
 ## Final submission update (6 Dec 2026, engine v3.2.0)
 
@@ -68,7 +70,7 @@ Everything below is software-only simulation (engine v3.1). Screenshots `docs/sc
 
 ![BESS-Twin Studio opening view: the 40 °C question, mission bar, 3D R-B module and 0 of 640 designs meeting every nominal target](docs/screenshots/15-review-hero.png)
 
-![R-B exploded: BMS board, Cu-Ni busbars, 20 Molicel P28A cells (4S5P), two liquid cold plates with coolant ports, walls and tray, rendered by the Studio](docs/screenshots/22-module-anatomy.png)
+![R-B exploded (deck slide 6): BMS, sense harness, 8 NTC thermistors (2 per series group), Cu-Ni busbars, 20 Molicel P28A cells (4S5P), cold plates under and over the cells, coolant ports, enclosure; mass and cost per part](docs/screenshots/22-module-anatomy.png)
 
 ![Cold plate selected: role, parameters with evidence tags and the coolant assumption behind the hot-day verdict](docs/screenshots/16-coldplate-inspector.png)
 
@@ -102,6 +104,8 @@ Worked example: a 14.4 V burst-power module of Molicel P28A cells for a heavy-li
 
 ## The demonstration
 
+Demo video tools: `docs/prep/video/` has the Playwright recorder (`rec.py`), the caption and card builder (`make.py`), the narration script and `add_presenter.sh`, which overlays the presenter clip and voice for the Round 2 MP4.
+
 The dashboard has two pages. Everything below is computed live in the browser by the same equations as the Python engine.
 
 **Overview.** R-B, the closest design, in 3D (drag to rotate); the colouring is illustrative (the model has one lumped node plus a hot-cell factor, not a per-cell map), with a live datasheet table, the search and confidence figures, and a log of what the checker caught.
@@ -118,7 +122,7 @@ The dashboard has two pages. Everything below is computed live in the browser by
 
 **Search and confidence.** All 640 combinations in about 2 s, then 300 random draws of every assumption.
 
-![Search of 640 designs: cost against mass, limits drawn, trade-off front](docs/screenshots/07-search-480-designs.png)
+![Search of 640 designs: cost against mass, limits drawn, trade-off front](docs/screenshots/07-search-640-designs.png)
 
 ![Probability of passing across 300 draws of every assumption](docs/screenshots/08-confidence-300-samples.png)
 
@@ -376,7 +380,7 @@ Open `bess_studio.html` for the Studio, or `bess_dashboard.html` (online: `docs/
 | `lfp_study.py`, `results_lfp.json`, `web/test_parity_lfp.js` | LFP added as data: the backup-mission study and its Python-browser parity check. |
 | `paired_study.py`, `results_paired.json` | Paired comparison of designs on the same Monte Carlo draws. The designs share draws, so the right test is exact McNemar, not an independent z-test. |
 | `web/finder_check/` | Independent brute-force references (Node) and the browser check of the target finder and what-if actions. |
-| `deck/` | **Submit only `Arthav_BESS TWIN_NIT Raipur.pdf`** (Grad Partners naming: Leader's First Name_Team Name_Institute Name; it replaces the earlier 10-slide file of the same name). Cover + 10 solution slides + Appendix A1–A9 (pages 12–20); PDF 3.0 MB, PPTX 4.6 MB, both under 5 MB. Before upload run `python3 deck/verify_deck.py "deck/Arthav_BESS TWIN_NIT Raipur.pdf"` (links, QR codes with zbarimg, key numbers, stale text, name and size). Older decks (`Final_10_10`, `Final_11_9`, `BESS-Twin_Technical_Appendix`) were removed; only this deck is current. |
+| `deck/` | **Submit only `Arthav_BESS TWIN_NIT Raipur.pdf`** (Grad Partners naming: Leader's First Name_Team Name_Institute Name; it replaces the earlier 10-slide file of the same name). Cover + 10 solution slides + Appendix A1–A9 (pages 12–20); PDF 3.0 MB, PPTX 4.6 MB, both under 5 MB. Before upload run `python3 deck/verify_deck.py "deck/Arthav_BESS TWIN_NIT Raipur.pdf"` (links, QR codes with zbarimg, key numbers, stale text, name and size). Older decks (`Final_10_10`, `Final_11_9`, `BESS-Twin_Technical_Appendix`) are superseded and must not be submitted. |
 | `extra_studies.py`, `results_extra.json` | Extra stress tests on R-B: one open cell in a parallel group, the ageing path and its 40 °C crossing, a hot start after a 1C charge, a ±20 % tornado, and the firmware derate schedule. Shown in the Studio under *Stress tests* and in Appendix A6. |
 | `literature_calibration.py`, `literature_calibration.json` | Electrical-side literature calibration: one-cell energy to 3.2 V at 10–30 A against a published independent test fits cell R at 22.9 mΩ (data sheet 20 mΩ). The engine default stays at 20 mΩ; the fit is reported as a second, more pessimistic bound (slide 10, A6, Studio). The coolant offset stays ASM. |
 | `coolant_offset_literature.py`, `results_coolant_lit.json` | Coolant offset (the top driver) bounded with published 240 mm radiator tests: R-B's ~84 W gives 2–6 °C above ambient (new cells), so the model's 3–7 °C range is supported; keeping the 3 °C headroom needs a radiator of about 25 W/K. Still a bound from other hardware; the loop test decides. |

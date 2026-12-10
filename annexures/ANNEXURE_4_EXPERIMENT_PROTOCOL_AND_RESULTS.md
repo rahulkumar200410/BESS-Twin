@@ -62,7 +62,7 @@ better.
 | 3 | R5 | ≥ 480 s **and** ≥ 100 Wh at 25 °C | 760 s, 187 Wh | **PASS** |
 | 4 | R11 | R5 still met at end of life (80% capacity, 1.5× resistance) | 600 s, 142 Wh, Thot 49.8 °C (undervoltage cutoff) | **PASS** |
 | 5 | C2 | Worst branch current ≤ 35 A at 140 A burst | mean 28.0 A, worst 33.0 A (current-sharing factor 1.178, 95th pct) | **PASS** |
-| 6 | C4 | BMS FET + shunt dissipation ≤ 15 W | 15 W at 140 A (cleared by the low-loss BMS option — see Annexure 3, challenge #5) | **PASS** |
+| 6 | C4 | BMS FET + shunt dissipation ≤ 15 W | 14.70 W at 140 A, 0.30 W under the limit (cleared by the low-loss BMS option — see Annexure 3, challenge #5) | **PASS** |
 | 7 | C11 | BQ769x0 OCD threshold (max 100 mV) above burst current + 10% sense error | needs 41 mV across 0.25 mΩ shunt | **PASS** |
 | 8 | C5 | Cell inside charge window (0–60 °C), 1C charge at 40 °C | hot cell 45.4 °C at end of CC phase | **PASS** |
 | 9 | C6 | Charge current ≤ 6.0 A/cell (team limit; DS v1.3 max 8.4 A) at 1C | 2.8 A/cell | **PASS** |
