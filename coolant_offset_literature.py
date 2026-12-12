@@ -45,19 +45,33 @@ if __name__ == "__main__":
     for rad in RADIATORS:
         rows.append(dict(rad, offset_new_K=round((q_new + PUMP_W) / rad["W_per_K"], 2),
                          offset_eol_K=round((q_eol + PUMP_W) / rad["W_per_K"], 2)))
-    crossing_K = 3.63      # results_decision.json: new R-B, full run, coolant offset where the 3 degC headroom is met
-    need = (q_new + PUMP_W) / crossing_K
+    # coolant offset at which R-B keeps the 3 degC headroom over the full run, from the committed decision study
+    ax = json.load(open("results_decision.json"))["assumption_crossing_RB_40C"]
+    crossing_K = round(ax["new_endurance"]["crossings"][0], 2) if ax["new_endurance"]["crossings"] else None
+    crossing_eol_K = round(ax["eol_endurance"]["crossings"][0], 2) if ax["eol_endurance"]["crossings"] else None
+    need = (q_new + PUMP_W) / crossing_K if crossing_K else None
+    need_eol = (q_eol + PUMP_W) / crossing_eol_K if crossing_eol_K else None
+    on, oe = [r["offset_new_K"] for r in rows], [r["offset_eol_K"] for r in rows]
+    meets = lambda w: [r["name"] for r in rows if w and r["W_per_K"] >= w]
+    spec = lambda w, who: (f"{who} the radiator must reach about {w:.0f} W/K ({w * 10:.0f} W per 10 degC)"
+                           + (f"; of the radiators above, that is: {'; '.join(meets(w))}" if meets(w) else "; none of the radiators above reaches it"))
     out = dict(
         title="Coolant offset bounded with published 240 mm radiator tests (steady state, conservative)",
         module_heat_W=dict(new_40C=round(q_new, 1), eol_40C=round(q_eol, 1), pump=PUMP_W,
                            note=f"average heat over the first {t_new:.0f} s (new) and {t_eol:.0f} s (end of life), 40 degC day, R-B"),
         assumed_range_K=[3.0, 7.0], assumed_nominal_K=bp.P["sink_offset_liquid"], textbook_range_K=[10.0, 15.0],
         radiators=rows,
-        requirement=dict(offset_for_3K_headroom_K=crossing_K, radiator_W_per_K_needed=round(need, 1),
-                         radiator_W_per_10K_needed=round(need * 10, 0)),
-        verdict="For this module's ~84 W, published 240 mm radiators give 2-6 degC (new cells) and 3-8 degC (end of life), depending on fan speed. "
-                "The model's 3-7 degC range is supported; the 10-15 degC textbook range is for industrial air coolers and is pessimistic here. "
-                "To meet the 3 degC headroom the radiator must reach about 25 W/K (250 W per 10 degC): a slim 240 needs fans of about 1350-1500 rpm or more. "
-                "Still a bound from other hardware: the loop test (W1-W2) decides.")
+        requirement=dict(offset_for_3K_headroom_K=crossing_K, radiator_W_per_K_needed=need and round(need, 1),
+                         radiator_W_per_10K_needed=need and round(need * 10, 0),
+                         offset_for_3K_headroom_eol_K=crossing_eol_K, radiator_W_per_K_needed_eol=need_eol and round(need_eol, 1),
+                         source="results_decision.json assumption_crossing_RB_40C (new and end-of-life, full run)"),
+        verdict=(f"For this module's ~{q_new:.0f} W (new cells; ~{q_eol:.0f} W at end of life), published 240 mm radiators give "
+                 f"{min(on):.0f}-{max(on):.0f} degC (new cells) and {min(oe):.0f}-{max(oe):.0f} degC (end of life), depending on fan speed. "
+                 "The model's 3-7 degC range is supported; the 10-15 degC textbook range is for industrial air coolers and is pessimistic here. "
+                 + (spec(need, f"To keep the 3 degC headroom with new cells (offset up to {crossing_K:.2f} degC)") + ". " if need else
+                    "With new cells no coolant offset in the supported range keeps the 3 degC headroom. ")
+                 + (spec(need_eol, f"With aged cells (offset up to {crossing_eol_K:.2f} degC)") + ". " if need_eol else
+                    "With aged cells no coolant offset in the supported range keeps the 3 degC headroom. ")
+                 + "Still a bound from other hardware: the loop test (W1-W2) decides."))
     json.dump(out, open("results_coolant_lit.json", "w"), indent=1)
     print(json.dumps(out, indent=1))

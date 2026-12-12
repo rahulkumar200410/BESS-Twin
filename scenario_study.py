@@ -96,11 +96,11 @@ def main():
     res["uncertainty_cooling_assumption"] = dict(
         design="R-B", battery="new", ambient_C=40.0, mission="original (140 A / 60 A)", samples=uq["n"],
         meaning="Fractions of simulated scenarios under stated assumption ranges, not measured probabilities.",
-        nominal=dict(coolant_offset_range_K=list(bp.UQ_RANGES["sink_offset_liquid"]), below_ceiling=uq["p_R4"], keep_full_3C_headroom=uq["p_R4_margin"],
+        nominal=dict(coolant_offset_range_K=list(bp.uq_ranges()["sink_offset_liquid"]), below_ceiling=uq["p_R4"], keep_full_3C_headroom=uq["p_R4_margin"],
                      source="results_uq_RB.json"),
-        wider_literature=dict(coolant_offset_range_K=list(bp.UQ_RANGES_LIT_CONSERVATIVE["sink_offset_liquid"]), below_ceiling=lit["p_R4"],
+        wider_literature=dict(coolant_offset_range_K=list(bp.uq_ranges(lit_conservative=True)["sink_offset_liquid"]), below_ceiling=lit["p_R4"],
                               keep_full_3C_headroom=lit["p_R4_margin"], top_driver=lit["drivers_T40"][0], source="results_uq_RB_lit_conservative.json"),
-        other_ranges=dict((k, list(v)) for k, v in bp.UQ_RANGES.items() if k != "sink_offset_liquid"),
+        other_ranges=dict((k, [float(f"{x:.6g}") for x in v]) for k, v in bp.uq_ranges().items() if k != "sink_offset_liquid"),
         aged_or_revised_mission="not computed: the uncertainty study covers new cells on the original mission only")
     cost = {}
     for nm, cfg in (("R-B", RB), ("R-C", RC)):

@@ -1,20 +1,24 @@
 #!/usr/bin/env python3
 """
-BESS-Twin engine, v3.1
+BESS-Twin engine, v3.2
 Configurable cell-to-module design checker: coupled electro-thermal model, cell-variation
 Monte Carlo, end-of-life scenario, geometry and volume, BOM roll-up, requirement / conflict
 checker, traceability table and sensitivity sweeps.
 
     python3 bess_platform.py                              5 reference designs, writes results.json
-    python3 bess_platform.py calib.json                   same, measured values override assumptions
+                                                          (calib.json in this folder is applied automatically)
+    python3 bess_platform.py calib.json                   same, with an explicitly named calibration file
+    BESS_CALIB=none python3 bess_platform.py              pre-bench reference: data-sheet and ASM values only
     python3 bess_platform.py --config my_design.json      your own designs (see configs/)
     python3 bess_platform.py --fast                       skip sweeps (a few seconds)
 
 Every value carries a tag: DS = datasheet, ASM = assumption (not yet measured),
 calibrated = replaced by a bench measurement through calib.json (see calibrate.py).
+Calibration (Dec 2026): calib.json holds the 9 values fitted on one Molicel P28A (cell B-02, bench tests T1-T7,
+BESSTwinLabBenchTestReportVerified.pdf, page 13). The coolant offset and cold-plate conductance stay ASM.
 The browser dashboard (bess_dashboard.html) runs the same equations; test_parity.js checks it.
 """
-import json, math, sys, argparse
+import copy, json, math, os, sys, argparse
 
 # ---- cell library -----------------------------------------------------------------------
 # Values from manufacturer data sheets (DS) unless the cell's "asm" list says otherwise.
@@ -145,15 +149,30 @@ CELL_KEYS = ("Q_cell", "R25")        # cell values a calibration file may overri
 CALIB_CELL = "Molicel P28A"          # the cell the bench tests are run on
 P = {k: v[0] for k, v in PARAMS.items()}
 CALIB = {}
+CALIB_SOURCE = None                  # path of the calibration file in use (None = data-sheet and ASM values only)
+CELLS_DS = copy.deepcopy(CELLS)      # the library exactly as the data sheets give it (the "before" of a calibration)
 
-def load_calibration(path):
-    for k, v in json.load(open(path)).items():
+def load_calibration(src):
+    """Apply a calibration (a calib.json path or a dict) on top of the data-sheet / ASM values.
+    Every call starts from the data-sheet values, so loading twice never stacks, and an empty dict resets.
+    Q_cell and R25 are written into the bench cell's library entry (CALIB_CELL), so code that scales a
+    cell's resistance (uncertainty study, tornado, literature fit) scales the calibrated value.
+    The other fitted values (cp_cell, R_p, tau_p, soc_gain, R_T_slope, R_ic_*) are module-wide model
+    parameters, as before: they apply to every cell in the library (measured on the P28A, used as the best
+    available value for the other cells, which have no bench data)."""
+    global OCV, CALIB_SOURCE
+    obj = json.load(open(src)) if isinstance(src, str) else dict(src or {})
+    CALIB.clear(); P.clear(); P.update({k: v[0] for k, v in PARAMS.items()}); OCV = list(OCV_DS)
+    CELLS[CALIB_CELL]["Q"] = CELLS_DS[CALIB_CELL]["Q"]; CELLS[CALIB_CELL]["R25"] = CELLS_DS[CALIB_CELL]["R25"]
+    for k, v in obj.items():
         if k in P or k in CELL_KEYS or k == "OCV":
             CALIB[k] = v
             if k in P: P[k] = v
-    if "OCV" in CALIB:
-        global OCV
-        OCV = [tuple(x) for x in CALIB["OCV"]]
+    if "Q_cell" in CALIB: CELLS[CALIB_CELL]["Q"] = CALIB["Q_cell"]
+    if "R25" in CALIB: CELLS[CALIB_CELL]["R25"] = CALIB["R25"]
+    if "OCV" in CALIB: OCV = [tuple(x) for x in CALIB["OCV"]]
+    CALIB_SOURCE = (src if isinstance(src, str) else "inline") if CALIB else None
+    _MC_CACHE.clear()
 
 T_DERATE_BELOW = 5.0       # derate when the hot cell is within 5 K of the limit
 MARGIN_K = 3.0
@@ -182,6 +201,7 @@ def thermal_runaway_margin(T_peak_c):
 
 OCV = [(0.0, 3.00), (0.05, 3.25), (0.10, 3.38), (0.20, 3.50), (0.40, 3.64),
        (0.50, 3.70), (0.60, 3.78), (0.80, 3.97), (0.90, 4.07), (1.0, 4.20)]  # generic NMC, ASM
+OCV_DS = list(OCV)                   # kept when a calibration without an OCV table is loaded
 
 def ocv(s, table=None):
     """Open-circuit voltage. `table` is a cell's own OCV curve (e.g. LFP); None uses the generic NMC table."""
@@ -260,10 +280,7 @@ _MC_CACHE = {}
 
 # ---- build a design from a configuration ---------------------------------------------------
 def build(cfg, mission=None):
-    c = dict(CELLS[cfg["cell"]])
-    if cfg["cell"] == CALIB_CELL:
-        if "Q_cell" in CALIB: c["Q"] = CALIB["Q_cell"]
-        if "R25" in CALIB: c["R25"] = CALIB["R25"]
+    c = dict(CELLS[cfg["cell"]])     # a calibration is already in the library entry (load_calibration)
     NS, NP = int(cfg["NS"]), int(cfg["NP"])
     N = NS * NP
     s = N / 16.0
@@ -763,7 +780,8 @@ def passport(cfg, mission=None, r=None):
     by = lambda word: round(sum(i["g"] for i in b["items"] if word in i["item"] and not i["vehicle_side"]), 1)
     worst = [v[2] for v in r["verdicts"] if v[0] != "C10"]   # C10 is shown separately, as in the Studio
     return {
-        "design_id": design_id(cfg), "engine_version": "3.0",
+        "design_id": design_id(cfg), "engine_version": ENGINE_VERSION,
+        "calibrated_parameters": sorted(k for k in CALIB if k != "OCV"),
         "status": "design-stage draft: BPAN not issued (assigned by the producer at manufacture)",
         "BMI": {"producer": "to be assigned by the producer on the BPAN portal"},
         "BDS": {"chemistry": ("Li-ion LFP" if c.get("chem") == "LFP" else "Li-ion") + f", {c['fmt']} cylindrical", "cell": cfg["cell"], "configuration": f"{d['NS']}S{d['NP']}P",
@@ -903,8 +921,33 @@ UQ_RANGES = {   # (low, high), uniform; spreads chosen to cover typical datashee
 # This is not a replacement for bench measurement, only a wider, source-backed bound to stress-test
 # R-B against before committing to the 3-7 K figure.
 UQ_RANGES_LIT_CONSERVATIVE = dict(UQ_RANGES, sink_offset_liquid=(3.0, 15.0))
+# Bench calibration (Dec 2026): a parameter that calib.json sets is no longer drawn from its pre-bench ASM range
+# above, but from a range around the fitted value. Factors multiply the fitted value; R25_scale multiplies the
+# calibrated R25. Basis (bench report BESSTwinLabBenchTestReportVerified.pdf, cell B-02):
+#   cp_cell   0.76-1.00  the single-node T2 fit (1246 J/kg/K) includes the lag of the can-mounted NTC, which
+#                        inflates the apparent heat capacity; 0.76 x 1246 = 947, the pre-bench value and the
+#                        published 0.96-1.04 J/g/K of an 18650 (Maleki et al. 1999)
+#   R25_scale 0.97-1.10  -3 %: logger current +0.45 %, meter; +10 %: B-02's 1 s (18.2 mOhm) and 2 s (19.0 mOhm)
+#                        DC drops, which the edge-extrapolated 17.08 mOhm plus one RC branch do not reproduce
+#   R_p       0.84-1.68  3.0-6.0 mOhm: the 30 s loaded drop in T4 needs about 5-6 mOhm effective
+#   tau_p     0.68-1.70  12-30 s: one RC branch averages two relaxation modes (report section 8)
+#   soc_gain  0.70-1.30  calibrate.py's own acceptance bound (relative uncertainty < 30 %)
+#   R_T_slope 0.89-1.13  fit 0.0124 /K vs two-point 0.0133 /K over a 15.8 K gap (T3)
+#   R_ic_Ni   0.90-1.15, R_ic_CuNi 0.86-1.17  strip-only drops (4 and 2 strips); welds and contacts add resistance
+# Ranges that no bench test touched (coolant offset, cold-plate conductance, cell spread) keep their ASM ranges.
+UQ_CAL_FACTORS = {"cp_cell": (0.76, 1.00), "R25_scale": (0.97, 1.10), "R_p": (0.84, 1.68), "tau_p": (0.68, 1.70),
+                  "soc_gain": (0.70, 1.30), "R_T_slope": (0.89, 1.13), "R_ic_Ni": (0.90, 1.15), "R_ic_CuNi": (0.86, 1.17)}
+def uq_ranges(lit_conservative=False):
+    """Uncertainty ranges in force: ASM ranges, with every calibrated parameter replaced by its bench range."""
+    r = dict(UQ_RANGES_LIT_CONSERVATIVE if lit_conservative else UQ_RANGES)
+    for k, (lo, hi) in UQ_CAL_FACTORS.items():
+        if k == "R25_scale":
+            if "R25" in CALIB: r[k] = (lo, hi)
+        elif k in CALIB:
+            r[k] = (lo * CALIB[k], hi * CALIB[k])
+    return r
 def uncertainty(cfg, n=300, seed=7, mission=None, ranges=None, keep_draws=False):
-    ranges = ranges or UQ_RANGES
+    ranges = ranges or uq_ranges()
     rnd = mulberry32(seed); keep = dict(P); keepR = CELLS[cfg["cell"]]["R25"]
     global MC_N; mcn = MC_N; MC_N = 4000
     out = []
@@ -1724,6 +1767,7 @@ def main():
                     "(full mission, 3 K derate and 1C charge at 17 cities' IMD normal and record temperatures)")
     ap.add_argument("--ais", metavar="DESIGN", help="AIS-156 readiness, FEM-bounded cooling and sensing offset for one design")
     a = ap.parse_args()
+    if a.calib: load_calibration(a.calib)    # before every study below (calib.json in this folder is already loaded)
     if a.ais:
         cfgs = dict(REFERENCE); cfgs.update(json.load(open("configs/recommended.json"))["designs"])
         res = dict(design=a.ais, ais156=ais156_readiness(cfgs[a.ais]), fem_bounded=fem_bounded(cfgs[a.ais]))
@@ -1742,7 +1786,6 @@ def main():
             print(f"{x['city']:<12}{x['scenario']:<8}{x['T_amb']:6.1f}{x['Thot']:9.1f}{x['margin_K']:8.1f}  {x['level']:<9}{x['k3']:6.2f}{'ok' if x['charge_ok'] else 'NO':>8}")
         print(json.dumps(res["summary"], indent=1)); print(json.dumps(res["record_heat_scan"], indent=1))
         return
-    if a.calib: load_calibration(a.calib)
     if a.evidence or a.uq or a.uq_lit_conservative or a.search or a.ai:
         extra_designs = dict(REFERENCE)
         if a.config: extra_designs.update(json.load(open(a.config))["designs"])
@@ -1753,7 +1796,7 @@ def main():
             print(json.dumps(out["uncertainty"], indent=1))
         if a.uq_lit_conservative:
             out["uncertainty_lit_conservative"] = {a.uq_lit_conservative:
-                uncertainty(extra_designs[a.uq_lit_conservative], ranges=UQ_RANGES_LIT_CONSERVATIVE)}
+                uncertainty(extra_designs[a.uq_lit_conservative], ranges=uq_ranges(lit_conservative=True))}
             print(json.dumps(out["uncertainty_lit_conservative"], indent=1))
         if a.search:
             s_ = design_search(); out["search"] = {k: v for k, v in s_.items() if k != "rows"}
@@ -1771,7 +1814,7 @@ def main():
         designs = spec["designs"]; mission = spec.get("mission"); REQ.update(spec.get("requirements", {}))
         sens_for = spec.get("sensitivity_for")
     res = {name: evaluate(name, cfg, mission, REQ, a.fast) for name, cfg in designs.items()}
-    out = {"version": "3.0",
+    out = {"version": ENGINE_VERSION, "calibration": CALIB_SOURCE and os.path.basename(CALIB_SOURCE),
            "parameters": {k: dict(value=P[k], tag=("calibrated" if k in CALIB else PARAMS[k][1])) for k in P},
            "cells": CELLS, "calibrated": sorted(CALIB), "mission": mission or DEFAULT_MISSION,
            "requirements": REQ, "designs": res}
@@ -1806,6 +1849,19 @@ def main():
     print("\nverify:", json.dumps(out["verify"], indent=1))
     print("sensor fault flagged at", out["sensor_fault_detect_s"], "s (injected at 100 s)")
     if "sensitivity" in out: print("sensitivity:", json.dumps(out["sensitivity"], indent=1))
+
+# ---- bench calibration in force ---------------------------------------------------------------------------
+# calib.json next to this file is applied on import, so the CLI, every study script and the tests' committed
+# results all describe the calibrated module. BESS_CALIB=<path> names another file; BESS_CALIB=none gives the
+# pre-bench reference (data-sheet and ASM values only), which the unit tests pin (tests/conftest.py).
+def _auto_calibration():
+    p = os.environ.get("BESS_CALIB")
+    if p is None:
+        p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "calib.json")
+        if not os.path.exists(p): return
+    if p.strip().lower() in ("", "none", "0", "off"): return
+    load_calibration(p)
+_auto_calibration()
 
 if __name__ == "__main__":
     main()

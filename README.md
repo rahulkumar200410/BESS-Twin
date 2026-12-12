@@ -1,6 +1,6 @@
 # BESS-Twin
 
-**Check a battery module before you build it.** TELIPORT Season 4, Case Study 2: a reusable digital platform for designing battery energy systems. Team BESS TWIN, NIT Raipur (Arthav, leader · Rahul Kumar Sao · Samiksha Sahu). Every result is a simulation; nothing has been measured on hardware yet.
+**Check a battery module before you build it.** TELIPORT Season 4, Case Study 2: a reusable digital platform for designing battery energy systems. Team BESS TWIN, NIT Raipur (Arthav, leader · Rahul Kumar Sao · Samiksha Sahu). Every result is a simulation. Since 11 Dec 2026 the cell model is **calibrated with our own bench test** of one Molicel P28A (cell B-02, tests T1–T7, [`calib.json`](calib.json)); the cooling loop (coolant offset above ambient, cold-plate conductance) is still an assumption.
 
 | Open | Link | What it is |
 |---|---|---|
@@ -10,11 +10,47 @@
 | Quick module checker | https://rahulkumar200410.github.io/BESS-Twin/checker.html | One or two designs side by side against 12 requirements and 12 interface rules. Offline copy: [`bess_dashboard.html`](bess_dashboard.html) |
 | Submission deck | [`deck/Arthav_BESS TWIN_NIT Raipur.pdf`](deck/) | 20 pages: cover + solution slides 1–11, appendix A1–A9 on pages 12–20, one PDF |
 | Design document | [`BESS-Twin_Design_Document.md`](BESS-Twin_Design_Document.md) | Requirements, models, results, traceability, validation plan |
-| Next real tests | [`bench/QUICK_CELL_TEST.md`](bench/QUICK_CELL_TEST.md) · [`INTERVIEW_KIT.md`](INTERVIEW_KIT.md) | One-cell test with predictions written in advance; user sessions |
+| Bench calibration | [`calib.json`](calib.json) · [`results_calibration_impact.json`](results_calibration_impact.json) · [`CALIBRATION_UPDATE.md`](CALIBRATION_UPDATE.md) | The 9 values fitted on cell B-02 (bench report `BESSTwinLabBenchTestReportVerified.pdf`, page 13), what they changed, and the caveats |
+| Next real tests | [`bench/QUICK_CELL_TEST.md`](bench/QUICK_CELL_TEST.md) · [`INTERVIEW_KIT.md`](INTERVIEW_KIT.md) | Radiator / cold-plate tests, T2 repeat with thermal paste; user sessions |
 
-**Start here (2 minutes):** open the Studio → read the verdict beside the 3D module → click **Cold plates** → click **Compare battery age** → **Jump to the aged cutoff**.
+**Start here (2 minutes):** open the Studio (it starts bench-calibrated; the teal badge says so) → read the verdict beside the 3D module → click **Cold plates** → click **Compare battery age** → *More analyses → Your own cell, mission or bench data → 3* shows the bench values and **Back to data-sheet values** shows the pre-bench reference.
 
-**Proposed next step:** prototype **R-B**, the closest design (4S5P Molicel P28A, Cu-Ni busbar, liquid cold plates, low-loss BMS), on condition that the coolant-loop test shows the coolant stays within 3.6 °C of ambient. R-B is not an approved design: as simulated today it is 1.19 °C short of the 3 °C target over the full run (0.70 °C short over the first 480 s).
+**Proposed next step:** prototype **R-B** (4S5P Molicel P28A, Cu-Ni busbar, liquid cold plates, low-loss BMS) and **measure the cooling loop first** (coolant rise above ambient and cold-plate conductance), then repeat T2 with thermal paste for 20 min. With the bench calibration R-B meets every selected target for new cells on a 40 °C day (54.81 °C, 5.19 °C headroom, 748.25 s, 14 PASS) and keeps that margin in every sensitivity variant checked (54.8–56.7 °C). The aged-cell 40 °C result (57.83 °C, finishes 600 s, MARGINAL) is **provisional**: the fitted heat capacity includes the lag of the can-mounted sensor and the coolant offset (+5 °C) is still ASM; with the pre-bench heat capacity and the measured 1–2 s resistance the aged pack reaches 60 °C again.
+
+## Bench calibration (11 Dec 2026)
+
+One Molicel P28A (cell B-02; four cells for the DC-resistance spread) went through bench tests T1–T7 over five lab days (bench report `BESSTwinLabBenchTestReportVerified.pdf`, faculty-signed log sheets and logger CSV files archived by the team). `bench/calibrate.py` fitted nine values; they are in [`calib.json`](calib.json) exactly as page 13 of the report lists them, in SI units. `bess_platform.py` applies `calib.json` on import, so the CLI, every study and every committed `results_*.json` describe the calibrated module; the Studio, Quick Checker and 3D Lab start in the same state (`BESS_CALIB=none` and *Back to data-sheet values* give the pre-bench reference).
+
+| Value | Data sheet / ASM before | Bench fit (`calib.json`) | Test |
+|---|---|---|---|
+| Q_cell | 2.80 Ah (DS) | **2.760 Ah** (logger CSV; the clamp / e-load reading is 2.748 Ah, logger current +0.45 %) | T1 |
+| R25 | 20 mΩ (DS, 10 A / 1 s) | **17.08 mΩ** (current-edge extrapolation) | T4 |
+| R_p, τ_p | 8 mΩ, 30 s (ASM) | **3.58 mΩ, 17.6 s** | T4 |
+| soc_gain | 0.6 (ASM) | **0.39** (15 % SOC re-test; the 10 % run failed replay and is kept in `invalid/`) | T4 |
+| R_T_slope | 0.015 /K (ASM) | **0.0124 /K** | T3 |
+| cp_cell | 950 J/kg·K (ASM) | **1246 J/kg·K** (single-node fit, includes can-NTC lag) | T2 |
+| R_ic_Ni, R_ic_CuNi | 3.0, 0.8 mΩ (ASM) | **3.23, 0.81 mΩ** | T5b |
+| not written | cell_sigma (4 cells only), OCV table (default curve kept) | | T5a, T1 |
+
+| R-B 4S5P low-loss | Pre-bench | **Bench-calibrated** |
+|---|---|---|
+| 40 °C day, new cells | 58.19 °C, 760.25 s, R4 MARGINAL (13 PASS · 1 MARGINAL) | **54.81 °C, 748.25 s, R4 PASS, 5.19 °C headroom (14 PASS)** |
+| 25 °C, new cells (R5) | 187.04 Wh, 760.25 s | **188.97 Wh, 748.25 s** |
+| End of life, 25 °C (R11) | 141.74 Wh, 600 s | **145.27 Wh, 600 s** |
+| End of life, 40 °C (stress test) | 60 °C at 314.75 s (fails the mission) | **57.83 °C, finishes 600 s, MARGINAL (provisional)** |
+| 640-design search, 40 °C, ₹19,000, 3 °C | 0 meet every target | **7 meet every target** (3 of them with no warning); cheapest ₹16,388 (4S5P P28A, Ni strip, standard BMS: C4 WARN 29 W); R-B has the most headroom |
+| 300 simulated hot days (nominal ranges) | 78.7 % under 60 °C, 31.7 % keep 3 °C | **98.7 % [97.3–99.7], 75.7 % [70.7–80.3]** |
+| Wider coolant range (3–15 °C) | 32.7 %, 10.7 % | **56.0 %, 26.7 %** |
+| Coolant offset that keeps 3 °C (full run) | ≤ 3.63 °C new; none aged | **≤ 7.41 °C new; ≤ 4.02 °C aged** |
+
+**What holds and what is provisional** (`calibration_impact_study.py` → `results_calibration_impact.json`, nine variants):
+
+- New cells, 40 °C: R-B passes R4 with the 3 °C margin in **every** variant checked: Q 2.748 Ah, cp 950 or 1100 J/kg·K, R25 18.0 or 18.8 mΩ (about B-02's 18.2 mΩ 1 s drop; the four cells' 2 s mean), the OCV curve rebuilt from T1, and the two pessimistic combinations — peak **54.8–56.7 °C**.
+- Q_cell = 2.760 Ah is the logger fit; with the clamp value 2.748 Ah the run is 744.5 s instead of 748.25 s and the peak 54.82 °C. Both pass.
+- Energy and run time use the generic OCV curve (the raw T1 CSV is not loaded into `calib.json`); with the OCV rebuilt from the T1 table the 40 °C run ends at 734.5 s (undervoltage) instead of 748.25 s, still far above 480 s and 100 Wh.
+- **Aged cells, 40 °C: provisional.** It completes in 7 of 9 variants, but with the pre-bench heat capacity and the measured 1–2 s resistance (cp 950 + R25 18.0 or 18.8 mΩ) the aged pack reaches 60 °C at about 320 s again. The fitted 1246 J/kg·K includes the lag of the can-mounted NTC; the coolant offset (+5 °C) is still ASM. Next: T2 again with thermal paste for 20 min, the radiator test and the cold-plate test.
+- Frozen predictions that missed and were re-fitted (by design): T2 +8.8 °C predicted at 5 A vs +3.7 °C measured (4.79 → 4.30 A on a resistor; replay after the fit 0.19 °C); T4 drops 91–92 mV at 50–100 % SOC vs the predicted 100–125 mV (re-test at 15 % SOC: replay 19.0 mV, limit 20 mV).
+- Module-wide values: cp_cell, R_p, τ_p, soc_gain, R_T_slope and the busbar resistances are measured on the P28A and used for every cell in the library (as their ASM values were before); Q_cell and R25 apply to the P28A only.
 
 ## Independent cross-checks (7 Dec 2026)
 
@@ -26,27 +62,33 @@ The twin is a fast lumped model. The same R-B mission was run through open-sourc
 | Full 4S5P circuit | liionpack, 40 random packs | Worst-cell heat factor p95 1.25 vs the twin's static 1.39: the twin is conservative. |
 | Second electrochemical code | BattMo.jl P2D vs PyBaMM | 23 mV RMS on the same cell and pattern. |
 | Module heat paths | 3D FEM (scikit-fem, up to 100,000 nodes) | Side plates give G 0.28–0.51 W/K (twin assumes 12.5). Plates under and over the cells give 8.0–10.7 W/K and a hottest cell of 55.2–57.6 °C. |
-| Cold-plate bounds (10 Dec) | `cooling_bounds_study.py`: R-B at 12.5 / 10.7 / 8.0 W/K plate conductance | Peak 58.19 / 59.46 °C / cutoff at 316 s; current for 3 K 95.6 / 91.2 / 82.7 %; coolant rise for 3 K ≤ 3.63 / ≤ 2.12 °C / none. The 3.6 °C spec holds only at 12.5 W/K. |
-| Per-cell thermal network (10 Dec) | `thermal_network_study.py`, 20 cell nodes, own resistance, current share and polarisation, 300 draws | Reproduces the twin's average cell exactly; hottest cell p95 55.8 °C against the lumped rule's 58.19 °C (about 2.4 K conservative). At FEM 8.0 W/K: 58.9 °C, no draw reaches 60 °C. Aged cells at 40 °C: 59.0 °C, run 600 s. Verdicts still use the lumped rule. |
+| Cold-plate bounds (10 Dec; calibrated 11 Dec) | `cooling_bounds_study.py`: R-B at 12.5 / 10.7 / 8.0 W/K plate conductance | Bench-calibrated: peak 54.81 / 55.80 / 58.03 °C, all finish; current for 3 K 100 / 100 / 96.0 %; coolant rise for 3 K ≤ 7.41 / ≤ 6.33 / ≤ 3.81 °C. (Pre-bench: 58.19 / 59.46 °C / cutoff at 316 s; 95.6 / 91.2 / 82.7 %; ≤ 3.63 / ≤ 2.12 °C / none.) The 3.6 °C spec holds only at 12.5 W/K. |
+| Per-cell thermal network (10 Dec) | `thermal_network_study.py`, 20 cell nodes, own resistance, current share and polarisation, 300 draws | Reproduces the twin's average cell exactly; hottest cell p95 53.2 °C against the lumped rule's 54.81 °C bench-calibrated (pre-bench 55.8 °C against 58.19 °C) (about 2.4 K conservative). At FEM 8.0 W/K: 58.9 °C, no draw reaches 60 °C. Aged cells at 40 °C: 59.0 °C, run 600 s. Verdicts still use the lumped rule. |
 | Coolant channel | OpenFOAM v1912 laminar CFD | Plate-side h 846–1461 W/m²K for an 8 × 3 mm channel at 0.5 L/min; local Nusselt number matches the Leveque solution. |
 
 **Design consequence, now built into the twin:** R-B's two 4 mm cold plates sit under and over the cells (axial cooling), not on the sides. The envelope (104.5 × 84.4 × 93.2 mm, 0.82 L), the BOM and every 3D view use this layout. All of this is simulation with stated assumptions; none of these tools has a P28A parameter set, and the coolant offset still needs the bench test.
 
 ## Round 2 final, in one paragraph
 
+> **Pre-bench reference.** The numbers in this section come from the engine on data-sheet and ASM values only (today: `BESS_CALIB=none`), before the bench calibration of 11 Dec 2026. For the calibrated module see [Bench calibration](#bench-calibration-11-dec-2026); pre-bench and calibrated values side by side are in `results_calibration_impact.json`.
+
 For the nominal drone target (40 °C ambient, ₹19,000 module budget, 3 °C preferred headroom, original 140 A / 60 A mission, new cells): **of 640 designs searched, seven meet the module budget and avoid hard failures. Zero meet every selected target. R-B comes closest, with a simulated peak of 58.19 °C and 1.81 °C headroom. It misses the requested margin by 1.19 °C.** With end-of-life cells (80 % capacity, 1.5× resistance) on the same 40 °C day, R-B stops at the hot-cell ceiling at 314.75 s, before 480 s and 100 Wh; reducing current to 81.3 % completes the full run to cutoff (a revised mission; over the first 480 s the passing band is 79.5–83.3 %, e.g. 80 %), and no supported coolant temperature does. All of this is simulation (`python3 scenario_study.py`, `results_scenarios.json`); nothing has been measured on hardware.
 
 ## Final submission update (6 Dec 2026, engine v3.2.0)
+
+> **Pre-bench reference.** The numbers in this section come from the engine on data-sheet and ASM values only (today: `BESS_CALIB=none`), before the bench calibration of 11 Dec 2026. For the calibrated module see [Bench calibration](#bench-calibration-11-dec-2026); pre-bench and calibrated values side by side are in `results_calibration_impact.json`.
 
 - **Two named verdicts, one rule.** Every view now shows (i) the *selected mission* (chosen ambient, battery age, current and horizon) and (ii) the *fixed design requirements* at their own reference conditions (R3 at 25 °C, R4 at 40 °C, R11 end of life; original current). A design **qualifies** only if (i) meets and (ii) has no FAIL; it **meets every target** only if (ii) also has no WARN or MARGINAL. The Studio card, the finder, the smallest-change search, the Quick Checker, the printed review and the JSON all use this rule. Example: a 4S4P liquid-cooled design meets a 25 °C, 400 s / 80 Wh mission (102.80 Wh, 51.65 °C) but fails R4 at 40 °C, so it does not qualify.
 - **No NaN in exports.** A value that was not computed is written as text ("not computed for this rule check") or `null`, never as a number or a pass.
 - **Reproducible printed review.** Locks, the incremental cost cap, the installed budget and the owner's minimum burst current are saved in the JSON, the link (`#s=…&r=…`) and the one-page sheet, with a review ID (R2-…) beside the simulation ID (S2-…).
 - **Evidence work that needs people is prepared, not claimed:** `docs/prep/USER_SESSION_FACILITATOR_SHEET.md`, `docs/prep/APPLICATION_OWNER_QUESTIONS.md`, `docs/prep/NOMINAL_SIZING_SHEET.md`, `bench/validate_external.py` (frozen prediction, held-out comparison), `bom_sensitivity.py` (dated listings), `docs/prep/TEAM_CHECKLIST_13DEC.md`.
-- Evidence summary and criterion table: `FINAL_EVIDENCE_REPORT.md`. Commands and counts: `RELEASE_VERIFICATION.md`.
+- Current results, commands and counts: `CALIBRATION_UPDATE.md` and [Repeatable](#repeatable-how-to-check-it-yourself) below (older pre-bench reports are in the git history).
 
 ## Final release (3 Dec 2026): one decision, two linked pages
 
-Everything below is software-only simulation (engine v3.1). Screenshots `docs/screenshots/23`–`30`; full test report in [`RELEASE_VERIFICATION.md`](RELEASE_VERIFICATION.md).
+> **Pre-bench reference.** The numbers in this section come from the engine on data-sheet and ASM values only (today: `BESS_CALIB=none`), before the bench calibration of 11 Dec 2026. For the calibrated module see [Bench calibration](#bench-calibration-11-dec-2026); pre-bench and calibrated values side by side are in `results_calibration_impact.json`.
+
+Everything below is software-only simulation (engine v3.1). Screenshots `docs/screenshots/23`–`30` (23 and 25 recaptured bench-calibrated on 12 Dec 2026, so they show the calibrated numbers rather than the text of this section); current test report in [`CALIBRATION_UPDATE.md`](CALIBRATION_UPDATE.md).
 
 - **One verdict contract in both engines** (`verdictContract` / `verdict_contract`). Thresholds are inclusive with a 1e-9 guard only: 479.75 s fails the 480 s floor, 480.00 s meets the duration check alone. Reaching the 60 °C ceiling at any step fails and wins a same-step tie. Early stops keep their actual time and Wh. The finder's old 1 s tolerance is gone; every committed historical result is unchanged.
 - **Two horizons, shown side by side:** *First 480 s* (task window) and *Full run to cutoff* (historical). Nominal counts are the same in both (640 / 440 / 8 / 7 / 7 / **0**); R-B is 1.19 °C short over the full run and 0.70 °C short over the first 480 s.
@@ -66,19 +108,21 @@ Everything below is software-only simulation (engine v3.1). Screenshots `docs/sc
 
 ## The Studio in detail
 
+> **Pre-bench reference.** The example numbers in this section (the features are current) come from the engine on data-sheet and ASM values only (today: `BESS_CALIB=none`), before the bench calibration of 11 Dec 2026. For the calibrated module see [Bench calibration](#bench-calibration-11-dec-2026); pre-bench and calibrated values side by side are in `results_calibration_impact.json`.
+
 **BESS-Twin Studio** (https://rahulkumar200410.github.io/BESS-Twin/, also `/studio.html`) is one offline page (fonts and engine embedded). It **opens on one question, "Does this module meet my mission on a 40 °C day?"**: a mission bar (product, ambient, battery age, module budget, required headroom, *Reset to nominal*), an interactive 3D view of the selected module (orbit, zoom, iso/front/top, explode, click a part, labelled 2D plan fallback) and, beside it, the count of designs that meet every selected target (0 of 640 for the nominal drone target) with R-B as the closest design. Selecting a part shows its role, parameters with units and DS/CALC/ASM/DES evidence tags; the cold plate shows the coolant assumption behind the hot-day verdict (3.63 °C needed against 5 °C assumed, new cells). A mission replay (play, pause, scrubber) drives the 3D colouring, the readout and the chart cursor from one simulation record; spatial colouring is marked illustrative because the model computes only the hottest cell and the rest. **Compare battery age** pins R-B and overlays new (760.25 s, capacity exhausted) and end-of-life (thermal cutoff at 314.75 s) on one time axis with a 480 s marker and a scrubber. Changing an input marks the result stale and re-searches automatically; an older search can never overwrite a newer one. The mission bar's **New / End-of-life** selector applies the selected age to the search, ranking, runtime, energy, hottest-cell estimate, stop reason, charts, both what-if actions and the JSON export, and changing it re-runs the search. A **pinned R-B table** shows new and end-of-life side by side at 25 °C and the selected ambient, under the same mission and cooling assumption, so a change in ranking cannot be mistaken for the effect of ageing. The what-ifs are recomputed for the selected age: *Reduce mission current* (new cells 95.6 %; end-of-life 81.3 %, 113.8 A / 48.8 A, with the new-cell setting shown stopping at 318.5 s) and *Keep full mission current* (new cells: coolant 3.63 °C above ambient; end-of-life: **no supported solution** within the 2–15 °C range, cost unknown, budget feasibility unverified). The Confidence section adds the cooling-assumption comparison (78.7 % vs 32.7 % below the ceiling, 31.7 % vs 10.7 % keeping 3 °C), and the AI section adds the equal-budget comparison (21 runs each: active learning 441/441, even 3 × 7 grid 438/441 on R-B). Definitions used everywhere: *hard failure* = FAIL verdict; *warning* = WARN; *marginal thermal* = under the ceiling but inside the 3 °C margin; *meets every selected target* = no FAIL (budget included), completes ≥ 480 s and ≥ 100 Wh without reaching the ceiling, and keeps the requested headroom. The historical `n_clean` count (3) means no FAIL and no WARN; those three designs are still thermally MARGINAL. Temperature gaps are written in °C on the Studio and the deck and in K in the engineering documents; for a difference, 1 K = 1 °C.
 
-![BESS-Twin Studio opening view: the 40 °C question, mission bar, 3D R-B module and 0 of 640 designs meeting every nominal target](docs/screenshots/15-review-hero.png)
+![BESS-Twin Studio opening view: the 40 °C question, mission bar, 3D R-B module and 7 of 640 designs meeting every nominal target (bench-calibrated)](docs/screenshots/15-review-hero.png)
 
 ![R-B exploded (deck slide 6): BMS, sense harness, 8 NTC thermistors (2 per series group), Cu-Ni busbars, 20 Molicel P28A cells (4S5P), cold plates under and over the cells, coolant ports, enclosure; mass and cost per part](docs/screenshots/22-module-anatomy.png)
 
 ![Cold plate selected: role, parameters with evidence tags and the coolant assumption behind the hot-day verdict](docs/screenshots/16-coldplate-inspector.png)
 
-![R-B pinned: new against end-of-life at 40 °C on one time axis, cursor at the aged cutoff (simulation)](docs/screenshots/18-age-new-vs-eol.png)
+![R-B pinned: new against end-of-life at 40 °C on one time axis, cursor at the aged end of run, 600 s (simulation, bench-calibrated)](docs/screenshots/18-age-new-vs-eol.png)
 
 ![Pinned R-B, new against end-of-life at 25 and 40 °C (simulation)](docs/screenshots/13-pinned-new-vs-eol.png)
 
-![What-if for end-of-life cells at 40 °C: 81.3 % current completes the mission; the new-cell 95.6 % stops at 318.5 s](docs/screenshots/14-whatif-aged.png)
+![What-if for end-of-life cells at 40 °C (bench-calibrated): full current peaks at 57.83 °C (2.17 °C headroom); 96.6 % current restores the 3 °C margin (57.00 °C)](docs/screenshots/14-whatif-aged.png)
 
 **New in the Studio: India summer check and battery passport.** The same engine runs R-B's full mission, 3 °C-margin derate and 1C charge at 17 Indian cities' hottest-month average and all-time record temperatures (IMD climate tables). On an average day (hottest month's mean daily maximum) at full mission current, 8 of 17 cities stay ≤ 57 °C, 8 more stay under 60 °C inside the 3 °C margin and 1 (Nagpur) reaches 60 °C, so 9 need a mission current scale below 100 %. On record days all 17 need a scale below 100 % (down to 46 % in Jaipur), and 15 reach 60 °C at full current. None of the 640 searched designs stays under 60 °C at 49.0 °C and full mission current, so the BMS derate per city is the answer, not a bigger battery. The passport section fills the design-side fields of India's draft Battery Pack Aadhaar (MoRTH, 30 Dec 2025): descriptor data and a dynamic-data baseline, with a QR code that reopens the design; the BPAN itself is left to the producer. CLI: `python3 bess_platform.py --climate "R-B 4S5P low-loss"`.
 
@@ -94,7 +138,7 @@ Everything below is software-only simulation (engine v3.1). Screenshots `docs/sc
 
 > **Status, stated plainly.** Every result here is simulated, or checked against published P28A data. The bench tests in [`bench/`](bench/BENCH_TEST_GUIDE.md) and the user interviews in [`INTERVIEW_KIT.md`](INTERVIEW_KIT.md) are **not run yet**. Values that rest on an assumption keep their `ASM` tag until they are measured.
 
-![BESS-Twin overview: a rotating 3D model of R-B (the closest design); cell colours are illustrative, from the lumped model's two temperatures](docs/screenshots/01-overview.png)
+![BESS-Twin overview: a rotating 3D model of R-B (54.8 °C at the 40 °C peak, bench-calibrated); cell colours are illustrative, from the lumped model's two temperatures](docs/screenshots/01-overview.png)
 
 BESS-Twin puts the data that normally lives in separate spreadsheets (cell datasheet, thermal estimate, BMS datasheet, CAD sketch, price list) into **one tagged parameter set**. That set feeds electrical, thermal, cell-variation, end-of-life, protection, balancing, geometry and cost models. A checker then judges **12 requirements and 12 interface rules**, and every result is traced to the requirement, assumption, model and bench test behind it.
 
@@ -116,7 +160,7 @@ The dashboard has two pages. Everything below is computed live in the browser by
 
 **Module checker.** Two designs side by side. Change the cell, series and parallel count, busbar, cooling, balancing, BMS and the duty cycle, and every number, rule and 3D view updates in about 0.25 s.
 
-![Module checker: design A (R-B: no FAIL, hot day MARGINAL) against design B (baseline, 4 FAIL)](docs/screenshots/05-checker-A-vs-B-3d.png)
+![Module checker: design A (R-B: all 14 checks PASS, bench-calibrated) against design B (baseline, 4 FAIL)](docs/screenshots/05-checker-A-vs-B-3d.png)
 
 ![Every requirement and rule, with its reason](docs/screenshots/06-rule-checks.png)
 
@@ -196,100 +240,105 @@ The dashboard has two pages. Everything below is computed live in the browser by
 
 | Indicator | Baseline (4S4P, air) | v2 pick (4S4P, liquid) | **R-B (4S5P, liquid)** |
 |---|---|---|---|
-| Usable energy at 25 °C | 37 Wh, stops at 130 s (60 °C ceiling) | 143 Wh, 600 s | **187 Wh, 760 s** |
-| Hot-cell peak at 25 °C | 60.0 °C (limit hit) | 51.7 °C | **45.4 °C** |
-| 40 °C day | stops at 58 s | stops at 310 s | **finishes 760 s, peak 58.2 °C (MARGINAL)** |
-| End of life, 25 °C | 78 s, 23 Wh | 472 s, 110 Wh | **600 s, 142 Wh** |
+| Usable energy at 25 °C | 67 Wh, stops at 255 s (60 °C ceiling) | 147 Wh, 600 s | **189 Wh, 748 s** |
+| Hot-cell peak at 25 °C | 60.0 °C (limit hit) | 46.0 °C | **41.3 °C** |
+| 40 °C day | stops at 123 s | finishes 600 s, peak 58.9 °C (MARGINAL) | **finishes 748 s, peak 54.8 °C (PASS, 5.2 °C headroom)** |
+| End of life, 25 °C | 164 s, 44 Wh | 477 s, 114 Wh (R11 FAIL) | **600 s, 145 Wh** |
 | Charge time at 1C | 1.30 h | 1.30 h | 1.30 h |
 | Mass (module) | 961 g | 1201 g | 1434 g |
-| Size | 0.59 L | 0.66 L | 0.82 L, 141 Wh/kg, 245 Wh/L |
+| Size | 0.59 L | 0.66 L | 0.82 L, 139 Wh/kg, 242 Wh/L (nominal 198.7 Wh with Q 2.760 Ah) |
 | Cost (module) | ₹10,545 | ₹15,960 | ₹18,216 |
-| Checker | 4 FAIL, 2 WARN | 2 FAIL, 2 WARN | **0 FAIL, 0 WARN, 1 MARGINAL** |
+| Checker | 4 FAIL, 2 WARN | 1 FAIL, 2 WARN, 1 MARGINAL | **0 FAIL, 0 WARN, 0 MARGINAL (14 PASS)** |
 
-Energy, temperature, charge time, mass, size and cost are all indicators the brief names. They come from [`results.json`](results.json) and [`results_recommended.json`](results_recommended.json).
+Energy, temperature, charge time, mass, size and cost are all indicators the brief names. They come from [`results.json`](results.json) and [`results_recommended.json`](results_recommended.json), bench-calibrated (pre-bench values: git history and `results_calibration_impact.json`).
 
 #### How sure: probability of passing, 300 random draws of every assumption
 
 | Requirement | v2 pick | R-C (nickel busbar) | **R-B (Cu-Ni busbar)** |
 |---|---|---|---|
-| R3 hot cell at 25 °C | 99 % | 100 % | **100 %** |
-| R5 energy and run time | 99 % | 100 % | **100 %** |
-| R11 end of life | 3 % | 100 % | **100 %** |
-| R4 under the 60 °C ceiling on the 40 °C mission | 7 % | 64 % | **78.7 %** |
-| All four together | 0.7 % | 64 % | **78.7 %** |
-| R4 with the full 3 °C headroom | — | 13 % | **31.7 %** |
+| R3 hot cell at 25 °C | 100 % | 100 % | **100 %** |
+| R5 energy and run time | 100 % | 100 % | **100 %** |
+| R11 end of life | 0 % | 100 % | **100 %** |
+| R4 under the 60 °C ceiling on the 40 °C mission | 43 % | 94.7 % | **98.7 %** [97.3–99.7] |
+| All four together | 0 % | 94.7 % | **98.7 %** |
+| R4 with the full 3 °C headroom | 3.7 % | 50.3 % | **75.7 %** [70.7–80.3] |
 
-These are fractions of simulated scenarios under stated ranges, not measured probabilities. With the wider, literature-informed coolant range (3–15 °C instead of 3–7 °C above ambient), R-B's two figures fall to **32.7 %** and **10.7 %** (`results_uq_RB_lit_conservative.json`). End-of-life and revised missions are not covered by this study.
+These are fractions of simulated scenarios under stated ranges, not measured probabilities. With the wider, literature-informed coolant range (3–15 °C instead of 3–7 °C above ambient), R-B's two figures fall to **56.0 %** and **26.7 %** (`results_uq_RB_lit_conservative.json`). Bench-calibrated cell inputs are drawn around their fitted values (cp 0.76–1.00 ×, R25 0.97–1.10 ×, R_p 0.84–1.68 ×, …; basis in `bess_platform.py` UQ_CAL_FACTORS); the coolant offset, cold-plate conductance and cell spread keep their ASM ranges. Pre-bench: 78.7 % / 31.7 % (wider range 32.7 % / 10.7 %). End-of-life and revised missions are not covered by this study.
 
-Only the hot-day verdict is genuinely uncertain. It is driven by the coolant offset, the cooling strength and the cell-to-cell spread, so those are the first things to measure.
+Only the hot-day verdict is genuinely uncertain. It is driven by the coolant offset (r = +0.62), the cooling strength (−0.53) and the cell-to-cell spread (+0.50), so those are the next things to measure; the cell tests are done.
 
 #### Repeatable: how to check it yourself
 
 ```
-python3 reproduce.py            # about 10 min (630 s here): regenerates and compares every committed results_*.json except results_test_value_RB.json, plus literature_calibration.json, then 4 parity tests
+python3 reproduce.py            # about 16 min (994 s here, bench-calibrated): regenerates and compares every committed results_*.json except results_test_value_RB.json, plus literature_calibration.json, then 4 parity tests
 python3 reproduce.py --quick    # skips the slow studies (640-design search, uncertainty, LFP, reuse)
 ```
 
-Output on a clean run (verified, 9 Dec 2026, this release):
+Output on a clean run (verified, 12 Dec 2026, bench-calibrated release):
 
 ```
-PASS   five reference designs (section 5.2-5.4)  [2.5 s]
-PASS   design-space exploration (5.5)  [2.5 s]
-PASS   recommended candidates (5.6, 5.7)  [2.1 s]
-PASS   model against published P28A data (9.5)  [0.7 s]
-PASS   640-design search (5.8)  [12.7 s]
-PASS   uncertainty study, R-B, 300 samples (5.9)  [17.2 s]
-PASS   AI co-pilot, R-B cooling region meeting the 57 C target, validated on 441 runs (5.13)  [1.3 s]
-PASS   India climate check + BPAN-ready passport, R-B, 17 cities (5.14)  [8.6 s]
-PASS   AIS-156 readiness, FEM-bounded cooling, sensing offset, R-B (5.15)  [0.5 s]
-PASS   uncertainty, R-B, wider literature coolant range  [16.2 s]
-PASS   uncertainty study, R-C, 300 samples  [17.1 s]
-PASS   uncertainty study, 2a, 300 samples  [13.6 s]
-PASS   paired McNemar / Holm comparison  [48.0 s]
-PASS   scenario study: finder, new vs end-of-life, what-ifs, cost boundary  [24.9 s]
-PASS   equal-budget AI comparison (21 runs each, 441 reference)  [2.7 s]
-PASS   LFP as data, home backup  [41.0 s]
-PASS   one engine, three products  [111.0 s]
-PASS   decision study: horizons, current range, coolant crossing, smallest change, two named verdicts, scenario and review IDs  [61.8 s]
-PASS   BOM price sensitivity with dated listings (R-B vs R-C)  [0.5 s]
-PASS   extra studies: aged-cell current derate, R-B vs R-C trade  [60.9 s]
-PASS   coolant offset from published radiator conductances (refs 31, 32)  [0.3 s]
-PASS   P28A resistance fitted to published discharge data (Battery Mooch)  [85.4 s]
-PASS   test_parity.js
-         10 designs, 1045 numeric comparisons, largest relative difference 4.38e-4, verdict mismatches 0
-PASS   test_parity_lfp.js
-         LFP parity: 2 designs, 31 numeric comparisons, largest relative difference 1.22e-4, verdict mismatches 0
-PASS   test_parity_finder.js
-         finder / scenario parity: 35 comparisons, 0 mismatches
-PASS   test_parity_decision.js
-         decision parity: 163 comparisons, 0 mismatches
+calibration in force: calib.json (9 values)
 
-ALL RESULTS REPRODUCED in 630 s
+PASS   five reference designs (section 5.2-5.4)  [2.2 s]
+PASS   design-space exploration (5.5)  [2.7 s]
+PASS   recommended candidates (5.6, 5.7)  [2.0 s]
+PASS   model against published P28A data (9.5)  [0.7 s]
+PASS   640-design search (5.8)  [15.9 s]
+PASS   uncertainty study, R-B, 300 samples (5.9)  [20.1 s]
+PASS   AI co-pilot, R-B cooling region meeting the 57 C target, validated on 441 runs (5.13)  [1.7 s]
+PASS   India climate check + BPAN-ready passport, R-B, 17 cities (5.14)  [10.3 s]
+PASS   AIS-156 readiness, FEM-bounded cooling, sensing offset, R-B (5.15)  [0.5 s]
+PASS   uncertainty, R-B, wider literature coolant range  [20.2 s]
+PASS   uncertainty study, R-C, 300 samples  [20.5 s]
+PASS   uncertainty study, 2a, 300 samples  [17.6 s]
+PASS   paired McNemar / Holm comparison  [57.8 s]
+PASS   scenario study: finder, new vs end-of-life, what-ifs, cost boundary  [30.4 s]
+PASS   equal-budget AI comparison (21 runs each, 441 reference)  [3.6 s]
+PASS   LFP as data, home backup  [51.0 s]
+PASS   one engine, three products  [127.6 s]
+PASS   decision study: horizons, current range, coolant crossing, smallest change, two named verdicts, scenario and review IDs  [74.3 s]
+PASS   BOM price sensitivity with dated listings (R-B vs R-C)  [0.6 s]
+PASS   extra studies: aged-cell current derate, R-B vs R-C trade  [82.4 s]
+PASS   coolant offset from published radiator conductances (refs 31, 32)  [0.3 s]
+PASS   P28A resistance fitted to published discharge data (Battery Mooch)  [104.4 s]
+PASS   per-cell thermal network (20 nodes) vs the lumped hot-cell rule, FEM G, end of life, BMS heat  [71.8 s]
+PASS   R-B at twin vs FEM plate conductance: peak, current and coolant rise for 3 K  [1.0 s]
+PASS   bench calibration impact: pre-bench vs calib.json, cp / Q / R25 / OCV variants  [159.7 s]
+PASS   test_parity.js
+         10 designs, 1048 numeric comparisons, largest relative difference 4.38e-4, verdict mismatches 0 · calibration calib.json
+PASS   test_parity_lfp.js
+         LFP parity: 2 designs, 31 numeric comparisons, largest relative difference 1.22e-4, verdict mismatches 0 · calibration calib.json
+PASS   test_parity_finder.js
+         finder / scenario parity: 35 comparisons, 0 mismatches · calibration calib.json
+PASS   test_parity_decision.js
+         decision parity: 165 comparisons, 0 mismatches · calibration calib.json
+
+ALL RESULTS REPRODUCED in 994 s
 ```
 
 | Why the results repeat | Evidence |
 |---|---|
 | Deterministic engine | Two consecutive runs write byte-identical `results.json` (and tables) |
 | Seeded randomness | Monte Carlo seed 1 (20,000 draws per design), uncertainty seed 7 (300 samples). The same generator is implemented in Python and JavaScript, so both give the same numbers |
-| Two independent implementations agree | Python and browser engines: 1,045 core values (largest relative difference 4.4e-4), 31 LFP values, 35 finder / scenario values and 163 decision values; every verdict identical, and the search, uncertainty study and finder identical |
-| Built-in physics checks | Thermal node against its closed-form solution: 41.7432 °C against 41.7424 °C (0.001 K). Time step 0.25 s against 0.05 s: 143.42 Wh against 143.41 Wh. Energy balance: 0.12 Wh residual on 19.05 Wh of losses. 4S8P against 4S4P: 308 Wh against 143 Wh, 36.6 °C against 51.7 °C, as it must be |
-| Checked against published data | At 0.56 A the model gives 2.800 Ah; an independent test of four P28A cells measured 2.745–2.787 Ah. With every cell at the manufacturer's **minimum guaranteed** 2.50 Ah, R-B still meets R5 and R11 (167 Wh; 128 Wh at end of life) |
+| Two independent implementations agree | Python and browser engines: 1,048 core values, bench-calibrated in both engines (largest relative difference 4.4e-4), 31 LFP values, 35 finder / scenario values and 165 decision values; every verdict identical, and the search, uncertainty study and finder identical |
+| Built-in physics checks | Thermal node against its closed-form solution: 37.8407 °C against 37.8402 °C (0.0005 K). Time step 0.25 s against 0.05 s: 147.13 Wh against 147.12 Wh. Energy balance: 0.03 Wh residual on 14.95 Wh of losses. 4S8P against 4S4P: 312 Wh against 147 Wh, 34.8 °C against 46.0 °C, as it must be |
+| Checked against published data and our bench | At 0.56 A the calibrated model gives 2.760 Ah; our T1 measured 2.748 Ah (clamp) and an independent test of four P28A cells 2.745–2.787 Ah (pre-bench model: 2.800 Ah). With every cell at the manufacturer's **minimum guaranteed** 2.50 Ah, R-B still meets R5 and R11 (171 Wh; 133 Wh at end of life) |
 | Calibration method checked | On synthetic bench logs (labelled synthetic, not measurements), `calibrate.py` recovers hidden values: capacity 0.0 %, R25 +1.1 %, R_p −0.5 %, τ −0.7 %, heat capacity +0.1 %, soc_gain −3.7 % |
 
-The comparison with published data also exposed two real model gaps (it loses no capacity at high current, and none in the cold). They are written up in design doc §9.5 and bounded by the worst-case run above. Do not use the model below about 15 °C until T1 and T4 are done.
+The comparison with published data also exposed two real model gaps (it loses no capacity at high current, and none in the cold). They are written up in design doc §9.5 and bounded by the worst-case run above. Do not use the model below about 15 °C: the bench tests ran at 23–41 °C, so cold behaviour is still untested.
 
 #### Not yet measured (the honest part)
 
-- No bench measurement of our own. The bench tests are planned for one day on one cell ([`bench/`](bench/BENCH_TEST_GUIDE.md)). When the logs exist, `python3 bench/calibrate.py data/cell1 --out calib.json`, then `python3 bess_platform.py calib.json` (or load `calib.json` in the dashboard) re-tags every dependent result as `calibrated`.
+- Our own bench day is done for the cell (one P28A, T1–T7; [Bench calibration](#bench-calibration-11-dec-2026)). **Not measured yet:** the coolant offset above ambient and the cold-plate conductance (radiator and plate tests, W1–W2), the cell-to-cell spread (needs ≥ 30 cells), a built module, and an aged cell. T2 should be repeated with thermal paste under the NTC and 20 min of heating, because the fitted heat capacity includes sensor lag.
 - No user sessions yet.
 
 ### 6. Innovation (10 %)
 
 We do not claim liquid cooling, PCM, or active balancing as new. The contribution is the workflow around them:
 
-- **A checker that steers the design.** It rejected the earlier 4S4P candidate (471.5 s at end of life against 480 s) and led us through a cell and layout search to R-B, the closest design; no design meets every nominal target.
-- **Search of all 640 combinations** (480 in round 1 with a 3-cell library; a 4th cell, Samsung 40T, was added in round 2 and found to pass none of the 160 new combinations). 7 fit the module budget with no hard failure, all 4S5P P28A with liquid cooling; none keeps the 3 °C headroom (all are thermally MARGINAL). Two sit on the cost, mass and hot-day-margin front.
-- **Probability, not just pass or fail.** R-B stays under the ceiling in 78.7 % of simulated hot days (32.7 % with the wider coolant range). The Cu-Ni busbar buys about 15 points of that, and about 1.06 °C of simulated headroom, for ₹1,068. The study also ranks which bench test to run first.
+- **A checker that steers the design.** It rejected the earlier 4S4P candidate (476.5 s at end of life against 480 s; 471.5 s pre-bench) and led us through a cell and layout search to R-B, which with the bench calibration meets every nominal target with the most headroom.
+- **Search of all 640 combinations** (480 in round 1 with a 3-cell library; a 4th cell, Samsung 40T, was added in round 2 and found to pass none of the 160 new combinations). 7 fit the module budget with no hard failure, all 4S5P P28A with liquid cooling; bench-calibrated, all 7 keep the 3 °C headroom (pre-bench: none did). Two sit on the cost, mass and hot-day-margin front.
+- **Probability, not just pass or fail.** Bench-calibrated, R-B stays under the ceiling in 98.7 % of simulated hot days and keeps the 3 °C margin in 75.7 % (56.0 % / 26.7 % with the wider coolant range; pre-bench 78.7 % / 31.7 %). The Cu-Ni busbar buys about 25 points of the margin share, and about 1.12 °C of simulated headroom, for ₹1,068. The study also ranks which bench test to run first.
 - **Ablation.** Taking the PCM out keeps the same 143 Wh and 600 s at 25 °C, costs about 7 K of temperature margin, and saves 123 g and ₹1,425. At 40 °C the 35 °C PCM is already molten, so it does not help there either.
 - **One engine in two places,** Python and browser, with a parity test.
 - **New chemistry as data.** The A123 ANR26650M1-B LFP cell was added as one library entry (its own OCV curve and its 55 °C upper discharge figure, whose basis the data sheet does not state; DC resistance, 0 °C charge limit, OCV and price are ASM). On the 48 V home-backup mission LFP runs cooler (41.2 °C) and has an estimated cost per rated cycle about 31 % lower under stated assumptions, but none of its 88 designs meets the 20 kg / 15 L limits (`lfp_study.py`, technical appendix Annex 22). The published 640-design search keeps the original four cells.
@@ -333,7 +382,9 @@ We do not claim liquid cooling, PCM, or active balancing as new. The contributio
 ## Run it
 
 ```
-python3 bess_platform.py                                   # five reference designs -> results.json
+python3 bess_platform.py                                   # five reference designs -> results.json (calib.json applied on import)
+BESS_CALIB=none python3 bess_platform.py                   # the same on the pre-bench reference (data-sheet and ASM values)
+python3 calibration_impact_study.py                        # pre-bench vs calib.json and nine cp / Q / R25 / OCV variants -> results_calibration_impact.json
 python3 bess_platform.py --config configs/recommended.json # your own designs (JSON)
 python3 bess_platform.py --search                          # all 640 combinations
 python3 bess_platform.py --config configs/recommended.json --uq "R-B 4S5P low-loss"   # uncertainty
@@ -342,19 +393,20 @@ python3 reproduce.py                                       # re-run everything a
 node web/test_parity.js                                    # browser engine against Python engine
 node web/test_parity_lfp.js                                # same check on two LFP designs (31 values)
 node web/test_parity_finder.js                             # finder, four new/aged cases, what-ifs: browser vs Python (35 values)
-node web/test_parity_decision.js                           # horizons, current range, smallest change, coolant crossing, two named verdicts, scenario and review IDs (163 values)
+node web/test_parity_decision.js                           # horizons, current range, smallest change, coolant crossing, two named verdicts, scenario and review IDs (165 values)
 python3 decision_study.py                                  # -> results_decision.json
 python3 scenario_study.py                                  # finder (new / end-of-life), four cases, what-ifs, cost boundary -> results_scenarios.json
 python3 ai_baseline_study.py                               # equal-budget AI: 21 runs each, 441 reference -> results_ai_baseline.json
 python3 web/build_dashboard.py                             # rebuild the dashboard after editing web/
 python3 web/build_studio.py                                # rebuild BESS-Twin Studio (inlines web/engine.js)
 python3 -m pip install pytest hypothesis                   # once
-python3 -m pytest tests/                                   # 118 tests (a few minutes)
+python3 -m pytest tests/                                   # 123 tests (a few minutes; they pin the pre-bench reference, see tests/conftest.py)
 python3 reuse_study.py                                     # three products, reduced spaces (160 / 240 / 280 designs) -> results_reuse.json
 python3 lfp_study.py                                       # LFP (A123 ANR26650M1-B) on the home-backup mission, 88 designs -> results_lfp.json
 python3 paired_study.py                                    # R-B vs R-C vs the 4S4P candidate on the same 300 draws (exact McNemar, Holm) -> results_paired.json
 python3 web/finder_check/check_finder.py                   # finder and what-ifs vs independent brute force (needs node + playwright + Chrome)
 python3 web/release_check/check_release.py [--server]      # real-browser release checks, incl. defects A-D and the demo replay
+python3 web/release_check/capture_readme_shots.py          # recapture the README screenshots from the bench-calibrated pages
 python3 bom_sensitivity.py                                 # dated listings vs estimated BOM -> results_bom_sensitivity.json, tables_bom_sensitivity.md
 python3 bench/validate_external.py selftest                # held-out comparison pipeline (synthetic self-test only)
 python3 extra_studies.py                                   # extra stress tests on R-B -> results_extra.json
@@ -370,7 +422,9 @@ Open `bess_studio.html` for the Studio, or `bess_dashboard.html` (online: `docs/
 
 | Path | What it is |
 |---|---|
-| `bess_platform.py` | The engine: models, checker, traceability, search, uncertainty. |
+| `bess_platform.py` | The engine: models, checker, traceability, search, uncertainty. Applies `calib.json` on import (`BESS_CALIB=none` for the pre-bench reference). |
+| `calib.json`, `calibration_impact_study.py`, `results_calibration_impact.json`, [`CALIBRATION_UPDATE.md`](CALIBRATION_UPDATE.md) | The bench calibration (cell B-02, T1–T7), what it changed and how robust each conclusion is. |
+| `web/benchcal.py`, `web/calibration_in_force.js`, `tests/conftest.py` | The same calibration in the built pages and the Node parity tests; the unit tests pin the pre-bench reference. |
 | `reproduce.py` | Re-runs and compares every committed `results_*.json` except `results_test_value_RB.json`, plus the three browser-Python parity tests. Tables (`*tables*.md`) are written but not compared; numbers typed into the deck and docs are checked only where a test names them. |
 | `scenario_study.py`, `results_scenarios.json`, `tests/test_scenarios.py`, `web/test_parity_finder.js` | The selected-condition finder (new / end-of-life), the four R-B cases, both what-ifs per age, the cooling-assumption comparison and the module vs system cost boundary, with regression tests and Python-browser parity. |
 | `ai_baseline_study.py`, `results_ai_baseline.json` | Equal-budget AI check: 21 even-grid runs against 21 active-learning runs, scored on 441 reference simulations, for R-B and R-C. |
@@ -382,8 +436,8 @@ Open `bess_studio.html` for the Studio, or `bess_dashboard.html` (online: `docs/
 | `web/finder_check/` | Independent brute-force references (Node) and the browser check of the target finder and what-if actions. |
 | `deck/` | **Submit only `Arthav_BESS TWIN_NIT Raipur.pdf`** (Grad Partners naming: Leader's First Name_Team Name_Institute Name; it replaces the earlier 10-slide file of the same name). Cover + 10 solution slides + Appendix A1–A9 (pages 12–20); PDF 3.0 MB, PPTX 4.6 MB, both under 5 MB. Before upload run `python3 deck/verify_deck.py "deck/Arthav_BESS TWIN_NIT Raipur.pdf"` (links, QR codes with zbarimg, key numbers, stale text, name and size). Older decks (`Final_10_10`, `Final_11_9`, `BESS-Twin_Technical_Appendix`) are superseded and must not be submitted. |
 | `extra_studies.py`, `results_extra.json` | Extra stress tests on R-B: one open cell in a parallel group, the ageing path and its 40 °C crossing, a hot start after a 1C charge, a ±20 % tornado, and the firmware derate schedule. Shown in the Studio under *Stress tests* and in Appendix A6. |
-| `literature_calibration.py`, `literature_calibration.json` | Electrical-side literature calibration: one-cell energy to 3.2 V at 10–30 A against a published independent test fits cell R at 22.9 mΩ (data sheet 20 mΩ). The engine default stays at 20 mΩ; the fit is reported as a second, more pessimistic bound (slide 10, A6, Studio). The coolant offset stays ASM. |
-| `coolant_offset_literature.py`, `results_coolant_lit.json` | Coolant offset (the top driver) bounded with published 240 mm radiator tests: R-B's ~84 W gives 2–6 °C above ambient (new cells), so the model's 3–7 °C range is supported; keeping the 3 °C headroom needs a radiator of about 25 W/K. Still a bound from other hardware; the loop test decides. |
+| `literature_calibration.py`, `literature_calibration.json` | Electrical-side literature calibration: one-cell energy to 3.2 V at 10–30 A against a published independent test fits cell R at 22.9 mΩ (data sheet 20 mΩ). A pre-bench study (runs on data-sheet values); the engine now uses the bench R25 of 17.08 mΩ; the fit is reported as a second, more pessimistic bound (slide 10, A6, Studio). The coolant offset stays ASM. |
+| `coolant_offset_literature.py`, `results_coolant_lit.json` | Coolant offset (the top driver) bounded with published 240 mm radiator tests: bench-calibrated R-B's ~66 W (new) / ~90 W (end of life) gives 2–5 / 2–6 °C above ambient, so the model's 3–7 °C range is supported; the 3 °C margin needs about 10 W/K with new cells and about 24 W/K with aged cells; keeping the 3 °C headroom needs a radiator of about 25 W/K. Still a bound from other hardware; the loop test decides. |
 | Studio *Your own cell or mission* | `#mine` in the Studio: add a cylindrical NMC/NCA or LFP cell from its data sheet (range-checked, with plausibility warnings) and it joins the review and the target finder; or describe your own product (series count, mission, six limits) and it becomes a fourth product, *My product*. Everything entered is tagged user-entered (ASM) and kept in that browser only. |
 | `web/quickcal.js`, `web/test_quickcal.js` | In-browser bench calibration (Studio, *Your own cell, mission or bench data* → 3): load T1/T3/T4 CSV logs or a `calib.json` from `bench/calibrate.py`; capacity, R25, its rise at low charge and its fall with temperature are fitted with the same method as `calibrate.py` (`node web/test_quickcal.js`: 0 differences on the synthetic set) and every verdict re-runs. Synthetic data is labelled as such; nothing is stored. |
 | Studio compare picker | *Compare two designs* can now set this design against any preset, the same design with another cell or cooling, or one more / one fewer cell in parallel. |
@@ -402,12 +456,12 @@ Open `bess_studio.html` for the Studio, or `bess_dashboard.html` (online: `docs/
 ## Limitations
 
 1. The thermal model is lumped. The hot cell comes from a simulated current-sharing spread, not from geometry; the colours in the 3D view show the model's two temperatures (hot cell and the rest), not a per-cell map.
-2. Resistance, polarization, heat capacity, PCM data, convection, coolant coupling and the end-of-life factors are assumptions until the bench day. Absolute temperatures may be off by several kelvin; rankings and trends are more reliable than absolute values.
-3. No design meets every nominal target. R-B, the closest, keeps 1.8 K of the 3 K preferred headroom on the 40 °C day, inside model uncertainty; with end-of-life cells at 40 °C it stops at 314.75 s. A derate rule cuts the burst when the estimated hot cell passes 55 °C, and the radiator must keep coolant within about 3.6 K of ambient for new cells.
+2. Resistance, polarization, heat capacity and busbar resistance are now bench-fitted on one cell (B-02); the heat capacity includes sensor lag. PCM data, convection, the coolant coupling and offset, the cold-plate conductance and the end-of-life factors are still assumptions. Absolute temperatures may be off by a few kelvin; rankings and trends are more reliable than absolute values.
+3. Bench-calibrated, R-B meets every nominal target for new cells (5.19 °C headroom on the 40 °C day) and 7 of 640 designs qualify. With end-of-life cells at 40 °C it finishes 600 s at 57.83 °C (MARGINAL), but that result is provisional: with the pre-bench heat capacity and the measured 1–2 s resistance it stops at about 320 s. A derate rule cuts the burst when the estimated hot cell passes 55 °C; hardware protection stays the safety layer.
 4. Costs are small-quantity list prices converted at ₹95 per US dollar, ±30 %.
-5. Safety: this is a design aid, not a certification claim. No ASIL level is claimed. Thermal runaway is not simulated; 60 °C is the team's hottest-cell screening ceiling (DES). The 72.8 K gap to a 131 °C class-level runaway onset is context, not a check.
+5. Safety: this is a design aid, not a certification claim. No ASIL level is claimed. Thermal runaway is not simulated; 60 °C is the team's hottest-cell screening ceiling (DES). The 76.2 K gap (bench-calibrated 54.8 °C peak) to a 131 °C class-level runaway onset is context, not a check.
 
-6. A second published check is qualitative only: one P28A at 35 A in still air is predicted at about 135 °C, while an independent bench test reports about 100 °C, so in this one high-current, still-air, single-cell comparison the model predicted a higher temperature (the 0.06 W/K still-air path is ASM; bench test T2 measures it). The liquid-cooled module's temperature error remains unknown. Capacity (within 2 %) remains the quantitative check.
+6. A second published check is qualitative only: one P28A at 35 A in still air. Bench-calibrated, the model predicts about 97 °C against the independently reported ≈ 100 °C (on data-sheet values it predicted about 135 °C, 30–35 °C hotter); the 0.06 W/K still-air path is still ASM. The liquid-cooled module's temperature error remains unknown. Capacity (within 2 %) remains the quantitative check.
 
 The full list, with risks and next steps, is in design doc §11.
 

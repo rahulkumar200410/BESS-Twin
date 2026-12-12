@@ -90,7 +90,8 @@ checks = {
     "worst branch": f"{140 / 5 * R['mc']['p95']:.1f} A",
     "P(under 60 °C)": f"{U['p_R4'] * 100:.1f} %",
     "open-cell current": f"{X['fault_open_cell']['worst_cell_A_4P']} A",
-    "ageing crossing": f"{X['ageing_crossing_40C']['capacity'] * 100:.0f} % capacity",
+    "end-of-life 3 K current band": "{:.0f}–{:.0f} %".format(*(v * 100 for v in X["ageing_fixes"]["derate_schedule"]["eol_3K_current_band"])),
+    "aged 40 °C peak": f"{R['mission40']['Thot_max']:.2f}" and "57.83 °C",
     "literature fit": f"{C['fit']['fitted_mOhm']:.1f} mΩ",
     "design ID": "BT-D4B16D25",
     "AI runs": "21 (4.8 %)",
@@ -105,9 +106,17 @@ stale = {"per-cell nodes planned (W4)": "roadmap says W5", "per-cell nodes plann
          "The two codes agree": "BattMo-PyBaMM 669.5 mV RMS at 50 %", "+ CFD agree": "cross-checks are proxy cells", "₹397–529": "three dated listings ₹397–459",
          "4 sellers": "three dated listings", "15 W at 140 A": "C4 is 14.70 W against 15 W", "median < 15 min to a passing design": "zero designs pass; task changed"}
 for s_, why in stale.items(): ok(s_ not in flat, f"stale text '{s_}' gone ({why})")
-for s_ in ["grid 438", "4.20 V", "59.46", "team limit"]: ok(s_ in flat, f"round-3 wording present: '{s_}'")
-for s_ in ["all 40 P28A 4S4P", "12.5 W/K", "16 / 23 / 670 mV", "14.70 W", "₹466.70", "91.2 %", "82.7 %", "≤ 2.12 °C", "MarketsandMarkets, Aug 2026", "78.4 %"]:
+for s_ in ["grid 428", "4.20 V", "55.80", "team limit"]: ok(s_ in flat, f"round-3 wording present: '{s_}'")
+for s_ in ["all 40 P28A 4S4P", "12.5 W/K", "16 / 23 / 670 mV", "14.70 W", "₹466.70", "96.0 %", "≤ 6.33 °C", "≤ 3.81 °C", "MarketsandMarkets, Aug 2026", "78.4 %"]:
     ok(s_ in flat, f"round-5 wording present: '{s_}'")
+# bench calibration (calib.json, 11 Dec 2026): calibrated numbers present, pre-bench headline wordings gone
+CAL = json.load(open(os.path.join(ROOT, "calib.json")))
+for s_ in ["calib.json", "cell B-02", "7 of 640", "748.25 s", "123 passed", "1,048", "provisional", "2.748 Ah", "6,650", "v1.3", f"{CAL['R25'] * 1000:.2f} mΩ"]:
+    ok(s_ in flat, f"bench calibration wording present: '{s_}'")
+for s_, why in {"0 of 640 meet": "7 of 640 meet every target", "1.19 °C short": "R-B has 5.19 °C headroom", "thermal cutoff at 314.75 s": "aged R-B finishes 600 s",
+                "118 automated": "123 tests", "1,045": "1,048 parity values", "≈ 6,700": "6,650 recalled (1,441 + 2,000 + 3,215)",
+                "13 PASS · 1 MARGINAL": "R-B is 14 PASS", "not run yet": "bench T1–T7 done", "DS max 8.4 A)": "6.0 A team limit = earlier DS max; v1.3 lists 8.4 A"}.items():
+    ok(s_ not in flat, f"pre-bench text '{s_}' gone ({why})")
 ok("per-cell network built (A5)" in flat and "Per-cell thermal network: built" in flat, "per-cell network is reported as built on A2 and the roadmap")
 
 print("\n".join(notes + fails))

@@ -11,6 +11,8 @@ excluded everywhere. Nothing here is an observed saving.
 """
 import json
 import bess_platform as bp
+# simulated R-C -> R-B peak change at 40 C (new cells), from the committed decision study
+DPEAK = round(json.load(open("results_decision.json"))["break_my_design_RC_to_RB"]["d_peak"], 2)
 
 READ_ON = "2026-12-06"
 RB = dict(cell="Molicel P28A", NS=4, NP=5, busbar="CuNi", cooling="liquid", bal="passive", bms="lowloss")
@@ -66,7 +68,7 @@ def main():
     premium_rng = (min(g["premium"] for g in grid), max(g["premium"] for g in grid))
     out = dict(read_on=READ_ON, listings=LISTINGS, historical_estimate=hist, cell_model_inr=round(cell_model, 2),
                cell_listings_incl_gst=cell_prices, module_budget_inr=budget, RB_breakeven_cell_inr=round(breakeven_cell, 2),
-               simulated_advantage=dict(d_peak_C=-1.06, source="results_decision.json break_my_design_RC_to_RB (SIM, nominal 40 C, new cells)"),
+               simulated_advantage=dict(d_peak_C=DPEAK, source="results_decision.json break_my_design_RC_to_RB (SIM, nominal 40 C, new cells)"),
                premium_range_inr=premium_rng, grid=grid,
                exclusions="shipping, import duty (DigiKey), assembly labour, test, enclosure tooling; host-loop cost and parasitic power unknown",
                status="public listings read once; no supplier quote; prices are per unit at quantity 1 unless stated")
@@ -86,7 +88,7 @@ def main():
           f"* R-B stays within the ₹{budget:,} module budget while a P28A cell costs at most **₹{breakeven_cell:,.2f} incl. GST** (other lines at the model estimate).",
           f"* The cheapest listing (₹{cell_prices[0]:,.2f}) leaves ₹{int(budget - module(RB, cell_prices[0])):,} of budget; the dearest (₹{cell_prices[-1]:,.2f}) leaves ₹{int(budget - module(RB, cell_prices[-1])):,}.",
           f"* The R-B premium over R-C depends only on the busbar line: ₹{premium_rng[0]:,}–₹{premium_rng[1]:,} for busbar prices at 0.5×–2× the estimate. No busbar listing was found; the busbar line stays EST.",
-          "* The simulated advantage bought by the premium is about 1.06 °C lower peak at 40 °C with no change of requirement status (SIM). Whether that margin is worth the premium is a buyer question, not answered here.", "",
+          f"* The simulated advantage bought by the premium is about {-DPEAK:.2f} °C lower peak at 40 °C with no change of requirement status (SIM). Whether that margin is worth the premium is a buyer question, not answered here.", "",
           "## Grid (module cost, ₹)", "", "| Cell ₹ (source) | Other lines | Busbar | R-B | R-C | Premium | R-B ≤ budget |", "|---|---:|---:|---:|---:|---:|---|"]
     for g in grid:
         L.append(f"| {g['cell_inr']:,.2f} ({g['cell_source']}) | ×{g['other_scale']} | ×{g['busbar_scale']} | {g['RB_module']:,} | {g['RC_module']:,} | {g['premium']:,} | {'yes' if g['RB_within_19000'] else 'no'} |")

@@ -9,6 +9,16 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 MARK = "<script id=\"engine\">/*ENGINE*/</script>"
 
+def calimpact(root):
+    """Pre-bench vs bench-calibrated R-B, from the committed calibration impact study (None if absent)."""
+    import json
+    p = os.path.join(root, "results_calibration_impact.json")
+    if not os.path.exists(p): return None
+    c = json.load(open(p, encoding="utf-8")); v = c["variants"]
+    keep = ("RB_new_40C", "RB_eol_40C", "RB_R4", "finder_new_40C")
+    return dict(prebench={k: v["prebench"][k] for k in keep}, calibrated={k: v["calibrated"][k] for k in keep},
+                range=c["summary"]["RB_new_40C_peak_range_calibrated_variants"], source="results_calibration_impact.json")
+
 def main():
     src = open(os.path.join(HERE, "studio_src.html"), encoding="utf-8").read()
     engine = open(os.path.join(HERE, "engine.js"), encoding="utf-8").read()
@@ -37,6 +47,7 @@ def main():
                litcal=json.load(open(os.path.join(root, "literature_calibration.json"), encoding="utf-8")),
                coolit=json.load(open(os.path.join(root, "results_coolant_lit.json"), encoding="utf-8")),
                synthcal=json.load(open(os.path.join(root, "bench", "synthetic_calib.json"), encoding="utf-8")),
+               calimpact=calimpact(root),
                sources=dict(uq="results_uq_RB.json + results_uq_RB_lit_conservative.json (via results_scenarios.json)", ai="results_ai_baseline.json"))
     RMARK = "<script id=\"results\">/*RESULTS*/</script>"
     if out.count(RMARK) != 1: raise SystemExit("results marker missing")
@@ -50,6 +61,7 @@ def main():
                   % (n, w, base64.b64encode(open(os.path.join(FD, f), "rb").read()).decode()) for n, w, f in faces)
     if out.count("/*FONTS*/") != 1: raise SystemExit("fonts marker missing")
     out = out.replace("/*FONTS*/", css)
+    import benchcal; out = benchcal.inject(out)   # start in the bench-calibrated state (calib.json)
     os.makedirs(os.path.join(root, "docs"), exist_ok=True)
     # docs/ is what GitHub Pages serves: the Studio is the home page (index.html) and stays at studio.html for old links.
     # The quick checker is docs/checker.html online and bess_dashboard.html offline.

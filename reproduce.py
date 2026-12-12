@@ -12,6 +12,11 @@ cooling runs (cfd/ with OpenFOAM and crosscheck/, separate solvers; results quot
 or synthetic bench CSV files; its self-test is bench/validation_selftest). results_tables.md / tables_*.md are written but not compared, and numbers typed into
 the deck, README and docs are checked by the test suite only where a test names them.
 
+Calibration: bess_platform.py applies calib.json (bench report, cell B-02) on import, so every study below is
+regenerated in the calibrated state the committed files describe. literature_calibration.py is the one exception:
+a pre-bench literature study, it always runs on data-sheet and ASM values. BESS_CALIB=none python3 reproduce.py
+re-runs everything on the pre-bench reference instead (it will then differ from the committed, calibrated files).
+
 Each study is run into a temporary folder. Strings, booleans and integers must match exactly; floats must
 agree to a relative 1e-9 (the last digits can differ between machines because the maths library differs).
 The Monte Carlo and uncertainty studies use a fixed seed, so they repeat. Exit code 0 = everything reproduced.
@@ -52,6 +57,7 @@ SCRIPTS = [  # (what, script, file it writes, slow?) -- run in a temporary folde
     ("P28A resistance fitted to published discharge data (Battery Mooch)", "literature_calibration.py", "literature_calibration.json", False),
     ("per-cell thermal network (20 nodes) vs the lumped hot-cell rule, FEM G, end of life, BMS heat", "thermal_network_study.py", "results_thermal_network.json", False),
     ("R-B at twin vs FEM plate conductance: peak, current and coolant rise for 3 K", "cooling_bounds_study.py", "results_cooling_bounds.json", False),
+    ("bench calibration impact: pre-bench vs calib.json, cp / Q / R25 / OCV variants", "calibration_impact_study.py", "results_calibration_impact.json", True),
 ]
 NODE_TESTS = ["test_parity.js", "test_parity_lfp.js", "test_parity_finder.js", "test_parity_decision.js"]
 
@@ -82,6 +88,9 @@ def same(a, b, path="", tol=1e-9):
 def main():
     quick = "--quick" in sys.argv
     tmp = tempfile.mkdtemp(prefix="bess-repro-")
+    sys.path.insert(0, HERE); import bess_platform as _bp
+    print(f"calibration in force: {_bp.CALIB_SOURCE or 'none (pre-bench reference: data-sheet and ASM values)'}"
+          + (f" ({len(_bp.CALIB)} values)" if _bp.CALIB else "") + "\n")
     ok_all, t_all = True, time.time()
     try:
         for what, committed, args, slow in STUDIES:

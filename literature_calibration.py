@@ -5,12 +5,15 @@ published independent test (Battery Mooch E-scores, as quoted on the Dampf-Pirat
 forum "18650 thread", p.37), fits the cell resistance R25 with one parameter, and
 re-runs R-B (new and aged, 40 degC) with the fitted value.
 
-The engine default stays at the data-sheet 20 mOhm. The coolant offset is not touched
-(it stays an assumption, ASM). Output: literature_calibration.json
+A pre-bench study: it always runs on the data-sheet / ASM values (BESS_CALIB=none), so it stays the
+literature cross-check it was before the bench calibration (calib.json, Dec 2026) replaced R25 by the
+measured 17.08 mOhm. The coolant offset is not touched (it stays an assumption, ASM).
+Output: literature_calibration.json
 
     python3 literature_calibration.py
 """
-import json
+import json, os
+os.environ["BESS_CALIB"] = "none"     # pre-bench literature study: data-sheet and ASM values only
 import numpy as np
 from scipy.optimize import minimize_scalar
 import bess_platform as bp
@@ -110,7 +113,9 @@ if __name__ == "__main__":
                  note="one-parameter least-squares fit of model Wh-to-3.2V against the four independent values; bare cell, 23 degC ambient, natural air cooling"),
         rb_impact={"datasheet_R25": A, "fitted_R25": B},
         ageing_and_derate={"datasheet_R25": ageing(0.020), "fitted_R25": ageing(Rfit)},
-        verdict="Engine default kept at the data-sheet 20 mOhm. With the literature-fitted value, new R-B still passes on a 40 degC day, "
-                "but the derate schedule must start much earlier. Bench test remains the real calibration.")
+        verdict="Pre-bench literature study (run on data-sheet and ASM values). With the literature-fitted value, new R-B still passes on a 40 degC day, "
+                "but the derate schedule must start much earlier. Superseded for R25 by the bench calibration (calib.json: 17.08 mOhm, "
+                "cell B-02, T4 current edges); the 22.9 mOhm here is an effective value that absorbs what a 10-30 A continuous "
+                "discharge adds beyond the DC step (heating, diffusion, test leads).")
     json.dump(out, open("literature_calibration.json", "w"), indent=1)
     print(json.dumps(out["fit"], indent=1))

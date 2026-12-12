@@ -26,6 +26,7 @@ def main():
                   % (n, w, base64.b64encode(open(os.path.join(FD, f), "rb").read()).decode()) for n, w, f in faces)
     if out.count("/*FONTS*/") != 1: raise SystemExit("fonts marker missing")
     out = out.replace("/*FONTS*/", css)
+    import benchcal; out = benchcal.inject(out)   # start in the bench-calibrated state (calib.json)
     offline = out.replace('href="studio.html"', 'href="bess_studio.html"').replace('href="checker.html"', 'href="bess_dashboard.html"')
     open(os.path.join(ROOT, "docs", "lab.html"), "w", encoding="utf-8").write(out)
     open(os.path.join(ROOT, "bess_lab.html"), "w", encoding="utf-8").write(offline)

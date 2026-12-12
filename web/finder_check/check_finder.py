@@ -13,7 +13,7 @@ Set BESS_CHROME=/path/to/chrome if Playwright cannot find a browser. Exit status
 import json, os, subprocess, sys
 from playwright.sync_api import sync_playwright
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
-F = "file://" + os.path.join(ROOT, "bess_studio.html")
+F = "file://" + os.path.join(ROOT, "bess_studio.html") + "?cal=none"   # pre-bench reference: the Node references below run the uncalibrated engine
 def node(script, cases):
     return json.loads(subprocess.check_output(["node", os.path.join(HERE, script), json.dumps(cases)], text=True))
 DRONE = [dict(id="nominal", prod="drone", amb=40, bud=19000, head=3), dict(id="feasible", prod="drone", amb=25, bud=19000, head=3),

@@ -243,5 +243,5 @@
    ]
   }
  },
- "verdict": "Engine default kept at the data-sheet 20 mOhm. With the literature-fitted value, new R-B still passes on a 40 degC day, but the derate schedule must start much earlier. Bench test remains the real calibration."
+ "verdict": "Pre-bench literature study (run on data-sheet and ASM values). With the literature-fitted value, new R-B still passes on a 40 degC day, but the derate schedule must start much earlier. Superseded for R25 by the bench calibration (calib.json: 17.08 mOhm, cell B-02, T4 current edges); the 22.9 mOhm here is an effective value that absorbs what a 10-30 A continuous discharge adds beyond the DC step (heating, diffusion, test leads)."
 }

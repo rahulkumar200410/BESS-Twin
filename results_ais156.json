@@ -25,7 +25,7 @@
     "id": "A4",
     "item": "Sensor reads the hottest cell (sensing vs thermal interface)",
     "status": "GAP",
-    "evidence": "at 40 \u00b0C a sensor on an average cell reads 3.7 K below the hottest cell; trip at 56.3 \u00b0C on the sensor, or put one sensor where the FEM map shows the hottest cell"
+    "evidence": "at 40 \u00b0C a sensor on an average cell reads 2.7 K below the hottest cell; trip at 57.3 \u00b0C on the sensor, or put one sensor where the FEM map shows the hottest cell"
    },
    {
     "id": "A5",
@@ -67,7 +67,7 @@
     "id": "A11",
     "item": "Energy after SOC-estimate reserve (energy management)",
     "status": "MET",
-    "evidence": "end of life 142 Wh, 135 Wh after a 5 % reserve, against 100 Wh"
+    "evidence": "end of life 145 Wh, 138 Wh after a 5 % reserve, against 100 Wh"
    }
   ],
   "count": {
@@ -75,7 +75,7 @@
    "GAP": 3,
    "OPEN": 3
   },
-  "sensor_offset_K": 3.69,
+  "sensor_offset_K": 2.73,
   "note": "Design-stage readiness only. Type approval needs the AIS-156 tests at an accredited lab."
  },
  "fem_bounded": [
@@ -83,21 +83,21 @@
    "case": "FEM low",
    "G_W_per_K": 8.0,
    "cool_scale": 0.64,
-   "Thot": 60.03,
-   "t": 316,
-   "reason": "hot-cell limit",
-   "level": "FAIL",
-   "k3": 0.8272
+   "Thot": 58.03,
+   "t": 748,
+   "reason": "capacity exhausted",
+   "level": "MARGINAL",
+   "k3": 0.9599
   },
   {
    "case": "FEM high",
    "G_W_per_K": 10.7,
    "cool_scale": 0.856,
-   "Thot": 59.46,
-   "t": 760,
+   "Thot": 55.8,
+   "t": 748,
    "reason": "capacity exhausted",
-   "level": "MARGINAL",
-   "k3": 0.9116
+   "level": "PASS",
+   "k3": 1.0
   }
  ]
 }

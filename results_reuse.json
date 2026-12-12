@@ -19,7 +19,7 @@
   },
   "n": 160,
   "n_pass": 2,
-  "n_clean": 0,
+  "n_clean": 1,
   "pick": {
    "cfg": {
     "cell": "Molicel P28A",
@@ -28,21 +28,18 @@
     "busbar": "CuNi",
     "cooling": "liquid",
     "bal": "passive",
-    "bms": "standard"
+    "bms": "lowloss"
    },
-   "label": "4S5P Molicel P28A, Cu-Ni busbar, passive balancing, liquid cold plates",
+   "label": "4S5P Molicel P28A, Cu-Ni busbar, passive balancing, liquid cold plates, low-loss BMS",
    "fails": [],
-   "warns": [
-    "R4 / C1",
-    "C4"
-   ],
-   "Wh25": 187.0,
-   "t25": 760.2,
-   "T40": 58.19,
-   "Wh_eol": 141.7,
+   "warns": [],
+   "Wh25": 189.0,
+   "t25": 748.2,
+   "T40": 54.81,
+   "Wh_eol": 145.3,
    "t_eol": 600.0,
-   "mass_g": 1424,
-   "inr": 17456,
+   "mass_g": 1434,
+   "inr": 18216,
    "L": 0.82,
    "kWh_nom": 0.2,
    "chip": "BQ76920"
@@ -50,15 +47,15 @@
   "top_fails": [
    [
     "R4 / C1",
-    100
+    94
    ],
    [
     "C5",
-    96
+    88
    ],
    [
     "R11",
-    90
+    80
    ],
    [
     "R6",
@@ -69,11 +66,11 @@
     70
    ],
    [
-    "R3 / C1",
-    68
+    "C9",
+    64
    ]
   ],
-  "seconds": 6.3
+  "seconds": 6.7
  },
  "scooter": {
   "name": "Electric scooter pack, 48 V class",
@@ -100,30 +97,30 @@
    "cfg": {
     "cell": "Molicel P28A",
     "NS": 13,
-    "NP": 10,
+    "NP": 12,
     "busbar": "CuNi",
-    "cooling": "liquid",
+    "cooling": "air",
     "bal": "passive",
     "bms": "standard"
    },
-   "label": "13S10P Molicel P28A, Cu-Ni busbar, passive balancing, liquid cold plates",
+   "label": "13S12P Molicel P28A, Cu-Ni busbar, passive balancing, natural air",
    "fails": [],
    "warns": [],
-   "Wh25": 1299.3,
-   "t25": 2281.2,
-   "T40": 46.75,
-   "Wh_eol": 1024.2,
-   "t_eol": 1817.0,
-   "mass_g": 7982,
-   "inr": 93706,
-   "L": 5.14,
-   "kWh_nom": 1.31,
+   "Wh25": 1559.3,
+   "t25": 2699.5,
+   "T40": 53.76,
+   "Wh_eol": 1235.4,
+   "t_eol": 2159.8,
+   "mass_g": 8452,
+   "inr": 87353,
+   "L": 5.5,
+   "kWh_nom": 1.55,
    "chip": "BQ76940"
   },
   "top_fails": [
    [
     "C5",
-    144
+    140
    ],
    [
     "R7",
@@ -143,10 +140,10 @@
    ],
    [
     "R11",
-    64
+    70
    ]
   ],
-  "seconds": 31.9
+  "seconds": 32.5
  },
  "backup": {
   "name": "Home / telecom backup module, 48 V class",
@@ -167,40 +164,40 @@
    "R12_L": 15.0
   },
   "n": 280,
-  "n_pass": 16,
-  "n_clean": 16,
+  "n_pass": 10,
+  "n_clean": 10,
   "pick": {
    "cfg": {
     "cell": "Molicel P28A",
     "NS": 13,
-    "NP": 18,
+    "NP": 20,
     "busbar": "CuNi",
     "cooling": "air",
     "bal": "passive",
     "bms": "standard"
    },
-   "label": "13S18P Molicel P28A, Cu-Ni busbar, passive balancing, natural air",
+   "label": "13S20P Molicel P28A, Cu-Ni busbar, passive balancing, natural air",
    "fails": [],
    "warns": [],
-   "Wh25": 1964.4,
+   "Wh25": 1983.7,
    "t25": 7200.0,
-   "T40": 42.49,
-   "Wh_eol": 1910.2,
+   "T40": 41.44,
+   "Wh_eol": 1941.5,
    "t_eol": 7200.0,
-   "mass_g": 12601,
-   "inr": 129034,
-   "L": 8.42,
-   "kWh_nom": 2.36,
+   "mass_g": 13984,
+   "inr": 142928,
+   "L": 9.53,
+   "kWh_nom": 2.58,
    "chip": "BQ76940"
   },
   "top_fails": [
    [
     "C5",
-    168
+    166
    ],
    [
     "R11",
-    150
+    160
    ],
    [
     "C9",
@@ -219,6 +216,6 @@
     22
    ]
   ],
-  "seconds": 69.9
+  "seconds": 69.8
  }
 }

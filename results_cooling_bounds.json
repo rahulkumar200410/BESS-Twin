@@ -4,27 +4,27 @@
  "cases": {
   "twin": {
    "G_W_per_K": 12.5,
-   "Thot": 58.19,
-   "t": 760.25,
+   "Thot": 54.81,
+   "t": 748.25,
    "reason": "capacity exhausted",
-   "current_scale_for_3K": 0.9555,
-   "coolant_rise_for_3K_C": 3.63
+   "current_scale_for_3K": 1.0,
+   "coolant_rise_for_3K_C": 7.41
   },
   "FEM high": {
    "G_W_per_K": 10.7,
-   "Thot": 59.46,
-   "t": 760.25,
+   "Thot": 55.8,
+   "t": 748.25,
    "reason": "capacity exhausted",
-   "current_scale_for_3K": 0.9116,
-   "coolant_rise_for_3K_C": 2.12
+   "current_scale_for_3K": 1.0,
+   "coolant_rise_for_3K_C": 6.33
   },
   "FEM low": {
    "G_W_per_K": 8.0,
-   "Thot": 60.03,
-   "t": 316.0,
-   "reason": "hot-cell limit",
-   "current_scale_for_3K": 0.8272,
-   "coolant_rise_for_3K_C": null
+   "Thot": 58.03,
+   "t": 748.25,
+   "reason": "capacity exhausted",
+   "current_scale_for_3K": 0.9599,
+   "coolant_rise_for_3K_C": 3.81
   }
  }
 }

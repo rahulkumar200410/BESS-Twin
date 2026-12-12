@@ -16,46 +16,126 @@
  "note": "Simulation only: agreement with the physics engine, not with hardware.",
  "designs": {
   "R-B 4S5P low-loss": {
-   "reference_points_meeting_57C": 105,
-   "reference_points_missing_57C": 336,
+   "reference_points_meeting_57C": 199,
+   "reference_points_missing_57C": 242,
    "fixed_3x7": {
     "reference_runs": 441,
-    "agree": 438,
-    "agreement": 0.9931972789115646,
-    "false_passes": 1,
-    "false_fails": 2,
-    "rmse_C": 0.2720058272406504,
-    "largest_threshold_miss_C": 0.433,
+    "agree": 428,
+    "agreement": 0.9705215419501134,
+    "false_passes": 0,
+    "false_fails": 13,
+    "rmse_C": 0.4685758249444186,
+    "largest_threshold_miss_C": 1.48,
     "disagreements": [
      {
       "kind": "false_fail",
-      "cool_scale": 0.875,
+      "cool_scale": 0.575,
       "coolant_offset_K": 2.0,
-      "physics_peak_C": 56.705,
-      "model_peak_C": 57.518,
-      "physics_distance_from_57C": -0.295
+      "physics_peak_C": 56.419,
+      "model_peak_C": 57.19,
+      "physics_distance_from_57C": -0.581
+     },
+     {
+      "kind": "false_fail",
+      "cool_scale": 0.575,
+      "coolant_offset_K": 2.65,
+      "physics_peak_C": 56.972,
+      "model_peak_C": 57.87,
+      "physics_distance_from_57C": -0.028
+     },
+     {
+      "kind": "false_fail",
+      "cool_scale": 0.65,
+      "coolant_offset_K": 2.65,
+      "physics_peak_C": 55.86,
+      "model_peak_C": 57.187,
+      "physics_distance_from_57C": -1.14
+     },
+     {
+      "kind": "false_fail",
+      "cool_scale": 0.65,
+      "coolant_offset_K": 3.3,
+      "physics_peak_C": 56.424,
+      "model_peak_C": 57.759,
+      "physics_distance_from_57C": -0.576
+     },
+     {
+      "kind": "false_fail",
+      "cool_scale": 0.65,
+      "coolant_offset_K": 3.95,
+      "physics_peak_C": 56.989,
+      "model_peak_C": 58.22,
+      "physics_distance_from_57C": -0.011
+     },
+     {
+      "kind": "false_fail",
+      "cool_scale": 0.725,
+      "coolant_offset_K": 3.3,
+      "physics_peak_C": 55.52,
+      "model_peak_C": 57.044,
+      "physics_distance_from_57C": -1.48
+     },
+     {
+      "kind": "false_fail",
+      "cool_scale": 0.725,
+      "coolant_offset_K": 3.95,
+      "physics_peak_C": 56.093,
+      "model_peak_C": 57.525,
+      "physics_distance_from_57C": -0.907
+     },
+     {
+      "kind": "false_fail",
+      "cool_scale": 0.725,
+      "coolant_offset_K": 4.6,
+      "physics_peak_C": 56.666,
+      "model_peak_C": 57.912,
+      "physics_distance_from_57C": -0.334
+     },
+     {
+      "kind": "false_fail",
+      "cool_scale": 0.8,
+      "coolant_offset_K": 4.6,
+      "physics_peak_C": 55.925,
+      "model_peak_C": 57.223,
+      "physics_distance_from_57C": -1.075
+     },
+     {
+      "kind": "false_fail",
+      "cool_scale": 0.8,
+      "coolant_offset_K": 5.25,
+      "physics_peak_C": 56.504,
+      "model_peak_C": 57.575,
+      "physics_distance_from_57C": -0.496
+     },
+     {
+      "kind": "false_fail",
+      "cool_scale": 0.875,
+      "coolant_offset_K": 5.9,
+      "physics_peak_C": 56.466,
+      "model_peak_C": 57.271,
+      "physics_distance_from_57C": -0.534
      },
      {
       "kind": "false_fail",
       "cool_scale": 0.95,
-      "coolant_offset_K": 2.65,
-      "physics_peak_C": 56.567,
-      "model_peak_C": 57.186,
-      "physics_distance_from_57C": -0.433
+      "coolant_offset_K": 6.55,
+      "physics_peak_C": 56.527,
+      "model_peak_C": 57.055,
+      "physics_distance_from_57C": -0.473
      },
      {
-      "kind": "false_pass",
-      "cool_scale": 1.475,
-      "coolant_offset_K": 6.55,
-      "physics_peak_C": 57.008,
-      "model_peak_C": 56.972,
-      "physics_distance_from_57C": 0.008
+      "kind": "false_fail",
+      "cool_scale": 1.1,
+      "coolant_offset_K": 7.85,
+      "physics_peak_C": 56.867,
+      "model_peak_C": 57.004,
+      "physics_distance_from_57C": -0.133
      }
     ],
     "training_runs": 21,
     "length_scales": [
-     0.4,
-     0.25
+     0.6,
+     0.4
     ],
     "training_points": [
      [
@@ -150,7 +230,7 @@
     "agreement": 1.0,
     "false_passes": 0,
     "false_fails": 0,
-    "rmse_C": 0.8678989719887584,
+    "rmse_C": 0.36587372416930103,
     "largest_threshold_miss_C": 0.0,
     "disagreements": [],
     "training_runs": 21,
@@ -180,91 +260,171 @@
       8.5
      ],
      [
-      1.6,
-      2.8667
-     ],
-     [
       2.0,
-      8.5
+      10.2333
      ],
      [
-      1.0,
+      0.85,
+      5.4667
+     ],
+     [
+      0.5,
+      7.2
+     ],
+     [
+      1.6,
+      9.8
+     ],
+     [
+      0.6,
       2.0
      ],
      [
       1.05,
-      4.6
+      15.0
      ],
      [
-      1.65,
-      6.7667
+      1.4,
+      15.0
      ],
      [
       1.3,
-      5.4667
-     ],
-     [
-      0.85,
       2.0
      ],
      [
-      1.65,
+      0.95,
       7.2
      ],
      [
-      1.9,
-      8.0667
+      2.0,
+      10.6667
      ],
      [
-      1.35,
-      5.9
-     ],
-     [
-      1.25,
-      5.4667
-     ],
-     [
-      1.0,
-      3.7333
-     ],
-     [
-      1.95,
-      8.0667
-     ],
-     [
-      1.55,
-      6.7667
-     ],
-     [
-      1.75,
-      7.6333
+      0.6,
+      3.3
      ],
      [
       1.8,
-      7.6333
+      10.2333
+     ],
+     [
+      1.3,
+      8.9333
+     ],
+     [
+      1.2,
+      8.5
+     ],
+     [
+      1.75,
+      10.2333
+     ],
+     [
+      0.85,
+      6.3333
      ]
     ]
    }
   },
   "R-C 4S5P Ni low-loss": {
-   "reference_points_meeting_57C": 80,
-   "reference_points_missing_57C": 361,
+   "reference_points_meeting_57C": 166,
+   "reference_points_missing_57C": 275,
    "fixed_3x7": {
     "reference_runs": 441,
-    "agree": 440,
-    "agreement": 0.9977324263038548,
-    "false_passes": 1,
-    "false_fails": 0,
-    "rmse_C": 0.23653391079219563,
-    "largest_threshold_miss_C": 0.064,
+    "agree": 430,
+    "agreement": 0.9750566893424036,
+    "false_passes": 0,
+    "false_fails": 11,
+    "rmse_C": 0.4928876398578256,
+    "largest_threshold_miss_C": 1.534,
     "disagreements": [
      {
-      "kind": "false_pass",
-      "cool_scale": 1.7,
-      "coolant_offset_K": 6.55,
-      "physics_peak_C": 57.064,
-      "model_peak_C": 56.997,
-      "physics_distance_from_57C": 0.064
+      "kind": "false_fail",
+      "cool_scale": 0.65,
+      "coolant_offset_K": 2.0,
+      "physics_peak_C": 56.752,
+      "model_peak_C": 58.415,
+      "physics_distance_from_57C": -0.248
+     },
+     {
+      "kind": "false_fail",
+      "cool_scale": 0.725,
+      "coolant_offset_K": 2.0,
+      "physics_peak_C": 55.733,
+      "model_peak_C": 57.707,
+      "physics_distance_from_57C": -1.267
+     },
+     {
+      "kind": "false_fail",
+      "cool_scale": 0.725,
+      "coolant_offset_K": 2.65,
+      "physics_peak_C": 56.307,
+      "model_peak_C": 58.001,
+      "physics_distance_from_57C": -0.693
+     },
+     {
+      "kind": "false_fail",
+      "cool_scale": 0.725,
+      "coolant_offset_K": 3.3,
+      "physics_peak_C": 56.882,
+      "model_peak_C": 58.295,
+      "physics_distance_from_57C": -0.118
+     },
+     {
+      "kind": "false_fail",
+      "cool_scale": 0.8,
+      "coolant_offset_K": 2.65,
+      "physics_peak_C": 55.466,
+      "model_peak_C": 57.236,
+      "physics_distance_from_57C": -1.534
+     },
+     {
+      "kind": "false_fail",
+      "cool_scale": 0.8,
+      "coolant_offset_K": 3.3,
+      "physics_peak_C": 56.046,
+      "model_peak_C": 57.58,
+      "physics_distance_from_57C": -0.954
+     },
+     {
+      "kind": "false_fail",
+      "cool_scale": 0.8,
+      "coolant_offset_K": 3.95,
+      "physics_peak_C": 56.627,
+      "model_peak_C": 57.914,
+      "physics_distance_from_57C": -0.373
+     },
+     {
+      "kind": "false_fail",
+      "cool_scale": 0.875,
+      "coolant_offset_K": 3.95,
+      "physics_peak_C": 55.927,
+      "model_peak_C": 57.211,
+      "physics_distance_from_57C": -1.073
+     },
+     {
+      "kind": "false_fail",
+      "cool_scale": 0.875,
+      "coolant_offset_K": 4.6,
+      "physics_peak_C": 56.512,
+      "model_peak_C": 57.58,
+      "physics_distance_from_57C": -0.488
+     },
+     {
+      "kind": "false_fail",
+      "cool_scale": 0.95,
+      "coolant_offset_K": 5.25,
+      "physics_peak_C": 56.508,
+      "model_peak_C": 57.301,
+      "physics_distance_from_57C": -0.492
+     },
+     {
+      "kind": "false_fail",
+      "cool_scale": 1.025,
+      "coolant_offset_K": 5.9,
+      "physics_peak_C": 56.591,
+      "model_peak_C": 57.083,
+      "physics_distance_from_57C": -0.409
      }
     ],
     "training_runs": 21,
@@ -365,13 +525,13 @@
     "agreement": 1.0,
     "false_passes": 0,
     "false_fails": 0,
-    "rmse_C": 0.5445989548889475,
+    "rmse_C": 0.48399192087304366,
     "largest_threshold_miss_C": 0.0,
     "disagreements": [],
     "training_runs": 21,
     "length_scales": [
-     0.6,
-     0.25
+     0.25,
+     0.4
     ],
     "training_points": [
      [
@@ -395,68 +555,68 @@
       8.5
      ],
      [
-      1.7,
-      4.1667
-     ],
-     [
       2.0,
-      8.9333
+      9.8
      ],
      [
-      1.15,
+      0.9,
       2.0
-     ],
-     [
-      1.15,
-      3.7333
-     ],
-     [
-      2.0,
-      7.2
      ],
      [
       1.6,
-      5.9
+      8.5
      ],
      [
-      1.3,
-      4.6
-     ],
-     [
-      0.95,
-      2.0
-     ],
-     [
-      1.05,
-      2.8667
-     ],
-     [
-      1.9,
-      7.2
-     ],
-     [
-      1.55,
-      5.9
-     ],
-     [
-      1.1,
-      3.3
-     ],
-     [
-      1.45,
+      0.85,
       5.4667
      ],
      [
-      1.0,
+      1.25,
+      15.0
+     ],
+     [
+      1.05,
+      6.7667
+     ],
+     [
+      0.7,
       2.4333
      ],
      [
-      1.65,
-      6.3333
+      1.8,
+      9.8
+     ],
+     [
+      1.3,
+      7.6333
+     ],
+     [
+      1.5,
+      8.5
+     ],
+     [
+      0.9,
+      5.4667
+     ],
+     [
+      0.75,
+      3.7333
+     ],
+     [
+      1.95,
+      9.8
+     ],
+     [
+      1.6,
+      8.9333
      ],
      [
       1.8,
-      6.7667
+      9.3667
+     ],
+     [
+      1.25,
+      7.6333
      ]
     ]
    }

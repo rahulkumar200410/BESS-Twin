@@ -10,7 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 BRIDGE = r"""<script>
 // Inside the one-page site: links to the other tools switch tabs instead of loading a missing file.
 (function () { if (window.parent === window) return; document.documentElement.classList.add("in-app");
-  function go(u) { var m = String(u).match(/^(?:\.\/|(studio|checker|lab|index)\.html)(#.*)?$/); if (!m) return false;
+  function go(u) { var m = String(u).match(/^(?:\.\/|(studio|checker|lab|index)\.html)(?:\?[^#]*)?(#.*)?$/); if (!m) return false;
     parent.postMessage({bessApp: (m[1] === "index" || !m[1]) ? "studio" : m[1], hash: m[2] || ""}, "*"); return true; }
   window.__bessGo = function (u) { if (!go(u)) location.href = u; };
   document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("a[href]"); if (!a) return;
@@ -28,7 +28,7 @@ def pack(path):
     html = html.replace("location.href = checkerURL()", "window.__bessGo(checkerURL())")
     i = html.index("<head>") + len("<head>")
     html = html[:i] + "\n" + BRIDGE + html[i:]
-    return base64.b64encode(gzip.compress(html.encode("utf-8"), 9)).decode()
+    return base64.b64encode(gzip.compress(html.encode("utf-8"), 9, mtime=0)).decode()   # mtime=0: rebuilds are byte-identical
 
 def fill_home(out):
     """Home-page numbers come from the committed results, so the page cannot drift from the engine."""

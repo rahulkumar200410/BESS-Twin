@@ -4,6 +4,7 @@
 //     node web/test_parity_finder.js
 const path = require("path"), fs = require("fs");
 const B = require("./engine.js");
+const CAL = require("./calibration_in_force.js")(B);   // same calibration as bess_platform.py on import
 const J = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "results_scenarios.json"), "utf8"));
 const RB = {cell: "Molicel P28A", NS: 4, NP: 5, busbar: "CuNi", cooling: "liquid", bal: "passive", bms: "lowloss"};
 let n = 0, bad = [];
@@ -31,5 +32,5 @@ for (const age of ["new", "eol"]) {
 }
 const ck = J.new_cell_derate_applied_to_aged_40C, r = B.conditionRun(RB, null, 40, "eol", ck.current_scale_from_new_cells);
 num("new-cell derate on aged cells, runtime", r.t, ck.run.runtime_s);
-console.log(`finder / scenario parity: ${n} comparisons, ${bad.length} mismatches`);
+console.log(`finder / scenario parity: ${n} comparisons, ${bad.length} mismatches · calibration ${CAL || "none (pre-bench)"}`);
 if (bad.length) { console.log(bad.join("\n")); process.exit(1); }

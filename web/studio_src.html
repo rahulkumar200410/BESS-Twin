@@ -568,7 +568,7 @@ h2#lifeh::before{content:"";display:inline-block;width:.92em;height:.92em;margin
 </div></header>
 <main>
 <section id="review" class="review" aria-label="Design review"><div class="wrap">
-  <div class="qrow"><p id="calnote" hidden style="margin:0 0 6px;display:inline-block;background:var(--warn);color:#fff;font-weight:600;padding:3px 10px;border-radius:6px;font-size:13px"></p><h1 id="rvq">Does this module meet my mission on a 40 °C day?</h1><span class="src">TELIPORT Season 4 · Case Study 2 · Team BESS TWIN · every number below is a simulation, nothing is measured on hardware</span></div>
+  <div class="qrow"><p id="calnote" hidden style="margin:0 0 6px;display:inline-block;background:var(--warn);color:#fff;font-weight:600;padding:3px 10px;border-radius:6px;font-size:13px"></p><h1 id="rvq">Does this module meet my mission on a 40 °C day?</h1><span class="src">TELIPORT Season 4 · Case Study 2 · Team BESS TWIN · every number below is a simulation · cell model bench-calibrated (one Molicel P28A, cell B-02) · cooling loop still assumed</span></div>
   <form class="mbar" id="mbar" autocomplete="off" onsubmit="return false" aria-label="Mission and target">
     <div class="mf"><span class="lbl">Product</span><div class="chips" id="prodseg" role="group" aria-label="Product"><button type="button" data-v="drone" aria-pressed="true">Drone module</button><button type="button" data-v="scooter" aria-pressed="false">E-scooter pack</button><button type="button" data-v="backup" aria-pressed="false">Home backup</button><button type="button" data-v="custom" aria-pressed="false">My product</button></div></div>
     <div class="mf"><label for="tg_amb">Ambient</label><div class="unit"><input type="number" id="tg_amb" min="-10" max="55" step="1" inputmode="decimal"><span>°C</span></div></div>
@@ -734,7 +734,7 @@ h2#lifeh::before{content:"";display:inline-block;width:.92em;height:.92em;margin
     <div class="ph"><h3>3 · Calibrate the twin with your bench data</h3><span class="sub">Molicel P28A, tests T1 / T3 / T4 of the bench guide</span></div>
     <p class="sub" style="margin:0 0 10px;max-width:95ch">Load the CSV logs from the bench day (<code>T1_capacity.csv</code>, <code>T4_soc50.csv</code>, <code>T4_soc10.csv</code>, <code>T4_soc50_35C.csv</code>, …) or the <code>calib.json</code> that <code>bench/calibrate.py</code> writes. The page fits capacity, resistance, its rise at low charge and its fall with temperature with the same method as <code>calibrate.py</code> (checked: 0 differences on the synthetic set), then re-runs every verdict with the fitted values. Files stay in your browser.</p>
     <div class="actions" style="margin:0 0 8px"><label class="btn pri" for="cbfiles">Load bench logs or calib.json</label><input type="file" id="cbfiles" accept=".csv,.json,text/csv,application/json" multiple hidden>
-      <button type="button" class="btn" id="cbsample">Try the synthetic example</button><button type="button" class="btn" id="cbreset">Back to data-sheet values</button></div>
+      <button type="button" class="btn" id="cbsample">Try the synthetic example</button><button type="button" class="btn" id="cbbench" hidden>Bench calibration (cell B-02)</button><button type="button" class="btn" id="cbreset">Back to data-sheet values</button></div>
     <p class="err" id="cberr" role="status"></p>
     <div id="cbres"></div>
   </form>
@@ -823,7 +823,7 @@ h2#lifeh::before{content:"";display:inline-block;width:.92em;height:.92em;margin
       <div class="legend" id="cmpleg"></div>
     </div>
     <div class="panel scroll"><table class="stack" id="cmptab"></table></div>
-    <p class="note">The headline is rounded (about 1&nbsp;°C); the table keeps three decimals so you can check the arithmetic. A difference of less than 0.5&nbsp;°C is within what the uncalibrated model can tell apart.</p>
+    <p class="note">The headline is rounded (about 1&nbsp;°C); the table keeps three decimals so you can check the arithmetic. A difference of less than 0.5&nbsp;°C is within what the model can tell apart (cell values bench-calibrated; coolant offset and cold-plate conductance still assumed).</p>
   </div>
 </div></section>
 <section id="target" class="band"><div class="wrap">
@@ -973,7 +973,7 @@ h2#lifeh::before{content:"";display:inline-block;width:.92em;height:.92em;margin
       <p class="sub" style="margin-bottom:10px" id="aispecsub">Smallest cold-plate improvement that keeps a 3&nbsp;°C margin on a 40&nbsp;°C day, for each coolant temperature.</p>
       <div class="scroll"><table id="aispec"></table></div>
       <p class="note" id="aistate" role="status"></p>
-      <p class="note">Gaussian-process surrogates are an established method for battery-thermal design (e.g. Li et al., liquid-cooled cylindrical packs optimised with GP models). Here the GP is trained only on our own simulations, so its answers are exactly as trustworthy as the physics model. Bench calibration of the coolant offset is still the next step.</p>
+      <p class="note">Gaussian-process surrogates are an established method for battery-thermal design (e.g. Li et al., liquid-cooled cylindrical packs optimised with GP models). Here the GP is trained only on our own simulations, so its answers are exactly as trustworthy as the physics model. The cell model is bench-calibrated; measuring the coolant offset and the cold-plate conductance is still the next step.</p>
     </div>
   </div>
 </div></section>
@@ -1092,15 +1092,15 @@ h2#lifeh::before{content:"";display:inline-block;width:.92em;height:.92em;margin
 
 <section id="evidence" class="band"><div class="wrap">
   <h2>What backs each number</h2>
-  <p class="lede">Three different kinds of evidence, kept apart. The first has been checked in full, the second anchors the inputs, and the third has not started: nothing here has been measured on hardware yet.</p>
+  <p class="lede">Three different kinds of evidence, kept apart. The first has been checked in full, the second anchors the inputs, and the third has started: one Molicel P28A (cell B-02) was tested on the bench (T1–T7) and its fitted values now drive every result. The cooling loop has not been measured yet.</p>
   <div class="facts tiers" style="margin-bottom:16px">
-    <div class="fact"><div class="t">1 · Simulator agreement</div><div class="v">1,045</div><div class="n">Python–JavaScript comparisons, zero verdict mismatches. The browser engine and bess_platform.py return the same verdicts, including the AI co-pilot's whole learning path. This is the team's comparison script; this page cannot re-run it.</div></div>
+    <div class="fact"><div class="t">1 · Simulator agreement</div><div class="v">1,048</div><div class="n">Python–JavaScript comparisons in the bench-calibrated state, zero verdict mismatches. The browser engine and bess_platform.py return the same verdicts, including the AI co-pilot's whole learning path. This is the team's comparison script; this page cannot re-run it.</div></div>
     <div class="fact"><div class="t">2 · Published-cell evidence</div><div class="v">4 cells</div><div class="n">Capacity, resistance, current limits and the cycle-life points come from manufacturer datasheets and published tests (marked DS or CALC below). They anchor the inputs; they do not prove the model for this pack.</div></div>
-    <div class="fact"><div class="t">3 · Physical validation</div><div class="v">0</div><div class="n">hardware measurements so far. Temperatures are simulator predictions that rank designs against each other until bench tests T1–T6 calibrate them. The calibration loop is built and tested on synthetic data only.</div></div>
+    <div class="fact"><div class="t">3 · Physical validation</div><div class="v">9 values</div><div class="n">fitted on one Molicel P28A (cell B-02, bench tests T1–T7, Dec 2026) and used in every result: capacity, resistance and how it changes with temperature and charge, polarisation, heat capacity and busbar resistance. Still assumed: the coolant offset above ambient and the cold-plate conductance (radiator and plate tests pending) and the cell-to-cell spread (4 cells only). The heat capacity includes the lag of the can-mounted sensor, so aged-cell hot-day results stay provisional.</div></div>
     <div class="fact"><div class="t">Not claimed here</div><div class="v">—</div><div class="n">Counts of automated tests or regenerated result files. This page cannot run them, so it does not repeat a number it cannot check.</div></div>
   </div>
   <div class="panel scroll"><table class="stack" id="trace"></table></div>
-  <p class="note"><b>DS</b> = from a datasheet · <b>CALC</b> = calculated from datasheet values · <b>ASM</b> = our assumption, not yet measured · <b>DES</b> = a design choice by the team (the 60&nbsp;°C hottest-cell screening ceiling, the 3&nbsp;°C preferred margin, the 55&nbsp;°C derate indicator). ASM-based results rank designs against each other; they do not yet predict real temperatures. Simulation outputs, published measurements, synthetic calibration data and future physical tests are kept apart on this page.</p>
+  <p class="note"><b>DS</b> = from a datasheet · <b>CALC</b> = calculated from datasheet values · <b>calibrated</b> = fitted to our bench test (cell B-02) · <b>ASM</b> = our assumption, not yet measured · <b>DES</b> = a design choice by the team (the 60&nbsp;°C hottest-cell screening ceiling, the 3&nbsp;°C preferred margin, the 55&nbsp;°C derate indicator). Results that rest on ASM values (the cooling loop above all) rank designs against each other; absolute temperatures stay provisional until the cooling-loop tests. Simulation outputs, published measurements, synthetic calibration data and future physical tests are kept apart on this page.</p>
 </div></section>
 </main>
 
@@ -1211,7 +1211,12 @@ PRODUCTS.custom = {name: "My product", ref: "starting design", cfg: MYCFG, missi
   pair: [pre("", "starting design", MYCFG), pre("", "air-cooled variant", Object.assign({}, MYCFG, {cooling: "air"}))],
   note: "Your own mission and limits (user-entered, ASM): set them under “Your own cell and your own mission”."};
 const UC_KEY = "bess-usercells-v1", USERCELLS = {};
-let CALOBJ = null, calV = 0, CALSYN = false;   // bench calibration loaded in this session (P28A), shared with the workers
+let CALOBJ = null, calV = 0, CALSYN = false, CALDEF = false;   // calibration in force (P28A), shared with the workers
+// The bench calibration (calib.json: cell B-02, tests T1-T7) is the page's starting state; "Back to data-sheet values" shows
+// the pre-bench reference. Embedded at build time by web/benchcal.py.
+const BENCH = window.BESS_BENCH_CAL || null;
+const NOCAL = /[?&]cal=none(&|$)/.test(location.search);   // ?cal=none opens on data-sheet values (pre-bench reference; used by the browser release checks)
+if (BENCH && !NOCAL) { B.loadCalibration(BENCH.values, BENCH.file); CALOBJ = Object.assign({}, BENCH.values); calV = 1; CALDEF = true; }
 const UC_FMT = {"18650": [18.6, 65.2, 46], "21700": [21.7, 70.2, 70], "26650": [26.0, 65.0, 85]};
 const UC_LIM = {Q: [0.5, 6.5, "Capacity", "Ah"], R: [3, 80, "DC resistance", "mΩ"], Imax: [1, 70, "Max discharge", "A"], Ichg: [0.2, 15, "Max charge", "A"],
   m: [15, 130, "Mass", "g"], inr: [50, 3000, "Price", "₹"], Tdis: [45, 80, "Upper discharge temperature", "°C"], Tchg: [35, 60, "Upper charge temperature", "°C"], cyc: [100, 5000, "Cycles to 80 %", ""]};
@@ -1621,7 +1626,7 @@ async function runUQ() {
   const x = uctx(), tok = ++uqTok, c = Object.assign({}, x.cfg), m = Object.assign({}, x.mission), n = +$("uqn").value, l = lit, k = uqKey(), T = Math.min(60, B.CELLS[c.cell].Tdis[1]);
   const nm = DesignName();
   UQbusy = true; $("confidence").classList.add("pending"); $("uqstate").textContent = `Simulating ${fx(n)} hot days…`; renderConfLine(); tagConf(n);
-  let res; try { res = await job("uq", "uq", [c, n, 7, m, l ? B.UQ_RANGES_LIT_CONSERVATIVE : B.UQ_RANGES]); } catch (e) { quiet(e); return; }
+  let res; try { res = await job("uq", "uq", [c, n, 7, m, B.uqRanges(!!l)]); } catch (e) { quiet(e); return; }
   if (tok !== uqTok) return;
   UQ = {res, cfg: c, mission: m, lit: l, T, k, nm}; UQbusy = false; $("confidence").classList.remove("pending"); renderUQ(); renderConfLine();
 }
@@ -1637,9 +1642,9 @@ function renderUQ() {
     <p><b>In everyday terms.</b> Picture ${fx(n)} hot days at 40 °C ambient. On each one, the inputs we are unsure about (cell resistance, how well the cold plates carry heat, how warm the coolant runs) land somewhere in their plausible range. About <b>${ok} in 100</b> of those days stay under the ceiling, but only about <b>${g} in 100</b> also keep the margin. About ${a} in 100 are marginal and about ${r} in 100 reach the ceiling, which is a hard failure.</p>
     <div class="tri" role="img" aria-label="${g} percent meet the preferred margin, ${a} percent marginal, ${r} percent hard failure"><i class="g" style="width:${u.p_R4_margin * 100}%"></i><i class="a" style="width:${(u.p_R4 - u.p_R4_margin) * 100}%"></i><i class="r" style="width:${(1 - u.p_R4) * 100}%"></i></div>
     <div class="trilab"><span>✓ ${pct(u.p_R4_margin)} meet the preferred margin</span><span>! ${pct(u.p_R4 - u.p_R4_margin)} marginal</span><span>✕ ${pct(1 - u.p_R4)} hard failure</span></div>
-    <p class="note">These are shares of simulated cases under assumed input ranges. They are not measured failure rates and not the chance that a built battery fails; bench calibration is what would narrow them.</p>
+    <p class="note">These are shares of simulated cases under assumed input ranges. They are not measured failure rates and not the chance that a built battery fails. The bench-calibrated cell inputs are drawn around their fitted values; the coolant offset and cold-plate conductance keep their assumed ranges until the cooling-loop tests narrow them.</p>
     <details><summary>Sample size and input ranges</summary><p class="sub">${fx(n)} draws, seed 7, 95 % bootstrap interval from 2,000 resamples. Each draw picks every input below at random inside its range, then replays the whole mission.</p>
-    <div class="scroll"><table><thead><tr><th>Input</th><th class="num">Range used</th></tr></thead><tbody>${Object.entries(UQ.lit ? B.UQ_RANGES_LIT_CONSERVATIVE : B.UQ_RANGES).map(([k, v]) => `<tr><td>${esc(DRV[k] || k)}</td><td class="num">${v[0]} to ${v[1]}${k === "sink_offset_liquid" ? " °C" : ""}</td></tr>`).join("")}</tbody></table></div></details>`;
+    <div class="scroll"><table><thead><tr><th>Input</th><th class="num">Range used</th></tr></thead><tbody>${Object.entries(B.uqRanges(!!UQ.lit)).map(([k, v]) => `<tr><td>${esc(DRV[k] || k)}${k in B.CALIB || (k === "R25_scale" && "R25" in B.CALIB) ? ' <span class="sub">(bench)</span>' : ""}</td><td class="num">${+v[0].toPrecision(4)} to ${+v[1].toPrecision(4)}${k === "sink_offset_liquid" ? " °C" : ""}</td></tr>`).join("")}</tbody></table></div></details>`;
   const rows = [["R3", "25 °C mission stays under the ceiling", "p_R3"], ["R4", "40 °C mission stays under the ceiling", "p_R4"], ["R4 + margin", `40 °C mission keeps the ${fx(K)} °C margin`, "p_R4_margin"], ["R5", "Energy and run time met", "p_R5"], ["R11", "Still met at end of life", "p_R11"], ["All", "Everything at once", "p_all"]];
   const thermalOnly = product !== "drone";
   $("probs").innerHTML = (thermalOnly ? rows.filter(r => ["R3", "R4", "R4 + margin"].includes(r[0])) : rows).map(([id, nn, k]) => { const p = u[k], ci = u[k + "_ci95"]; const col = p >= 0.9 ? "var(--good)" : p >= 0.5 ? "var(--warn)" : "var(--crit)";
@@ -1671,7 +1676,7 @@ function renderUQ() {
 }
 $("holmbtn").onclick = async () => {
   const btn = $("holmbtn"); btn.disabled = true; $("holm").innerHTML = `<p class="loading">Running 3 × 300 draws…</p>`;
-  const ranges = lit ? B.UQ_RANGES_LIT_CONSERVATIVE : B.UQ_RANGES, names = {"2a": V2, "R-C": RC, "R-B": RB}, us = {};
+  const ranges = B.uqRanges(!!lit), names = {"2a": V2, "R-C": RC, "R-B": RB}, us = {};
   try {
     for (const nn in names) us[nn] = await job("holm", "uq", [names[nn], 300, 7, dctx().mission, ranges]);
     const res = B.compareDesignsHolm(us, "p_R4");
@@ -2449,7 +2454,7 @@ function renderStudies() {
     <div class="scroll"><table class="stack"><thead><tr><th>R-B at 40 °C, original mission</th><th class="num">Nominal coolant-offset assumption<br>${fx(u.nominal.coolant_offset_range_K[0])}–${fx(u.nominal.coolant_offset_range_K[1])} °C above ambient</th><th class="num">Wider, literature-informed assumption<br>${fx(u.wider_literature.coolant_offset_range_K[0])}–${fx(u.wider_literature.coolant_offset_range_K[1])} °C above ambient</th></tr></thead><tbody>
       <tr><td>Simulated draws staying below the 60 °C screening ceiling</td><td class="num"><b>${pc(u.nominal.below_ceiling)}</b></td><td class="num"><b>${pc(u.wider_literature.below_ceiling)}</b></td></tr>
       <tr><td>Simulated draws retaining the full 3 °C headroom</td><td class="num"><b>${pc(u.nominal.keep_full_3C_headroom)}</b></td><td class="num"><b>${pc(u.wider_literature.keep_full_3C_headroom)}</b></td></tr></tbody></table></div>
-    <p class="sub" style="margin:8px 0 0;max-width:90ch">These are <b>fractions of simulated scenarios under stated assumption ranges</b>, not measured probabilities. Only the coolant range differs between the columns; every other input keeps its stated range. Widening that one assumption moves the share below the ceiling from ${pc(u.nominal.below_ceiling)} to ${pc(u.wider_literature.below_ceiling)}, so measuring how far the coolant actually runs above ambient (the radiator / cooling-loop test) is the first validation step. The 95.6 % current setting elsewhere on this page is a separate, deterministic new-cell result. End-of-life and revised missions are not covered by this study.</p>`;
+    <p class="sub" style="margin:8px 0 0;max-width:90ch">These are <b>fractions of simulated scenarios under stated assumption ranges</b>, not measured probabilities. Only the coolant range differs between the columns; every other input keeps its stated range. Widening that one assumption moves the share below the ceiling from ${pc(u.nominal.below_ceiling)} to ${pc(u.wider_literature.below_ceiling)}, so measuring how far the coolant actually runs above ambient (the radiator / cooling-loop test) is the first validation step. The current setting in the what-if panel is a separate, deterministic result. End-of-life and revised missions are not covered by this study.</p>`;
   const A = RS.ai.designs, row = (nm, k, z) => `<tr><td>${esc(nh(nm))}</td><td>${k}</td><td class="num">${fx(z.training_runs)}</td><td class="num"><b>${fx(z.agree)} / ${fx(z.reference_runs)}</b></td><td class="num">${fx(z.false_passes)}</td><td class="num">${fx(z.false_fails)}</td><td class="num">${z.disagreements.length ? fx(z.largest_threshold_miss_C, 3) + " °C" : "—"}</td><td class="num">${fx(z.rmse_C, 2)} °C</td></tr>`;
   let rows = ""; for (const [nm, d] of Object.entries(A)) { const short = nm.split(" ")[0]; rows += row(short, "3 × 7 evenly spaced", d.fixed_3x7) + row(short, "active learning (5 fixed + 16 chosen)", d.active_learning_21); }
   const rb = A["R-B 4S5P low-loss"], fp = rb.fixed_3x7.disagreements.find(x => x.kind === "false_pass");
@@ -2491,11 +2496,12 @@ function renderStress() {
     <table class="dtab"><tr><th>Case</th><th>Healthy (5P)</th><th>One cell open</th></tr>
     <tr><td>Worst cell at the 140 A burst</td><td class="num">${fx(F.worst_cell_A_5P, 1)} A</td><td class="num"><b>${fx(F.worst_cell_A_4P, 1)} A</b> (limit ${fx(F.cell_limit_A)} A)</td></tr>
     ${fr("New cells, 25 °C", "new_25C")}${fr("New cells, 40 °C", "new_40C")}${fr("End of life, 25 °C (R11)", "eol_25C")}</table>
-    <p class="sub" style="margin:8px 0 0">An open cell pushes the remaining cells above their 35 A rating and fails the hot day and end-of-life runs. The BMS can see it: the faulty group sags about <b>${fx(F.extra_sag_mV_at_burst_25C, 0)} mV</b> more than the others at each burst, so a group-voltage spread alarm should trigger a derate or a landing.</p>`;
+    <p class="sub" style="margin:8px 0 0">An open cell pushes the remaining cells above their ${fx(F.cell_limit_A)} A rating${(() => { const bad = [["the hot day", "new_40C"], ["the end-of-life run", "eol_25C"], ["the 25 °C run", "new_25C"]].filter(([, k]) => R[k].one_open_cell.verdict !== "PASS").map(([l, k]) => `${l} (${R[k].one_open_cell.verdict})`); return bad.length ? ` and turns ${bad.join(" and ")}` : ""; })()}. The BMS can see it: the faulty group sags about <b>${fx(F.extra_sag_mV_at_burst_25C, 0)} mV</b> more than the others at each burst, so a group-voltage spread alarm should trigger a derate or a landing.</p>`;
   const A = X.ageing_path, ac = X.ageing_crossing_40C, W = 520, H = 220, L = 46, B = 34, T = 14, Rr = 14;
-  const xs = i => L + i * (W - L - Rr) / (A.length - 1), ys = v => T + (60.5 - v) * (H - T - B) / 4.5;
+  const vmin = Math.min(56, Math.floor(Math.min(...A.map(p => p.at40.task_peak480))));   // axis follows the data (bench-calibrated peaks are lower)
+  const xs = i => L + i * (W - L - Rr) / (A.length - 1), ys = v => T + (60.5 - v) * (H - T - B) / (60.5 - vmin + 0.5);
   let g = "";
-  for (let v = 56; v <= 60; v++) g += `<line x1="${L}" x2="${W - Rr}" y1="${ys(v)}" y2="${ys(v)}" stroke="#D5E3F3"/><text x="${L - 6}" y="${ys(v) + 4}" text-anchor="end" font-size="11" fill="currentColor" opacity=".7">${v}</text>`;
+  for (let v = vmin; v <= 60; v++) g += `<line x1="${L}" x2="${W - Rr}" y1="${ys(v)}" y2="${ys(v)}" stroke="#D5E3F3"/><text x="${L - 6}" y="${ys(v) + 4}" text-anchor="end" font-size="11" fill="currentColor" opacity=".7">${v}</text>`;
   g += `<line x1="${L}" x2="${W - Rr}" y1="${ys(60)}" y2="${ys(60)}" stroke="#AF3538" stroke-width="1.5"/><text x="${W - Rr}" y="${ys(60) - 4}" text-anchor="end" font-size="11" fill="#AF3538">60 °C ceiling</text>`;
   g += `<line x1="${L}" x2="${W - Rr}" y1="${ys(57)}" y2="${ys(57)}" stroke="#946000" stroke-dasharray="5 4"/><text x="${W - Rr}" y="${ys(57) + 13}" text-anchor="end" font-size="11" fill="#946000">57 °C target</text>`;
   g += `<polyline fill="none" stroke="#1E63B8" stroke-width="2.5" points="${A.map((p, i) => xs(i) + "," + ys(p.at40.task_peak480)).join(" ")}"/>`;
@@ -2503,11 +2509,12 @@ function renderStress() {
   g += `<text x="${(L + W - Rr) / 2}" y="${H - 3}" text-anchor="middle" font-size="11" fill="currentColor" opacity=".7">capacity left, % (new → end of life)</text>`;
   $("st-age").innerHTML = `<div class="ph"><h3>Ageing path on a 40 °C day</h3><span class="sub">hottest cell over the first 480 s · resistance rises linearly with fade (ASM)</span></div>
     <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Hot-day peak against remaining capacity" style="width:100%;height:auto">${g}</svg>
-    <p class="sub" style="margin:6px 0 0">R-B still finishes the 480 s task on a 40 °C day down to <b>${fx(ac.capacity * 100, 0)} % capacity (≈ ${fx(ac.cycles_est)} cycles</b>, square-root fade anchored at 500 cycles to 80 %, ASM). Below that it reaches 60 °C. At 25 °C it passes all the way to 80 % (R11). Hot-day use of an ageing pack therefore needs a derate rule or better cooling.</p>
+    <p class="sub" style="margin:6px 0 0">${ac && ac.capacity != null ? `R-B still finishes the 480 s task on a 40 °C day down to <b>${fx(ac.capacity * 100, 0)} % capacity (≈ ${fx(ac.cycles_est)} cycles</b>, square-root fade anchored at 500 cycles to 80 %, ASM). Below that it reaches 60 °C. At 25 °C it passes all the way to 80 % (R11). Hot-day use of an ageing pack therefore needs a derate rule or better cooling.`
+      : `R-B finishes the 480 s task below 60 °C on a 40 °C day at every capacity down to 80 % (end of life; square-root fade anchored at 500 cycles, ASM), ${(i57 => i57 >= 0 ? `but the margin shrinks with age: from about ${fx(A[i57].capacity * 100, 1)} % capacity the hottest cell is inside the 3 °C margin.` : "and keeps the 3 °C margin to end of life.")(A.findIndex(p => p.at40.task_peak480 > 57))} This aged-cell result is provisional: the bench heat capacity includes the lag of the can-mounted sensor and the coolant offset is still assumed.`}</p>
     ${X.ageing_fixes ? `<h3 style="margin-top:14px">Fix: an ageing-aware derate rule (firmware only)</h3>
     <div class="scroll"><table class="dtab"><tr><th>Capacity left</th><th class="num">≈ cycles</th><th class="num">Current on a 40 °C day</th><th class="num">Burst</th><th class="num">Peak, first 480 s</th><th class="num">Energy, 480 s</th></tr>
     ${X.ageing_fixes.derate_schedule.steps.map(r => `<tr><td>${fx(r.capacity * 100, 1)} %</td><td class="num">${fx(r.cycles_est)}</td><td class="num"><b>${fx(r.schedule_k * 100)} %</b></td><td class="num">${fx(r.burst_A, 1)} A</td><td class="num">${fx(r.peak480, 2)} °C</td><td class="num">${fx(r.Wh480, 1)} Wh</td></tr>`).join("")}</table></div>
-    <p class="sub" style="margin:6px 0 0">The BMS lowers current a little as the cells age (never below ${fx(Math.min(...X.ageing_fixes.derate_schedule.steps.map(r => r.schedule_k)) * 100)} %), so the 480 s mission stays below the 60 °C ceiling to end of life. It stays MARGINAL: the 3 °C margin at end of life needs about 80–83 % current. Any derate is a revised mission the owner must accept.
+    <p class="sub" style="margin:6px 0 0">${(kmin => kmin >= 1 ? "No derate is needed for the 60 °C ceiling: the 480 s mission finishes below it at full current all the way to end of life." : `The BMS lowers current a little as the cells age (never below ${fx(kmin * 100)} %), so the 480 s mission stays below the 60 °C ceiling to end of life.`)(Math.min(...X.ageing_fixes.derate_schedule.steps.map(r => r.schedule_k)))} ${(b3 => b3 ? (b3[1] >= 1 ? "The 3 °C margin at end of life is met at full current." : `It stays MARGINAL at full current: the 3 °C margin at end of life needs about ${fx(b3[0] * 100)}–${fx(b3[1] * 100)} % current.`) : "")(X.ageing_fixes.derate_schedule.eol_3K_current_band || [0.80, 0.83])} Any derate is a revised mission the owner must accept.
     Hardware alternatives: ${X.ageing_fixes.hardware_alternatives.map(a => esc(a.design) + (a.breaks ? ` passes (${fx(a.eol40_peak480, 1)} °C) but breaks ${esc(a.breaks.join(", "))}` : ` passes (${fx(a.eol40_peak480, 1)} °C) but is not credible until the plate test`)).join("; ")}.</p>` : ""}`;
   const tn = X.tornado_40C.items.slice(0, 7), mx = Math.max(...tn.map(t => Math.max(Math.abs(t.minus20), Math.abs(t.plus20))));
   $("st-torn").innerHTML = `<div class="ph"><h3>Which input moves the hot-day peak most?</h3><span class="sub">each value ±20 % · R-B, new cells, 40 °C · base ${fx(X.tornado_40C.base_peak, 2)} °C</span></div>
@@ -2515,7 +2522,7 @@ function renderStress() {
       <div style="position:absolute;height:100%;background:#2F6FA8;${t.minus20 < 0 ? "right:50%" : "left:50%"};width:${w(t.minus20)}" title="−20 %: ${fx(t.minus20, 2)} °C"></div>
       <div style="position:absolute;height:100%;background:#AF3538;opacity:.85;${t.plus20 < 0 ? "right:50%" : "left:50%"};width:${w(t.plus20)}" title="+20 %: ${fx(t.plus20, 2)} °C"></div></div>
       <span class="sub">−20 %: ${t.minus20 > 0 ? "+" : ""}${fx(t.minus20, 2)} °C · +20 %: ${t.plus20 > 0 ? "+" : ""}${fx(t.plus20, 2)} °C</span></td></tr>`; }).join("")}</table>
-    <p class="sub" style="margin:6px 0 0">Cell resistance and cold-plate conductance dominate, so the T4 pulse test and the cold-plate test come first on the bench.</p>`;
+    <p class="sub" style="margin:6px 0 0">${/calibrated/.test(tn[0].label) ? "Cell resistance (now bench-fitted, T4) and cold-plate conductance dominate; with the cell values measured, the cold-plate and radiator tests come first." : "Cell resistance and cold-plate conductance dominate, so the T4 pulse test and the cold-plate test come first on the bench."}</p>`;
   const P = X.post_charge_40C, pr = P.runs;
   $("st-post").innerHTML = `<div class="ph"><h3>Fly straight after a 1C charge at 40 °C?</h3><span class="sub">start from the charge-end temperature (+${fx(P.module_rise_at_CC_end, 2)} °C module rise)</span></div>
     <table class="dtab"><tr><th>Start</th><th class="num">Peak, first 480 s</th><th class="num">Peak, full run</th><th>Verdict</th></tr>
@@ -3237,7 +3244,7 @@ function renderAssume() {
     <tr><th>Sensitivity</th><td class="num">${fx(a.dpeak_doffset, 2)}</td><td>°C of peak per °C of coolant rise, at the assumed value</td></tr></table>
     ${rows ? `<table class="dtab"><caption>Verdict just either side of the crossing</caption><tr><th class="num">Coolant rise</th><th>Verdict</th><th class="num">Peak</th></tr>${rows}</table>` : ""}
     <p class="takeaway"><b>Applies to:</b> ${esc(nh(a.applies_to))}. ${esc(a.why)} ${a.status === "no supported solution" ? "Even 2 °C above ambient (the coolest the model supports) does not meet the target; a below-ambient coolant would be an extrapolation and a chiller, at unknown cost." : ""}</p>
-    <p class="sub">Regression cases: new R-B at full current, full run, 40 °C crosses at 3.63 °C; aged R-B at full current has no supported solution. Only one input is varied here; if resistance or cold-plate conductance were varied together, a single crossing could mislead — the Confidence section varies them jointly.</p>`;
+    <p class="sub">Regression cases for new and aged R-B at full current, 40 °C, are pinned in <code>results_decision.json</code> (assumption_crossing_RB_40C). Only one input is varied here; if resistance or cold-plate conductance were varied together, a single crossing could mislead — the Confidence section varies them jointly.</p>`;
 }
 
 // ---- cost boundary ----
@@ -3274,7 +3281,8 @@ function applyReview(r) {
 const HOSTED_STUDIO = "https://rahulkumar200410.github.io/BESS-Twin/studio.html";
 function studioURL() { const base = /^https?:/.test(location.protocol) ? location.href.split("#")[0] : HOSTED_STUDIO;   // a file:// path is useless on paper
   return base + "#s=" + B.encodeScenario(scenarioNow()) + "&r=" + B.encodeReview(reviewNow()); }
-function checkerURL() { const base = ($("tochecker").getAttribute("href") || "checker.html").split("#")[0]; return base + "#s=" + B.encodeScenario(scenarioNow()); }
+function checkerURL() { const base = ($("tochecker").getAttribute("href") || "checker.html").split("#")[0].split("?")[0];   // the menu link holds the last URL: drop its query and hash
+  return base + (NOCAL ? "?cal=none" : "") + "#s=" + B.encodeScenario(scenarioNow()); }   // ?cal=none (pre-bench reference) follows the user to the Checker
 function reviewRecord() {
   const D = decCompute(), s = D.s;
   if (!RANGE_CACHE.get(rangeKey(s))) RANGE_CACHE.set(rangeKey(s), B.currentRange(s.cfg, s.mission, s.req, s.amb, s.age, s.head, s.horizon));
@@ -3461,20 +3469,22 @@ setTimeout(() => { update(); tgRun({}); if (hashLoaded) setTimeout(() => $("pass
   const PNAME = {Q_cell: "Cell capacity", R25: "Cell DC resistance at 25 °C", soc_gain: "Resistance rise at low charge", R_T_slope: "Resistance fall with temperature",
     R_p: "Polarisation resistance", tau_p: "Polarisation time constant", cp_cell: "Cell heat capacity", R_ic_Ni: "Ni busbar contact resistance", R_ic_CuNi: "Cu-Ni busbar contact resistance", cell_sigma: "Cell-to-cell spread", OCV: "Voltage curve (OCV)"};
   const unit = (k, v) => k === "Q_cell" ? `${fx(v, 3)} Ah` : k === "R25" || k === "R_p" || k.startsWith("R_ic") ? `${fx(v * 1000, 2)} mΩ` : k === "tau_p" ? `${fx(v, 1)} s` : k === "cp_cell" ? `${fx(v, 0)} J/kg/K` : k === "OCV" ? `${v.length} points` : fx(v, 4);
-  const before = k => k === "Q_cell" ? B.CELLS["Molicel P28A"].Q : k === "R25" ? B.CELLS["Molicel P28A"].R25 : k === "OCV" ? null : B.PARAMS[k] ? B.PARAMS[k][0] : null;
+  const before = k => k === "Q_cell" ? B.CELLS_DS["Molicel P28A"].Q : k === "R25" ? B.CELLS_DS["Molicel P28A"].R25 : k === "OCV" ? null : B.PARAMS[k] ? B.PARAMS[k][0] : null;
   const rbRun = () => { const r = B.evaluate(RB, B.DEFAULT_MISSION, B.DEFAULT_REQ, {}); return {pk: r.mission40.Thot_max, eolT: r.mission25_eol.t, eolWh: r.mission25_eol.Wh, Wh: r.mission25.Wh}; };
   const invalidate = () => { rbKey = ""; searchKey = ""; indKey = ""; IND = null; UQ = null; CMP = null; };
   const calNote = () => { const n = $("calnote"); if (!CALOBJ) { n.hidden = true; return; }
-    n.hidden = false; n.textContent = `${CALSYN ? "SYNTHETIC calibration (not a measurement)" : "Calibrated with your bench data"} · Molicel P28A · ${Object.keys(CALOBJ).length} parameters`; };
+    n.hidden = false; n.style.background = CALDEF ? "var(--teal)" : "var(--warn)";
+    n.textContent = CALDEF ? `Bench-calibrated · Molicel P28A cell B-02 · ${Object.keys(CALOBJ).length} values (T1–T7) · cooling loop still ASM`
+      : `${CALSYN ? "SYNTHETIC calibration (not a measurement)" : "Calibrated with your bench data"} · Molicel P28A · ${Object.keys(CALOBJ).length} parameters`; };
   function apply(obj, syn, notes, src) {
     const b0 = rbRun();
-    B.loadCalibration(obj); CALOBJ = Object.keys(obj).length ? obj : null; CALSYN = !!syn; calV++;
+    B.loadCalibration(obj, src); CALOBJ = Object.keys(obj).length ? obj : null; CALSYN = !!syn; CALDEF = !!(BENCH && src === BENCH.report); calV++;
     const b1 = rbRun(); invalidate(); calNote();
     const rows = Object.keys(obj).map(k => { const n = (notes || []).find(x => x.k === k); const b = before(k);
       return `<tr><td>${esc(PNAME[k] || k)}</td><td class="num">${b === null || b === undefined ? "model" : unit(k, b)}</td><td class="num"><b>${unit(k, obj[k])}</b></td><td>${n ? esc(n.test) : "calib.json"}</td><td class="sub">${n ? esc(n.note) : "from calibrate.py"}</td></tr>`; }).join("");
     const skipped = (notes || []).filter(n => !(n.k in obj)).map(n => `${PNAME[n.k] || n.k} (${esc(n.note)}; criterion not met, kept at the model value)`);
     $("cbres").innerHTML = (syn ? `<p style="margin:0 0 8px;display:inline-block;background:var(--crit);color:#fff;font-weight:600;padding:4px 10px;border-radius:6px">SYNTHETIC DATA: generated by bench/make_synthetic.py to test the method. Not a measurement of any cell.</p>` : "") +
-      `<p class="sub" style="margin:0 0 6px">Source: ${esc(src)}. Applies to every design that uses the Molicel P28A; other cells keep their data-sheet values.</p>` +
+      `<p class="sub" style="margin:0 0 6px">Source: ${esc(src)}. Capacity and DC resistance apply to the Molicel P28A; the other fitted values (heat capacity, polarisation, resistance against temperature and charge, busbar resistance) are module-wide model parameters and apply to every cell as the best available values.</p>` +
       `<div class="scroll"><table class="dtab"><tr><th>Parameter</th><th>Before</th><th>Fitted</th><th>Test</th><th>Note</th></tr>${rows}</table></div>` +
       (skipped.length ? `<p class="sub" style="margin:6px 0 0">Not applied: ${skipped.join("; ")}.</p>` : "") +
       `<table class="dtab" style="margin-top:10px"><tr><th>R-B on the drone mission</th><th>Before</th><th>After calibration</th></tr>
@@ -3502,7 +3512,21 @@ setTimeout(() => { update(); tgRun({}); if (hashLoaded) setTimeout(() => $("pass
     } catch (x) { $("cberr").textContent = "Could not read the files: " + x; }
   };
   $("cbsample").onclick = () => { const o = Object.assign({}, window.BESS_RESULTS.synthcal); apply(o, true, [], "bench/synthetic_calib.json (calibrate.py on the synthetic set)"); toast("Synthetic example loaded: not a measurement"); };
-  $("cbreset").onclick = () => { if (!CALOBJ) { toast("Already on data-sheet values"); return; } B.loadCalibration({}); CALOBJ = null; CALSYN = false; calV++; invalidate(); calNote(); $("cbres").innerHTML = ""; $("cberr").textContent = ""; update(); tgRun({}); toast("Back to data-sheet and model values"); };
+  if ($("cbbench")) { $("cbbench").hidden = !BENCH; $("cbbench").onclick = () => { if (CALDEF) { toast("Already on the bench calibration"); return; } apply(Object.assign({}, BENCH.values), false, [], BENCH.report); toast("Bench calibration (cell B-02) applied: every verdict was re-run"); }; }
+  calNote();
+  if (CALDEF && window.BESS_RESULTS && window.BESS_RESULTS.calimpact) {   // what the bench calibration changed, from the committed study
+    const ci = window.BESS_RESULTS.calimpact, a = ci.prebench, b = ci.calibrated, rowsP = Object.keys(BENCH.values).map(k => { const bb = before(k);
+      return `<tr><td>${esc(PNAME[k] || k)}</td><td class="num">${bb === null || bb === undefined ? "model" : unit(k, bb)}</td><td class="num"><b>${unit(k, BENCH.values[k])}</b></td></tr>`; }).join("");
+    $("cbres").innerHTML = `<p class="sub" style="margin:0 0 6px">In force now: <b>${esc(BENCH.report)}</b>. Still assumed: ${esc(BENCH.still_asm.join("; "))}.</p>
+      <div class="scroll"><table class="dtab"><tr><th>Parameter</th><th>Data sheet / ASM</th><th>Bench fit</th></tr>${rowsP}</table></div>
+      <table class="dtab" style="margin-top:10px"><tr><th>R-B on the drone mission</th><th>Pre-bench</th><th>Bench-calibrated</th></tr>
+        <tr><td>Hottest cell, 40 °C day, new cells</td><td class="num">${fx(a.RB_new_40C.peak, 2)} °C (${esc(a.RB_R4)})</td><td class="num"><b>${fx(b.RB_new_40C.peak, 2)} °C (${esc(b.RB_R4)})</b></td></tr>
+        <tr><td>Run time, 40 °C, new cells</td><td class="num">${fx(a.RB_new_40C.t, 2)} s</td><td class="num"><b>${fx(b.RB_new_40C.t, 2)} s</b></td></tr>
+        <tr><td>Aged cells, 40 °C day (stress test)</td><td class="num">${a.RB_eol_40C.hit_ceiling ? "60 °C at " + fx(a.RB_eol_40C.t, 2) + " s" : fx(a.RB_eol_40C.peak, 2) + " °C"}</td><td class="num"><b>${b.RB_eol_40C.hit_ceiling ? "60 °C at " + fx(b.RB_eol_40C.t, 2) + " s" : fx(b.RB_eol_40C.peak, 2) + " °C, " + fx(b.RB_eol_40C.t, 0) + " s"}</b> (provisional)</td></tr>
+        <tr><td>640-design search: meet every target</td><td class="num">${fx(a.finder_new_40C.meet_every_target)}</td><td class="num"><b>${fx(b.finder_new_40C.meet_every_target)}</b></td></tr></table>
+      <p class="sub" style="margin:6px 0 0">New cells on a 40 °C day keep the 3 °C margin in every sensitivity variant checked (${fx(ci.range[0], 2)}–${fx(ci.range[1], 2)} °C). The aged-cell result depends on the fitted heat capacity, which includes the lag of the can-mounted sensor; with the pre-bench heat capacity and the measured 1–2 s resistance the aged pack reaches 60 °C again. Repeat T2 with thermal paste (20 min) and run the radiator and cold-plate tests before relying on it. Study: <code>calibration_impact_study.py</code>.</p>`;
+  }
+  $("cbreset").onclick = () => { if (!CALOBJ) { toast("Already on data-sheet values"); return; } B.loadCalibration({}); CALOBJ = null; CALSYN = false; CALDEF = false; calV++; invalidate(); calNote(); $("cbres").innerHTML = ""; $("cberr").textContent = ""; update(); tgRun({}); toast("Back to data-sheet and model values"); };
   $("cmpvs").onchange = e => { cmpVs = e.target.value; CMP = null; openCompare(); };
   $("tracecsv").onclick = () => {
     if (!R) return;
@@ -3525,19 +3549,19 @@ setTimeout(() => { update(); tgRun({}); if (hashLoaded) setTimeout(() => $("pass
   const mark = el => { if (T.hi) T.hi.classList.remove("tourhi"); T.hi = el || null; if (el) { el.classList.add("tourhi"); goTo(el); } };
   const later = (fn, ms) => setTimeout(fn, reduceMotion() ? 0 : ms);
   const STEPS = [
-    {hh: "सवाल", ph: "क्या 4S5P बैटरी मॉड्यूल 40 °C की भारतीय गर्मी में ड्रोन मिशन पूरा कर सकता है, सेल को 60 °C से नीचे रखते हुए और ₹19,000 के मॉड्यूल बजट में? इस पेज का हर नंबर सिमुलेशन है, हार्डवेयर पर मापा हुआ नहीं।", h: "The question", p: "Can a 4S5P battery module carry a drone mission on a 40 °C Indian summer day, stay below the 60 °C cell limit and stay inside the ₹19,000 module budget? Everything on this page is a simulation, not a hardware measurement.",
+    {hh: "सवाल", ph: "क्या 4S5P बैटरी मॉड्यूल 40 °C की भारतीय गर्मी में ड्रोन मिशन पूरा कर सकता है, सेल को 60 °C से नीचे रखते हुए और ₹19,000 के मॉड्यूल बजट में? इस पेज का हर नंबर सिमुलेशन है; सेल मॉडल एक बेंच-टेस्टेड Molicel P28A (सेल B-02) से कैलिब्रेट किया गया है, कूलिंग लूप अभी भी एक अनुमान है।", h: "The question", p: "Can a 4S5P battery module carry a drone mission on a 40 °C Indian summer day, stay below the 60 °C cell limit and stay inside the ₹19,000 module budget? Every number here is a simulation; the cell model is calibrated with one bench-tested Molicel P28A (cell B-02), the cooling loop is still an assumption.",
       go: () => { press("prodseg", "drone"); press("tg_age", "new"); mark($("rvq").closest(".qrow")); }},
-    {hh: "1 · टारगेट फाइंडर", ph: "फाइंडर हर समर्थित डिज़ाइन (सेल, बसबार, कूलिंग, BMS) को एक ही सिमुलेटर और नियम-जाँच से चलाता है और हर नियम पूरा करने वाला सबसे सस्ता डिज़ाइन चुनता है। चुना गया डिज़ाइन R-B है: Molicel P28A, Cu-Ni बसबार, लिक्विड कोल्ड प्लेट, लो-लॉस BMS।", h: "1 · Target finder", p: "The finder runs every supported design (cell, busbar, cooling, BMS) through the same simulator and rule checker, then picks the cheapest design that meets every rule. The pick is R-B: Molicel P28A, Cu-Ni busbar, liquid cold plates, low-loss BMS.",
+    {hh: "1 · टारगेट फाइंडर", ph: "फाइंडर हर समर्थित डिज़ाइन (सेल, बसबार, कूलिंग, BMS) को एक ही सिमुलेटर और नियम-जाँच से चलाता है और हर लक्ष्य पूरा करने वाला सबसे सस्ता डिज़ाइन दिखाता है। बेंच कैलिब्रेशन के बाद सबसे सस्ता डिज़ाइन Ni बसबार और स्टैंडर्ड BMS वाला 4S5P P28A है, जिस पर BMS-हीट की चेतावनी (C4) है; हमारी पसंद R-B (Cu-Ni बसबार, लो-लॉस BMS) ही है: कोई चेतावनी नहीं और सबसे ज़्यादा हेडरूम।", h: "1 · Target finder", p: "The finder runs every supported design (cell, busbar, cooling, BMS) through the same simulator and rule checker, then shows the cheapest design that meets every target. With the bench calibration that is 4S5P P28A with a Ni busbar and the standard BMS, which carries a BMS-heat warning (C4); our pick stays R-B (Cu-Ni busbar, low-loss BMS): no warning and the most headroom.",
       go: () => { tgRun({}); later(() => mark($("herofind")), 150); }},
-    {hh: "2 · गर्म दिन पर R-B", ph: "Play दबाइए: 3D मॉड्यूल हर सेल को मिशन के दौरान उसके सिमुलेटेड तापमान से रंगता है। नया R-B 40 °C के दिन 480 s का मिशन 60 °C से नीचे पूरा करता है, और बजट में लगभग ₹780 बचते हैं।", h: "2 · R-B on a hot day", p: "Press play: the 3D module colours each cell by its simulated temperature through the mission. New R-B finishes the 480 s mission below 60 °C on a 40 °C day, with about ₹780 of budget left.",
+    {hh: "2 · गर्म दिन पर R-B", ph: "Play दबाइए: 3D मॉड्यूल हर सेल को मिशन के दौरान उसके सिमुलेटेड तापमान से रंगता है। नया R-B 40 °C के दिन मिशन लगभग 55 °C पर पूरा करता है, 60 °C की सीमा से 5 °C से ज़्यादा नीचे, और बजट में लगभग ₹780 बचते हैं।", h: "2 · R-B on a hot day", p: "Press play: the 3D module colours each cell by its simulated temperature through the mission. New R-B finishes the mission on a 40 °C day at about 55 °C, more than 5 °C under the 60 °C ceiling, with about ₹780 of budget left.",
       go: () => { mark($("deccard")); later(() => { if (!RV.playing) $("rvplay").click(); }, 700); }},
-    {hh: "3 · वही पैक, पुराना होने पर", ph: "अब सेल अपनी उम्र के अंत पर हैं: 80 % क्षमता और 1.5× रेज़िस्टेंस। 40 °C के दिन पुराना पैक मिशन खत्म होने से पहले 60 °C की सीमा छू लेता है। यही इस डिज़ाइन की ईमानदार कमज़ोरी है।", h: "3 · The same pack, aged", p: "Now the cells are at end of life: 80 % capacity and 1.5× resistance. On the 40 °C day the aged pack reaches the 60 °C limit before the mission ends. This is the honest weak point.",
+    {hh: "3 · वही पैक, पुराना होने पर", ph: "अब सेल अपनी उम्र के अंत पर हैं: 80 % क्षमता और 1.5× रेज़िस्टेंस। 40 °C के दिन पुराना पैक अब मिशन 60 °C से नीचे पूरा करता है, पर 3 °C मार्जिन के अंदर (MARGINAL)। यह नतीजा अभी अस्थायी है: बेंच से मिली हीट कैपेसिटी में सेंसर की देरी शामिल है, और कूलेंट ऑफ़सेट अभी भी अनुमान है।", h: "3 · The same pack, aged", p: "Now the cells are at end of life: 80 % capacity and 1.5× resistance. On the 40 °C day the aged pack now finishes the mission below 60 °C, but inside the 3 °C margin (MARGINAL). This result is provisional: the bench heat capacity includes sensor lag, and the coolant offset is still assumed.",
       go: () => { if (RV.playing) $("rvplay").click(); $("goage").click(); later(() => { mark($("compare-age")); $("agecut").click(); }, 500); }},
-    {hh: "4 · समाधान", ph: "फर्मवेयर का डिरेट शेड्यूल पैक के पुराने होने के साथ बर्स्ट करंट को कदम-दर-कदम घटाता है (कोई अतिरिक्त हार्डवेयर खर्च नहीं)। फाइंडर वह सबसे ऊँचा करंट खोजता है जिस पर मिशन 60 °C से नीचे पूरा हो। पुराने पैक की खोज अभी चल रही है।", h: "4 · The fix", p: "A firmware derate schedule lowers the burst current step by step as the pack ages (no extra hardware cost). The finder searches for the highest current that still finishes below 60 °C. The aged-pack search is running now.",
+    {hh: "4 · समाधान", ph: "फर्मवेयर का डिरेट शेड्यूल पैक के पुराने होने के साथ बर्स्ट करंट घटाता है (कोई अतिरिक्त हार्डवेयर खर्च नहीं)। फाइंडर वह सबसे ऊँचा करंट खोजता है जिस पर 3 °C मार्जिन बना रहे; पुराने पैक के लिए यह पूरे करंट से कुछ प्रतिशत कम है। पुराने पैक की खोज अभी चल रही है।", h: "4 · The fix", p: "A firmware derate schedule lowers the burst current step by step as the pack ages (no extra hardware cost). The finder searches for the highest current that keeps the 3 °C margin; for the aged pack that is a few per cent below full current. The aged-pack search is running now.",
       go: () => { press("tg_age", "eol"); tgRun({}); later(() => { const wp = $("wipanel"); if (wp && !wp.hidden) { $("wi_cur").click(); mark(wp); } else mark($("stress")); }, 1600); }},
     {hh: "5 · स्ट्रेस टेस्ट", ph: "डिज़ाइन को तोड़ने की कोशिश करने वाले अतिरिक्त रन: एक ग्रुप में एक सेल खुला (open), पूरी उम्र का रास्ता, चार्ज के तुरंत बाद गर्म शुरुआत, और हर मॉडल अनुमान का ±20 % स्वीप (टॉरनेडो चार्ट)।", h: "5 · Stress tests", p: "Extra runs that try to break the design: one open cell in a group, the full ageing path, a hot start right after charging, and a ±20 % sweep of every model assumption (tornado chart).",
       go: () => { mark($("stress")); }},
-    {hh: "6 · सबूत", ph: "हर नंबर अपने स्रोत से जुड़ा है: डेटा शीट, स्वतंत्र सेल टेस्ट, लिटरेचर फिट, या ASM लिखा अनुमान। हार्डवेयर बेंच टेस्ट अभी बाकी हैं और “अभी सत्यापित नहीं” में लिखे हैं।", h: "6 · Evidence", p: "Every number links to its source: the data sheet, the independent cell tests, the literature fit, or an assumption marked ASM. Hardware bench tests are still pending and are listed as not yet validated.",
+    {hh: "6 · सबूत", ph: "हर नंबर अपने स्रोत से जुड़ा है: डेटा शीट, एक Molicel P28A पर बेंच टेस्ट T1–T7 (calibrated लिखा), स्वतंत्र सेल टेस्ट, या ASM लिखा अनुमान। रेडिएटर और कोल्ड-प्लेट टेस्ट अभी बाकी हैं और “अभी सत्यापित नहीं” में लिखे हैं।", h: "6 · Evidence", p: "Every number links to its source: the data sheet, the bench tests T1–T7 on one Molicel P28A (marked calibrated), the independent cell tests, or an assumption marked ASM. The radiator and cold-plate tests are still pending and are listed as not yet validated.",
       go: () => { mark($("evidence")); }},
     {hh: "टूर समाप्त", ph: "पेज वापस नए R-B डिज़ाइन पर है। ऊपर की पट्टी में प्रोडक्ट, तापमान या बैटरी की उम्र बदलिए, हर पैनल दोबारा गणना करेगा। या अपना सेल, अपना मिशन या अपना बेंच डेटा जोड़िए: More analyses → Your own cell, mission or bench data।", h: "End of tour", p: "The page is back to the new R-B design. Change the product, the ambient temperature or the battery age in the bar at the top and every panel recalculates. Or add your own cell or your own mission: More analyses → Your own cell or mission.",
       go: () => { press("tg_age", "new"); tgRun({}); if (T.hi) T.hi.classList.remove("tourhi"); T.hi = null; goTo($("review")); }}

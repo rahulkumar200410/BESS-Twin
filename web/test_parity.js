@@ -3,6 +3,7 @@
 const { execFileSync } = require("child_process");
 const path = require("path");
 const B = require("./engine.js");
+const CAL = require("./calibration_in_force.js")(B);   // same calibration as bess_platform.py on import
 
 const root = path.resolve(__dirname, "..");
 const designs = Object.assign({}, B.REFERENCE, {
@@ -157,5 +158,5 @@ console.log("AIS-156 readiness + FEM-bounded cooling: 3 designs compared");
 n++; { const err = Math.abs(B.thermalRunawayMargin(58.2) - (131.0 - 58.2)); worst = Math.max(worst, err);
   if (err > 1e-9) console.log("MISMATCH thermalRunawayMargin"); }
 
-console.log(`${Object.keys(designs).length} designs, ${n} numeric comparisons, largest relative difference ${worst.toExponential(2)}, verdict mismatches ${verdictMismatch}`);
+console.log(`${Object.keys(designs).length} designs, ${n} numeric comparisons, largest relative difference ${worst.toExponential(2)}, verdict mismatches ${verdictMismatch} · calibration ${CAL || "none (pre-bench)"}`);
 process.exit(worst > 1e-3 || verdictMismatch ? 1 : 0);

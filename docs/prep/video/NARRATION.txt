@@ -1,13 +1,13 @@
 Narration script for BESS-Twin_demo_screen.mp4 (2:44). Read at a calm pace; times are where each caption appears.
 
-0:00  We are team BESS TWIN from NIT Raipur. This is BESS-Twin, a reusable digital platform for designing a battery module. Everything you see is simulation; bench tests come next.
+0:00  We are team BESS TWIN from NIT Raipur. This is BESS-Twin, a reusable digital platform for designing a battery module. The cells are calibrated on our own bench test; the module itself is simulated.
 0:06  The question: can a 4S5P drone module finish its mission on a 40 degree day, keep cells below 60 degrees, and cost under nineteen thousand rupees?
-0:23  The target finder searched 640 designs. Seven fit the budget with no hard failure, and zero meet every target. We say that plainly.
-0:38  The closest design, R-B, peaks at 58.19 degrees: only 1.81 degrees of headroom against a 3 degree target.
-0:53  Age the same pack to end of life on a 40 degree day and it hits the thermal cutoff at 314.75 seconds, before the 480 second mission.
-1:08  The fix is an ageing-aware firmware derate that lowers burst current as the pack ages.
+0:23  The target finder searched 640 designs. Seven fit the budget with no hard failure, and with the bench-calibrated cell all seven meet every target.
+0:38  The design with the most headroom, R-B, peaks at 54.8 degrees: 5.2 degrees of headroom against a 3 degree target.
+0:53  Age the same pack to end of life on a 40 degree day and the margin shrinks to 2.2 degrees: marginal, and still provisional until the next bench test.
+1:08  An ageing-aware firmware derate to about 97 percent current restores the 3 degree margin for aged cells.
 1:23  Stress tests try to break the design: an open cell, an ageing path, and a plus-minus 20 percent sweep of every assumption.
 1:38  Every number carries its evidence tag: datasheet, calculated, assumed or design.
 1:53  Change the product, the ambient or the battery age, and every verdict re-runs. You can add your own cell or mission.
 2:08  The 3D Lab colours each cell by its simulated temperature, and the exploded view shows cells, busbar, cold plates and BMS.
-2:38  Next we build R-B, measure the cooling loop, calibrate the model, and re-run every verdict. Try it at the link on screen.
+2:38  Next we build R-B, measure the cooling loop, and re-run every verdict. Try it at the link on screen.

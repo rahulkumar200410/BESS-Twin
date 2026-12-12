@@ -4,6 +4,7 @@
 //     node web/test_parity_decision.js
 const path = require("path"), fs = require("fs");
 const B = require("./engine.js");
+const CAL = require("./calibration_in_force.js")(B);   // same calibration as bess_platform.py on import
 const J = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "results_decision.json"), "utf8"));
 const RB = {cell: "Molicel P28A", NS: 4, NP: 5, busbar: "CuNi", cooling: "liquid", bal: "passive", bms: "lowloss"}, RC = Object.assign({}, RB, {busbar: "Ni"});
 const REQ = Object.assign({}, B.DEFAULT_REQ);
@@ -75,5 +76,5 @@ eq("scenario id aged", B.scenarioId(Object.assign({}, nom, {age: "eol", horizon:
   eq("newer version rejected", B.validateScenario({v: 9, product: "drone", cfg: RB}).ok, false);
   const oor = B.validateScenario(Object.assign({v: 2}, nom, {amb: 999}));
   eq("out-of-range ambient replaced and disclosed", [oor.scenario.amb, oor.notes.some(x => /Ambient out of range/.test(x))], [40, true]); }
-console.log(`decision parity: ${n} comparisons, ${bad.length} mismatches`);
+console.log(`decision parity: ${n} comparisons, ${bad.length} mismatches · calibration ${CAL || "none (pre-bench)"}`);
 if (bad.length) { console.log(bad.join("\n")); process.exit(1); }

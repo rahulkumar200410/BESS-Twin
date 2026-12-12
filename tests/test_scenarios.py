@@ -78,8 +78,9 @@ def test_temperature_metadata():
 def test_uncertainty_side_by_side_committed():
     u = json.load(open(os.path.join(ROOT, "results_uq_RB.json")))["uncertainty"]["R-B 4S5P low-loss"]
     l = json.load(open(os.path.join(ROOT, "results_uq_RB_lit_conservative.json")))["uncertainty_lit_conservative"]["R-B 4S5P low-loss"]
-    assert (round(u["p_R4"], 3), round(u["p_R4_margin"], 3)) == (0.787, 0.317)
-    assert (round(l["p_R4"], 3), round(l["p_R4_margin"], 3)) == (0.327, 0.107)
+    # committed files are bench-calibrated (pre-bench: 0.787 / 0.317 and 0.327 / 0.107)
+    assert (round(u["p_R4"], 3), round(u["p_R4_margin"], 3)) == (0.987, 0.757)
+    assert (round(l["p_R4"], 3), round(l["p_R4_margin"], 3)) == (0.56, 0.267)
     assert u["n"] == l["n"] == 300
 
 
@@ -87,11 +88,12 @@ def test_ai_equal_budget():
     j = json.load(open(os.path.join(ROOT, "results_ai_baseline.json")))["designs"]
     rb = j["R-B 4S5P low-loss"]
     assert rb["fixed_3x7"]["training_runs"] == rb["active_learning_21"]["training_runs"] == 21
-    assert (rb["fixed_3x7"]["agree"], rb["fixed_3x7"]["false_passes"], rb["fixed_3x7"]["false_fails"]) == (438, 1, 2)
+    # committed file is bench-calibrated (pre-bench: grid 438 / 1 / 2, largest miss 0.433 C; R-C grid 440)
+    assert (rb["fixed_3x7"]["agree"], rb["fixed_3x7"]["false_passes"], rb["fixed_3x7"]["false_fails"]) == (428, 0, 13)
     assert rb["active_learning_21"]["agree"] == 441
-    assert rb["fixed_3x7"]["largest_threshold_miss_C"] < 0.5
+    assert rb["fixed_3x7"]["largest_threshold_miss_C"] < 1.5
     rc = j["R-C 4S5P Ni low-loss"]
-    assert (rc["fixed_3x7"]["agree"], rc["active_learning_21"]["agree"]) == (440, 441)
+    assert (rc["fixed_3x7"]["agree"], rc["active_learning_21"]["agree"]) == (430, 441)
 
 
 def test_studio_shows_committed_numbers():
