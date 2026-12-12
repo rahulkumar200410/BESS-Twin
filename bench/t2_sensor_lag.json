@@ -1,0 +1,233 @@
+{
+ "tool": "BESS-Twin T2 sensor-lag study",
+ "data": "bench report Sec. 5 (cell B-02, T2), calib.json resistances",
+ "note": "Simulation of the module; the coolant offset (+5 C) is still ASM. Reversible heat not modelled.",
+ "one_node_fit": {
+  "tau_s": 0,
+  "C_JK": 55.56,
+  "cp": 1227,
+  "G_mWK": 52.4,
+  "rms_K": 0.075
+ },
+ "two_node_free_fit": {
+  "tau_s": 19.3,
+  "C_JK": 52.09,
+  "cp": 1150,
+  "G_mWK": 59.0,
+  "rms_K": 0.049
+ },
+ "profile_fixed_tau": [
+  {
+   "tau_s": 0,
+   "C_JK": 55.56,
+   "cp": 1227,
+   "G_mWK": 52.4,
+   "rms_K": 0.075
+  },
+  {
+   "tau_s": 10,
+   "C_JK": 53.79,
+   "cp": 1187,
+   "G_mWK": 55.8,
+   "rms_K": 0.056
+  },
+  {
+   "tau_s": 20,
+   "C_JK": 51.95,
+   "cp": 1147,
+   "G_mWK": 59.3,
+   "rms_K": 0.049
+  },
+  {
+   "tau_s": 30,
+   "C_JK": 50.14,
+   "cp": 1107,
+   "G_mWK": 62.6,
+   "rms_K": 0.057
+  },
+  {
+   "tau_s": 40,
+   "C_JK": 48.34,
+   "cp": 1067,
+   "G_mWK": 65.8,
+   "rms_K": 0.073
+  },
+  {
+   "tau_s": 60,
+   "C_JK": 44.77,
+   "cp": 988,
+   "G_mWK": 71.7,
+   "rms_K": 0.109
+  },
+  {
+   "tau_s": 90,
+   "C_JK": 39.58,
+   "cp": 874,
+   "G_mWK": 79.3,
+   "rms_K": 0.156
+  },
+  {
+   "tau_s": 120,
+   "C_JK": 34.69,
+   "cp": 766,
+   "G_mWK": 85.2,
+   "rms_K": 0.189
+  }
+ ],
+ "supported_cp_range": [
+  1067,
+  1246.0
+ ],
+ "supported_rule": "fits with RMS <= 1.5 x the best two-node fit, plus calib.json",
+ "cp_950_needs_tau_s": 60,
+ "RB_runs": {
+  "calib.json (cp 1246)": {
+   "inputs": {},
+   "RB_new_40C": {
+    "t": 748.25,
+    "Wh": 191.03,
+    "peak": 54.81,
+    "reason": "capacity exhausted",
+    "headroom": 5.19,
+    "hit_ceiling": false
+   },
+   "RB_eol_40C": {
+    "t": 600.0,
+    "Wh": 147.56,
+    "peak": 57.83,
+    "reason": "undervoltage cutoff",
+    "headroom": 2.17,
+    "hit_ceiling": false
+   },
+   "RB_eol40_current_for_3K": 0.9657
+  },
+  "cp 1150 (2-node best)": {
+   "inputs": {
+    "cp_cell": 1150.0
+   },
+   "RB_new_40C": {
+    "t": 748.25,
+    "Wh": 191.05,
+    "peak": 55.09,
+    "reason": "capacity exhausted",
+    "headroom": 4.91,
+    "hit_ceiling": false
+   },
+   "RB_eol_40C": {
+    "t": 600.0,
+    "Wh": 147.58,
+    "peak": 58.28,
+    "reason": "undervoltage cutoff",
+    "headroom": 1.72,
+    "hit_ceiling": false
+   },
+   "RB_eol40_current_for_3K": 0.9479
+  },
+  "cp 1067 (low edge)": {
+   "inputs": {
+    "cp_cell": 1067.0
+   },
+   "RB_new_40C": {
+    "t": 748.25,
+    "Wh": 191.06,
+    "peak": 55.37,
+    "reason": "capacity exhausted",
+    "headroom": 4.63,
+    "hit_ceiling": false
+   },
+   "RB_eol_40C": {
+    "t": 600.0,
+    "Wh": 147.6,
+    "peak": 58.72,
+    "reason": "undervoltage cutoff",
+    "headroom": 1.28,
+    "hit_ceiling": false
+   },
+   "RB_eol40_current_for_3K": 0.8897
+  },
+  "cp 1150 + R25 18.8 mOhm": {
+   "inputs": {
+    "cp_cell": 1150.0,
+    "R25": 0.0188
+   },
+   "RB_new_40C": {
+    "t": 748.25,
+    "Wh": 190.03,
+    "peak": 55.87,
+    "reason": "capacity exhausted",
+    "headroom": 4.13,
+    "hit_ceiling": false
+   },
+   "RB_eol_40C": {
+    "t": 600.0,
+    "Wh": 146.45,
+    "peak": 59.37,
+    "reason": "undervoltage cutoff",
+    "headroom": 0.63,
+    "hit_ceiling": false
+   },
+   "RB_eol40_current_for_3K": 0.8724
+  },
+  "cp 1067 + R25 18.8 mOhm + Q 2.748 Ah": {
+   "inputs": {
+    "cp_cell": 1067.0,
+    "R25": 0.0188,
+    "Q_cell": 2.748
+   },
+   "RB_new_40C": {
+    "t": 744.5,
+    "Wh": 189.18,
+    "peak": 56.18,
+    "reason": "capacity exhausted",
+    "headroom": 3.82,
+    "hit_ceiling": false
+   },
+   "RB_eol_40C": {
+    "t": 600.0,
+    "Wh": 146.33,
+    "peak": 59.84,
+    "reason": "undervoltage cutoff",
+    "headroom": 0.16,
+    "hit_ceiling": false
+   },
+   "RB_eol40_current_for_3K": 0.8614
+  },
+  "cp 950 (pre-bench, for comparison)": {
+   "inputs": {
+    "cp_cell": 950.0
+   },
+   "RB_new_40C": {
+    "t": 748.25,
+    "Wh": 191.08,
+    "peak": 55.83,
+    "reason": "capacity exhausted",
+    "headroom": 4.17,
+    "hit_ceiling": false
+   },
+   "RB_eol_40C": {
+    "t": 600.0,
+    "Wh": 147.63,
+    "peak": 59.41,
+    "reason": "undervoltage cutoff",
+    "headroom": 0.59,
+    "hit_ceiling": false
+   },
+   "RB_eol40_current_for_3K": 0.8739
+  }
+ },
+ "summary": {
+  "RB_new_40C_peak_range": [
+   54.81,
+   56.18
+  ],
+  "RB_eol_40C_peak_range": [
+   57.83,
+   59.84
+  ],
+  "RB_eol_40C_completes_600s_in_every_supported_case": true,
+  "RB_eol40_current_for_3K_range": [
+   0.8614,
+   0.9657
+  ]
+ }
+}

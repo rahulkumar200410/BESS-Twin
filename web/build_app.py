@@ -42,6 +42,19 @@ def fill_home(out):
             "WH": f"{r['mission25']['Wh']:.0f}", "WHEOL": f"{r['mission25_eol']['Wh']:.0f}", "KG": f"{r['bom']['mass_module'] / 1000:.3f}",
             "INR": f"{r['bom']['inr_module']:,}", "VOL": f"{r['geom']['volume_L']:.2f}", "WHL": f"{r['geom']['Wh_per_L']:.0f}",
             "OFFSET": f"{a['ais156']['sensor_offset_K']:.1f}"}
+    # verdict wording follows the committed numbers (bench-calibrated since 11 Dec 2026)
+    imp = json.load(open(os.path.join(ROOT, "results_calibration_impact.json"), encoding="utf-8"))
+    eol40 = imp["variants"]["calibrated"]["RB_eol_40C"] if "variants" in imp else imp["calibrated"]["RB_eol_40C"]
+    head = r["T_MAX"] - pk
+    fem = sorted(x["Thot"] for x in a["fem_bounded"])
+    vals["FEMLO"], vals["FEMHI"] = f"{fem[0]:.1f}", f"{fem[-1]:.1f}"
+    vals["B40CLS"], vals["B40TXT"] = ("green", "40 °C day: PASS") if head >= 3.0 else ("amber", "40 °C day: MARGINAL")
+    eol_head = r["T_MAX"] - eol40["peak"]
+    vals["SAY"] = (f"On a 40 °C day the hottest cell reaches {pk:.1f} °C, {head:.1f} °C below the 60 °C ceiling: more than the 3 °C headroom we ask for. "
+                   f"With end-of-life cells the margin shrinks to {eol_head:.1f} °C ({eol40['peak']:.1f} °C, MARGINAL), and <b>{min(ks) * 100:.0f}–{min(1.0, max(ks)) * 100:.0f} %</b> of the mission current keeps 3 °C if the cold plates conduct only as well as the 3D FEM says. "
+                   "Cell values come from our bench test; the cooling loop is still assumed.")
+    d4 = json.load(open(os.path.join(ROOT, "results.json"), encoding="utf-8"))["designs"]
+    vals["EOL4P"] = f"{d4['Ablation 2a']['mission25_eol']['t']:g}"
     # replay data: the engine's 40 C run, every 4 s: t, average cell, hottest cell, current (bursts of 140 A for 20 s every 300 s)
     P = r["mission40"]["curve"]; f = r["current_factor"] if isinstance(r.get("current_factor"), (int, float)) else r["mc"]["p95"]
     import math
@@ -71,6 +84,7 @@ def main():
     eng = open(os.path.join(HERE, "engine.js"), encoding="utf-8").read()
     assert "</script" not in eng and out.count("/*ENGINE*/") == 1
     out = out.replace("/*ENGINE*/", eng)
+    import sys; sys.path.insert(0, HERE); import benchcal; out = benchcal.inject(out)   # the home simulator starts bench-calibrated too
     for rel in (os.path.join("docs", "index.html"), "BESS-Twin.html"):
         open(os.path.join(ROOT, rel), "w", encoding="utf-8").write(out)
     print(f"wrote docs/index.html and BESS-Twin.html ({len(out) // 1024} KB, three tools in one page)")

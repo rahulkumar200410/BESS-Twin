@@ -25,7 +25,7 @@ Not written: cell_sigma (4 cells), OCV table (generic curve kept). Still ASM: co
 | New, 40 °C | 58.19 °C, 760.25 s, R4 MARGINAL | **54.81 °C, 748.25 s, R4 PASS (5.19 °C headroom)** |
 | New, 25 °C | 187.04 Wh, 760.25 s, 45.38 °C | 188.97 Wh, 748.25 s, 41.32 °C |
 | EOL, 25 °C (R11) | 141.74 Wh, 600 s | 145.27 Wh, 600 s |
-| EOL, 40 °C (stress) | 60 °C at 314.75 s | 57.83 °C, 600 s, MARGINAL, **provisional** |
+| EOL, 40 °C (stress) | 60 °C at 314.75 s | 57.83 °C, 600 s, MARGINAL; **57.8–59.8 °C** across the heat capacity T2 supports (12 Dec refit, below) |
 | Checker | 13 PASS, 1 MARGINAL | 14 PASS |
 | 640-design search | 0 of 640 meet every target | **7 of 640** (3 with no warning); cheapest ₹16,388 (Ni strip, standard BMS, C4 WARN) |
 | Monte Carlo (300) | 78.7 % / 31.7 % | 98.7 % / 75.7 % |
@@ -61,3 +61,26 @@ Tests
 Docs and deck
 - `README.md`, `BESS-Twin_Design_Document.md`, this file.
 - `deck/`: see the slide-by-slide list in the deck notes.
+
+## 12 Dec 2026: T2 refit with the sensor lag modelled
+
+`bench/t2_sensor_lag_study.py` → `bench/t2_sensor_lag.json` (about 2 min). The T2 log (bench report Sec. 5, cell B-02) is refitted with a second thermal node for the Kapton-taped NTC.
+
+| Fit | Sensor lag | cp (J/kg·K) | G, free air (mW/K) | RMS (K) |
+|---|---|---|---|---|
+| one node (as `calibrate.py`, 45.3 g) | 0 | 1227 | 52.4 | 0.075 |
+| two nodes, best | 19 s | 1150 | 59.0 | 0.049 |
+| two nodes, lag fixed at 40 s | 40 s | 1067 | 65.8 | 0.073 |
+| two nodes, lag fixed at 60 s | 60 s | 988 | 71.7 | 0.109 |
+
+Supported range (RMS ≤ 1.5 × best, plus `calib.json`): 1067–1246 J/kg·K. `calib.json` is unchanged (1246).
+
+Aged R-B, 40 °C, across the supported range and R25 17.08–18.8 mΩ (Q down to 2.748 Ah): finishes 600 s in every case, peak 57.8–59.8 °C, 86.1–96.6 % current keeps 3 °C. New R-B, 40 °C: 54.8–56.2 °C, always ≥ 3.8 °C headroom. The 60 °C-at-320 s case of the impact study needs cp 950 with 18.0–18.8 mΩ, i.e. a sensor lag over 60 s, which fits T2 more than twice as badly.
+
+Still open: the coolant offset (+5 °C, ASM), reversible heat (not modelled, as in `calibrate.py`), one cell, 0.1 °C readings.
+
+## 12 Dec 2026: website
+
+- Home page: the live simulator now loads `calib.json` (before, it ran on data-sheet values and showed R-B MARGINAL at 58.2 °C); hero, evidence and preset texts updated to the calibrated results.
+- `engine.js` `cellNetwork` (port of `thermal_network_study.py`, parity 30/30) colours every cell on the home page, in the Studio's 3D view and in the 3D Lab.
+- Checks after the change: `check_release.py` 47 PASS, 0 FAIL; parity 1,048 + 31 + 35 + 165 + 30 network values, 0 mismatches.

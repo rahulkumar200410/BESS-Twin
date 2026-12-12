@@ -142,6 +142,13 @@ nav button[aria-selected="true"]::after{background:#22D3EE}
 .replay .rpgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;background:linear-gradient(180deg,#0E1B2E,#0A1424);border:1px solid var(--line);border-radius:18px;padding:18px}
 .rpviz{position:relative;display:flex;flex-direction:column;justify-content:center;border-radius:14px;background:radial-gradient(400px 260px at 50% 60%,rgba(34,211,238,.10),transparent 70%)}
 #iso{width:100%;height:auto;display:block}
+.tilt{perspective:1100px;transform-style:preserve-3d}
+#iso{transition:transform .25s ease-out;transform:rotateX(var(--tx,8deg)) rotateY(var(--ty,0deg));filter:drop-shadow(0 26px 30px rgba(0,0,0,.55))}
+@media (prefers-reduced-motion: no-preference){.tilt:not(:hover) #iso{animation:floaty 7s ease-in-out infinite}}
+@keyframes floaty{0%,100%{transform:rotateX(8deg) rotateY(-4deg) translateY(0)}50%{transform:rotateX(10deg) rotateY(4deg) translateY(-6px)}}
+#drone{display:block;width:100%;height:auto;margin-top:12px}
+.rpq{margin-left:12px;color:var(--mute)}.rpq b{color:#FFB070;font-weight:600}
+
 .rplegend{display:flex;justify-content:center;margin-top:4px;align-items:center;gap:8px;font-size:11.5px;color:var(--mute)}
 .rplegend i{display:block;width:120px;height:8px;border-radius:5px;background:linear-gradient(90deg,#2B59E8,#22D3EE,#3DBA72,#F2C230,#F08A24,#E5484D)}
 .rpside{display:flex;flex-direction:column;gap:12px}
@@ -307,12 +314,12 @@ nav button[aria-selected="true"]::after{background:#22D3EE}
       <div class="k">Recommended design · R-B</div>
       <h3>4S5P · 20 × Molicel P28A</h3>
       <div class="sub">Liquid cold plates under and over the cells · Cu-Ni busbar · low-loss BMS</div>
-      <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><span class="badge green"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>25 °C: PASS</span><span class="badge amber"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>40 °C day: MARGINAL</span><span class="badge grey"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L4 20h16L14 9V3"/><path d="M7 15h10"/></svg>Hardware: not yet measured</span></div>
+      <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><span class="badge green"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>25 °C: PASS</span><span class="badge {{B40CLS}}"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>{{B40TXT}}</span><span class="badge grey"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L4 20h16L14 9V3"/><path d="M7 15h10"/></svg>Cell bench-measured · cooling loop assumed</span></div>
       <div class="meter" aria-label="Hottest cell on a 40 °C day: {{PEAK40}} °C against a 60 °C ceiling">
         <div class="bar"><div class="lim" style="left:{{LIMPCT}}%"></div><div class="pin" style="left:{{PINPCT}}%"></div></div>
         <div class="lbls"><span>40 °C</span><span><svg class="ri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14V4a2 2 0 1 1 4 0v10a4 4 0 1 1-4 0z"/><path d="M12 9v7"/></svg>hottest cell <b style="color:#fff">{{PEAK40}} °C</b></span><span>60 °C ceiling</span></div>
       </div>
-      <p class="say">On a 40 °C day the hottest cell reaches {{PEAK40}} °C, below the 60 °C ceiling but inside the 3 °C safety headroom. The BMS keeps the margin by running the mission at <b>{{KLO}}–{{KHI}} %</b> of the current; the range depends on how well the cold plates conduct (twin against 3D FEM).</p>
+      <p class="say">{{SAY}}</p>
     </div>
   </section>
 
@@ -328,10 +335,10 @@ nav button[aria-selected="true"]::after{background:#22D3EE}
 
   <section class="hsec replay rv" aria-label="Mission replay">
     <h2><svg class="hic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4"/></svg>Run the mission yourself: live simulation</h2>
-    <p class="lede">This page runs the same engine as the Studio and <code>bess_platform.py</code>. Pick a design, the weather, the battery's age and how well the cold plates conduct: the whole 140 A burst mission is re-simulated in your browser in milliseconds and replayed 40 times faster. Cell colours follow the simulated average and hottest cell; how heat spreads between individual cells is drawn for illustration.</p>
+    <p class="lede">This page runs the same engine as the Studio and <code>bess_platform.py</code>. Pick a design, the weather, the battery's age and how well the cold plates conduct: the whole 140 A burst mission is re-simulated in your browser in milliseconds and replayed 40 times faster. Each cell is coloured by the per-cell thermal network (its own resistance, current share and polarisation, one seeded spread draw; the same model as <code>thermal_network_study.py</code>, checked value for value), scaled to the engine's average and hottest cell. Glowing particles show heat leaving the cells into the cold plate; the drone climbs on every 140 A burst.</p>
     <div class="rpgrid">
-      <div class="rpviz"><svg id="iso" viewBox="60 -6 410 352" role="img" aria-label="Animated battery module: 20 cells on liquid cold plates, coloured by temperature during the mission"></svg>
-        <div class="rplegend"><span id="rplo">40 °C</span><i></i><span>60 °C</span></div></div>
+      <div class="rpviz" id="rpviz"><div class="tilt" id="tilt"><svg id="iso" viewBox="40 -48 450 400" role="img" aria-label="Animated battery module: 20 cells on liquid cold plates, coloured by temperature during the mission"></svg>
+        </div><div class="rplegend"><span id="rplo">40 °C</span><i></i><span>60 °C</span><span class="rpq">heat into plate <b id="rp-q">0 W</b></span></div></div>
       <div class="rpside">
         <div class="rpread">
           <div><span><svg class="ri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Time</span><b id="rp-t">0 s</b></div>
@@ -341,6 +348,7 @@ nav button[aria-selected="true"]::after{background:#22D3EE}
         </div>
         <svg id="rpchart" viewBox="0 0 420 190" role="img" aria-label="Hottest-cell temperature against time for the 40 °C mission"></svg>
         <div class="rpbtns"><button type="button" class="cta sm" id="rp-play" aria-pressed="true"><span class="cta-face"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="rp-pi" d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg><span id="rp-pl">Pause</span></span></button><button type="button" class="cta sm" id="rp-re"><span class="cta-face"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h3l3-7 4 14 3-9 2 2h5"/></svg>Restart</span></button><a class="cta sm" data-go="lab"><span class="cta-face"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>Full 3D Lab</span></a></div>
+        <svg id="drone" viewBox="0 0 440 112" aria-label="Mission as a drone: climbs on each 140 A burst, hovers on the 60 A base (illustrative)"><rect x="1" y="1" width="438" height="110" rx="10" fill="rgba(22,23,24,.72)" stroke="#2A4268"/><line x1="16" y1="92" x2="424" y2="92" stroke="#1E3150" stroke-dasharray="3 4"/><path id="dr-trail" d="" fill="none" stroke="#22D3EE" stroke-width="1.4" stroke-dasharray="2 3" opacity=".7"/><g id="dr-body"><g id="dr-pos"><line x1="-22" y1="-6" x2="22" y2="-6" stroke="#22D3EE" stroke-width="3"/><rect x="-11" y="-11" width="22" height="10" rx="3" fill="#2B2E36" stroke="#22D3EE"/><rect x="-6" y="-1" width="12" height="5" rx="1.5" fill="#7CF0FF"/><ellipse class="rotor" cx="-22" cy="-9" rx="9" ry="2" fill="rgba(236,231,223,.55)"/><ellipse class="rotor" cx="22" cy="-9" rx="9" ry="2" fill="rgba(236,231,223,.55)"/></g></g><text x="14" y="18" font-size="11" font-family="Inter,sans-serif" font-weight="600" fill="#E8F0FB" id="dr-s">hovering</text><text x="426" y="18" text-anchor="end" font-size="9.5" font-family="Inter,sans-serif" fill="#7F93B0">the mission as a drone (illustrative)</text></svg>
       </div>
     </div>
     <div class="simpanel">
@@ -352,7 +360,7 @@ nav button[aria-selected="true"]::after{background:#22D3EE}
         <div class="sf"><label class="sl" for="sim-k"><svg class="ri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Mission current <output id="o-k">100 %</output></label><input type="range" id="sim-k" min="0.5" max="1.2" step="0.01" value="1"></div>
         <div class="sf"><label class="sl" for="sim-off"><svg class="ri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg>Coolant above ambient <output id="o-off">5.0 °C</output></label><input type="range" id="sim-off" min="2" max="15" step="0.5" value="5"></div>
         <div class="sf"><span class="sl"><svg class="ri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Try a scenario</span><div class="chipsrow" id="simpresets">
-          <button type="button" data-s='{"amb":40}'>Hot day</button><button type="button" data-s='{"amb":40,"age":"eol"}'>Aged + hot</button><button type="button" data-s='{"amb":40,"age":"eol","k":0.8}'>Aged, 80 % current</button><button type="button" data-s='{"amb":40,"cool":"femlo"}'>FEM-low plates</button><button type="button" data-s='{"amb":40,"cool":"femlo","k":0.82}'>FEM-low, 82 % current</button><button type="button" data-s='{"preset":"Baseline","amb":25}'>Air-cooled, 25 °C</button><button type="button" data-s='{"amb":47}'>Nagpur record 47 °C</button></div></div>
+          <button type="button" data-s='{"amb":40}'>Hot day</button><button type="button" data-s='{"amb":40,"age":"eol"}'>Aged + hot</button><button type="button" data-s='{"amb":40,"age":"eol","k":0.96}'>Aged, 96 % current</button><button type="button" data-s='{"amb":40,"cool":"femlo"}'>FEM-low plates</button><button type="button" data-s='{"amb":40,"cool":"femlo","k":0.96}'>FEM-low, 96 % current</button><button type="button" data-s='{"preset":"Baseline","amb":25}'>Air-cooled, 25 °C</button><button type="button" data-s='{"amb":47}'>Nagpur record 47 °C</button></div></div>
         <button type="button" class="simreset" id="sim-reset"><svg class="ri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Back to the R-B reference</button>
       </div>
       <div class="simcard" id="simcard">
@@ -385,7 +393,7 @@ nav button[aria-selected="true"]::after{background:#22D3EE}
     <h2><svg class="hic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>What it caught before any part was ordered</h2>
     <p class="lede">Mistakes the coupled check found in this study. Each one is invisible when cell, cooling, busbar and BMS are chosen in separate spreadsheets.</p>
     <div class="grid3">
-      <div class="catch rv"><b><svg class="cic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>The earlier pick fails at end of life</b>4S4P liquid runs 472 s when aged, against 480 s required.</div>
+      <div class="catch rv"><b><svg class="cic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>The earlier pick fails at end of life</b>4S4P liquid runs {{EOL4P}} s when aged, against 480 s required.</div>
       <div class="catch rv"><b><svg class="cic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>The PCM does not fit</b>100 g of PCM needs 130 cm³ molten; the gaps between 16 cells hold 124 cm³.</div>
       <div class="catch rv"><b><svg class="cic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>One parallel branch overloads</b>Worst branch carries 40.7 A against a 35 A cell rating.</div>
       <div class="catch rv"><b><svg class="cic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>A cell that cannot charge on a hot day</b>Molicel P42A reaches 45.6 °C on a 1C charge at 40 °C, over its 45 °C charge limit.</div>
@@ -398,9 +406,9 @@ nav button[aria-selected="true"]::after{background:#22D3EE}
     <h2><svg class="hic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>How sure we are</h2>
     <p class="lede">Three kinds of evidence, kept apart so none is mistaken for another.</p>
     <div class="grid3">
-      <div class="tier rv"><div class="tic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="9" r="2.5"/><path d="M6 8.5v7M18 11.5c0 4-5 3-10 5"/></svg></div><div class="t">1 · Two engines agree</div><div class="v"><span class="cnt" data-to="1045" data-sep="1">1,045</span></div><p>Python and browser comparisons, zero verdict mismatches. Anyone can rerun every result with <code>python3 reproduce.py</code>.</p></div>
-      <div class="tier rv"><div class="tic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></div><div class="t">2 · Independent physics</div><div class="v">FEM + CFD</div><p>A 3D finite-element model of the cold plates gives 8.0–10.7 W/K and a hottest cell of 55.2–59.4 °C, bracketing the twin's {{PEAK40}} °C. The twin's 12.5 W/K is slightly optimistic, and we say so.</p></div>
-      <div class="tier rv"><div class="tic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L4 20h16L14 9V3"/><path d="M7 15h10"/></svg></div><div class="t">3 · Hardware</div><div class="v">Bench next</div><p>No measurement on our own cell yet. A one-cell, low-current test plan, logger and calibration script are ready; results will replace the assumed values.</p></div>
+      <div class="tier rv"><div class="tic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="9" r="2.5"/><path d="M6 8.5v7M18 11.5c0 4-5 3-10 5"/></svg></div><div class="t">1 · Two engines agree</div><div class="v"><span class="cnt" data-to="1048" data-sep="1">1,048</span></div><p>Python and browser comparisons, zero verdict mismatches. Anyone can rerun every result with <code>python3 reproduce.py</code>.</p></div>
+      <div class="tier rv"><div class="tic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></div><div class="t">2 · Independent physics</div><div class="v">FEM + CFD</div><p>A 3D finite-element model of the cold plates gives 8.0–10.7 W/K against the twin's 12.5 W/K, so the twin's cooling is slightly optimistic, and we say so. At the FEM's values bench-calibrated R-B peaks at {{FEMLO}}–{{FEMHI}} °C and still finishes the mission.</p></div>
+      <div class="tier rv"><div class="tic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L4 20h16L14 9V3"/><path d="M7 15h10"/></svg></div><div class="t">3 · Our own bench</div><div class="v">T1–T7 done</div><p>One Molicel P28A (cell B-02) went through seven bench tests; the nine fitted values in <code>calib.json</code> now drive every number on this site. Two frozen predictions missed (T2 heating, T4 pulses) and were re-fitted, which is the point of freezing them. Next: the cooling loop.</p></div>
     </div>
   </section>
 
@@ -412,7 +420,7 @@ nav button[aria-selected="true"]::after{background:#22D3EE}
       <a data-go="studio#decide"><span class="w">15 %</span><div class="n"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14c3 0 5 2 5 5"/></svg>Desirability</div><div class="d">The decision a user actually needs: does it meet my mission, and what is the smallest change if not.</div></a>
       <a data-go="studio#pack"><span class="w">20 %</span><div class="n"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Technical feasibility</div><div class="d">Real parts, bill of materials in rupees, size and mass, runs offline with no licence.</div></a>
       <a data-go="studio#evidence"><span class="w">15 %</span><div class="n"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Engineering quality</div><div class="d">Every value traced and tagged; interface conflicts found by rules C1–C12.</div></a>
-      <a data-go="lab"><span class="w">15 %</span><div class="n"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>Prototype &amp; evidence</div><div class="d">3D Lab plays the mission; results are seeded and repeatable in Python and the browser.</div></a>
+      <a data-go="lab"><span class="w">15 %</span><div class="n"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>Prototype &amp; evidence</div><div class="d">Bench test T1–T7 calibrates the model; 3D Lab plays the mission; results are seeded and repeatable in Python and the browser.</div></a>
       <a data-go="studio#ai"><span class="w">10 %</span><div class="n"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Innovation</div><div class="d">Coupled checker, design search over 640 designs, AI co-pilot for the cooling region.</div></a>
       <a data-go="studio#ais"><span class="w">10 %</span><div class="n"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10M7 8h10M9 4c4 0 6 2 6 4s-2 4-6 4H7l8 8"/></svg>Business viability</div><div class="d">₹ cost, India climate check, BPAN-ready passport and AIS-156 readiness.</div></a>
     </div>
@@ -444,6 +452,9 @@ nav button[aria-selected="true"]::after{background:#22D3EE}
 
   // ---------- live mission simulator: the same engine as the Studio (engine.js), run in this page ----------
   const B = window.BESS, D0 = {{REPLAY}};
+  // start bench-calibrated like the Studio (calib.json embedded at build time); ?cal=none gives the pre-bench reference
+  const BENCH = window.BESS_BENCH_CAL, NOCAL = /[?&]cal=none(&|$)/.test(location.search);
+  if (BENCH && !NOCAL) B.loadCalibration(BENCH.values, BENCH.file);
   const PRESETS = {
     "R-B": {cell: "Molicel P28A", NS: 4, NP: 5, busbar: "CuNi", cooling: "liquid", bal: "passive", bms: "lowloss"},
     "R-C": {cell: "Molicel P28A", NS: 4, NP: 5, busbar: "Ni", cooling: "liquid", bal: "passive", bms: "lowloss"},
@@ -462,7 +473,13 @@ nav button[aria-selected="true"]::after{background:#22D3EE}
       const f = d.f, sink = s.amb + (d.cool.sink ? s.off : 0), ff = f * f;
       const D = m.curve.filter((p, i) => i % 4 === 3 || i === m.curve.length - 1).map(p => { const Th = p[1], Ta = Th > sink ? (Th + (ff - 1) * sink) / ff : Th; return [p[0], Ta, Th, p[4]]; });
       const k3 = eol ? null : B.maxDerate(d, s.amb, B.MARGIN_K);
-      return {d, m, D, k3, cfg}; }); }
+      const net = netRun(d, s, m.t, eol);
+      return {d, m, D, k3, cfg, net}; }); }
+  // ---------- per-cell thermal network: engine.js cellNetwork, the browser port of thermal_network_study.py ----------
+  // (checked value for value against Python by web/test_parity_network.js); one seeded cell-spread draw
+  function netRun(d, s, tEnd, eol) {
+    const n = B.cellNetwork(d, s.amb, {k: s.k, eol, t_end: tEnd, sample: 2, temp_stop: false, seed: 7});
+    return {S: n.frames.map(f => [f.t, f.T]), Qp: n.frames.map(f => f.q), hot: n.hot_cell, hotXY: n.hot_cell_pos, ROWS: n.rows}; }
   let R = null, REFRUN = null;
   try { REFRUN = run(REF); R = REFRUN; } catch (e) { R = REFRUN = {D: D0, m: {t: 760, Wh: 0, Thot_max: 58.19, t60: null, reason: "capacity exhausted"}, d: {T_MAX: 60, NP: 5, NS: 4, cool: {sink: true}}, k3: null, cfg: PRESETS["R-B"], fallback: true}; }
 
@@ -470,7 +487,7 @@ nav button[aria-selected="true"]::after{background:#22D3EE}
   const svg = $("iso"), mk = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); (p || svg).appendChild(e); return e; };
   const P = 30, Rr = 13, H = 92, C = .866, Sn = .5, OX = 260, OY = 120;
   const iso = (x, y, z) => [OX + (x - y) * C, OY + (x + y) * Sn - z];
-  let cells = [], pulses = [], bus = [], cool = null, tagT = null, hasLiquid = true;
+  let cells = [], pulses = [], bus = [], cool = null, coolOut = null, tagT = null, hasLiquid = true;
   function buildIso(COLS, ROWS, liquid) {
     while (svg.firstChild) svg.removeChild(svg.firstChild);
     cells = []; pulses = []; bus = []; hasLiquid = liquid;
@@ -488,12 +505,14 @@ nav button[aria-selected="true"]::after{background:#22D3EE}
       const pts = [iso(-2, 4, -2)]; for (let r = 0; r < ROWS; r++) { pts.push(iso(r % 2 ? -2 : W + 2, r * P + P / 2, -2)); pts.push(iso(r % 2 ? -2 : W + 2, Math.min(L - 4, (r + 1) * P + P / 2), -2)); }
       const d = "M" + pts.map(p => p.join(",")).join(" L");
       mk("path", {d, fill: "none", stroke: "#1E3A5F", "stroke-width": 5, "stroke-linejoin": "round", opacity: .6});
-      cool = mk("path", {d, fill: "none", stroke: "#38BDF8", "stroke-width": 2.4, "stroke-dasharray": "6 10", "stroke-linecap": "round"});
+      const cg = mk("linearGradient", {id: "coolg", gradientUnits: "userSpaceOnUse", x1: iso(0, L, 0)[0], y1: iso(0, L, 0)[1], x2: iso(W, 0, 0)[0], y2: iso(W, 0, 0)[1]}, defs);
+      mk("stop", {offset: 0, "stop-color": "#38BDF8"}, cg); coolOut = mk("stop", {offset: 1, "stop-color": "#38BDF8"}, cg);
+      cool = mk("path", {d, fill: "none", stroke: "url(#coolg)", "stroke-width": 2.6, "stroke-dasharray": "6 10", "stroke-linecap": "round"});
       const pin = iso(10, L + 8, -8), pout = iso(W + 8, L - 10, -8);
       mk("line", {x1: pin[0] - 34, y1: pin[1] + 20, x2: pin[0], y2: pin[1], stroke: "#2563EB", "stroke-width": 7, "stroke-linecap": "round"});
       mk("line", {x1: pout[0] + 34, y1: pout[1] + 20, x2: pout[0], y2: pout[1], stroke: "#DC2626", "stroke-width": 7, "stroke-linecap": "round"});
       lbl(pin[0] - 70, pin[1] + 38, "coolant in", "#60A5FA"); lbl(pout[0] + 10, pout[1] + 38, "out, warmer", "#F87171");
-    } else { slab(-6, -6, W + 6, L + 6, -8, -2, "#3B4A5E", "#253244", "#2D3B4F"); cool = null; const p = iso(W / 2, L + 14, -8); lbl(p[0] - 40, p[1] + 26, "still air, no cold plate", "#94A3B8"); }
+    } else { coolOut = null; slab(-6, -6, W + 6, L + 6, -8, -2, "#14B8A6", "#253244", "#1E4A5E"); cool = null; const p = iso(W / 2, L + 14, -8); lbl(p[0] - 40, p[1] + 26, "still air, no cold plate", "#94A3B8"); }
     const order = []; for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) order.push([x, y]);
     order.sort((a, b) => (a[0] + a[1]) - (b[0] + b[1]) || a[0] - b[0]);
     const RX = Rr * 1.2247, RY = Rr * .7071, hx = Math.floor(COLS / 2), hy = 1;
@@ -501,8 +520,9 @@ nav button[aria-selected="true"]::after{background:#22D3EE}
       const dd = `M${bx - RX},${ty} L${bx - RX},${by} A${RX},${RY} 0 0 0 ${bx + RX},${by} L${bx + RX},${ty} Z`;
       const body = mk("path", {d: dd}, g); mk("path", {d: dd, fill: "url(#shade)"}, g);
       const top = mk("ellipse", {cx: tx, cy: ty, rx: RX, ry: RY}, g); mk("ellipse", {cx: tx, cy: ty, rx: RX * .45, ry: RY * .45, fill: "#E5EAF0", opacity: .85}, g);
-      const dist = Math.hypot(x - hx, (y - hy) * 1.2), w = x === hx && y === hy ? 1 : Math.max(0, .62 - dist * .17);
-      cells.push({body, top, w, hot: x === hx && y === hy, tx, ty}); });
+      const isHot = R.net ? (x === R.net.hotXY[0] && y === R.net.hotXY[1]) : (x === hx && y === hy), dist = Math.hypot(x - hx, (y - hy) * 1.2), w = isHot ? 1 : Math.max(0, .62 - dist * .17);
+      const [mx, my] = iso(cx, cy, H * .55), [px, py] = iso(cx, cy, -2), ht = mk("circle", {r: 3.2, fill: "#FFB070", filter: "url(#glow)", opacity: 0}, g), ht2 = mk("circle", {r: 2, fill: "#FFE2C2", opacity: 0}, g);
+      cells.push({body, top, w, hot: isHot, tx, ty, x, y, k: x * (R.net ? R.net.ROWS : ROWS) + y, mx, my, px, py, ht, ht2, u: Math.random()}); });
     for (let y = 0; y < ROWS; y++) { const a = iso(4, y * P + P / 2, H + 2), b = iso(W - 4, y * P + P / 2, H + 2);
       mk("line", {x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: "#D98A5A", "stroke-width": 6, "stroke-linecap": "round", opacity: .92});
       bus.push([a, b]); for (let k = 0; k < 3; k++) pulses.push({y, u: k / 3, el: mk("circle", {r: 3, fill: "#FDE68A", filter: "url(#glow)"})}); }
@@ -537,7 +557,7 @@ nav button[aria-selected="true"]::after{background:#22D3EE}
     refL = cm("path", {fill: "none", stroke: changed ? "#8B9CC0" : "#2A4268", "stroke-width": 1.4, "stroke-dasharray": changed ? "4 4" : "0", d: "M" + REFRUN.D.map(p => cxp(p[0]) + "," + cyp(p[2])).join(" L")});
     if (changed) { const t3 = cm("text", {x: CX1 - 2, y: CY0 + 10, "text-anchor": "end", fill: "#A9B8D6", "font-size": 10, "font-family": "Inter"}); t3.textContent = "dashed: R-B reference run"; }
     cm("path", {fill: "none", stroke: "#2A4268", "stroke-width": 1.5, d: "M" + R.D.map(p => cxp(p[0]) + "," + cyp(p[2])).join(" L")});
-    avgL = cm("path", {fill: "none", stroke: "#22D3EE", "stroke-width": 1.6, opacity: .8});
+    avgL = cm("path", {fill: "none", stroke: "#8EC5F0", "stroke-dasharray": "5 3", "stroke-width": 1.6, opacity: .8});
     hotL = cm("path", {fill: "none", stroke: "#F5A524", "stroke-width": 2.4});
     if (R.m.t60 !== null) { const x = cxp(R.m.t60); cm("line", {x1: x, x2: x, y1: CY0, y2: CY1, stroke: "#E5484D", "stroke-width": 1.5}); const st = cm("text", {x: x - 4, y: CY1 - 6, "text-anchor": "end", fill: "#FF8A8A", "font-size": 10, "font-weight": 600, "font-family": "Inter"}); st.textContent = "BMS stops the mission"; }
     dot = cm("circle", {r: 4.5, fill: "#fff", stroke: "#F5A524", "stroke-width": 2});
@@ -562,8 +582,13 @@ nav button[aria-selected="true"]::after{background:#22D3EE}
   // ---------- animation ----------
   let t = 0, playing = !RED, last = 0, cool0 = 0, iNow = 0;
   const frameAt = tt => { const D = R.D; let lo = 0, hi = D.length - 1; while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (D[mid][0] <= tt) lo = mid; else hi = mid - 1; } return lo; };
+  let NETF = null;
+  function netFrame(tt) { const S = R.net && R.net.S; if (!S || !S.length) return null; const j = Math.max(0, Math.min(S.length - 1, Math.round(tt / 2))); return {T: S[j][1], q: R.net.Qp[j]}; }
   function draw() { const D = R.D, i = frameAt(t), [ft, Ta, Th, I] = D[i];
-    cells.forEach(c => { const T = Ta + (Th - Ta) * c.w + (c.w === 0 ? -(Th - Ta) * .2 : 0), col = cmap(T); c.body.setAttribute("fill", col); c.top.setAttribute("fill", col); });
+    const nf = netFrame(ft); NETF = nf;
+    if (nf) { const T = nf.T, mean = T.reduce((a, b) => a + b, 0) / T.length, mx = Math.max(...T), sc = mx - mean > 1e-6 ? (Th - Ta) / (mx - mean) : 0;
+      cells.forEach(c => { const Tk = Ta + (T[c.k] - mean) * sc, col = cmap(Tk); c.body.setAttribute("fill", col); c.top.setAttribute("fill", col); c.Tk = Tk; }); }
+    else cells.forEach(c => { const T = Ta + (Th - Ta) * c.w + (c.w === 0 ? -(Th - Ta) * .2 : 0), col = cmap(T); c.body.setAttribute("fill", col); c.top.setAttribute("fill", col); });
     const seg = D.slice(0, i + 1); hotL.setAttribute("d", "M" + seg.map(p => cxp(p[0]) + "," + cyp(p[2])).join(" L")); avgL.setAttribute("d", "M" + seg.map(p => cxp(p[0]) + "," + cyp(p[1])).join(" L"));
     dot.setAttribute("cx", cxp(ft)); dot.setAttribute("cy", cyp(Th));
     $("rp-t").textContent = Math.round(ft) + " s"; $("rp-i").textContent = Math.round(I) + " A"; $("rp-h").textContent = Th.toFixed(1) + " °C"; tagT.textContent = "hottest " + Th.toFixed(1) + " °C";
@@ -577,20 +602,49 @@ nav button[aria-selected="true"]::after{background:#22D3EE}
     if (playing) { t += dt * 40; if (t > tEnd + 60) t = 0; }
     const I = draw(), sp = I / 140;
     if (cool) { cool0 -= dt * 40; cool.setAttribute("stroke-dashoffset", cool0); }
-    pulses.forEach(p => { if (playing && t <= tEnd) p.u = (p.u + dt * (.15 + .55 * sp)) % 1; const [a, b] = bus[p.y]; p.el.setAttribute("cx", a[0] + (b[0] - a[0]) * p.u); p.el.setAttribute("cy", a[1] + (b[1] - a[1]) * p.u); p.el.setAttribute("r", 2 + 2.5 * sp); }); }
+    pulses.forEach(p => { if (playing && t <= tEnd) p.u = (p.u + dt * (.15 + .55 * sp)) % 1; const [a, b] = bus[p.y]; p.el.setAttribute("cx", a[0] + (b[0] - a[0]) * p.u); p.el.setAttribute("cy", a[1] + (b[1] - a[1]) * p.u); p.el.setAttribute("r", 2 + 2.5 * sp); });
+    heatFlow(dt, t <= tEnd); drone(dt, I, t, tEnd); }
+  // heat leaving each cell: particles run from the cell into the cold plate (liquid) or up into the air, faster and
+  // brighter the more heat that cell gives to the plate in the network; the outlet colour warms with the total heat
+  function heatFlow(dt, live) {
+    const q = NETF && NETF.q; if (!q) return; const qmax = Math.max(1e-6, ...q.map(Math.abs)), tot = q.reduce((a, b) => a + Math.max(0, b), 0);
+    cells.forEach(c => { const f = Math.max(0, q[c.k]) / qmax; if (playing && live) c.u = (c.u + dt * (.35 + 1.1 * f)) % 1;
+      const u = c.u, up = !hasLiquid, x = c.mx + (up ? 0 : (c.px - c.mx) * u), y = up ? c.ty - 6 - u * 46 : c.my + (c.py - c.my) * u, a = live ? (0.15 + 0.85 * f) * Math.sin(Math.PI * u) : 0;
+      c.ht.setAttribute("cx", x); c.ht.setAttribute("cy", y); c.ht.setAttribute("opacity", a.toFixed(3)); c.ht.setAttribute("r", (2 + 2.6 * f).toFixed(2));
+      c.ht2.setAttribute("cx", x); c.ht2.setAttribute("cy", y); c.ht2.setAttribute("opacity", (a * .9).toFixed(3)); });
+    if (coolOut) { const k = Math.max(0, Math.min(1, tot / 160)); coolOut.setAttribute("stop-color", `rgb(${Math.round(56 + (240 - 56) * k)},${Math.round(189 + (120 - 189) * k)},${Math.round(248 + (60 - 248) * k)})`); }
+    $("rp-q") && ($("rp-q").textContent = tot.toFixed(1) + " W"); }
+  // the mission as a drone: it climbs on every 140 A burst and hovers on the 60 A base (illustrative)
+  let alt = 0, rot = 0; const TRAIL = [];
+  function drone(dt, I, tt, tEnd) {
+    const g = $("drone"); if (!g) return; const stop = R.m.t60 !== null || R.m.t < 480;
+    if (playing && tt <= tEnd) { const climb = I > 100 * SIM.k ? 1 : 0; alt = Math.max(0, Math.min(1, alt + dt * 40 * (climb ? .028 : -.0035))); }
+    if (tt > tEnd) alt = Math.max(0, alt - dt * (stop ? .6 : .2));
+    if (tt < 1) alt = 0;
+    rot += dt * (playing ? 18 + 50 * I / 140 : 0);
+    const dx = 36 + 368 * Math.min(1, tt / Math.max(480, tEnd)), dy = 88 - alt * 56;
+    $("dr-pos").setAttribute("transform", `translate(${dx.toFixed(1)},${dy.toFixed(1)})`);
+    if (tt < 1) TRAIL.length = 0; if (playing && tt <= tEnd && (!TRAIL.length || dx - TRAIL[TRAIL.length - 1][0] > 2)) TRAIL.push([dx, dy - 6]);
+    $("dr-trail").setAttribute("d", TRAIL.length ? "M" + TRAIL.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" L") : "");
+    document.querySelectorAll("#drone .rotor").forEach((r, j) => r.setAttribute("rx", (9 * Math.abs(Math.cos(rot + j))).toFixed(2)));
+    const st = $("dr-s"); if (tt > tEnd && stop) { st.textContent = "landed: BMS stop"; st.setAttribute("fill", "#FF8A8A"); }
+    else if (tt > tEnd) { st.textContent = "mission done"; st.setAttribute("fill", "#8FE0AE"); }
+    else { st.textContent = I > 100 * SIM.k ? `climbing · ${Math.round(I)} A` : `hovering · ${Math.round(I)} A`; st.setAttribute("fill", "#E8F0FB"); } }
   function setPlay(v) { playing = v; $("rp-play").setAttribute("aria-pressed", v); $("rp-pl").textContent = v ? "Pause" : "Play"; $("rp-pi").setAttribute("d", v ? "M7 5h3v14H7zM14 5h3v14h-3z" : "M8 5l11 7-11 7z"); }
   $("rp-play").onclick = () => setPlay(!playing);
+  // 3D tilt: the module turns a little towards the pointer
+  const tilt = $("tilt"); tilt.addEventListener("pointermove", e => { const r = tilt.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; svg.style.setProperty("--ty", (x * 16).toFixed(1) + "deg"); svg.style.setProperty("--tx", (8 - y * 12).toFixed(1) + "deg"); }); tilt.addEventListener("pointerleave", () => { svg.style.removeProperty("--ty"); svg.style.removeProperty("--tx"); });
   $("rp-re").onclick = () => { t = 0; setPlay(true); };
   // ---------- controls ----------
   let pend = 0;
   function rerun(restart) { clearTimeout(pend); $("simbusy").classList.add("on");
-    pend = setTimeout(() => { try { R = run(SIM); } catch (e) { $("sv-why").textContent = "Simulation error: " + e.message; } CLO = Math.min(40, SIM.amb);
+    pend = setTimeout(() => { const keepT = t; try { R = run(SIM); } catch (e) { $("sv-why").textContent = "Simulation error: " + e.message; } CLO = Math.min(40, SIM.amb);
       $("rplo").textContent = CLO + " °C";
-      buildIso(R.cfg.NP, R.cfg.NS, R.cfg.cooling === "liquid"); buildChart(); renderCard(); if (restart) { t = 0; setPlay(true); } draw(); $("simbusy").classList.remove("on");
+      buildIso(R.cfg.NP, R.cfg.NS, R.cfg.cooling === "liquid"); buildChart(); renderCard(); if (restart) { t = 0; alt = 0; TRAIL.length = 0; setPlay(true); } else t = keepT; draw(); $("simbusy").classList.remove("on");
       $("simcard").classList.remove("flash"); void $("simcard").offsetWidth; $("simcard").classList.add("flash"); }, 60); }
   const seg = (id, key, cb) => document.querySelectorAll("#" + id + " button").forEach(b => b.onclick = () => { if (b.disabled) return; SIM[key] = b.dataset.v; document.querySelectorAll("#" + id + " button").forEach(x => x.setAttribute("aria-pressed", x === b)); cb && cb(); rerun(true); });
   seg("sim-design", "preset"); seg("sim-age", "age"); seg("sim-cool", "cool");
-  const slide = (id, key, out, fmt) => { const el = $(id); el.oninput = () => { SIM[key] = +el.value; $(out).textContent = fmt(+el.value); }; el.onchange = () => rerun(true); };
+  const slide = (id, key, out, fmt) => { const el = $(id); el.oninput = () => { SIM[key] = +el.value; $(out).textContent = fmt(+el.value); rerun(false); }; el.onchange = () => rerun(true); };   // live: re-simulates while you drag
   slide("sim-amb", "amb", "o-amb", v => v + " °C"); slide("sim-k", "k", "o-k", v => Math.round(v * 100) + " %"); slide("sim-off", "off", "o-off", v => v.toFixed(1) + " °C");
   $("sim-reset").onclick = () => { Object.assign(SIM, REF); $("sim-amb").value = 40; $("o-amb").textContent = "40 °C"; $("sim-k").value = 1; $("o-k").textContent = "100 %"; $("sim-off").value = 5; $("o-off").textContent = "5.0 °C";
     [["sim-design", "R-B"], ["sim-age", "new"], ["sim-cool", "twin"]].forEach(([id, v]) => document.querySelectorAll("#" + id + " button").forEach(x => x.setAttribute("aria-pressed", x.dataset.v === v))); rerun(true); };

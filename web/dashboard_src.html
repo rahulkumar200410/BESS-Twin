@@ -214,7 +214,7 @@ button:not(:disabled):hover{transform:translateY(-1px)}
 button:not(:disabled):active{transform:translateY(0) scale(.97)}
 @media (prefers-reduced-motion:reduce){button{transition:none}button:not(:disabled):hover,button:not(:disabled):active{transform:none}}
 
-html.in-app #nav-studio,html.in-app #nav-lab{display:none!important}
+html.in-app #nav-studio,html.in-app #nav-lab,html.in-app #nav-site{display:none!important}
 
 /* ---- battery-cell buttons (v3.4): selected options and main actions look like charged cells ---- */
 @keyframes bchg{to{background-position:28px 0,0 0}}
@@ -227,12 +227,24 @@ a.cta.primary::after{content:"";position:absolute;right:-8px;top:28%;width:6px;h
 a.cta.primary:hover{background-image:repeating-linear-gradient(115deg,rgba(255,255,255,.2) 0 8px,transparent 8px 16px),linear-gradient(90deg,#0E8C86,#1FB6C9)!important;background-size:28px 100%,100% 100%!important;animation:bchg .8s linear infinite}
 @media (prefers-reduced-motion:reduce){a.cta.primary:hover{animation:none}}
 .hx{width:.95em;height:.95em;vertical-align:-.12em;margin-right:.38em;color:#22D3EE;flex:none}
+
+/* ---- top navigation: battery-style 3D tabs, the same as the site's tab bar ---- */
+.topnav .navlinks{gap:12px;align-items:center}
+.topnav .navlinks a{position:relative;display:inline-flex;align-items:center;gap:7px;height:34px;align-self:center;padding:0 14px;margin:0 6px 0 0;
+  border:2px solid #2A4268!important;border-radius:9px!important;color:#D7E4EF!important;font:600 13px var(--body);text-decoration:none;box-shadow:none;
+  background:#0B1424 linear-gradient(90deg,#14B8A6,#22D3EE) no-repeat left/0% 100%!important;transition:background-size .55s cubic-bezier(.2,.8,.2,1),color .2s,border-color .2s}
+.topnav .navlinks a svg{width:15px;height:15px;flex:none}
+.topnav .navlinks a::after{content:"";position:absolute;right:-7px;top:28%;width:5px;height:44%;border-radius:0 3px 3px 0;background:#2A4268;transition:background .2s}
+.topnav .navlinks a:hover{background-size:18% 100%!important;color:#fff!important;border-color:#3B5A86!important}
+.topnav .navlinks a[aria-current]{background-size:100% 100%!important;color:#04121A!important;border-color:#22D3EE!important}
+.topnav .navlinks a[aria-current]::after{background:#22D3EE}
+@media (max-width:760px){.topnav .navlinks a{padding:0 9px}.topnav .navlinks a span{display:none}}
 </style>
 </head>
 <body>
 <nav class="topnav" aria-label="Main"><div class="in">
   <a class="brand" href="#home"><span class="mark" aria-hidden="true"></span>BESS-Twin <span class="ver">quick checker</span></a>
-  <div class="navlinks"><a href="#home" id="nav-home">Overview</a><a href="#checker" id="nav-checker">Module checker</a><a href="studio.html" id="nav-studio">Open the full Studio</a><a href="lab.html" id="nav-lab" class="lablink">3D Lab</a></div>
+  <div class="navlinks"><a href="./" id="nav-site" class="fx3d"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5L8 3l5.5 4.5V13a.5.5 0 0 1-.5.5H9.5v-3.5h-3V13.5H3a.5.5 0 0 1-.5-.5z"/></svg><span>Home</span></a><a href="#home" id="nav-home" class="fx3d"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg><span>Overview</span></a><a href="#checker" id="nav-checker" class="fx3d"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Module checker</span></a><a href="studio.html" id="nav-studio" class="fx3d"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" rx="2"/><path d="M2 6h12M6 6v7.5"/></svg><span>Studio</span></a><a href="lab.html" id="nav-lab" class="fx3d"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.8l5.5 3.1v6.2L8 14.2 2.5 11.1V4.9z"/><path d="M2.5 4.9L8 8l5.5-3.1M8 8v6.2"/></svg><span>3D Lab</span></a></div>
 </div></nav>
 
 <main id="view-home" class="wrap home">
@@ -331,7 +343,7 @@ a.cta.primary:hover{background-image:repeating-linear-gradient(115deg,rgba(255,2
     </tbody></table></div>
   </section>
 
-  <div class="footnote"><p><strong style="color:var(--ink)">Where the evidence stands.</strong> Every result is simulated or checked against published data. At 0.56&nbsp;A the model is within 2&nbsp;% of four independently tested P28A cells, and R-B still passes with the manufacturer's minimum guaranteed capacity. Our own bench day and user sessions have not been run yet, so assumption-based values keep their tag until they are measured.</p></div>
+  <div class="footnote"><p><strong style="color:var(--ink)">Where the evidence stands.</strong> Every result is simulated or checked against published data. At 0.56&nbsp;A the model is within 2&nbsp;% of four independently tested P28A cells, and R-B still passes with the manufacturer's minimum guaranteed capacity. Our own bench day (one P28A cell, T1–T7) and a usability test with 2 external testers are done; the cooling loop is not measured yet, so assumption-based values keep their tag until they are measured.</p></div>
   <p class="fine">Costs are small-quantity list prices converted at ₹95 per US dollar (assumption, ±30&nbsp;%). The cost limit R7 is ₹19,000.</p>
 </main>
 

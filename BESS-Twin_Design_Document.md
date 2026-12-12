@@ -28,7 +28,7 @@ Each number carries a tag. **DS** means it is from a datasheet, **CALC** means w
 > - `calib.json` = page 13 of the bench report (cell B-02): Q_cell 2.760 Ah, cp_cell 1246 J/kg·K, R25 17.08 mΩ, R_p 3.58 mΩ, τ_p 17.6 s, soc_gain 0.39, R_T_slope 0.0124 /K, R_ic_Ni 3.23 mΩ, R_ic_CuNi 0.81 mΩ. cell_sigma was not written (4 cells); the OCV table is not loaded (generic curve kept). `bess_platform.py` applies it on import; every committed `results_*.json` is regenerated with it.
 > - **R-B, new cells, 40 °C:** 54.81 °C peak, 5.19 °C headroom, 748.25 s, 191.0 Wh; R4 PASS; 14 PASS, 0 MARGINAL, 0 WARN, 0 FAIL (pre-bench 58.19 °C, 760.25 s, R4 MARGINAL). Holds in all nine sensitivity variants (54.8–56.7 °C; 5.18).
 > - **Finder, nominal target:** of 640 designs, 440 within budget, 7 with no hard failure, **7 meet every selected target**, 3 of them with no warning; cheapest ₹16,388 (4S5P P28A, Ni strip, standard BMS, C4 WARN); R-B has the most headroom (pre-bench: 0 meet every target).
-> - **R-B, end of life, 40 °C (stress test):** finishes 600 s at 57.83 °C, MARGINAL (pre-bench: 60 °C at 314.75 s). **Provisional:** cp_cell includes the lag of the can-mounted NTC; with cp 950 J/kg·K and the measured 1–2 s resistance the aged pack reaches 60 °C at about 320 s again.
+> - **R-B, end of life, 40 °C (stress test):** finishes 600 s at 57.83 °C, MARGINAL (pre-bench: 60 °C at 314.75 s). With cp 950 J/kg·K and the measured 1–2 s resistance it reaches 60 °C at about 320 s, but a two-node refit of T2 (sensor lag 19 s) gives cp 1150 J/kg·K and supports only 1067–1246; across that range and R25 up to 18.8 mΩ it finishes 600 s at 57.8–59.8 °C (`bench/t2_sensor_lag_study.py`). The cooling loop is still ASM.
 > - **Uncertainty** (300 draws; calibrated inputs drawn around their fitted values, cooling loop and spread at ASM ranges): 98.7 % [97.3–99.7] below the ceiling, 75.7 % [70.7–80.3] keep 3 °C; 56.0 % / 26.7 % with the 3–15 °C coolant range.
 > - **Q_cell** is the logger fit (clamp 2.748 Ah: 744.5 s, 54.82 °C, also PASS); energy and run time use the generic OCV curve (OCV rebuilt from T1: 734.5 s, still PASS).
 > - Tests: 123 automated tests (they pin the pre-bench reference, `tests/conftest.py`); 4 parity scripts in the calibrated state (1,048 + 31 + 35 + 165 values, 0 mismatches); `reproduce.py` regenerates every committed result from `calib.json`.
@@ -46,7 +46,7 @@ Each number carries a tag. **DS** means it is from a datasheet, **CALC** means w
 
 ## 1. Summary
 
-**Bench calibration first (11 Dec 2026).** One Molicel P28A (cell B-02) went through bench tests T1–T7, and the nine fitted values (`calib.json`) now drive every result. R-B meets every selected target for new cells on a 40 °C day (54.81 °C, 5.19 °C headroom, 748.25 s; 14 PASS), and 7 of the 640 searched designs do. The aged-cell 40 °C result (57.83 °C, MARGINAL) is provisional until T2 is repeated with thermal paste and the cooling loop is measured. Details and robustness: 5.18; bench results: 9.6. The text below tells how the design was reached on data-sheet and assumed values, before the bench day.
+**Bench calibration first (11 Dec 2026).** One Molicel P28A (cell B-02) went through bench tests T1–T7, and the nine fitted values (`calib.json`) now drive every result. R-B meets every selected target for new cells on a 40 °C day (54.81 °C, 5.19 °C headroom, 748.25 s; 14 PASS), and 7 of the 640 searched designs do. The aged-cell 40 °C result (57.83 °C, MARGINAL) is bounded by a two-node refit of T2 (57.8–59.8 °C across the supported heat capacity, `bench/t2_sensor_lag_study.py`) and stays provisional on the cooling loop until it is measured. Details and robustness: 5.18; bench results: 9.6. The text below tells how the design was reached on data-sheet and assumed values, before the bench day.
 
 When you change one thing in a battery module, several others move. More current changes temperature, voltage sag, ageing and cost. More parallel cells change mass, size and cost. A different cooling method changes all of them, plus the space inside the enclosure. The information needed to judge this is spread over cell datasheets, a thermal estimate, a BMS datasheet, a CAD sketch and a price list, and small teams usually keep these in separate spreadsheets.
 
@@ -1054,7 +1054,7 @@ Limitations:
 
 | Risk | Impact | Mitigation |
 |---|---|---|
-| Aged-cell hot-day margin is only 2.2 K, and provisional | aged mission derated on hot days | T2 repeat with thermal paste; derate rule at 55 °C; radiator ≥ 24 W/K for aged cells |
+| Aged-cell hot-day margin is only 0.2–2.2 K (bounded by the T2 refit; coolant offset ASM) | aged mission derated on hot days | T2 repeat with thermal paste; derate rule at 55 °C; radiator ≥ 24 W/K for aged cells |
 | Coolant offset above 4 K | aged pack loses the 3 K margin at 40 °C | radiator test before release; the checker re-runs with the measured offset |
 | Low-loss BMS path at 14.7 W against 15 W | FET overheating | bench FET-drop check; heat-sink the FETs to the cold plate |
 | Mass 1434 g against 1.5 kg | no headroom for added parts | weigh the mock-up early; the BOM roll-up flags any addition |

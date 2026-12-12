@@ -300,6 +300,11 @@ nav.mainnav a:hover,nav.mainnav summary:hover,nav.mainnav details[open] summary{
 .qrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin:4px 0 8px}
 .qrow h1{font:600 clamp(22px,2.2vw,28px)/1.15 var(--disp);margin:0}
 .qrow .src{font-size:13px;color:var(--mute)}
+.starthere{margin:0 0 10px;border:1px solid var(--rule);border-radius:10px;background:var(--panel);padding:6px 12px;font-size:13px}
+.starthere summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.starthere ol{margin:6px 0 4px 18px;padding:0}.starthere li{margin:2px 0}
+.starthere .gl{margin:4px 0 2px;color:var(--mute)}.starthere .gl b{color:var(--ink)}
+[data-tip]{text-decoration:underline dotted;text-underline-offset:3px;cursor:help}
 .mbar{display:flex;flex-wrap:wrap;align-items:end;gap:8px 14px;background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:10px 14px}
 .mbar .mf{display:flex;flex-direction:column;gap:3px}
 .mbar .mf>label,.mbar .mf>.lbl{font-size:13px;color:var(--mute);margin:0}
@@ -573,12 +578,17 @@ h2#lifeh::before{content:"";display:inline-block;width:.92em;height:.92em;margin
 <main>
 <section id="review" class="review" aria-label="Design review"><div class="wrap">
   <div class="qrow"><p id="calnote" hidden style="margin:0 0 6px;display:inline-block;background:var(--warn);color:#fff;font-weight:600;padding:3px 10px;border-radius:6px;font-size:13px"></p><h1 id="rvq">Does this module meet my mission on a 40 °C day?</h1><span class="src">TELIPORT Season 4 · Case Study 2 · Team BESS TWIN · every number below is a simulation · cell model bench-calibrated (one Molicel P28A, cell B-02) · cooling loop still assumed</span></div>
+  <details class="starthere" id="starthere" open><summary>Start here: three steps, about two minutes</summary>
+  <ol><li><b>Pick the product</b> in the bar below and press <b>Reset to nominal</b>.</li>
+  <li><b>Read the verdict</b> on the right: PASS, MARGINAL or FAIL, with the one number behind it.</li>
+  <li><b>Fix or stress it:</b> <b>Decide</b> shows the smallest change that passes; <b>Stress tests</b> repeats the day with aged cells.</li></ol>
+  <p class="gl"><b>Words:</b> <span data-tip="How far the hottest cell stays below the 60 °C ceiling. More headroom = more safety margin.">headroom</span> = distance from the hottest cell to the 60&nbsp;°C ceiling · <span data-tip="Under the ceiling, but with less than 3 °C to spare.">MARGINAL</span> = under the ceiling with less than 3&nbsp;°C spare · tags <b>DS</b> data sheet, <b>CALC</b> calculated, <b>calibrated</b> fitted on our bench, <b>ASM</b> our assumption, <b>DES</b> a team design choice. Hover any tag or dotted word for help.</p></details>
   <form class="mbar" id="mbar" autocomplete="off" onsubmit="return false" aria-label="Mission and target">
     <div class="mf"><span class="lbl">Product</span><div class="chips" id="prodseg" role="group" aria-label="Product"><button type="button" data-v="drone" aria-pressed="true">Drone module</button><button type="button" data-v="scooter" aria-pressed="false">E-scooter pack</button><button type="button" data-v="backup" aria-pressed="false">Home backup</button><button type="button" data-v="custom" aria-pressed="false">My product</button></div></div>
     <div class="mf"><label for="tg_amb">Ambient</label><div class="unit"><input type="number" id="tg_amb" min="-10" max="55" step="1" inputmode="decimal"><span>°C</span></div></div>
     <div class="mf"><span class="lbl">Battery age</span><div class="chips" id="tg_age" role="group" aria-label="Battery age"><button type="button" data-v="new" aria-pressed="true">New</button><button type="button" data-v="eol" aria-pressed="false">End-of-life</button></div></div>
     <div class="mf"><label for="tg_bud">Module budget</label><div class="unit wide"><span>₹</span><input type="number" id="tg_bud" min="1000" step="500" inputmode="numeric"></div></div>
-    <div class="mf"><label for="tg_head">Required headroom</label><div class="unit"><input type="number" id="tg_head" min="0" max="30" step="0.5" inputmode="decimal"><span>°C</span></div></div>
+    <div class="mf"><label for="tg_head" data-tip="How far the hottest cell must stay below the 60 °C ceiling (3 °C preferred margin).">Required headroom</label><div class="unit"><input type="number" id="tg_head" min="0" max="30" step="0.5" inputmode="decimal"><span>°C</span></div></div>
     <div class="mf"><span class="lbl">Horizon</span><div class="chips" id="tg_hz" role="group" aria-label="Mission horizon"><button type="button" data-v="endurance" aria-pressed="true">Full run to cutoff</button><button type="button" data-v="task" aria-pressed="false" id="tg_hz_task">First 480 s</button></div></div>
     <div class="mf"><span class="lbl">Cost boundary</span><div class="chips" id="tg_scope" role="group" aria-label="Cost boundary"><button type="button" data-v="module" aria-pressed="true">Module</button><button type="button" data-v="installed" aria-pressed="false">+ dedicated loop</button><button type="button" data-v="host" aria-pressed="false">Host loop</button></div></div>
     <div class="mf mact"><button type="button" class="btn" id="tgnom">Reset to nominal</button><button type="button" class="btn pri" id="tgrun">Search</button></div>
@@ -2308,9 +2318,58 @@ function ais156Readiness(cfg, mission, r) {
           note: "Design-stage readiness only. Type approval needs the AIS-156 tests at an accredited lab."};
 }
 
+// Per-cell thermal network: a port of thermal_network_study.network_run (same layout, same seeded draws, same steps).
+// Each cell has its own resistance (cell + busbar joint, drawn from cell_sigma / branch_sigma), its own current share in
+// its parallel group and its own polarisation; heat goes to the cold plate (G_ca / N each) and to the 4 neighbours (G_cc).
+// Returns the cell temperatures every `sample` seconds so a page can colour each cell from it.
+function cellNetwork(d, Tamb, opt = {}) {
+  const c = d.cell, NS = d.NS, NP = d.NP, N = d.N, dt = opt.dt || 0.25, G_cc = opt.G_cc === undefined ? 0.1 : opt.G_cc;
+  const cols = Math.ceil(Math.sqrt(N)), rows = Math.ceil(N / cols);
+  const pos = [], group = [];
+  for (let k = 0; k < N; k++) { pos.push([Math.floor(k / rows), k % rows]); group.push((k % rows) % NS); }
+  const nb = pos.map(([i, j]) => pos.map((q, m) => Math.abs(q[0] - i) + Math.abs(q[1] - j) === 1 ? m : -1).filter(m => m >= 0));
+  let Rc, Ri;
+  if (opt.spread === false) { Rc = new Array(N).fill(c.R25); Ri = new Array(N).fill(d.ric); }
+  else { const g = gaussFactory(mulberry32(opt.seed === undefined ? 7 : opt.seed)); Rc = []; Ri = [];
+         for (let k = 0; k < N; k++) Rc.push(c.R25 * (1 + P.cell_sigma * g())); for (let k = 0; k < N; k++) Ri.push(d.ric * (1 + P.branch_sigma * g())); }
+  const eol = !!opt.eol, Q = c.Q * (eol ? P.eol_cap : 1.0), Rscale = eol ? P.eol_res : 1.0, Cc = c.m * P.cp_cell;
+  const G_plate = d.cool.G_ca / N, Tsink = Tamb + (d.cool.sink ? P.sink_offset_liquid : 0.0), R_bms = d.R_shunt + d.R_fet;
+  const prof = missionProfile(d.mission, opt.k || 1.0), groups = []; for (let gi = 0; gi < NS; gi++) groups.push(pos.map((_, k) => k).filter(k => group[k] === gi));
+  let T = new Array(N).fill(Tamb), vp = new Array(N).fill(0.0), soc = 1.0, t = 0.0, Wh = 0.0, Tmax = Tamb, TavgMax = Tamb, hot = 0, reason = "profile complete", t60 = null;
+  const every = opt.sample || 2, frames = []; let nextS = 0;
+  const tLimit = opt.t_limit || 7200.0, tEnd = opt.t_end || Infinity;
+  while (t < tLimit && t <= tEnd) {
+    const I = prof(t);
+    if (I === null) break;
+    if (soc <= 0.0) { reason = "capacity exhausted"; break; }
+    const fsoc = 1.0 + P.soc_gain * Math.exp(-soc / P.soc_width), o = ocv(soc, c.ocv);
+    const Reff = T.map((Tk, k) => Math.max(Rc[k] * Rscale * Math.exp(-P.R_T_slope * (Tk - 25.0)), P.R_floor) * fsoc + Ri[k]);
+    const Ik = new Array(N).fill(0.0); let Vmod = 0.0;
+    for (const g of groups) { let inv = 0, sv = 0; for (const k of g) { inv += 1.0 / Reff[k]; sv += (o - vp[k]) / Reff[k]; } const V = (sv - I) / inv; for (const k of g) Ik[k] = (o - vp[k] - V) / Reff[k]; Vmod += V; }
+    if (Vmod / NS < c.Vmin) { reason = "undervoltage cutoff"; break; }
+    Wh += Vmod * I * dt / 3600;
+    const qb = opt.bms_heat ? I * I * R_bms / N : 0.0, newT = T.slice(), qPlate = new Array(N);
+    for (let k = 0; k < N; k++) {
+      qPlate[k] = G_plate * (T[k] - Tsink);
+      let q = Ik[k] * Ik[k] * Reff[k] + vp[k] * vp[k] / P.R_p + qb - qPlate[k];
+      for (const m of nb[k]) q -= G_cc * (T[k] - T[m]);
+      newT[k] = T[k] + dt * q / Cc;
+      vp[k] += dt * (Ik[k] * P.R_p - vp[k]) / P.tau_p;
+    }
+    if (t >= nextS - 1e-9) { frames.push({t, T: T.slice(), q: qPlate, I: Ik.slice()}); nextS += every; }
+    T = newT; soc -= I / NP * dt / 3600 / Q; t += dt;
+    const tm = Math.max(...T), avg = T.reduce((a, b) => a + b, 0) / N;
+    if (tm > Tmax) { Tmax = tm; hot = T.indexOf(tm); }
+    if (avg > TavgMax) TavgMax = avg;
+    if (tm >= d.T_MAX && t60 === null) { t60 = t; reason = "hot-cell limit"; if (opt.temp_stop !== false) break; }
+  }
+  return {t: Math.round(t * 100) / 100, reason, Wh: Math.round(Wh * 100) / 100, Thot_max: Math.round(Tmax * 1000) / 1000, Tavg_max: Math.round(TavgMax * 1000) / 1000,
+          hot_cell: hot, hot_cell_pos: pos[hot], hot_cell_group: group[hot] + 1, t60, pos, group, cols, rows, frames};
+}
+
 const API = {CELLS, PARAMS, P, COOL, COOL_LABEL, REFERENCE, BMS_OPT, DEFAULT_MISSION, DEFAULT_REQ, MARGIN_K,
              get CALIB() { return CALIB; }, get OCV() { return OCV; }, get CALIB_SOURCE() { return CALIB_SOURCE; }, CELLS_DS, uqRanges, UQ_CAL_FACTORS,
-             loadCalibration, mulberry32, currentShareMC, build, sim, missionProfile, maxDerate, maxConstCurrent,
+             loadCalibration, mulberry32, currentShareMC, cellNetwork, build, sim, missionProfile, maxDerate, maxConstCurrent,
              charge, bom, geometry, inr, balancing, verdicts, trace, evaluate, label, uncertainty, designSearch, quickEval, targetFinder, conditionRun, missionOutcome, whatIfCurrent, whatIfCoolant, withCoolantOffset, COOLANT_SUPPORTED_K, AGES, TDIS_BASIS, T_CELL_CEILING_C, SEARCH_CELLS, UQ_RANGES, UQ_RANGES_LIT_CONSERVATIVE, SEARCH_SPACE, cyclesToRetention, CYCLE_LIFE_ANCHOR, bootstrapCi, compareDesignsHolm, thermalRunawayMargin, THERMAL_RUNAWAY_ONSET_C, AI_SPACE, AI_THRESHOLD_C, aiT40, gpFit, gpPredict, aiCopilot, aiCopilotStart, aiCopilotStep, aiCopilotFinish, CITY_CLIMATE, CLIMATE_SOURCE, climateCheck, climateAt, climateSummary, designId, passport, femBounded, ais156Readiness, FEM_G_RANGE, FEM_G_RATIO,
              ENGINE_VERSION, HORIZONS, verdictContract, horizonRun, horizonVerdict, currentRange, costScope, smallestChange, assumptionCrossing, designDelta,
              altOrder, SCENARIO_VERSION, scenarioCanonical, scenarioId, encodeScenario, validateScenario,
@@ -6140,7 +6199,7 @@ nav.addEventListener("click", e => { if (e.target.closest(".menu a")) nav.open =
 // =================================================================================================
 // Design review: one shared simulation record drives the 3D view, the replay, the chart and the inspector.
 // The record is B.conditionRun(design, mission, ambient, battery age) with the voltage, energy and current trace;
-// nothing on this screen is invented: the only illustrative element is the position of the hottest cell.
+// nothing on this screen is invented: cell colours come from the per-cell network scaled to the record; which cell is hottest depends on the spread draw.
 // =================================================================================================
 const RV = {yaw: -0.72, elev: 0.6, zoom: 1, ex: 0, exT: 0, sel: null, mode2d: false, colour: true, view: "iso", idx: 0, playing: false, raf: 0, last: 0, k: "", hits: [], run: null, curve: []};
 const RVVIEWS = {iso: [-0.72, 0.6], front: [0, 0.12], top: [0, 1.52]};
@@ -6154,6 +6213,10 @@ function tempRGB(T) {
   return st[st.length - 1][1];
 }
 const rgbS = (c, k = 1, a = 1) => `rgba(${Math.min(255, Math.round(c[0] * k))},${Math.min(255, Math.round(c[1] * k))},${Math.min(255, Math.round(c[2] * k))},${a})`;
+function netT(ci, Thot, Tavg, t) {   // a cell's temperature: per-cell network pattern scaled to the record (or the two-temperature view)
+  const n = RV.net; if (!n || !n.frames.length) return ci === RV.sc.hot ? Thot : Tavg;
+  const f = n.frames[Math.max(0, Math.min(n.frames.length - 1, Math.round(t)))], T = f.T, mean = T.reduce((a, b) => a + b, 0) / T.length, mx = Math.max(...T);
+  return Tavg + (T[RV.netMap[ci]] - mean) * (mx - mean > 1e-6 ? (Thot - Tavg) / (mx - mean) : 0); }
 const avgFromHot = (Th, Tsink, f) => Th > Tsink ? (Th + (f * f - 1) * Tsink) / (f * f) : Th;
 // parts, with the direction each one moves when the view is exploded (mm at full explosion)
 function moduleScene(c0, d) {
@@ -6239,7 +6302,7 @@ function rvDraw() {
   const pt = RV.curve[Math.max(0, Math.min(RV.idx, RV.curve.length - 1))] || [0, RV.amb, 0];
   const Thot = pt[1], Tavg = avgFromHot(Thot, RV.Tsink, sc.f);
   sc.cells.forEach((p, i) => {
-    const isHot = i === sc.hot, T = isHot ? Thot : Tavg;
+    const isHot = i === sc.hot, T = netT(i, Thot, Tavg, pt[0]);
     const base = RV.colour ? tempRGB(T) : [60, 110, 160];
     const selC = RV.sel === "cells" || (RV.sel === "hot" && isHot);
     items.push({dep: depth(p.x, p.y, sc.H / 2), part: isHot ? "hot" : "cells", draw: () => {
@@ -6271,7 +6334,7 @@ function rvDraw() {
     const b = sc.bms; items.push({p: at(b, 0.5, 0.5, 1), t: "BMS board", u: (c.bms === "lowloss" ? "low-loss FETs, 0.25 mΩ shunt" : "standard FET path") + " · BQ769x0", part: "bms"});
     const sl = sc.strips[sc.strips.length - 1]; if (sl) items.push({p: at(sl, 0.85, 0.5, 1), t: (c.busbar === "CuNi" ? "Cu-Ni" : "Ni") + " busbars × " + sc.strips.length, u: `${fx(d.ric * 1000, 2)} mΩ per cell joint`, part: "busbar"});
     const pc = sc.cells[sc.cells.length - 1]; items.push({p: P(pc.x, pc.y, sc.H * 0.45), t: `${n} cells · ${c.NS}S${c.NP}P`, u: `${c.cell}, ${fx(d.cell.Q, 1)} Ah each · ${fx(c.NS * d.cell.Vnom, 1)} V`, part: "cells"});
-    const hc = sc.cells[sc.hot]; items.push({p: P(hc.x, hc.y, sc.H), t: "Est. hottest cell", u: "position illustrative", part: "hot"});
+    const hc = sc.cells[sc.hot]; items.push({p: P(hc.x, hc.y, sc.H), t: "Est. hottest cell", u: RV.net ? "per-cell network, one spread draw" : "position illustrative", part: "hot"});
     if (pl.length >= 2) { items.push({p: at(pl[0], 0, 0.5, 0.55), t: "Cold plate, under the cells", u: `coolant ${fx(B.P.sink_offset_liquid)} °C above ambient (ASM)`, part: "plate"}); items.push({p: at(pl[1], 1, 0.5, 0.55), t: "Cold plate, over the busbars", u: `${fx(d.cool.G_ca, 1)} W/K to coolant (both plates)`, part: "plate"}); }
     if (pl.length >= 4) items.push({p: at(pl[3], 0.5, 0, 0.5), t: "Coolant ports", u: "to the vehicle-side loop", part: "plate"});
     const wl = en[2] || en[1]; if (wl) items.push({p: at(wl, 0.35, 1, 0.6), t: "Side wall", u: "enclosure", part: "enclosure"});
@@ -6316,11 +6379,11 @@ function rvPlan() {
   const Thot = pt[1], Tavg = avgFromHot(Thot, RV.Tsink, sc.f);
   let g = `<rect x="${X(-sc.L / 2)}" y="${Y(-sc.W / 2)}" width="${sc.L * k}" height="${sc.W * k}" rx="4" fill="#24384b" stroke="${RV.sel === "enclosure" ? "#e8a37f" : "#6f8396"}" stroke-width="2" data-p="enclosure"/>`;
   for (const p of sc.parts.filter(q => q.part === "plate" && q.z1 > sc.H / 2)) g += `<rect x="${X(p.x0)}" y="${Y(p.y0)}" width="${(p.x1 - p.x0) * k}" height="${(p.y1 - p.y0) * k}" fill="${RV.sel === "plate" ? "#c98a68" : "#96acbe"}" data-p="plate"/>`;
-  sc.cells.forEach((p, i) => { const T = i === sc.hot ? Thot : Tavg, c = RV.colour ? tempRGB(T) : [60, 110, 160];
+  sc.cells.forEach((p, i) => { const T = netT(i, Thot, Tavg, pt[0]), c = RV.colour ? tempRGB(T) : [60, 110, 160];
     g += `<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="${p.r * k * 0.92}" fill="${rgbS(c)}" stroke="${(RV.sel === "cells" || (RV.sel === "hot" && i === sc.hot)) ? "#e8a37f" : i === sc.hot ? "#fff" : "#0f1d2b"}" stroke-width="${i === sc.hot ? 2 : 1}" data-p="${i === sc.hot ? "hot" : "cells"}"/>`; });
   for (const st of sc.strips) g += `<rect x="${X(st.x0)}" y="${Y(st.y0)}" width="${(st.x1 - st.x0) * k}" height="${(st.y1 - st.y0) * k}" fill="${RV.sel === "busbar" ? "#e8a37f" : rgbS(st.col)}" opacity=".75" data-p="busbar"/>`;
   const b = sc.bms; g += `<rect x="${X(b.x0)}" y="${Y(b.y0)}" width="${(b.x1 - b.x0) * k}" height="${(b.y1 - b.y0) * k}" fill="${RV.sel === "bms" ? "#c98a68" : "#2c7048"}" data-p="bms"/>`;
-  g += `<text x="${X(-sc.L / 2)}" y="${Y(sc.W / 2) + 18}">Plan view (top): ${sc.d.N} cells, ${RV.cfg.NS}S${RV.cfg.NP}P · ${esc(B.COOL_LABEL[RV.cfg.cooling])} · ${fx(sc.L, 1)} × ${fx(sc.W, 1)} mm · white ring: estimated hottest cell (position illustrative)</text>`;
+  g += `<text x="${X(-sc.L / 2)}" y="${Y(sc.W / 2) + 18}">Plan view (top): ${sc.d.N} cells, ${RV.cfg.NS}S${RV.cfg.NP}P · ${esc(B.COOL_LABEL[RV.cfg.cooling])} · ${fx(sc.L, 1)} × ${fx(sc.W, 1)} mm · white ring: estimated hottest cell (${RV.net ? "per-cell network, one spread draw" : "position illustrative"})</text>`;
   svg.innerHTML = g;
   svg.onclick = ev => { const t = ev.target.closest("[data-p]"); rvSelect(t ? t.dataset.p : null); };
 }
@@ -6336,6 +6399,14 @@ function rvCompute(force) {
   RV.oc = B.missionOutcome(RV.run, REQ, RV.d.T_MAX, i.head);
   RV.Tsink = i.amb + (RV.sc.sink ? B.P.sink_offset_liquid : 0);
   RV.idx = RV.curve.reduce((bi, p, j, a) => p[1] > a[bi][1] ? j : bi, 0);   // open on the peak
+  // per-cell network (engine.js cellNetwork = thermal_network_study.py, one seeded spread draw) under the same conditions;
+  // it decides each cell's temperature pattern and which cell is hottest, scaled to the record's average and hottest cell
+  RV.net = null; RV.netMap = null;
+  try {
+    const n = B.withCoolantOffset(B.P.sink_offset_liquid, () => B.cellNetwork(RV.d, i.amb, {eol: i.age === "eol", t_end: RV.run.t, sample: 1, temp_stop: false, seed: 7}));
+    const g = B.geometry(RV.d), map = RV.sc.cells.map((p, ci) => { const col = ci % g.cols, row = Math.floor(ci / g.cols), k = col * n.rows + row; return k < RV.d.N && n.pos[k][0] === col && n.pos[k][1] === row ? k : -1; });
+    if (map.every(k => k >= 0) && new Set(map).size === map.length) { RV.net = n; RV.netMap = map; RV.sc.hot = map.indexOf(n.hot_cell); }
+  } catch (e) { RV.net = null; }
   if (!sameDesign) { RV.sel = RV.sel && RV.sc.parts.concat([{part: "cells"}, {part: "hot"}, {part: "busbar"}, {part: "bms"}]).some(q => q.part === RV.sel) ? RV.sel : null; }
   if (RV.sel === "plate" && !RV.sc.sink) RV.sel = null;
   RV.coolSol = null;
@@ -6351,7 +6422,7 @@ function renderReview(force) {
   $("rvmission").innerHTML = `<b>Mission:</b> ${esc(ms)}, at least ${fx(RV.REQ.R5_s)} s and ${fx(RV.REQ.R5_Wh)} Wh · ${esc(AGE_LBL[i.age])} · coolant assumed ${fx(B.P.sink_offset_liquid)} °C above ambient (ASM)`;
   const chem = c0 => (B.CELLS[c0.cell].chem || "NMC") + (B.CELLS[c0.cell].chem ? "" : " (Li-ion)");
   $("vpid").innerHTML = `<b>${esc(nh(rvName() === "this design" ? "Custom design" : rvName()))}</b>${c.NS}S${c.NP}P · ${c.NS * c.NP} × ${esc(c.cell)} · ${esc(chem(c))}<br>${esc(B.COOL_LABEL[c.cooling])} · ${c.busbar === "CuNi" ? "Cu-Ni" : "Ni"} busbar · ${c.bms === "lowloss" ? "low-loss" : "standard"} BMS<br><span class="mono">ID ${esc(B.designId(c))} · ${fx(i.amb)} °C · ${esc(AGE_LBL[i.age])}</span>`;
-  $("vplegend").innerHTML = RV.colour ? `Estimated cell temperature<div class="gbar" style="background:linear-gradient(90deg,${[25, 40, 50, 57, 60].map(t => rgbS(tempRGB(t))).join(",")})"></div><div class="gl"><span>25 °C</span><span>40</span><span>50</span><span>57</span><span>60 °C</span></div><div class="ill">Illustrative spatial colouring: the model has one lumped thermal node plus a hot-cell factor. Only two temperatures are computed (hottest cell, the rest); the ringed cell's position is not predicted.</div>` : `Material view: cells in neutral blue, copper = selected part.`;
+  $("vplegend").innerHTML = RV.colour ? `Estimated cell temperature<div class="gbar" style="background:linear-gradient(90deg,${[25, 40, 50, 57, 60].map(t => rgbS(tempRGB(t))).join(",")})"></div><div class="gl"><span>25 °C</span><span>40</span><span>50</span><span>57</span><span>60 °C</span></div><div class="ill">${RV.net ? "Per-cell colouring from the cell network (each cell's own resistance, current share and polarisation; one seeded spread draw), scaled to the twin's average and hottest cell. Which physical cell runs hottest depends on the real spread, so the ringed position is one example." : "Illustrative spatial colouring: the model has one lumped thermal node plus a hot-cell factor. Only two temperatures are computed (hottest cell, the rest); the ringed cell's position is not predicted."}</div>` : `Material view: cells in neutral blue, copper = selected part.`;
   $("rvscrub").max = Math.max(0, RV.curve.length - 1); $("rvscrub").value = RV.idx;
   rvReadout(); if (RV.mode2d) rvPlan(); else rvDraw(); rvChart(); rvInspector();
   $("dlabel2").textContent = `${c.NS}S${c.NP}P, ${c.NS * c.NP} cells`;
@@ -6468,7 +6539,7 @@ function rvInspector() {
     rows = row("Estimated hottest-cell peak", `${fx(peak, 2)} °C at ${fx(RV.amb)} °C ambient, ${esc(AGE_LBL[RV.age])}`, "CALC") + row("Screening ceiling", `${fx(d.T_MAX)} °C for the estimated hottest cell`, "DES") +
       row("Preferred headroom", `${fx(RV.head, 1)} °C (peak ≤ ${fx(d.T_MAX - RV.head, 1)} °C)`, "DES") + row("Derate indicator", `${fx(d.T_DERATE)} °C estimated hottest cell`, "DES") +
       row("Worst-branch current factor", `${fx(d.f, 3)} (95th percentile of a Monte Carlo of cell and branch spread)`, "CALC") +
-      row("Cell-to-cell resistance spread", `${fx(B.P.cell_sigma * 100)} %`, tagOf("cell_sigma")) + row("Position in the 3D view", "illustrative only", "");
+      row("Cell-to-cell resistance spread", `${fx(B.P.cell_sigma * 100)} %`, tagOf("cell_sigma")) + row("Position in the 3D view", RV.net ? "per-cell network, one seeded spread draw" : "illustrative only", "");
     why = `Outcome on this record: <b>${esc(RV.oc.text)}</b>. Headroom ${fx(Math.max(0, d.T_MAX - peak), 2)} °C against ${fx(RV.head, 1)} °C requested.`;
   } else if (sel === "busbar") {
     const worst = RV.mission.burst / c.NP * d.f;
@@ -6576,7 +6647,7 @@ window.RV = RV; window.AGE = AGE;   // read-only handles for the offline accepta
 function rvExport() {
   if (!RV.run) return null; const pt = RV.curve[Math.max(0, Math.min(RV.idx, RV.curve.length - 1))];
   return {design: rvName(), design_id: B.designId(RV.cfg), config: RV.cfg, label: B.label(RV.cfg), product, mission: RV.mission, ambient_C: RV.amb, battery_condition: RV.age, required_headroom_C: RV.head,
-    assumptions: {coolant_above_ambient_C: B.P.sink_offset_liquid, cold_plate_multiplier: B.P.cool_scale, end_of_life: {capacity: B.P.eol_cap, resistance: B.P.eol_res}, hottest_cell_ceiling_C: RV.d.T_MAX, ceiling_basis: "DES", spatial_colouring: "illustrative"},
+    assumptions: {coolant_above_ambient_C: B.P.sink_offset_liquid, cold_plate_multiplier: B.P.cool_scale, end_of_life: {capacity: B.P.eol_cap, resistance: B.P.eol_res}, hottest_cell_ceiling_C: RV.d.T_MAX, ceiling_basis: "DES", spatial_colouring: RV.net ? "per-cell network (engine cellNetwork, seed 7), scaled to the record" : "illustrative"},
     result: {runtime_s: RV.run.t, energy_Wh: RV.run.Wh, hottest_cell_peak_C: RV.run.Thot_max, stop_reason: RV.run.reason, outcome: RV.oc.text},
     replay_cursor: pt ? {time_s: pt[0], hottest_cell_C: pt[1], pack_voltage_V: pt[2], energy_Wh: pt[3]} : null, selected_component: RV.sel};
 }
@@ -7225,6 +7296,18 @@ setTimeout(() => { update(); tgRun({}); if (hashLoaded) setTimeout(() => $("pass
   document.addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && document.activeElement && document.activeElement.classList.contains("fx3d")) { var b = document.activeElement; b.classList.add("pressed"); setTimeout(function () { b.classList.remove("pressed"); }, 140); } });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { tag(); }); else tag();
   var sched = 0; new MutationObserver(function (m) { if (sched) return; for (var i = 0; i < m.length; i++) if (m[i].addedNodes.length) { sched = setTimeout(function () { sched = 0; tag(); }, 250); break; } }).observe(document.body || document.documentElement, {childList: true, subtree: true});
+})();
+
+// hover help for value tags and dotted words (tester feedback, 11 Dec 2026)
+(function () {
+  const TIP = {DS: "DS: taken from a cell or part data sheet", CALC: "CALC: calculated from data-sheet values",
+    ASM: "ASM: our assumption, not yet measured", DES: "DES: a design choice by the team (e.g. the 60 °C ceiling)",
+    cal: "calibrated: fitted to our bench test (cell B-02)"};
+  document.addEventListener("mouseover", e => {
+    const t = e.target.closest && e.target.closest(".tag, [data-tip]"); if (!t || t.title) return;
+    if (t.dataset.tip) { t.title = t.dataset.tip; return; }
+    for (const k of Object.keys(TIP)) if (t.classList.contains(k)) { t.title = TIP[k]; return; }
+  });
 })();
 </script>
 </body>

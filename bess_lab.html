@@ -38,6 +38,15 @@ header{display:flex;align-items:center;gap:14px;padding:10px 18px;border-bottom:
 .navbtn:hover{color:var(--ink);border-color:var(--line2);background:var(--panel2);transform:translateY(-1px)}
 .navbtn.primary{color:#04121A;background:linear-gradient(135deg,var(--cyan),var(--teal));border-color:transparent;font-weight:600}
 .navbtn.primary:hover{filter:brightness(1.08)}
+.navbtn.tab3d{position:relative;height:34px;padding:0 14px;margin-right:8px;border:2px solid #2A4268;color:#D7E4EF;font-weight:600;font-size:13px;
+  background:#0B1424 linear-gradient(90deg,#14B8A6,#22D3EE) no-repeat left/0% 100%;transition:background-size .55s cubic-bezier(.2,.8,.2,1),color .2s,border-color .2s}
+.navbtn.tab3d svg{width:15px;height:15px}
+.navbtn.tab3d::after{content:"";position:absolute;right:-7px;top:28%;width:5px;height:44%;border-radius:0 3px 3px 0;background:#2A4268}
+.navbtn.tab3d:hover{background-size:18% 100%;color:#fff;border-color:#3B5A86;transform:none}
+.navbtn.tab3d.on{background-size:100% 100%;color:#04121A;border-color:#22D3EE;cursor:default}
+.navbtn.tab3d.on::after{background:#22D3EE}
+@media (max-width:760px){.navbtn.tab3d{padding:0 9px}.navbtn.tab3d span{display:none}}
+
 /* ---------- layout ---------- */
 main{display:grid;grid-template-columns:minmax(0,1fr) 400px;min-height:0}
 .stage{position:relative;min-height:0;overflow:hidden}
@@ -241,8 +250,10 @@ main.wide aside{overflow:hidden;border:0}
     <div><h1>BESS-Twin 3D Lab</h1><small id="subtitle">Drone battery module · live digital twin</small></div>
   </div>
   <div class="spacer"></div>
-  <a class="navbtn" href="bess_studio.html">Studio</a>
-  <a class="navbtn" href="bess_dashboard.html">Quick Checker</a>
+  <a class="navbtn tab3d fx3d" href="./"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5L8 3l5.5 4.5V13a.5.5 0 0 1-.5.5H9.5v-3.5h-3V13.5H3a.5.5 0 0 1-.5-.5z"/></svg><span>Home</span></a>
+  <a class="navbtn tab3d fx3d" href="bess_studio.html"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" rx="2"/><path d="M2 6h12M6 6v7.5"/></svg><span>Studio</span></a>
+  <a class="navbtn tab3d fx3d" href="bess_dashboard.html"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Quick Checker</span></a>
+  <a class="navbtn tab3d fx3d on" aria-current="page"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.8l5.5 3.1v6.2L8 14.2 2.5 11.1V4.9z"/><path d="M2.5 4.9L8 8l5.5-3.1M8 8v6.2"/></svg><span>3D Lab</span></a>
   <a class="navbtn" href="https://github.com/rahulkumar200410/BESS-Twin" target="_blank" rel="noopener">GitHub</a>
   <button class="navbtn primary" id="tourbtn" type="button">▶ Guided tour</button>
 </header>
@@ -256,7 +267,7 @@ main.wide aside{overflow:hidden;border:0}
       <div class="grp"><button class="tb" id="b-explode" aria-pressed="false" type="button" title="Explode the module"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 1v4M8 11v4M1 8h4M11 8h4"/></svg>Explode</button><button class="tb" id="b-xray" aria-pressed="false" type="button" title="See through the cells">X-ray</button><button class="tb" id="b-heat" aria-pressed="true" type="button" title="Colour cells by temperature">Heat</button><button class="tb" id="b-flow" aria-pressed="true" type="button" title="Show current and coolant flow">Flow</button><button class="tb" id="b-labels" aria-pressed="false" type="button" title="Part labels">Labels</button></div>
       <div class="grp"><button class="tb icon" id="b-spin" aria-pressed="false" type="button" title="Auto-rotate" aria-label="Auto-rotate"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13.5 8A5.5 5.5 0 1 1 11 3.4"/><path d="M11 1v2.8h2.8"/></svg></button><button class="tb icon" id="b-shot" type="button" title="Save a screenshot" aria-label="Screenshot"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="4" width="13" height="9.5" rx="2"/><circle cx="8" cy="8.7" r="2.6"/><path d="M5.5 4l1-2h3l1 2"/></svg></button><button class="tb icon" id="b-tour" type="button" title="Guided tour" aria-label="Guided tour"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M5 3v10l8-5z"/></svg></button><button class="tb icon" id="b-full" type="button" title="Full screen" aria-label="Full screen"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg></button><button class="tb icon" id="b-panel" type="button" title="Hide or show the side panel" aria-label="Hide or show the side panel"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1.5" y="2.5" width="13" height="11" rx="2"/><path d="M10 2.5v11"/></svg></button></div>
     </div>
-    <div class="legend" id="legend"><div id="leg-t">Cell temperature</div><div class="bar"></div><div class="ends"><span id="leg-lo">25 °C</span><span id="leg-hi">60 °C</span></div><div class="note" id="leg-n" style="margin-top:4px;display:none">Lumped twin: module average and one worst-case cell (centre, ringed).</div></div>
+    <div class="legend" id="legend"><div id="leg-t">Cell temperature</div><div class="bar"></div><div class="ends"><span id="leg-lo">25 °C</span><span id="leg-hi">60 °C</span></div><div class="note" id="leg-n" style="margin-top:4px">Lumped twin: module average and one worst-case cell (centre, ringed).</div></div>
     <div class="caption" id="caption" role="status"></div>
     <div class="hint" id="hint">Drag to rotate · Scroll to zoom · Right-drag to pan · Click a part</div>
     <div class="tip" id="tip"></div>
@@ -1558,9 +1569,58 @@ function ais156Readiness(cfg, mission, r) {
           note: "Design-stage readiness only. Type approval needs the AIS-156 tests at an accredited lab."};
 }
 
+// Per-cell thermal network: a port of thermal_network_study.network_run (same layout, same seeded draws, same steps).
+// Each cell has its own resistance (cell + busbar joint, drawn from cell_sigma / branch_sigma), its own current share in
+// its parallel group and its own polarisation; heat goes to the cold plate (G_ca / N each) and to the 4 neighbours (G_cc).
+// Returns the cell temperatures every `sample` seconds so a page can colour each cell from it.
+function cellNetwork(d, Tamb, opt = {}) {
+  const c = d.cell, NS = d.NS, NP = d.NP, N = d.N, dt = opt.dt || 0.25, G_cc = opt.G_cc === undefined ? 0.1 : opt.G_cc;
+  const cols = Math.ceil(Math.sqrt(N)), rows = Math.ceil(N / cols);
+  const pos = [], group = [];
+  for (let k = 0; k < N; k++) { pos.push([Math.floor(k / rows), k % rows]); group.push((k % rows) % NS); }
+  const nb = pos.map(([i, j]) => pos.map((q, m) => Math.abs(q[0] - i) + Math.abs(q[1] - j) === 1 ? m : -1).filter(m => m >= 0));
+  let Rc, Ri;
+  if (opt.spread === false) { Rc = new Array(N).fill(c.R25); Ri = new Array(N).fill(d.ric); }
+  else { const g = gaussFactory(mulberry32(opt.seed === undefined ? 7 : opt.seed)); Rc = []; Ri = [];
+         for (let k = 0; k < N; k++) Rc.push(c.R25 * (1 + P.cell_sigma * g())); for (let k = 0; k < N; k++) Ri.push(d.ric * (1 + P.branch_sigma * g())); }
+  const eol = !!opt.eol, Q = c.Q * (eol ? P.eol_cap : 1.0), Rscale = eol ? P.eol_res : 1.0, Cc = c.m * P.cp_cell;
+  const G_plate = d.cool.G_ca / N, Tsink = Tamb + (d.cool.sink ? P.sink_offset_liquid : 0.0), R_bms = d.R_shunt + d.R_fet;
+  const prof = missionProfile(d.mission, opt.k || 1.0), groups = []; for (let gi = 0; gi < NS; gi++) groups.push(pos.map((_, k) => k).filter(k => group[k] === gi));
+  let T = new Array(N).fill(Tamb), vp = new Array(N).fill(0.0), soc = 1.0, t = 0.0, Wh = 0.0, Tmax = Tamb, TavgMax = Tamb, hot = 0, reason = "profile complete", t60 = null;
+  const every = opt.sample || 2, frames = []; let nextS = 0;
+  const tLimit = opt.t_limit || 7200.0, tEnd = opt.t_end || Infinity;
+  while (t < tLimit && t <= tEnd) {
+    const I = prof(t);
+    if (I === null) break;
+    if (soc <= 0.0) { reason = "capacity exhausted"; break; }
+    const fsoc = 1.0 + P.soc_gain * Math.exp(-soc / P.soc_width), o = ocv(soc, c.ocv);
+    const Reff = T.map((Tk, k) => Math.max(Rc[k] * Rscale * Math.exp(-P.R_T_slope * (Tk - 25.0)), P.R_floor) * fsoc + Ri[k]);
+    const Ik = new Array(N).fill(0.0); let Vmod = 0.0;
+    for (const g of groups) { let inv = 0, sv = 0; for (const k of g) { inv += 1.0 / Reff[k]; sv += (o - vp[k]) / Reff[k]; } const V = (sv - I) / inv; for (const k of g) Ik[k] = (o - vp[k] - V) / Reff[k]; Vmod += V; }
+    if (Vmod / NS < c.Vmin) { reason = "undervoltage cutoff"; break; }
+    Wh += Vmod * I * dt / 3600;
+    const qb = opt.bms_heat ? I * I * R_bms / N : 0.0, newT = T.slice(), qPlate = new Array(N);
+    for (let k = 0; k < N; k++) {
+      qPlate[k] = G_plate * (T[k] - Tsink);
+      let q = Ik[k] * Ik[k] * Reff[k] + vp[k] * vp[k] / P.R_p + qb - qPlate[k];
+      for (const m of nb[k]) q -= G_cc * (T[k] - T[m]);
+      newT[k] = T[k] + dt * q / Cc;
+      vp[k] += dt * (Ik[k] * P.R_p - vp[k]) / P.tau_p;
+    }
+    if (t >= nextS - 1e-9) { frames.push({t, T: T.slice(), q: qPlate, I: Ik.slice()}); nextS += every; }
+    T = newT; soc -= I / NP * dt / 3600 / Q; t += dt;
+    const tm = Math.max(...T), avg = T.reduce((a, b) => a + b, 0) / N;
+    if (tm > Tmax) { Tmax = tm; hot = T.indexOf(tm); }
+    if (avg > TavgMax) TavgMax = avg;
+    if (tm >= d.T_MAX && t60 === null) { t60 = t; reason = "hot-cell limit"; if (opt.temp_stop !== false) break; }
+  }
+  return {t: Math.round(t * 100) / 100, reason, Wh: Math.round(Wh * 100) / 100, Thot_max: Math.round(Tmax * 1000) / 1000, Tavg_max: Math.round(TavgMax * 1000) / 1000,
+          hot_cell: hot, hot_cell_pos: pos[hot], hot_cell_group: group[hot] + 1, t60, pos, group, cols, rows, frames};
+}
+
 const API = {CELLS, PARAMS, P, COOL, COOL_LABEL, REFERENCE, BMS_OPT, DEFAULT_MISSION, DEFAULT_REQ, MARGIN_K,
              get CALIB() { return CALIB; }, get OCV() { return OCV; }, get CALIB_SOURCE() { return CALIB_SOURCE; }, CELLS_DS, uqRanges, UQ_CAL_FACTORS,
-             loadCalibration, mulberry32, currentShareMC, build, sim, missionProfile, maxDerate, maxConstCurrent,
+             loadCalibration, mulberry32, currentShareMC, cellNetwork, build, sim, missionProfile, maxDerate, maxConstCurrent,
              charge, bom, geometry, inr, balancing, verdicts, trace, evaluate, label, uncertainty, designSearch, quickEval, targetFinder, conditionRun, missionOutcome, whatIfCurrent, whatIfCoolant, withCoolantOffset, COOLANT_SUPPORTED_K, AGES, TDIS_BASIS, T_CELL_CEILING_C, SEARCH_CELLS, UQ_RANGES, UQ_RANGES_LIT_CONSERVATIVE, SEARCH_SPACE, cyclesToRetention, CYCLE_LIFE_ANCHOR, bootstrapCi, compareDesignsHolm, thermalRunawayMargin, THERMAL_RUNAWAY_ONSET_C, AI_SPACE, AI_THRESHOLD_C, aiT40, gpFit, gpPredict, aiCopilot, aiCopilotStart, aiCopilotStep, aiCopilotFinish, CITY_CLIMATE, CLIMATE_SOURCE, climateCheck, climateAt, climateSummary, designId, passport, femBounded, ais156Readiness, FEM_G_RANGE, FEM_G_RATIO,
              ENGINE_VERSION, HORIZONS, verdictContract, horizonRun, horizonVerdict, currentRange, costScope, smallestChange, assumptionCrossing, designDelta,
              altOrder, SCENARIO_VERSION, scenarioCanonical, scenarioId, encodeScenario, validateScenario,
@@ -1655,7 +1715,9 @@ function engineRun() {
       const tc = th > sink ? (th + (f2 - 1) * sink) / f2 : th;
       return {t, th, tc, v, I, soc: Math.max(0, 1 - ah / Q)};
     });
-    return {d, r, v, frames, bom: B.bom(d), geo: B.geometry(d)};
+    // per-cell thermal network (engine.js cellNetwork = thermal_network_study.py, one seeded spread draw), same conditions
+    const net = B.cellNetwork(d, S.amb, {k: S.k, eol: S.age === "eol", t_end: r.t, sample: 1, temp_stop: false, seed: 7});
+    return {d, r, v, frames, net, bom: B.bom(d), geo: B.geometry(d)};
   }));
 }
 function runMission() {
@@ -2091,12 +2153,21 @@ function makeScene() {
   }
   function paintIdle() { cells.forEach(c => { c.body.material.color.set(WRAP[S.cfg.cell] || 0x1F6F8B); c.body.material.emissive.set(0x000000); }); }
   function cellColor(c, col) { if (!S.heat) { c.body.material.color.set(WRAP[S.cfg.cell] || 0x1F6F8B); c.body.material.emissive.set(0); return; } c.body.material.color.copy(col); c.body.material.emissive.copy(col).multiplyScalar(c.glow === undefined ? .25 : .12 + .45 * c.glow); }
-  let lastFrame = null;
+  let lastFrame = null, lastNet = null;
+  function netHot() {   // move the worst-cell ring to the cell the per-cell network finds hottest
+    const net = S.run && S.run.net; if (!net || net === lastNet || !cells[net.hot_cell] || !worstRing) return; lastNet = net;
+    hotCellIdx = net.hot_cell; const hc = cells[hotCellIdx].g; worstRing.position.x = hc.position.x; worstRing.position.z = hc.position.z;
+    const pr = parts.find(q => q.obj === worstRing); if (pr) { pr.base.x = hc.position.x; pr.base.z = hc.position.z; } }
   function applyFrame(f) {
-    lastFrame = f; if (S.fem) return;
+    lastFrame = f; if (S.fem) return; netHot();
     const lo = S.amb, hi = 60;
-    $("leg-lo").textContent = `${lo} °C`; $("leg-hi").textContent = `${hi} °C`; $("leg-t").textContent = "Cell temperature (twin)"; $("leg-n").textContent = "Twin: module average on every cell, worst-case cell ringed.";
-    cells.forEach(c => { const u = ((c.k === hotCellIdx ? f.th : f.tc) - lo) / (hi - lo); c.glow = Math.max(0, Math.min(1, u)) ** 2; cellColor(c, colormap(u)); });
+    $("leg-lo").textContent = `${lo} °C`; $("leg-hi").textContent = `${hi} °C`; $("leg-t").textContent = "Cell temperature (twin): blue = cooler, red = at the 60 °C ceiling"; $("leg-n").textContent = "Twin: module average on every cell, worst-case cell ringed.";
+    const net = S.run && S.run.net, nf = net && net.frames.length ? net.frames[Math.max(0, Math.min(net.frames.length - 1, Math.round(f.t)))] : null;
+    if (nf && nf.T.length === cells.length) {   // each cell from the network, scaled to the twin's module average and worst cell
+      const mean = nf.T.reduce((a, b) => a + b, 0) / nf.T.length, mx = Math.max(...nf.T), sc = mx - mean > 1e-6 ? (f.th - f.tc) / (mx - mean) : 0;
+      cells.forEach(c => { const Tk = f.tc + (nf.T[c.k] - mean) * sc, u = (Tk - lo) / (hi - lo); c.glow = Math.max(0, Math.min(1, u)) ** 2; cellColor(c, colormap(u)); });
+      $("leg-n").textContent = "Each cell from the per-cell network (own resistance and current share), scaled to the twin's average and worst cell; worst cell ringed.";
+    } else cells.forEach(c => { const u = ((c.k === hotCellIdx ? f.th : f.tc) - lo) / (hi - lo); c.glow = Math.max(0, Math.min(1, u)) ** 2; cellColor(c, colormap(u)); });
     if (worstRing) { worstRing.material.color.set(f.th >= 60 ? 0xF25C5C : f.th >= 57 ? 0xF5B544 : 0x22D3EE); }
   }
   function paintFem(fe) {
@@ -2353,6 +2424,7 @@ try { SC = T ? makeScene() : null; } catch (e) { console.error(e); $("nowebgl").
 buildFemList();
 setTimeout(() => { $("loading").classList.add("gone"); runMission(); }, 150);
 window.addEventListener("resize", () => drawStrip());
+window.__lab = {scene: () => SC, state: S, setFrame, play};   // used by deck/make_renders.py for clean renders
 })();
 </script>
 <script>

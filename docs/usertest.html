@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BESS-Twin: 10-minute user test</title>
+<style>
+  :root { --blue:#1A5FB4; --ink:#14213d; --mut:#5b6475; --ok:#1e7b4f; --bg:#f6f8fb; --line:#d9e0ea; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width:760px; margin:0 auto; padding:20px 16px 60px; }
+  h1 { font-size:1.55rem; margin:.2em 0 .1em; }
+  h2 { font-size:1.1rem; margin:0 0 .4em; }
+  .sub { color:var(--mut); margin:0 0 1em; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin:14px 0; }
+  .step { display:inline-block; background:var(--blue); color:#fff; border-radius:999px; font-size:.8rem; padding:2px 10px; margin-bottom:6px; }
+  label.opt { display:block; border:1px solid var(--line); border-radius:8px; padding:9px 12px; margin:7px 0; cursor:pointer; }
+  label.opt:hover { border-color:var(--blue); }
+  label.opt input { margin-right:8px; }
+  .how { font-size:.92rem; color:var(--mut); background:#f1f5fb; border-radius:8px; padding:8px 12px; margin:8px 0; }
+  a.btn, button { display:inline-block; border:0; border-radius:8px; padding:10px 16px; font:inherit; font-weight:600; cursor:pointer; text-decoration:none; }
+  .pri { background:var(--blue); color:#fff; }
+  .sec { background:#e8eef8; color:var(--blue); }
+  .wa { background:#1f9d55; color:#fff; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:10px; }
+  textarea, select, input[type=text] { width:100%; font:inherit; padding:9px 10px; border:1px solid var(--line); border-radius:8px; }
+  .hidden { display:none; }
+  .timer { font-variant-numeric:tabular-nums; color:var(--mut); font-size:.9rem; }
+  pre { white-space:pre-wrap; word-break:break-word; background:#0f1b2d; color:#e6edf7; padding:12px; border-radius:8px; font-size:.85rem; }
+  .likert { display:flex; gap:6px; flex-wrap:wrap; }
+  .likert label { border:1px solid var(--line); border-radius:8px; padding:6px 12px; cursor:pointer; }
+  small { color:var(--mut); }
+</style>
+</head>
+<body>
+<main>
+  <h1>BESS-Twin: 10-minute user test</h1>
+  <p class="sub">Team BESS TWIN, NIT Raipur · Tata Elxsi TELIPORT Season 4, Case Study 2. Thank you for helping.</p>
+
+  <section class="card" id="intro">
+    <h2>What this is</h2>
+    <p>BESS-Twin is a free browser tool that checks whether a small drone battery module meets its mission on a hot day. We want to know if someone who did not build it can use it to make a decision.</p>
+    <ul>
+      <li>You do 4 short tasks in the tool and answer 3 quick questions. About 10 minutes; a laptop is easier than a phone.</li>
+      <li>Please try on your own: the test is of the tool, not of you. If you get stuck, pick your best answer and tick "I needed help".</li>
+      <li>We record only your role, your answers and the time per task. No name, email or phone number. At the end you send the result to the team yourself.</li>
+    </ul>
+    <label for="role"><b>Your role</b></label>
+    <select id="role">
+      <option value="">choose one…</option>
+      <option value="ev-drone-team">Student EV / drone / eBAJA / Formula team member</option>
+      <option value="student-other">Student, other branch or team</option>
+      <option value="faculty-lab">Faculty or lab staff</option>
+      <option value="industry">Working engineer</option>
+    </select>
+    <label class="opt" style="margin-top:10px"><input type="checkbox" id="consent"> I agree that my anonymous answers may be counted in the team's competition submission.</label>
+    <div class="row"><button class="pri" id="start" disabled>Start the test</button><span class="timer" id="clock"></span></div>
+  </section>
+
+  <div id="tasks" class="hidden">
+    <section class="card">
+      <span class="step">Before you start</span>
+      <p>Open the tool in a new tab and keep this page open:</p>
+      <div class="row"><a class="btn pri" id="openStudio" href="studio.html" target="_blank" rel="noopener">Open BESS-Twin Studio ↗</a></div>
+      <p class="how">The tool opens on one question: <i>Does this module meet my mission on a 40 °C day?</i> The design shown is <b>R-B</b> (4 cells in series × 5 in parallel, liquid cooling). Come back here after each task.</p>
+    </section>
+
+    <section class="card" data-task="1">
+      <span class="step">Task 1 of 4</span>
+      <h2>Does R-B meet the mission on a 40 °C day with new cells?</h2>
+      <p class="how">Hint of where to look: the verdict beside the 3D module.</p>
+      <label class="opt"><input type="radio" name="t1" value="pass"> Yes, it meets every target</label>
+      <label class="opt"><input type="radio" name="t1" value="marginal"> Only just: under the limit but without the 3 °C safety margin</label>
+      <label class="opt"><input type="radio" name="t1" value="fail"> No, it fails</label>
+      <label class="opt"><input type="radio" name="t1" value="dk"> I could not find out</label>
+      <label class="opt"><input type="checkbox" name="h1"> I needed help</label>
+    </section>
+
+    <section class="card" data-task="2">
+      <span class="step">Task 2 of 4</span>
+      <h2>Now make the cells old (end of life). What happens on the same 40 °C day?</h2>
+      <p class="how">Hint: the mission bar at the top has a battery-age selector, or use <i>Compare battery age</i>.</p>
+      <label class="opt"><input type="radio" name="t2" value="pass"> Still meets every target</label>
+      <label class="opt"><input type="radio" name="t2" value="marginal"> Finishes, but keeps less than the 3 °C safety margin (MARGINAL)</label>
+      <label class="opt"><input type="radio" name="t2" value="fail"> It stops early: the cells hit the 60 °C cutoff</label>
+      <label class="opt"><input type="radio" name="t2" value="dk"> I could not find out</label>
+      <label class="opt"><input type="checkbox" name="h2"> I needed help</label>
+    </section>
+
+    <section class="card" data-task="3">
+      <span class="step">Task 3 of 4</span>
+      <h2>Which single assumption would most change the hot-day verdict?</h2>
+      <p class="how">Hint: <i>Which assumption?</i> in the Decide area, or click the cold plates in the 3D view.</p>
+      <label class="opt"><input type="radio" name="t3" value="coolant"> How far the coolant runs above the air temperature</label>
+      <label class="opt"><input type="radio" name="t3" value="price"> The price of one cell</label>
+      <label class="opt"><input type="radio" name="t3" value="mass"> The mass of the busbar</label>
+      <label class="opt"><input type="radio" name="t3" value="bms"> The brand of the BMS chip</label>
+      <label class="opt"><input type="radio" name="t3" value="dk"> I could not find out</label>
+      <label class="opt"><input type="checkbox" name="h3"> I needed help</label>
+    </section>
+
+    <section class="card" data-task="4">
+      <span class="step">Task 4 of 4</span>
+      <h2>You are the reviewer. What do you decide for R-B?</h2>
+      <label class="opt"><input type="radio" name="t4" value="build-test"> Build a prototype, but test the cooling loop before trusting it</label>
+      <label class="opt"><input type="radio" name="t4" value="fly"> Approve it for flight now</label>
+      <label class="opt"><input type="radio" name="t4" value="reject"> Reject it: look for another design</label>
+      <label class="opt"><input type="radio" name="t4" value="dk"> I can't decide from what the tool shows</label>
+      <label class="opt"><input type="checkbox" name="h4"> I needed help</label>
+    </section>
+
+    <section class="card">
+      <span class="step">3 quick questions</span>
+      <p><b>How do you check a battery design today?</b></p>
+      <select id="today">
+        <option value="">choose…</option>
+        <option value="spreadsheet">Spreadsheet or hand calculation</option>
+        <option value="matlab">MATLAB / Simulink / other paid software</option>
+        <option value="build-test">Build it and test it</option>
+        <option value="none">I have not designed a battery</option>
+      </select>
+      <p><b>Compared with that, how useful was BESS-Twin?</b> <small>(1 = not useful, 5 = much more useful)</small></p>
+      <div class="likert" id="useful">
+        <label><input type="radio" name="u" value="1"> 1</label><label><input type="radio" name="u" value="2"> 2</label><label><input type="radio" name="u" value="3"> 3</label><label><input type="radio" name="u" value="4"> 4</label><label><input type="radio" name="u" value="5"> 5</label>
+      </div>
+      <p><b>Would you use it for your own team's or lab's battery?</b></p>
+      <div class="likert">
+        <label><input type="radio" name="use" value="yes"> Yes</label><label><input type="radio" name="use" value="maybe"> Maybe</label><label><input type="radio" name="use" value="no"> No</label>
+      </div>
+      <p><b>One thing that confused you, or one improvement</b> <small>(optional, no names please)</small></p>
+      <textarea id="idea" rows="3" maxlength="300"></textarea>
+      <div class="row"><button class="pri" id="finish">Finish and get my result</button><span class="timer" id="clock2"></span></div>
+      <p id="missing" class="how hidden"></p>
+    </section>
+  </div>
+
+  <section class="card hidden" id="done">
+    <h2>Thank you! Please send this to the team</h2>
+    <p>Tap the green button and choose the team member who sent you this link, or copy the text and paste it into the chat.</p>
+    <pre id="result"></pre>
+    <div class="row">
+      <a class="btn wa" id="wa" target="_blank" rel="noopener">Send on WhatsApp</a>
+      <button class="sec" id="copy">Copy text</button>
+      <span id="copied" class="timer"></span>
+    </div>
+    <p class="how">Your result line marks each task ✓ or ✗. If you pass the link on, please don't tell others the answers.</p>
+  </section>
+
+  <p><small>Your answers stay in this browser until you send them; this page stores nothing on a server.</small></p>
+</main>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var VERSION = "v1";
+  var t0 = 0, last = 0, times = {}, current = 0, tick = null;
+  var KEY = { t1: "pass", t2: "marginal", t3: "coolant", t4: "build-test" };
+
+  function upd() { $("start").disabled = !($("role").value && $("consent").checked); }
+  $("role").onchange = upd; $("consent").onchange = upd;
+
+  // keep the ?cal= switch (and nothing else) if the tester was sent a link with one
+  try { var q = /[?&]cal=none(&|$)/.test(location.search) ? "?cal=none" : ""; $("openStudio").href = "studio.html" + q; } catch (e) {}
+
+  function fmt(s) { s = Math.round(s); return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); }
+  function now() { return (Date.now() - t0) / 1000; }
+
+  $("start").onclick = function () {
+    $("intro").querySelector(".row").classList.add("hidden");
+    $("role").disabled = true; $("consent").disabled = true;
+    $("tasks").classList.remove("hidden");
+    t0 = Date.now(); last = 0; current = 1;
+    tick = setInterval(function () { $("clock2").textContent = "elapsed " + fmt(now()); }, 1000);
+    window.scrollTo({ top: $("tasks").offsetTop - 10, behavior: "smooth" });
+  };
+
+  // time per task = from the previous task's answer (or the start) to this task's first answer
+  document.querySelectorAll("[data-task] input[type=radio]").forEach(function (inp) {
+    inp.addEventListener("change", function () {
+      var n = +inp.closest("[data-task]").dataset.task;
+      if (!(n in times)) { var t = now(); times[n] = t - last; last = t; }
+    });
+  });
+
+  function val(name) { var e = document.querySelector("input[name=" + name + "]:checked"); return e ? e.value : ""; }
+  function chk(name) { var e = document.querySelector("input[name=" + name + "]"); return e && e.checked; }
+  function clean(s) { return (s || "").replace(/[|\n\r]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 300); }
+
+  $("finish").onclick = function () {
+    var miss = [];
+    ["t1", "t2", "t3", "t4"].forEach(function (k, i) { if (!val(k)) miss.push("task " + (i + 1)); });
+    if (!$("today").value) miss.push("how you check today");
+    if (!val("u")) miss.push("usefulness");
+    if (!val("use")) miss.push("would you use it");
+    if (miss.length) { $("missing").textContent = "Please answer: " + miss.join(", ") + "."; $("missing").classList.remove("hidden"); return; }
+    clearInterval(tick);
+    var total = now();
+    var parts = ["BESSTWIN-TEST " + VERSION, "role=" + $("role").value];
+    var correct = 0, unaided = 0;
+    for (var i = 1; i <= 4; i++) {
+      var a = val("t" + i), ok = a === KEY["t" + i], h = chk("h" + i);
+      if (ok) correct++; if (ok && !h) unaided++;
+      parts.push("T" + i + "=" + a + (ok ? "✓" : "✗") + (h ? "(help)" : "") + "@" + Math.round(times[i] || 0) + "s");
+    }
+    parts.push("score=" + correct + "/4", "unaided=" + unaided + "/4", "total=" + Math.round(total) + "s",
+               "today=" + $("today").value, "useful=" + val("u"), "use=" + val("use"), "idea=" + clean($("idea").value));
+    var text = parts.join(" | ");
+    $("result").textContent = text;
+    $("wa").href = "https://wa.me/?text=" + encodeURIComponent(text);
+    $("tasks").classList.add("hidden"); $("done").classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  $("copy").onclick = function () {
+    var t = $("result").textContent;
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(
+      function () { $("copied").textContent = "copied"; },
+      function () { var r = document.createRange(); r.selectNodeContents($("result")); var s = getSelection(); s.removeAllRanges(); s.addRange(r); $("copied").textContent = "selected: press Ctrl+C"; });
+  };
+})();
+</script>
+</body>
+</html>

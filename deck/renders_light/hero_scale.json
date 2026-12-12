@@ -1,0 +1,8 @@
+{
+ "frame_s": 620,
+ "cell_min": 49.04,
+ "cell_max": 54.81,
+ "scale_lo": 49.0,
+ "scale_hi": 55.0,
+ "n_cells": 20
+}

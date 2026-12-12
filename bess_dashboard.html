@@ -218,7 +218,7 @@ button:not(:disabled):hover{transform:translateY(-1px)}
 button:not(:disabled):active{transform:translateY(0) scale(.97)}
 @media (prefers-reduced-motion:reduce){button{transition:none}button:not(:disabled):hover,button:not(:disabled):active{transform:none}}
 
-html.in-app #nav-studio,html.in-app #nav-lab{display:none!important}
+html.in-app #nav-studio,html.in-app #nav-lab,html.in-app #nav-site{display:none!important}
 
 /* ---- battery-cell buttons (v3.4): selected options and main actions look like charged cells ---- */
 @keyframes bchg{to{background-position:28px 0,0 0}}
@@ -231,12 +231,24 @@ a.cta.primary::after{content:"";position:absolute;right:-8px;top:28%;width:6px;h
 a.cta.primary:hover{background-image:repeating-linear-gradient(115deg,rgba(255,255,255,.2) 0 8px,transparent 8px 16px),linear-gradient(90deg,#0E8C86,#1FB6C9)!important;background-size:28px 100%,100% 100%!important;animation:bchg .8s linear infinite}
 @media (prefers-reduced-motion:reduce){a.cta.primary:hover{animation:none}}
 .hx{width:.95em;height:.95em;vertical-align:-.12em;margin-right:.38em;color:#22D3EE;flex:none}
+
+/* ---- top navigation: battery-style 3D tabs, the same as the site's tab bar ---- */
+.topnav .navlinks{gap:12px;align-items:center}
+.topnav .navlinks a{position:relative;display:inline-flex;align-items:center;gap:7px;height:34px;align-self:center;padding:0 14px;margin:0 6px 0 0;
+  border:2px solid #2A4268!important;border-radius:9px!important;color:#D7E4EF!important;font:600 13px var(--body);text-decoration:none;box-shadow:none;
+  background:#0B1424 linear-gradient(90deg,#14B8A6,#22D3EE) no-repeat left/0% 100%!important;transition:background-size .55s cubic-bezier(.2,.8,.2,1),color .2s,border-color .2s}
+.topnav .navlinks a svg{width:15px;height:15px;flex:none}
+.topnav .navlinks a::after{content:"";position:absolute;right:-7px;top:28%;width:5px;height:44%;border-radius:0 3px 3px 0;background:#2A4268;transition:background .2s}
+.topnav .navlinks a:hover{background-size:18% 100%!important;color:#fff!important;border-color:#3B5A86!important}
+.topnav .navlinks a[aria-current]{background-size:100% 100%!important;color:#04121A!important;border-color:#22D3EE!important}
+.topnav .navlinks a[aria-current]::after{background:#22D3EE}
+@media (max-width:760px){.topnav .navlinks a{padding:0 9px}.topnav .navlinks a span{display:none}}
 </style>
 </head>
 <body>
 <nav class="topnav" aria-label="Main"><div class="in">
   <a class="brand" href="#home"><span class="mark" aria-hidden="true"></span>BESS-Twin <span class="ver">quick checker</span></a>
-  <div class="navlinks"><a href="#home" id="nav-home">Overview</a><a href="#checker" id="nav-checker">Module checker</a><a href="bess_studio.html" id="nav-studio">Open the full Studio</a><a href="bess_lab.html" id="nav-lab" class="lablink">3D Lab</a></div>
+  <div class="navlinks"><a href="./" id="nav-site" class="fx3d"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5L8 3l5.5 4.5V13a.5.5 0 0 1-.5.5H9.5v-3.5h-3V13.5H3a.5.5 0 0 1-.5-.5z"/></svg><span>Home</span></a><a href="#home" id="nav-home" class="fx3d"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg><span>Overview</span></a><a href="#checker" id="nav-checker" class="fx3d"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Module checker</span></a><a href="bess_studio.html" id="nav-studio" class="fx3d"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" rx="2"/><path d="M2 6h12M6 6v7.5"/></svg><span>Studio</span></a><a href="bess_lab.html" id="nav-lab" class="fx3d"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.8l5.5 3.1v6.2L8 14.2 2.5 11.1V4.9z"/><path d="M2.5 4.9L8 8l5.5-3.1M8 8v6.2"/></svg><span>3D Lab</span></a></div>
 </div></nav>
 
 <main id="view-home" class="wrap home">
@@ -335,7 +347,7 @@ a.cta.primary:hover{background-image:repeating-linear-gradient(115deg,rgba(255,2
     </tbody></table></div>
   </section>
 
-  <div class="footnote"><p><strong style="color:var(--ink)">Where the evidence stands.</strong> Every result is simulated or checked against published data. At 0.56&nbsp;A the model is within 2&nbsp;% of four independently tested P28A cells, and R-B still passes with the manufacturer's minimum guaranteed capacity. Our own bench day and user sessions have not been run yet, so assumption-based values keep their tag until they are measured.</p></div>
+  <div class="footnote"><p><strong style="color:var(--ink)">Where the evidence stands.</strong> Every result is simulated or checked against published data. At 0.56&nbsp;A the model is within 2&nbsp;% of four independently tested P28A cells, and R-B still passes with the manufacturer's minimum guaranteed capacity. Our own bench day (one P28A cell, T1–T7) and a usability test with 2 external testers are done; the cooling loop is not measured yet, so assumption-based values keep their tag until they are measured.</p></div>
   <p class="fine">Costs are small-quantity list prices converted at ₹95 per US dollar (assumption, ±30&nbsp;%). The cost limit R7 is ₹19,000.</p>
 </main>
 
@@ -1661,9 +1673,58 @@ function ais156Readiness(cfg, mission, r) {
           note: "Design-stage readiness only. Type approval needs the AIS-156 tests at an accredited lab."};
 }
 
+// Per-cell thermal network: a port of thermal_network_study.network_run (same layout, same seeded draws, same steps).
+// Each cell has its own resistance (cell + busbar joint, drawn from cell_sigma / branch_sigma), its own current share in
+// its parallel group and its own polarisation; heat goes to the cold plate (G_ca / N each) and to the 4 neighbours (G_cc).
+// Returns the cell temperatures every `sample` seconds so a page can colour each cell from it.
+function cellNetwork(d, Tamb, opt = {}) {
+  const c = d.cell, NS = d.NS, NP = d.NP, N = d.N, dt = opt.dt || 0.25, G_cc = opt.G_cc === undefined ? 0.1 : opt.G_cc;
+  const cols = Math.ceil(Math.sqrt(N)), rows = Math.ceil(N / cols);
+  const pos = [], group = [];
+  for (let k = 0; k < N; k++) { pos.push([Math.floor(k / rows), k % rows]); group.push((k % rows) % NS); }
+  const nb = pos.map(([i, j]) => pos.map((q, m) => Math.abs(q[0] - i) + Math.abs(q[1] - j) === 1 ? m : -1).filter(m => m >= 0));
+  let Rc, Ri;
+  if (opt.spread === false) { Rc = new Array(N).fill(c.R25); Ri = new Array(N).fill(d.ric); }
+  else { const g = gaussFactory(mulberry32(opt.seed === undefined ? 7 : opt.seed)); Rc = []; Ri = [];
+         for (let k = 0; k < N; k++) Rc.push(c.R25 * (1 + P.cell_sigma * g())); for (let k = 0; k < N; k++) Ri.push(d.ric * (1 + P.branch_sigma * g())); }
+  const eol = !!opt.eol, Q = c.Q * (eol ? P.eol_cap : 1.0), Rscale = eol ? P.eol_res : 1.0, Cc = c.m * P.cp_cell;
+  const G_plate = d.cool.G_ca / N, Tsink = Tamb + (d.cool.sink ? P.sink_offset_liquid : 0.0), R_bms = d.R_shunt + d.R_fet;
+  const prof = missionProfile(d.mission, opt.k || 1.0), groups = []; for (let gi = 0; gi < NS; gi++) groups.push(pos.map((_, k) => k).filter(k => group[k] === gi));
+  let T = new Array(N).fill(Tamb), vp = new Array(N).fill(0.0), soc = 1.0, t = 0.0, Wh = 0.0, Tmax = Tamb, TavgMax = Tamb, hot = 0, reason = "profile complete", t60 = null;
+  const every = opt.sample || 2, frames = []; let nextS = 0;
+  const tLimit = opt.t_limit || 7200.0, tEnd = opt.t_end || Infinity;
+  while (t < tLimit && t <= tEnd) {
+    const I = prof(t);
+    if (I === null) break;
+    if (soc <= 0.0) { reason = "capacity exhausted"; break; }
+    const fsoc = 1.0 + P.soc_gain * Math.exp(-soc / P.soc_width), o = ocv(soc, c.ocv);
+    const Reff = T.map((Tk, k) => Math.max(Rc[k] * Rscale * Math.exp(-P.R_T_slope * (Tk - 25.0)), P.R_floor) * fsoc + Ri[k]);
+    const Ik = new Array(N).fill(0.0); let Vmod = 0.0;
+    for (const g of groups) { let inv = 0, sv = 0; for (const k of g) { inv += 1.0 / Reff[k]; sv += (o - vp[k]) / Reff[k]; } const V = (sv - I) / inv; for (const k of g) Ik[k] = (o - vp[k] - V) / Reff[k]; Vmod += V; }
+    if (Vmod / NS < c.Vmin) { reason = "undervoltage cutoff"; break; }
+    Wh += Vmod * I * dt / 3600;
+    const qb = opt.bms_heat ? I * I * R_bms / N : 0.0, newT = T.slice(), qPlate = new Array(N);
+    for (let k = 0; k < N; k++) {
+      qPlate[k] = G_plate * (T[k] - Tsink);
+      let q = Ik[k] * Ik[k] * Reff[k] + vp[k] * vp[k] / P.R_p + qb - qPlate[k];
+      for (const m of nb[k]) q -= G_cc * (T[k] - T[m]);
+      newT[k] = T[k] + dt * q / Cc;
+      vp[k] += dt * (Ik[k] * P.R_p - vp[k]) / P.tau_p;
+    }
+    if (t >= nextS - 1e-9) { frames.push({t, T: T.slice(), q: qPlate, I: Ik.slice()}); nextS += every; }
+    T = newT; soc -= I / NP * dt / 3600 / Q; t += dt;
+    const tm = Math.max(...T), avg = T.reduce((a, b) => a + b, 0) / N;
+    if (tm > Tmax) { Tmax = tm; hot = T.indexOf(tm); }
+    if (avg > TavgMax) TavgMax = avg;
+    if (tm >= d.T_MAX && t60 === null) { t60 = t; reason = "hot-cell limit"; if (opt.temp_stop !== false) break; }
+  }
+  return {t: Math.round(t * 100) / 100, reason, Wh: Math.round(Wh * 100) / 100, Thot_max: Math.round(Tmax * 1000) / 1000, Tavg_max: Math.round(TavgMax * 1000) / 1000,
+          hot_cell: hot, hot_cell_pos: pos[hot], hot_cell_group: group[hot] + 1, t60, pos, group, cols, rows, frames};
+}
+
 const API = {CELLS, PARAMS, P, COOL, COOL_LABEL, REFERENCE, BMS_OPT, DEFAULT_MISSION, DEFAULT_REQ, MARGIN_K,
              get CALIB() { return CALIB; }, get OCV() { return OCV; }, get CALIB_SOURCE() { return CALIB_SOURCE; }, CELLS_DS, uqRanges, UQ_CAL_FACTORS,
-             loadCalibration, mulberry32, currentShareMC, build, sim, missionProfile, maxDerate, maxConstCurrent,
+             loadCalibration, mulberry32, currentShareMC, cellNetwork, build, sim, missionProfile, maxDerate, maxConstCurrent,
              charge, bom, geometry, inr, balancing, verdicts, trace, evaluate, label, uncertainty, designSearch, quickEval, targetFinder, conditionRun, missionOutcome, whatIfCurrent, whatIfCoolant, withCoolantOffset, COOLANT_SUPPORTED_K, AGES, TDIS_BASIS, T_CELL_CEILING_C, SEARCH_CELLS, UQ_RANGES, UQ_RANGES_LIT_CONSERVATIVE, SEARCH_SPACE, cyclesToRetention, CYCLE_LIFE_ANCHOR, bootstrapCi, compareDesignsHolm, thermalRunawayMargin, THERMAL_RUNAWAY_ONSET_C, AI_SPACE, AI_THRESHOLD_C, aiT40, gpFit, gpPredict, aiCopilot, aiCopilotStart, aiCopilotStep, aiCopilotFinish, CITY_CLIMATE, CLIMATE_SOURCE, climateCheck, climateAt, climateSummary, designId, passport, femBounded, ais156Readiness, FEM_G_RANGE, FEM_G_RATIO,
              ENGINE_VERSION, HORIZONS, verdictContract, horizonRun, horizonVerdict, currentRange, costScope, smallestChange, assumptionCrossing, designDelta,
              altOrder, SCENARIO_VERSION, scenarioCanonical, scenarioId, encodeScenario, validateScenario,
