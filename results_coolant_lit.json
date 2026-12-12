@@ -1,10 +1,10 @@
 {
  "title": "Coolant offset bounded with published 240 mm radiator tests (steady state, conservative)",
  "module_heat_W": {
-  "new_40C": 83.9,
-  "eol_40C": 115.8,
+  "new_40C": 66.3,
+  "eol_40C": 90.4,
   "pump": 5.0,
-  "note": "average heat over the first 480 s (new) and 315 s (end of life), 40 degC day, R-B"
+  "note": "average heat over the first 480 s (new) and 480 s (end of life), 40 degC day, R-B"
  },
  "assumed_range_K": [
   3.0,
@@ -21,38 +21,41 @@
    "W_per_K": 15.0,
    "basis": "about one third of the high-speed result (review: high-speed fans give nearly triple the ultra-slow performance)",
    "src": "Martin's Liquid Lab, XSPC RS240 review (TechPowerUp)",
-   "offset_new_K": 5.93,
-   "offset_eol_K": 8.05
+   "offset_new_K": 4.75,
+   "offset_eol_K": 6.36
   },
   {
    "name": "Slim 240 (XSPC RS240, 21 mm), 1350 rpm fans",
    "W_per_K": 23.0,
    "basis": "about 115 W at a 5 \u00b0C delta",
    "src": "Martin's Liquid Lab, XSPC RS240 review (TechPowerUp)",
-   "offset_new_K": 3.87,
-   "offset_eol_K": 5.25
+   "offset_new_K": 3.1,
+   "offset_eol_K": 4.15
   },
   {
    "name": "Thick 240 (EK-CoolStream XE 240, 60 mm), 1800 rpm push",
    "W_per_K": 35.0,
    "basis": "350 W per 10 \u00b0C",
    "src": "EKWB, Radiators Part 2 - Performance",
-   "offset_new_K": 2.54,
-   "offset_eol_K": 3.45
+   "offset_new_K": 2.04,
+   "offset_eol_K": 2.73
   },
   {
    "name": "Slim 240 (XSPC RS240), 2400+ rpm fans",
    "W_per_K": 40.0,
    "basis": "about 200 W at a 5 \u00b0C delta",
    "src": "Martin's Liquid Lab, XSPC RS240 review (TechPowerUp)",
-   "offset_new_K": 2.22,
-   "offset_eol_K": 3.02
+   "offset_new_K": 1.78,
+   "offset_eol_K": 2.39
   }
  ],
  "requirement": {
-  "offset_for_3K_headroom_K": 3.63,
-  "radiator_W_per_K_needed": 24.5,
-  "radiator_W_per_10K_needed": 245.0
+  "offset_for_3K_headroom_K": 7.41,
+  "radiator_W_per_K_needed": 9.6,
+  "radiator_W_per_10K_needed": 96.0,
+  "offset_for_3K_headroom_eol_K": 4.02,
+  "radiator_W_per_K_needed_eol": 23.7,
+  "source": "results_decision.json assumption_crossing_RB_40C (new and end-of-life, full run)"
  },
- "verdict": "For this module's ~84 W, published 240 mm radiators give 2-6 degC (new cells) and 3-8 degC (end of life), depending on fan speed. The model's 3-7 degC range is supported; the 10-15 degC textbook range is for industrial air coolers and is pessimistic here. To meet the 3 degC headroom the radiator must reach about 25 W/K (250 W per 10 degC): a slim 240 needs fans of about 1350-1500 rpm or more. Still a bound from other hardware: the loop test (W1-W2) decides."
+ "verdict": "For this module's ~66 W (new cells; ~90 W at end of life), published 240 mm radiators give 2-5 degC (new cells) and 2-6 degC (end of life), depending on fan speed. The model's 3-7 degC range is supported; the 10-15 degC textbook range is for industrial air coolers and is pessimistic here. To keep the 3 degC headroom with new cells (offset up to 7.41 degC) the radiator must reach about 10 W/K (96 W per 10 degC); of the radiators above, that is: Slim 240 (XSPC RS240, 21 mm), ultra-slow fans; Slim 240 (XSPC RS240, 21 mm), 1350 rpm fans; Thick 240 (EK-CoolStream XE 240, 60 mm), 1800 rpm push; Slim 240 (XSPC RS240), 2400+ rpm fans. With aged cells (offset up to 4.02 degC) the radiator must reach about 24 W/K (237 W per 10 degC); of the radiators above, that is: Thick 240 (EK-CoolStream XE 240, 60 mm), 1800 rpm push; Slim 240 (XSPC RS240), 2400+ rpm fans. Still a bound from other hardware: the loop test (W1-W2) decides."
 }

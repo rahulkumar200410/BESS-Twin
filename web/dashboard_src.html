@@ -270,14 +270,14 @@ a.cta.primary:hover{background-image:repeating-linear-gradient(115deg,rgba(255,2
         <tr class="grp"><th colspan="2">Every combination at 4S</th></tr>
         <tr><th>Designs checked</th><td>640</td></tr>
         <tr><th>Within the ₹19,000 budget, no hard failure</th><td>7, all 4S5P P28A with liquid cooling</td></tr>
-        <tr><th>Of those, also free of warnings</th><td>3 (all still thermally MARGINAL)</td></tr>
-        <tr><th>Meet every selected target (40 °C, 3 °C headroom)</th><td><b>0</b> · closest is R-B, 1.19 °C short over the full run (0.70 °C over the first 480 s)</td></tr>
+        <tr><th>Of those, also free of warnings</th><td>3 (all keep the 3 °C margin: 4.07, 4.07, 5.19 °C)</td></tr>
+        <tr><th>Meet every selected target (40 °C, 3 °C headroom)</th><td><b>7</b> · cheapest ₹16,388 (C4 WARN); R-B has the most headroom, 5.19 °C over the full run (5.72 °C over the first 480 s)</td></tr>
         <tr><th>On the cost, mass and margin front</th><td>2: R-B and R-C</td></tr>
         <tr class="grp"><th colspan="2">300 random draws of every assumption</th></tr>
         <tr><th>R-B meets R3, R5 and R11</th><td>100 %</td></tr>
-        <tr><th>R-B stays under the 60 °C ceiling, 40 °C mission</th><td>78.7 % of simulated draws (32.7 % with the wider 3–15 °C coolant range)</td></tr>
-        <tr><th>R-C, nickel busbar, ₹1,068 cheaper</th><td>64 %</td></tr>
-        <tr><th>v2 pick meets all four</th><td>0.7 %</td></tr>
+        <tr><th>R-B stays under the 60 °C ceiling, 40 °C mission</th><td>98.7 % of simulated draws (56.0 % with the wider 3–15 °C coolant range)</td></tr>
+        <tr><th>R-C, nickel busbar, ₹1,068 cheaper</th><td>94.7 %</td></tr>
+        <tr><th>v2 pick meets all four</th><td>0 % (fails R11 at end of life)</td></tr>
         <tr class="grp"><th colspan="2">Cycle life — one real anchor per cell, §5.11</th></tr>
         <tr><th>Molicel P28A (chosen cell)</th><td>500 cyc → 80 % (datasheet anchor, 10 A)</td></tr>
         <tr><th>Molicel P42A</th><td>500 cyc → 80 % (datasheet anchor, 10 A)</td></tr>
@@ -432,7 +432,7 @@ a.cta.primary:hover{background-image:repeating-linear-gradient(115deg,rgba(255,2
         <span class="filelabel"><label for="calib">Load calib.json from the bench tests</label><input id="calib" type="file" accept=".json,application/json"></span>
         <button type="button" id="reset-calib">Back to assumptions</button>
       </div></div>
-    <p class="note">DS values come from a datasheet. ASM values are assumptions nobody has measured. A calibration file made by <span class="mono">calibrate.py</span> replaces them, and every result above that depends on them switches to "calibrated".</p>
+    <p class="note">DS values come from a datasheet. ASM values are assumptions nobody has measured. A calibration file made by <span class="mono">calibrate.py</span> replaces them, and every result above that depends on them switches to "calibrated". The page starts with the team's bench calibration (calib.json: one Molicel P28A, cell B-02, tests T1–T7); the coolant offset and cold-plate conductance stay ASM. "Back to assumptions" shows the pre-bench reference.</p>
     <div class="tablewrap"><table id="params"><thead><tr><th scope="col">Parameter</th><th scope="col">Value</th><th scope="col">Tag</th></tr></thead><tbody></tbody></table></div>
   </section>
 </main>
@@ -470,10 +470,12 @@ a.cta.primary:hover{background-image:repeating-linear-gradient(115deg,rgba(255,2
 (function () {
 "use strict";
 const B = window.BESS;
+// start in the bench-calibrated state (calib.json: Molicel P28A cell B-02, T1-T7), as bess_platform.py does; "Back to assumptions" = pre-bench
+const BENCH = window.BESS_BENCH_CAL || null; if (BENCH && !/[?&]cal=none(&|$)/.test(location.search)) B.loadCalibration(BENCH.values, BENCH.file);   // ?cal=none: pre-bench reference
 const $ = s => document.querySelector(s);
 const state = {
   A: Object.assign({bms: "standard"}, B.REFERENCE["R-B 4S5P low-loss"]), B: Object.assign({bms: "standard"}, B.REFERENCE["Baseline"]),
-  presetA: "R-B 4S5P low-loss", presetB: "Baseline", view: "25", res: {}, calibName: null,
+  presetA: "R-B 4S5P low-loss", presetB: "Baseline", view: "25", res: {}, calibName: BENCH ? "calib.json (bench test, Molicel P28A cell B-02)" : null,
 };
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const units = t => String(t).replace(/(\d) C\b/g, "$1 °C").replace(/ cm3\b/g, " cm³").replace(/mOhm/g, "mΩ").replace(/<=/g, "≤").replace(/>=/g, "≥");
@@ -1056,7 +1058,7 @@ function selectRule(id, scroll) { state.selRule = id; document.querySelectorAll(
 $("#checks").addEventListener("click", e => { const b = e.target.closest("button.rbtn"); if (b) selectRule(b.dataset.rule, true); });
 
 // ---- Round-2 final: open a Studio scenario here, and return to it ----
-const STUDIO_BASE = () => ($("#nav-studio").getAttribute("href") || "studio.html").split("#")[0];
+const STUDIO_BASE = () => ($("#nav-studio").getAttribute("href") || "studio.html").split("#")[0].split("?")[0];
 const scnDefaults = () => ({drone: {cfg: B.REFERENCE["R-B 4S5P low-loss"], mission: B.DEFAULT_MISSION, req: B.DEFAULT_REQ}});
 function currentScenario() {
   const s = state.scn ? Object.assign({}, state.scn.s) : {v: B.SCENARIO_VERSION, product: "drone", amb: 40, age: "new", horizon: "endurance", k: 1, head: B.MARGIN_K, scope: "module", req: Object.assign({}, state.req), mission: mission()};
@@ -1065,7 +1067,8 @@ function currentScenario() {
   if (!sm || ["burst", "base", "burst_s", "period_s"].some(k => Math.abs(m[k] - sm[k]) > 1e-9)) { s.mission = m; s.k = 1; }   // edited here: the edited mission is the new original
   return s;
 }
-function studioLink() { return STUDIO_BASE() + "#s=" + B.encodeScenario(currentScenario()); }
+const CAL_QS = /[?&]cal=none(&|$)/.test(location.search) ? "?cal=none" : "";   // ?cal=none (pre-bench reference) follows the user back to the Studio
+function studioLink() { return STUDIO_BASE() + CAL_QS + "#s=" + B.encodeScenario(currentScenario()); }
 function showScenario() {
   const el = $("#scnbar"), z = state.scn; if (!z) { el.hidden = true; return; }
   const s = z.s, esc = t => String(t).replace(/[&<>"]/g, ch => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[ch]));

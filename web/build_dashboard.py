@@ -14,6 +14,7 @@ faces = [("Inter", 400, "inter-latin-400-normal.woff2"), ("Inter", 600, "inter-l
 css = "".join("@font-face{font-family:'%s';font-style:normal;font-weight:%d;font-display:swap;src:url(data:font/woff2;base64,%s) format('woff2')}\n"
               % (n, w, base64.b64encode(open(os.path.join(FD, f), "rb").read()).decode()) for n, w, f in faces)
 page = src.replace("/*ENGINE*/", eng).replace("/*FONTS*/", css)
+import benchcal; page = benchcal.inject(page)   # start in the bench-calibrated state (calib.json)
 os.makedirs(os.path.join(root, "docs"), exist_ok=True)
 for p in ("bess_dashboard.html", os.path.join("docs", "checker.html")):
     # offline, the Studio is bess_studio.html; online it is the site's home page

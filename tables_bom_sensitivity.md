@@ -25,7 +25,7 @@ Model estimate per P28A cell: ₹427.50 (EST). Listings: ₹397.00–₹459.00 i
 * R-B stays within the ₹19,000 module budget while a P28A cell costs at most **₹466.70 incl. GST** (other lines at the model estimate).
 * The cheapest listing (₹397.00) leaves ₹1,393 of budget; the dearest (₹459.00) leaves ₹153.
 * The R-B premium over R-C depends only on the busbar line: ₹534–₹2,138 for busbar prices at 0.5×–2× the estimate. No busbar listing was found; the busbar line stays EST.
-* The simulated advantage bought by the premium is about 1.06 °C lower peak at 40 °C with no change of requirement status (SIM). Whether that margin is worth the premium is a buyer question, not answered here.
+* The simulated advantage bought by the premium is about 1.12 °C lower peak at 40 °C with no change of requirement status (SIM). Whether that margin is worth the premium is a buyer question, not answered here.
 
 ## Grid (module cost, ₹)
 

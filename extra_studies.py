@@ -92,10 +92,12 @@ out["post_charge_40C"] = post
 
 # ---------- 4 tornado +-20 % on the 40 degC peak ----------
 base = run(bp.build(RB), 40.0)["Thot_max"]
-items = [("sink_offset_liquid", "Coolant above ambient (5 °C, ASM)"), ("cool_scale", "Cold-plate conductance (ASM)"),
-         ("cp_cell", "Cell heat capacity (ASM)"), ("R_T_slope", "Resistance vs temperature (ASM)"),
-         ("R_p", "Polarisation resistance (ASM)"), ("cell_sigma", "Cell-to-cell spread 8 % (ASM)"),
-         ("R_ic_CuNi", "Busbar contact resistance (ASM)"), ("soc_gain", "Low-SOC resistance rise (ASM)")]
+tag = lambda k: "calibrated" if k in bp.CALIB else "ASM"     # bench-fitted values are labelled as such
+items = [("sink_offset_liquid", f"Coolant above ambient ({P['sink_offset_liquid']:g} °C, {tag('sink_offset_liquid')})"),
+         ("cool_scale", f"Cold-plate conductance ({tag('cool_scale')})"),
+         ("cp_cell", f"Cell heat capacity ({tag('cp_cell')})"), ("R_T_slope", f"Resistance vs temperature ({tag('R_T_slope')})"),
+         ("R_p", f"Polarisation resistance ({tag('R_p')})"), ("cell_sigma", f"Cell-to-cell spread {P['cell_sigma'] * 100:g} % ({tag('cell_sigma')})"),
+         ("R_ic_CuNi", f"Busbar contact resistance ({tag('R_ic_CuNi')})"), ("soc_gain", f"Low-SOC resistance rise ({tag('soc_gain')})")]
 torn = []
 for k, label in items:
     v0 = P[k]; vals = []
@@ -110,7 +112,7 @@ for s in (0.8, 1.2):
     bp.CELLS["Molicel P28A"]["R25"] = c0 * s; bp._MC_CACHE.clear()
     vals.append(round(run(bp.build(RB), 40.0)["Thot_max"] - base, 3))
 bp.CELLS["Molicel P28A"]["R25"] = c0; bp._MC_CACHE.clear()
-torn.append(dict(param="R25", label="Cell DC resistance 20 mΩ (DS)", minus20=vals[0], plus20=vals[1], span=round(abs(vals[1] - vals[0]), 3)))
+torn.append(dict(param="R25", label=f"Cell DC resistance {c0 * 1000:g} mΩ ({'calibrated' if 'R25' in bp.CALIB else 'DS'})", minus20=vals[0], plus20=vals[1], span=round(abs(vals[1] - vals[0]), 3)))
 torn.sort(key=lambda x: -x["span"])
 out["tornado_40C"] = dict(base_peak=round(base, 2), items=torn)
 
@@ -118,18 +120,25 @@ json.dump(out, open("results_extra.json", "w"), indent=1, ensure_ascii=False)
 print(json.dumps(out, indent=1, ensure_ascii=False)[:6000])
 
 # ---------- 2b bisect the 40 degC crossing on the ageing path ----------
-lo, hi = 0.875, 0.90
-for _ in range(14):
-    q = (lo + hi) / 2
-    P["eol_cap"], P["eol_res"] = q, 1.0 + (1.0 - q) / 0.2 * 0.5
-    d = bp.build(RB); tk = run(d, 40.0, True, t_limit=R5_S)
-    ok = tk["t"] >= R5_S - 1e-9 and tk["Wh"] >= R5_WH and tk["Thot_max"] < T_MAX
-    lo, hi = (lo, q) if ok else (q, hi)
-P["eol_cap"], P["eol_res"] = keep
-qx = (lo + hi) / 2
-out["ageing_crossing_40C"] = dict(capacity=round(qx, 4), R_factor=round(1.0 + (1.0 - qx) / 0.2 * 0.5, 3),
-                                  cycles_est=round(500 * ((1 - qx) / 0.2) ** 2),
-                                  note="last capacity where the first 480 s still finish below 60 degC on a 40 degC day; R growth linear in fade (ASM), sqrt-cycle law anchored at 500 cycles (ASM)")
+# bracket = the first failing point on the path and the point before it (pre-bench: 0.875 and 0.90)
+i_fail = next((i for i, p_ in enumerate(path) if not p_["at40"]["meets_R5"]), None)
+if i_fail is None or i_fail == 0:
+    out["ageing_crossing_40C"] = dict(capacity=None, cycles_est=None,
+                                      note="no crossing: the first 480 s finish below 60 degC on a 40 degC day at every capacity down to 80 % "
+                                           "(end of life); R growth linear in fade (ASM), sqrt-cycle law anchored at 500 cycles (ASM)")
+else:
+    lo, hi = path[i_fail]["capacity"], path[i_fail - 1]["capacity"]
+    for _ in range(14):
+        q = (lo + hi) / 2
+        P["eol_cap"], P["eol_res"] = q, 1.0 + (1.0 - q) / 0.2 * 0.5
+        d = bp.build(RB); tk = run(d, 40.0, True, t_limit=R5_S)
+        ok = tk["t"] >= R5_S - 1e-9 and tk["Wh"] >= R5_WH and tk["Thot_max"] < T_MAX
+        lo, hi = (lo, q) if ok else (q, hi)
+    P["eol_cap"], P["eol_res"] = keep
+    qx = (lo + hi) / 2
+    out["ageing_crossing_40C"] = dict(capacity=round(qx, 4), R_factor=round(1.0 + (1.0 - qx) / 0.2 * 0.5, 3),
+                                      cycles_est=round(500 * ((1 - qx) / 0.2) ** 2),
+                                      note="last capacity where the first 480 s still finish below 60 degC on a 40 degC day; R growth linear in fade (ASM), sqrt-cycle law anchored at 500 cycles (ASM)")
 json.dump(out, open("results_extra.json", "w"), indent=1, ensure_ascii=False)
 print(out["ageing_crossing_40C"])
 
@@ -150,8 +159,17 @@ for q in (1.0, 0.95, 0.9, 0.875, 0.85, 0.825, 0.8):
     sched.append(dict(capacity=q, cycles_est=round(500 * ((1 - q) / 0.2) ** 2), pass_band=[min(ks), max(ks)] if ks else None,
                       schedule_k=kmax, burst_A=round(140 * kmax, 1) if kmax else None,
                       peak480=round(r["Thot_max"], 2) if r else None, Wh480=round(r["Wh"], 2) if r else None))
+# the 3 degC preferred margin at end of life: current band (1 % steps) that finishes 480 s with >= 100 Wh and peak <= 57 degC
+def _ok3(k):
+    r, ok = _task(RB, 0.8, k)
+    return ok and r["Thot_max"] <= T_MAX - HEAD
+k3 = [i / 100 for i in range(70, 101) if _ok3(i / 100)]
+margin_txt = ("the 3 degC preferred margin at end of life is met at full current" if k3 and max(k3) >= 1.0 else
+              f"the 3 degC preferred margin at end of life still needs about {round(min(k3) * 100)}-{round(max(k3) * 100)} % current" if k3 else
+              "the 3 degC preferred margin at end of life is not reached at any current from 70 to 100 %")
 fixes = dict(derate_schedule=dict(rule="highest current (1 % steps) that still finishes 480 s with >= 100 Wh below the 60 degC ceiling on a 40 degC day",
-                                  note="firmware only, no hardware cost; the 3 degC preferred margin at end of life still needs about 80-83 % current; any derate is a revised mission the owner must accept",
+                                  note=f"firmware only, no hardware cost; {margin_txt}; any derate is a revised mission the owner must accept",
+                                  eol_3K_current_band=[min(k3), max(k3)] if k3 else None,
                                   steps=sched))
 alt = []
 for lab, cfg, cs in (("4S6P, Cu-Ni (one more cell per group)", dict(RB, NP=6), None), ("4S6P, Ni strip", dict(RB, NP=6, busbar="Ni"), None),

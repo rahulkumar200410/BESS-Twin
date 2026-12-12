@@ -48,7 +48,7 @@ Participants: three people who did not build the tool, for example one eBAJA mem
 
 > "You have ₹19,000, a 40 °C day and a required 3 °C margin. Would you approve the original mission? Show the result that supports your decision."
 
-Correct decision without help: **do not approve as specified.** Zero of 640 designs meet every target; the closest, R-B, keeps 1.81 °C of the 3 °C, and with end-of-life cells at 40 °C it stops at 314.75 s. Accept either a "no" or a "only with a revised mission / different cooling" answer, if they point to the finder result.
+Correct decision without help (bench-calibrated engine): **approve R-B for building and the cooling-loop test, not for flight.** Seven of 640 designs meet every target; R-B keeps 5.19 °C (54.81 °C simulated, new cells), but with end-of-life cells at 40 °C it is MARGINAL (57.83 °C, provisional) and needs about 97 % current to keep 3 °C, and the cooling loop is unmeasured. Accept "yes, R-B, pending the loop test" or "yes for new cells, with an aged-cell derate", if they point to the finder result and the aged case.
 
 | Participant (role) | Correct decision without help? (yes / no) | Time to decision (min:s) | Misunderstanding observed | Improvement suggested |
 |---|---|---|---|---|

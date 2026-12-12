@@ -195,7 +195,7 @@
  "module_budget_inr": 19000,
  "RB_breakeven_cell_inr": 466.7,
  "simulated_advantage": {
-  "d_peak_C": -1.06,
+  "d_peak_C": -1.12,
   "source": "results_decision.json break_my_design_RC_to_RB (SIM, nominal 40 C, new cells)"
  },
  "premium_range_inr": [

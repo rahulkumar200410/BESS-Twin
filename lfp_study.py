@@ -36,7 +36,11 @@ if __name__ == "__main__":
     fc = {}
     for x in rows:
         for f in x["fails"]: fc[f] = fc.get(f, 0) + 1
-    nmc = row(dict(cell="Molicel P28A", NS=13, NP=18, busbar="CuNi", cooling="air", bal="passive", bms="standard"))  # the NMC backup pick
+    # the NMC backup pick of reuse_study.py: the first of 13S18P / 13S20P (Cu-Ni, air) with no FAIL. On data-sheet values that is
+    # 13S18P; bench-calibrated (Q 2.760 Ah) 13S18P misses R11 at end of life (7,154 s < 7,200 s), so the pick is 13S20P.
+    for NP in (18, 20):
+        nmc = row(dict(cell="Molicel P28A", NS=13, NP=NP, busbar="CuNi", cooling="air", bal="passive", bms="standard"))
+        if not nmc["fails"]: break
     out = dict(cell=LFP, src=bp.CELLS[LFP]["src"], asm=bp.CELLS[LFP]["asm"], product=P["name"], mission=P["mission"], REQ=P["REQ"],
                n=len(rows), n_pass=len(passing), n_clean=len(clean), pick=pick, nmc_pick=nmc,
                lightest_passing=min(passing, key=lambda x: x["mass_g"]) if passing else None,

@@ -274,14 +274,14 @@ a.cta.primary:hover{background-image:repeating-linear-gradient(115deg,rgba(255,2
         <tr class="grp"><th colspan="2">Every combination at 4S</th></tr>
         <tr><th>Designs checked</th><td>640</td></tr>
         <tr><th>Within the ₹19,000 budget, no hard failure</th><td>7, all 4S5P P28A with liquid cooling</td></tr>
-        <tr><th>Of those, also free of warnings</th><td>3 (all still thermally MARGINAL)</td></tr>
-        <tr><th>Meet every selected target (40 °C, 3 °C headroom)</th><td><b>0</b> · closest is R-B, 1.19 °C short over the full run (0.70 °C over the first 480 s)</td></tr>
+        <tr><th>Of those, also free of warnings</th><td>3 (all keep the 3 °C margin: 4.07, 4.07, 5.19 °C)</td></tr>
+        <tr><th>Meet every selected target (40 °C, 3 °C headroom)</th><td><b>7</b> · cheapest ₹16,388 (C4 WARN); R-B has the most headroom, 5.19 °C over the full run (5.72 °C over the first 480 s)</td></tr>
         <tr><th>On the cost, mass and margin front</th><td>2: R-B and R-C</td></tr>
         <tr class="grp"><th colspan="2">300 random draws of every assumption</th></tr>
         <tr><th>R-B meets R3, R5 and R11</th><td>100 %</td></tr>
-        <tr><th>R-B stays under the 60 °C ceiling, 40 °C mission</th><td>78.7 % of simulated draws (32.7 % with the wider 3–15 °C coolant range)</td></tr>
-        <tr><th>R-C, nickel busbar, ₹1,068 cheaper</th><td>64 %</td></tr>
-        <tr><th>v2 pick meets all four</th><td>0.7 %</td></tr>
+        <tr><th>R-B stays under the 60 °C ceiling, 40 °C mission</th><td>98.7 % of simulated draws (56.0 % with the wider 3–15 °C coolant range)</td></tr>
+        <tr><th>R-C, nickel busbar, ₹1,068 cheaper</th><td>94.7 %</td></tr>
+        <tr><th>v2 pick meets all four</th><td>0 % (fails R11 at end of life)</td></tr>
         <tr class="grp"><th colspan="2">Cycle life — one real anchor per cell, §5.11</th></tr>
         <tr><th>Molicel P28A (chosen cell)</th><td>500 cyc → 80 % (datasheet anchor, 10 A)</td></tr>
         <tr><th>Molicel P42A</th><td>500 cyc → 80 % (datasheet anchor, 10 A)</td></tr>
@@ -436,7 +436,7 @@ a.cta.primary:hover{background-image:repeating-linear-gradient(115deg,rgba(255,2
         <span class="filelabel"><label for="calib">Load calib.json from the bench tests</label><input id="calib" type="file" accept=".json,application/json"></span>
         <button type="button" id="reset-calib">Back to assumptions</button>
       </div></div>
-    <p class="note">DS values come from a datasheet. ASM values are assumptions nobody has measured. A calibration file made by <span class="mono">calibrate.py</span> replaces them, and every result above that depends on them switches to "calibrated".</p>
+    <p class="note">DS values come from a datasheet. ASM values are assumptions nobody has measured. A calibration file made by <span class="mono">calibrate.py</span> replaces them, and every result above that depends on them switches to "calibrated". The page starts with the team's bench calibration (calib.json: one Molicel P28A, cell B-02, tests T1–T7); the coolant offset and cold-plate conductance stay ASM. "Back to assumptions" shows the pre-bench reference.</p>
     <div class="tablewrap"><table id="params"><thead><tr><th scope="col">Parameter</th><th scope="col">Value</th><th scope="col">Tag</th></tr></thead><tbody></tbody></table></div>
   </section>
 </main>
@@ -480,6 +480,7 @@ const CELLS = {
   "A123 ANR26650M1B": {fmt:"26650", chem:"LFP", Q:2.5, Vnom:3.3, Vmax:3.6, Vmin:2.0, R25:0.010, Imax:50.0, Ichg_max:10.0, m:0.076, D:26.0, H:65.0, Tchg:[0,55], Tdis:[-30,55], usd:5.0, asm:["usd","R25","Tchg","ocv"],
     ocv:[[0.0,2.80],[0.05,3.10],[0.10,3.20],[0.20,3.25],[0.40,3.28],[0.50,3.29],[0.60,3.30],[0.80,3.32],[0.90,3.34],[1.0,3.45]]},
 };
+const CELLS_DS = JSON.parse(JSON.stringify(CELLS));   // the library as the data sheets give it (the "before" of a calibration)
 
 
 // What each datasheet's upper discharge temperature refers to (audit, Dec 2026). The engine's hottest-cell
@@ -522,20 +523,27 @@ const PARAMS = {
 const CALIB_CELL = "Molicel P28A";
 const P = {}; for (const k in PARAMS) P[k] = PARAMS[k][0];
 let CALIB = {};
+let CALIB_SOURCE = null;   // label of the calibration in force (null = data-sheet and ASM values only)
 const OCV0 = [[0.0,3.00],[0.05,3.25],[0.10,3.38],[0.20,3.50],[0.40,3.64],[0.50,3.70],[0.60,3.78],[0.80,3.97],[0.90,4.07],[1.0,4.20]];
 let OCV = OCV0.slice();
 
-function loadCalibration(obj) {
+// Twin of load_calibration() in bess_platform.py: always starts from the data-sheet values; Q_cell and R25 are
+// written into the bench cell's library entry, so code that scales a cell's resistance scales the calibrated value.
+function loadCalibration(obj, source) {
   CALIB = {};
   for (const k in PARAMS) P[k] = PARAMS[k][0];
   OCV = OCV0.slice();
-  for (const k in obj) {
+  CELLS[CALIB_CELL].Q = CELLS_DS[CALIB_CELL].Q; CELLS[CALIB_CELL].R25 = CELLS_DS[CALIB_CELL].R25;
+  for (const k in (obj || {})) {
     if (k in P || k === "Q_cell" || k === "R25" || k === "OCV") {
       CALIB[k] = obj[k];
       if (k in P) P[k] = obj[k];
     }
   }
+  if ("Q_cell" in CALIB) CELLS[CALIB_CELL].Q = CALIB.Q_cell;
+  if ("R25" in CALIB) CELLS[CALIB_CELL].R25 = CALIB.R25;
   if (CALIB.OCV) OCV = CALIB.OCV.map(x => [x[0], x[1]]);
+  CALIB_SOURCE = Object.keys(CALIB).length ? (source || "inline") : null;
   MC_CACHE.clear();
 }
 
@@ -614,8 +622,7 @@ function currentShareMC(R25, R_ic, NP, n, seed = 1) {
 }
 
 function build(cfg, mission) {
-  const c = Object.assign({}, CELLS[cfg.cell]);
-  if (cfg.cell === CALIB_CELL) { if ("Q_cell" in CALIB) c.Q = CALIB.Q_cell; if ("R25" in CALIB) c.R25 = CALIB.R25; }
+  const c = Object.assign({}, CELLS[cfg.cell]);   // a calibration is already in the library entry (loadCalibration)
   const NS = cfg.NS | 0, NP = cfg.NP | 0, N = NS * NP, s = N / 16.0;
   const cool = Object.assign({}, COOL[cfg.cooling]);
   for (const k of ["G_ca", "G_cp", "G_pa", "m"]) if (k in cool) cool[k] *= s;
@@ -888,8 +895,21 @@ const UQ_RANGES = {cp_cell:[850.0,1050.0], R_T_slope:[0.010,0.020], soc_gain:[0.
 // and design doc 5.10). Widens sink_offset_liquid to 3-15 K per the air-cooled-heat-exchanger approach
 // temperature in Rules of Thumb for Chemical Engineers (Hall, 5th ed., 2012); everything else unchanged.
 const UQ_RANGES_LIT_CONSERVATIVE = Object.assign({}, UQ_RANGES, {sink_offset_liquid: [3.0, 15.0]});
+// Bench calibration: a calibrated parameter is drawn from a range around its fitted value (factors and basis:
+// UQ_CAL_FACTORS in bess_platform.py); uncalibrated parameters keep their ASM ranges.
+const UQ_CAL_FACTORS = {cp_cell:[0.76,1.00], R25_scale:[0.97,1.10], R_p:[0.84,1.68], tau_p:[0.68,1.70], soc_gain:[0.70,1.30],
+  R_T_slope:[0.89,1.13], R_ic_Ni:[0.90,1.15], R_ic_CuNi:[0.86,1.17]};
+function uqRanges(litConservative) {
+  const r = Object.assign({}, litConservative ? UQ_RANGES_LIT_CONSERVATIVE : UQ_RANGES);
+  for (const k in UQ_CAL_FACTORS) {
+    const [lo, hi] = UQ_CAL_FACTORS[k];
+    if (k === "R25_scale") { if ("R25" in CALIB) r[k] = [lo, hi]; }
+    else if (k in CALIB) r[k] = [lo * CALIB[k], hi * CALIB[k]];
+  }
+  return r;
+}
 function uncertainty(cfg, n = 300, seed = 7, mission, ranges) {
-  ranges = ranges || UQ_RANGES;
+  ranges = ranges || uqRanges();
   const rnd = mulberry32(seed), keep = Object.assign({}, P), keepR = CELLS[cfg.cell].R25, mcn = MC_N; MC_N = 4000;
   const out = [];
   const ok5 = z => z.t >= DEFAULT_REQ.R5_s && z.Wh >= DEFAULT_REQ.R5_Wh;
@@ -1572,7 +1592,8 @@ function passport(cfg, mission, r) {
   const by = w => rnd(b.items.filter(i => i.item.includes(w) && !i.vehicle_side).reduce((a, i) => a + i.g, 0), 1);
   const lv = r.verdicts.filter(v => v[0] !== "C10").map(v => v[2]), cnt = x => lv.filter(v => v === x).length, id = designId(cfg);
   return {
-    design_id: id, engine_version: "3.0",
+    design_id: id, engine_version: ENGINE_VERSION,
+    calibrated_parameters: Object.keys(CALIB).filter(k => k !== "OCV").sort(),
     status: "design-stage draft: BPAN not issued (assigned by the producer at manufacture)",
     BMI: {producer: "to be assigned by the producer on the BPAN portal"},
     BDS: {chemistry: (c.chem === "LFP" ? "Li-ion LFP" : "Li-ion") + `, ${c.fmt} cylindrical`, cell: cfg.cell, configuration: `${d.NS}S${d.NP}P`,
@@ -1641,7 +1662,7 @@ function ais156Readiness(cfg, mission, r) {
 }
 
 const API = {CELLS, PARAMS, P, COOL, COOL_LABEL, REFERENCE, BMS_OPT, DEFAULT_MISSION, DEFAULT_REQ, MARGIN_K,
-             get CALIB() { return CALIB; }, get OCV() { return OCV; },
+             get CALIB() { return CALIB; }, get OCV() { return OCV; }, get CALIB_SOURCE() { return CALIB_SOURCE; }, CELLS_DS, uqRanges, UQ_CAL_FACTORS,
              loadCalibration, mulberry32, currentShareMC, build, sim, missionProfile, maxDerate, maxConstCurrent,
              charge, bom, geometry, inr, balancing, verdicts, trace, evaluate, label, uncertainty, designSearch, quickEval, targetFinder, conditionRun, missionOutcome, whatIfCurrent, whatIfCoolant, withCoolantOffset, COOLANT_SUPPORTED_K, AGES, TDIS_BASIS, T_CELL_CEILING_C, SEARCH_CELLS, UQ_RANGES, UQ_RANGES_LIT_CONSERVATIVE, SEARCH_SPACE, cyclesToRetention, CYCLE_LIFE_ANCHOR, bootstrapCi, compareDesignsHolm, thermalRunawayMargin, THERMAL_RUNAWAY_ONSET_C, AI_SPACE, AI_THRESHOLD_C, aiT40, gpFit, gpPredict, aiCopilot, aiCopilotStart, aiCopilotStep, aiCopilotFinish, CITY_CLIMATE, CLIMATE_SOURCE, climateCheck, climateAt, climateSummary, designId, passport, femBounded, ais156Readiness, FEM_G_RANGE, FEM_G_RATIO,
              ENGINE_VERSION, HORIZONS, verdictContract, horizonRun, horizonVerdict, currentRange, costScope, smallestChange, assumptionCrossing, designDelta,
@@ -1653,14 +1674,19 @@ if (typeof module !== "undefined" && module.exports) module.exports = API; else 
 
 
 </script>
+<script id="benchcal">
+window.BESS_BENCH_CAL = {"file":"calib.json","values":{"Q_cell":2.76,"cp_cell":1246.0,"R25":0.01708,"R_p":0.00358,"tau_p":17.6,"soc_gain":0.39,"R_T_slope":0.0124,"R_ic_Ni":0.00323,"R_ic_CuNi":0.00081},"report":"calib.json · bench report BESSTwinLabBenchTestReportVerified.pdf, page 13 (Molicel P28A cell B-02, tests T1–T7)","still_asm":["coolant offset above ambient (radiator test pending)","cold-plate conductance (plate test pending)","cell-to-cell spread (4 cells tested; at least 30 needed)"]};
+</script>
 <script>
 (function () {
 "use strict";
 const B = window.BESS;
+// start in the bench-calibrated state (calib.json: Molicel P28A cell B-02, T1-T7), as bess_platform.py does; "Back to assumptions" = pre-bench
+const BENCH = window.BESS_BENCH_CAL || null; if (BENCH && !/[?&]cal=none(&|$)/.test(location.search)) B.loadCalibration(BENCH.values, BENCH.file);   // ?cal=none: pre-bench reference
 const $ = s => document.querySelector(s);
 const state = {
   A: Object.assign({bms: "standard"}, B.REFERENCE["R-B 4S5P low-loss"]), B: Object.assign({bms: "standard"}, B.REFERENCE["Baseline"]),
-  presetA: "R-B 4S5P low-loss", presetB: "Baseline", view: "25", res: {}, calibName: null,
+  presetA: "R-B 4S5P low-loss", presetB: "Baseline", view: "25", res: {}, calibName: BENCH ? "calib.json (bench test, Molicel P28A cell B-02)" : null,
 };
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const units = t => String(t).replace(/(\d) C\b/g, "$1 °C").replace(/ cm3\b/g, " cm³").replace(/mOhm/g, "mΩ").replace(/<=/g, "≤").replace(/>=/g, "≥");
@@ -2243,7 +2269,7 @@ function selectRule(id, scroll) { state.selRule = id; document.querySelectorAll(
 $("#checks").addEventListener("click", e => { const b = e.target.closest("button.rbtn"); if (b) selectRule(b.dataset.rule, true); });
 
 // ---- Round-2 final: open a Studio scenario here, and return to it ----
-const STUDIO_BASE = () => ($("#nav-studio").getAttribute("href") || "studio.html").split("#")[0];
+const STUDIO_BASE = () => ($("#nav-studio").getAttribute("href") || "studio.html").split("#")[0].split("?")[0];
 const scnDefaults = () => ({drone: {cfg: B.REFERENCE["R-B 4S5P low-loss"], mission: B.DEFAULT_MISSION, req: B.DEFAULT_REQ}});
 function currentScenario() {
   const s = state.scn ? Object.assign({}, state.scn.s) : {v: B.SCENARIO_VERSION, product: "drone", amb: 40, age: "new", horizon: "endurance", k: 1, head: B.MARGIN_K, scope: "module", req: Object.assign({}, state.req), mission: mission()};
@@ -2252,7 +2278,8 @@ function currentScenario() {
   if (!sm || ["burst", "base", "burst_s", "period_s"].some(k => Math.abs(m[k] - sm[k]) > 1e-9)) { s.mission = m; s.k = 1; }   // edited here: the edited mission is the new original
   return s;
 }
-function studioLink() { return STUDIO_BASE() + "#s=" + B.encodeScenario(currentScenario()); }
+const CAL_QS = /[?&]cal=none(&|$)/.test(location.search) ? "?cal=none" : "";   // ?cal=none (pre-bench reference) follows the user back to the Studio
+function studioLink() { return STUDIO_BASE() + CAL_QS + "#s=" + B.encodeScenario(currentScenario()); }
 function showScenario() {
   const el = $("#scnbar"), z = state.scn; if (!z) { el.hidden = true; return; }
   const s = z.s, esc = t => String(t).replace(/[&<>"]/g, ch => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[ch]));

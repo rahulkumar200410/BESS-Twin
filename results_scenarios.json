@@ -38,39 +38,39 @@
    "no_hard_failure_excluding_budget": 8,
    "within_budget_and_no_hard_failure": 7,
    "complete_the_mission": 7,
-   "meet_every_selected_target": 0,
-   "qualifying_design": null,
-   "closest_design": {
-    "label": "4S5P Molicel P28A, Cu-Ni busbar, passive balancing, liquid cold plates, low-loss BMS",
-    "inr": 18216,
-    "inr_system": 21541,
-    "mass_g": 1434,
-    "mass_system_g": 1744,
-    "peak": 58.18646646837122,
-    "head": 1.813533531628778,
-    "t": 760.25,
-    "Wh": 189.78746178669311,
+   "meet_every_selected_target": 7,
+   "qualifying_design": {
+    "label": "4S5P Molicel P28A, Ni busbar, passive balancing, liquid cold plates",
+    "inr": 16388,
+    "inr_system": 19713,
+    "mass_g": 1393,
+    "mass_system_g": 1703,
+    "peak": 55.92871794484094,
+    "head": 4.07128205515906,
+    "t": 748.25,
+    "Wh": 189.15034164443372,
     "reason": "capacity exhausted",
-    "outcome": "marginal",
-    "outcome_text": "Meets minimum duration and energy, misses preferred thermal margin",
-    "warns": [],
-    "marginal": [
-     "R4 / C1"
+    "outcome": "met",
+    "outcome_text": "Capacity exhausted after meeting the minimum mission",
+    "warns": [
+     "C4"
     ],
+    "marginal": [],
     "fails": []
    },
+   "closest_design": null,
    "most_common_hard_failures": [
     [
      "R4 / C1",
-     424
+     380
     ],
     [
      "C5",
-     384
+     360
     ],
     [
      "R11",
-     364
+     328
     ],
     [
      "R6",
@@ -81,7 +81,7 @@
      280
     ]
    ],
-   "pick_label": "4S5P Molicel P28A, Cu-Ni busbar, passive balancing, liquid cold plates, low-loss BMS"
+   "pick_label": "4S5P Molicel P28A, Ni busbar, passive balancing, liquid cold plates"
   },
   "eol_40C": {
    "battery": "eol",
@@ -91,7 +91,7 @@
    "within_budget": 440,
    "no_hard_failure_excluding_budget": 8,
    "within_budget_and_no_hard_failure": 7,
-   "complete_the_mission": 0,
+   "complete_the_mission": 7,
    "meet_every_selected_target": 0,
    "qualifying_design": null,
    "closest_design": {
@@ -100,31 +100,29 @@
     "inr_system": 21541,
     "mass_g": 1434,
     "mass_system_g": 1744,
-    "peak": 60.00313244980286,
-    "head": -0.003132449802862425,
-    "t": 314.75,
-    "Wh": 83.84335470624447,
-    "reason": "hot-cell limit",
-    "outcome": "thermal_cutoff",
-    "outcome_text": "Thermal cutoff before 480 s and 100 Wh",
+    "peak": 57.82613223998066,
+    "head": 2.1738677600193412,
+    "t": 600.0,
+    "Wh": 147.5598757249609,
+    "reason": "undervoltage cutoff",
+    "outcome": "marginal",
+    "outcome_text": "Meets minimum duration and energy, misses preferred thermal margin",
     "warns": [],
-    "marginal": [
-     "R4 / C1"
-    ],
+    "marginal": [],
     "fails": []
    },
    "most_common_hard_failures": [
     [
      "R4 / C1",
-     424
+     380
     ],
     [
      "C5",
-     384
+     360
     ],
     [
      "R11",
-     364
+     328
     ],
     [
      "R6",
@@ -153,34 +151,32 @@
     "inr_system": 19713,
     "mass_g": 1393,
     "mass_system_g": 1703,
-    "peak": 50.66934274585521,
-    "head": 9.33065725414479,
+    "peak": 45.855500941739294,
+    "head": 14.144499058260706,
     "t": 600.0,
-    "Wh": 140.50095976214286,
+    "Wh": 143.8654761469026,
     "reason": "undervoltage cutoff",
     "outcome": "met",
     "outcome_text": "Voltage cutoff after meeting the minimum mission",
     "warns": [
      "C4"
     ],
-    "marginal": [
-     "R4 / C1"
-    ],
+    "marginal": [],
     "fails": []
    },
    "closest_design": null,
    "most_common_hard_failures": [
     [
      "R4 / C1",
-     424
+     380
     ],
     [
      "C5",
-     384
+     360
     ],
     [
      "R11",
-     364
+     328
     ],
     [
      "R6",
@@ -199,10 +195,10 @@
    "battery": "new",
    "ambient_C": 25.0,
    "current_scale": 1.0,
-   "runtime_s": 760.25,
-   "energy_Wh": 187.04,
-   "hottest_cell_peak_C": 45.38,
-   "headroom_to_ceiling_C": 14.62,
+   "runtime_s": 748.25,
+   "energy_Wh": 188.97,
+   "hottest_cell_peak_C": 41.32,
+   "headroom_to_ceiling_C": 18.68,
    "stop_reason": "capacity exhausted",
    "reached_ceiling_at_s": null,
    "outcome": "met",
@@ -212,23 +208,23 @@
    "battery": "new",
    "ambient_C": 40.0,
    "current_scale": 1.0,
-   "runtime_s": 760.25,
-   "energy_Wh": 189.79,
-   "hottest_cell_peak_C": 58.19,
-   "headroom_to_ceiling_C": 1.81,
+   "runtime_s": 748.25,
+   "energy_Wh": 191.03,
+   "hottest_cell_peak_C": 54.81,
+   "headroom_to_ceiling_C": 5.19,
    "stop_reason": "capacity exhausted",
    "reached_ceiling_at_s": null,
-   "outcome": "marginal",
-   "outcome_text": "Meets minimum duration and energy, misses preferred thermal margin"
+   "outcome": "met",
+   "outcome_text": "Capacity exhausted after meeting the minimum mission"
   },
   {
    "battery": "eol",
    "ambient_C": 25.0,
    "current_scale": 1.0,
    "runtime_s": 600.0,
-   "energy_Wh": 141.74,
-   "hottest_cell_peak_C": 49.83,
-   "headroom_to_ceiling_C": 10.17,
+   "energy_Wh": 145.27,
+   "hottest_cell_peak_C": 44.92,
+   "headroom_to_ceiling_C": 15.08,
    "stop_reason": "undervoltage cutoff",
    "reached_ceiling_at_s": null,
    "outcome": "met",
@@ -238,31 +234,31 @@
    "battery": "eol",
    "ambient_C": 40.0,
    "current_scale": 1.0,
-   "runtime_s": 314.75,
-   "energy_Wh": 83.84,
-   "hottest_cell_peak_C": 60.0,
-   "headroom_to_ceiling_C": 0.0,
-   "stop_reason": "hot-cell limit",
-   "reached_ceiling_at_s": 314.75,
-   "outcome": "thermal_cutoff",
-   "outcome_text": "Thermal cutoff before 480 s and 100 Wh"
+   "runtime_s": 600.0,
+   "energy_Wh": 147.56,
+   "hottest_cell_peak_C": 57.83,
+   "headroom_to_ceiling_C": 2.17,
+   "stop_reason": "undervoltage cutoff",
+   "reached_ceiling_at_s": null,
+   "outcome": "marginal",
+   "outcome_text": "Meets minimum duration and energy, misses preferred thermal margin"
   }
  ],
  "rb_four_cases_note": "R11 (formal) checks end of life at 25 C and stays as defined; the end-of-life 40 C case is an additional combined stress test.",
  "new_cell_derate_applied_to_aged_40C": {
-  "current_scale_from_new_cells": 0.9554687500000001,
+  "current_scale_from_new_cells": 1.0,
   "run": {
    "battery": "eol",
    "ambient_C": 40.0,
-   "current_scale": 0.9554687500000001,
-   "runtime_s": 318.5,
-   "energy_Wh": 82.42,
-   "hottest_cell_peak_C": 60.02,
-   "headroom_to_ceiling_C": -0.02,
-   "stop_reason": "hot-cell limit",
-   "reached_ceiling_at_s": 318.5,
-   "outcome": "thermal_cutoff",
-   "outcome_text": "Thermal cutoff before 480 s and 100 Wh"
+   "current_scale": 1.0,
+   "runtime_s": 600.0,
+   "energy_Wh": 147.56,
+   "hottest_cell_peak_C": 57.83,
+   "headroom_to_ceiling_C": 2.17,
+   "stop_reason": "undervoltage cutoff",
+   "reached_ceiling_at_s": null,
+   "outcome": "marginal",
+   "outcome_text": "Meets minimum duration and energy, misses preferred thermal margin"
   }
  },
  "what_if": {
@@ -271,36 +267,36 @@
    "ambient_C": 40.0,
    "reduce_current": {
     "reachable": true,
-    "current_scale": 0.9557429112493994,
+    "current_scale": 1.0,
     "burst_A": [
      140.0,
-     133.8
+     140.0
     ],
     "base_A": [
      60.0,
-     57.3
+     60.0
     ],
     "original": {
      "battery": "new",
      "ambient_C": 40.0,
      "current_scale": 1.0,
-     "runtime_s": 760.25,
-     "energy_Wh": 189.79,
-     "hottest_cell_peak_C": 58.19,
-     "headroom_to_ceiling_C": 1.81,
+     "runtime_s": 748.25,
+     "energy_Wh": 191.03,
+     "hottest_cell_peak_C": 54.81,
+     "headroom_to_ceiling_C": 5.19,
      "stop_reason": "capacity exhausted",
      "reached_ceiling_at_s": null,
-     "outcome": "marginal",
-     "outcome_text": "Meets minimum duration and energy, misses preferred thermal margin"
+     "outcome": "met",
+     "outcome_text": "Capacity exhausted after meeting the minimum mission"
     },
     "revised": {
      "battery": "new",
      "ambient_C": 40.0,
-     "current_scale": 0.9557429112493994,
-     "runtime_s": 799.0,
-     "energy_Wh": 190.6,
-     "hottest_cell_peak_C": 57.0,
-     "headroom_to_ceiling_C": 3.0,
+     "current_scale": 1.0,
+     "runtime_s": 748.25,
+     "energy_Wh": 191.03,
+     "hottest_cell_peak_C": 54.81,
+     "headroom_to_ceiling_C": 5.19,
      "stop_reason": "capacity exhausted",
      "reached_ceiling_at_s": null,
      "outcome": "met",
@@ -317,15 +313,15 @@
     "cost_of_cooling_change": "unknown",
     "budget_feasibility": "unverified",
     "supported_solution": true,
-    "required_coolant_above_ambient_K": 3.63,
+    "required_coolant_above_ambient_K": 5.0,
     "revised": {
      "battery": "new",
      "ambient_C": 40.0,
      "current_scale": 1.0,
-     "runtime_s": 760.25,
-     "energy_Wh": 189.59,
-     "hottest_cell_peak_C": 57.0,
-     "headroom_to_ceiling_C": 3.0,
+     "runtime_s": 748.25,
+     "energy_Wh": 191.03,
+     "hottest_cell_peak_C": 54.81,
+     "headroom_to_ceiling_C": 5.19,
      "stop_reason": "capacity exhausted",
      "reached_ceiling_at_s": null,
      "outcome": "met",
@@ -338,40 +334,40 @@
    "ambient_C": 40.0,
    "reduce_current": {
     "reachable": true,
-    "current_scale": 0.812683980166912,
+    "current_scale": 0.965729645639658,
     "burst_A": [
      140.0,
-     113.8
+     135.2
     ],
     "base_A": [
      60.0,
-     48.8
+     57.9
     ],
     "original": {
      "battery": "eol",
      "ambient_C": 40.0,
      "current_scale": 1.0,
-     "runtime_s": 314.75,
-     "energy_Wh": 83.84,
-     "hottest_cell_peak_C": 60.0,
-     "headroom_to_ceiling_C": 0.0,
-     "stop_reason": "hot-cell limit",
-     "reached_ceiling_at_s": 314.75,
-     "outcome": "thermal_cutoff",
-     "outcome_text": "Thermal cutoff before 480 s and 100 Wh"
+     "runtime_s": 600.0,
+     "energy_Wh": 147.56,
+     "hottest_cell_peak_C": 57.83,
+     "headroom_to_ceiling_C": 2.17,
+     "stop_reason": "undervoltage cutoff",
+     "reached_ceiling_at_s": null,
+     "outcome": "marginal",
+     "outcome_text": "Meets minimum duration and energy, misses preferred thermal margin"
     },
     "revised": {
      "battery": "eol",
      "ambient_C": 40.0,
-     "current_scale": 0.812683980166912,
-     "runtime_s": 747.0,
-     "energy_Wh": 150.56,
+     "current_scale": 0.965729645639658,
+     "runtime_s": 602.75,
+     "energy_Wh": 144.9,
      "hottest_cell_peak_C": 57.0,
      "headroom_to_ceiling_C": 3.0,
-     "stop_reason": "capacity exhausted",
+     "stop_reason": "undervoltage cutoff",
      "reached_ceiling_at_s": null,
      "outcome": "met",
-     "outcome_text": "Capacity exhausted after meeting the minimum mission"
+     "outcome_text": "Voltage cutoff after meeting the minimum mission"
     },
     "note": "Revised mission: the burst and base current are lower than the original requirement. Whether the drone can accept that is the application owner's decision."
    },
@@ -383,10 +379,21 @@
     ],
     "cost_of_cooling_change": "unknown",
     "budget_feasibility": "unverified",
-    "supported_solution": false,
-    "required_coolant_above_ambient_K": null,
-    "unsupported_extrapolation_K": -1.035,
-    "note": "Even coolant 2 K above ambient (the coolest the model supports) does not meet the target at full current. The extrapolated value would need coolant below ambient, i.e. a chiller; that is outside the model's supported range."
+    "supported_solution": true,
+    "required_coolant_above_ambient_K": 4.016,
+    "revised": {
+     "battery": "eol",
+     "ambient_C": 40.0,
+     "current_scale": 1.0,
+     "runtime_s": 600.0,
+     "energy_Wh": 147.45,
+     "hottest_cell_peak_C": 57.0,
+     "headroom_to_ceiling_C": 3.0,
+     "stop_reason": "undervoltage cutoff",
+     "reached_ceiling_at_s": null,
+     "outcome": "met",
+     "outcome_text": "Voltage cutoff after meeting the minimum mission"
+    }
    }
   }
  },
@@ -402,8 +409,8 @@
     3.0,
     7.0
    ],
-   "below_ceiling": 0.7866666666666666,
-   "keep_full_3C_headroom": 0.31666666666666665,
+   "below_ceiling": 0.9866666666666667,
+   "keep_full_3C_headroom": 0.7566666666666667,
    "source": "results_uq_RB.json"
   },
   "wider_literature": {
@@ -411,42 +418,42 @@
     3.0,
     15.0
    ],
-   "below_ceiling": 0.32666666666666666,
-   "keep_full_3C_headroom": 0.10666666666666667,
+   "below_ceiling": 0.56,
+   "keep_full_3C_headroom": 0.26666666666666666,
    "top_driver": [
     "sink_offset_liquid",
-    0.6929698919761084
+    0.8488326480331548
    ],
    "source": "results_uq_RB_lit_conservative.json"
   },
   "other_ranges": {
    "cp_cell": [
-    850.0,
-    1050.0
+    946.96,
+    1246.0
    ],
    "R_T_slope": [
-    0.01,
-    0.02
+    0.011036,
+    0.014012
    ],
    "soc_gain": [
-    0.3,
-    0.9
+    0.273,
+    0.507
    ],
    "R_p": [
-    0.005,
-    0.011
+    0.0030072,
+    0.0060144
    ],
    "tau_p": [
-    20.0,
-    40.0
+    11.968,
+    29.92
    ],
    "R_ic_CuNi": [
-    0.0005,
-    0.0012
+    0.0006966,
+    0.0009477
    ],
    "R_ic_Ni": [
-    0.002,
-    0.004
+    0.002907,
+    0.0037145
    ],
    "cell_sigma": [
     0.05,
@@ -457,7 +464,7 @@
     1.25
    ],
    "R25_scale": [
-    0.9,
+    0.97,
     1.1
    ]
   },
@@ -465,24 +472,24 @@
  },
  "cost_boundary": {
   "R-B": {
-   "headroom_40C_raw": 1.813533531628778,
+   "headroom_40C_raw": 5.191441572481352,
    "module_inr": 18216,
    "module_kg": 1.434,
    "module_plus_vehicle_loop_inr": 21541,
    "module_plus_vehicle_loop_kg": 1.744,
-   "headroom_40C": 1.81
+   "headroom_40C": 5.19
   },
   "R-C": {
-   "headroom_40C_raw": 0.7580605057353225,
+   "headroom_40C_raw": 4.07128205515906,
    "module_inr": 17148,
    "module_kg": 1.403,
    "module_plus_vehicle_loop_inr": 20473,
    "module_plus_vehicle_loop_kg": 1.713,
-   "headroom_40C": 0.76
+   "headroom_40C": 4.07
   },
   "R-B_minus_R-C": {
    "extra_inr": 1068,
-   "extra_headroom_C": 1.055
+   "extra_headroom_C": 1.12
   },
   "note": "The Rs 19,000 target (R7) applies to the module. Whether the vehicle already provides a coolant loop is a question for the vehicle integration / thermal lead in a design review; if it must be bought, the system figure applies."
  }

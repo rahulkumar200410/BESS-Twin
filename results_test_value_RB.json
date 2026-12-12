@@ -1,45 +1,45 @@
 {
  "outcome": "R4m",
  "n": 1000,
- "p_pass": 0.268,
- "entropy_bits": 0.8385800999954849,
+ "p_pass": 0.731,
+ "entropy_bits": 0.8400260364931234,
  "per_input": {
-  "cp_cell": 0.010258369958995983,
-  "R_T_slope": 0.04541990095677639,
-  "soc_gain": 0.0019435192456556116,
-  "R_p": 0.04417875111733793,
-  "tau_p": 0.002550211408189229,
-  "R_ic_CuNi": 0.00519152030572223,
-  "R_ic_Ni": 0.0038594322622926835,
-  "sink_offset_liquid": 0.1092382879902416,
-  "cell_sigma": 0.0895464905937926,
-  "cool_scale": 0.10575188652170775,
-  "R25_scale": 0.024167977348426573
+  "cp_cell": 0.029367239704651937,
+  "R_T_slope": 0.014872552697064445,
+  "soc_gain": 0.0014724263765630852,
+  "R_p": 0.02583055796454714,
+  "tau_p": 0.0010148408583418034,
+  "R_ic_CuNi": 0.001480744987380822,
+  "R_ic_Ni": 0.0011731834981737466,
+  "sink_offset_liquid": 0.13481768850367426,
+  "cell_sigma": 0.07465695759598912,
+  "cool_scale": 0.1407588794436615,
+  "R25_scale": 0.014785543953146574
  },
  "tests": [
-  {
-   "test": "Radiator / coolant-loop test",
-   "inputs": [
-    "sink_offset_liquid"
-   ],
-   "driver": "sink_offset_liquid",
-   "info_bits": 0.1092382879902416,
-   "share": 0.13026577662745606,
-   "inr": 1500,
-   "bits_per_1000inr": 0.07282552532682773,
-   "kit": "pump + radiator loop, 2 thermometers"
-  },
   {
    "test": "Cold-plate conductance test",
    "inputs": [
     "cool_scale"
    ],
    "driver": "cool_scale",
-   "info_bits": 0.10575188652170775,
-   "share": 0.1261082710194019,
+   "info_bits": 0.1407588794436615,
+   "share": 0.16756490076342268,
    "inr": 2500,
-   "bits_per_1000inr": 0.0423007546086831,
+   "bits_per_1000inr": 0.0563035517774646,
    "kit": "one cold plate, heater block, 2 thermocouples"
+  },
+  {
+   "test": "Radiator / coolant-loop test",
+   "inputs": [
+    "sink_offset_liquid"
+   ],
+   "driver": "sink_offset_liquid",
+   "info_bits": 0.13481768850367426,
+   "share": 0.16049227362820903,
+   "inr": 1500,
+   "bits_per_1000inr": 0.0898784590024495,
+   "kit": "pump + radiator loop, 2 thermometers"
   },
   {
    "test": "T5 cell spread + busbar",
@@ -48,23 +48,23 @@
     "R_ic_CuNi"
    ],
    "driver": "cell_sigma",
-   "info_bits": 0.0895464905937926,
-   "share": 0.10678346718968736,
+   "info_bits": 0.07465695759598912,
+   "share": 0.08887457573060627,
    "inr": 9000,
-   "bits_per_1000inr": 0.009949610065976956,
+   "bits_per_1000inr": 0.008295217510665457,
    "kit": ">= 30 cells, mV meter"
   },
   {
-   "test": "T3 warm-ambient pulses",
+   "test": "T2 heating test",
    "inputs": [
-    "R_T_slope"
+    "cp_cell"
    ],
-   "driver": "R_T_slope",
-   "info_bits": 0.04541990095677639,
-   "share": 0.054162865249271885,
-   "inr": 300,
-   "bits_per_1000inr": 0.1513996698559213,
-   "kit": "cardboard warm box"
+   "driver": "cp_cell",
+   "info_bits": 0.029367239704651937,
+   "share": 0.034959916036950534,
+   "inr": 200,
+   "bits_per_1000inr": 0.1468361985232597,
+   "kit": "1 cell, 2 thermistors"
   },
   {
    "test": "T4 pulse test",
@@ -75,23 +75,23 @@
     "R25_scale"
    ],
    "driver": "R_p",
-   "info_bits": 0.04417875111733793,
-   "share": 0.052682804084637595,
+   "info_bits": 0.02583055796454714,
+   "share": 0.030749711130838974,
    "inr": 800,
-   "bits_per_1000inr": 0.05522343889667242,
+   "bits_per_1000inr": 0.032288197455683926,
    "kit": "1 cell, e-load, ESP32 + INA226"
   },
   {
-   "test": "T2 heating test",
+   "test": "T3 warm-ambient pulses",
    "inputs": [
-    "cp_cell"
+    "R_T_slope"
    ],
-   "driver": "cp_cell",
-   "info_bits": 0.010258369958995983,
-   "share": 0.012233023367775143,
-   "inr": 200,
-   "bits_per_1000inr": 0.051291849794979916,
-   "kit": "1 cell, 2 thermistors"
+   "driver": "R_T_slope",
+   "info_bits": 0.014872552697064445,
+   "share": 0.017704871100368797,
+   "inr": 300,
+   "bits_per_1000inr": 0.04957517565688148,
+   "kit": "cardboard warm box"
   }
  ]
 }

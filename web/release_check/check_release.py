@@ -17,9 +17,9 @@ async def main():
         h = functools.partial(http.server.SimpleHTTPRequestHandler, directory=os.path.join(ROOT, "docs"))
         h.log_message = lambda *a: None
         srv = http.server.ThreadingHTTPServer(("127.0.0.1", 8765), h); threading.Thread(target=srv.serve_forever, daemon=True).start()
-        S, C = "http://127.0.0.1:8765/studio.html", "http://127.0.0.1:8765/checker.html"
+        S, C = "http://127.0.0.1:8765/studio.html?cal=none", "http://127.0.0.1:8765/checker.html?cal=none"   # pre-bench reference values below
     else:
-        S, C = "file://" + os.path.join(ROOT, "bess_studio.html"), "file://" + os.path.join(ROOT, "bess_dashboard.html")
+        S, C = "file://" + os.path.join(ROOT, "bess_studio.html") + "?cal=none", "file://" + os.path.join(ROOT, "bess_dashboard.html") + "?cal=none"
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=CHROME, args=["--no-sandbox"])
         ctx = await b.new_context(viewport={"width": 1366, "height": 900}, accept_downloads=True)

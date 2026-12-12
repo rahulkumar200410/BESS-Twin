@@ -11,6 +11,7 @@ const CELLS = {
   "A123 ANR26650M1B": {fmt:"26650", chem:"LFP", Q:2.5, Vnom:3.3, Vmax:3.6, Vmin:2.0, R25:0.010, Imax:50.0, Ichg_max:10.0, m:0.076, D:26.0, H:65.0, Tchg:[0,55], Tdis:[-30,55], usd:5.0, asm:["usd","R25","Tchg","ocv"],
     ocv:[[0.0,2.80],[0.05,3.10],[0.10,3.20],[0.20,3.25],[0.40,3.28],[0.50,3.29],[0.60,3.30],[0.80,3.32],[0.90,3.34],[1.0,3.45]]},
 };
+const CELLS_DS = JSON.parse(JSON.stringify(CELLS));   // the library as the data sheets give it (the "before" of a calibration)
 
 
 // What each datasheet's upper discharge temperature refers to (audit, Dec 2026). The engine's hottest-cell
@@ -53,20 +54,27 @@ const PARAMS = {
 const CALIB_CELL = "Molicel P28A";
 const P = {}; for (const k in PARAMS) P[k] = PARAMS[k][0];
 let CALIB = {};
+let CALIB_SOURCE = null;   // label of the calibration in force (null = data-sheet and ASM values only)
 const OCV0 = [[0.0,3.00],[0.05,3.25],[0.10,3.38],[0.20,3.50],[0.40,3.64],[0.50,3.70],[0.60,3.78],[0.80,3.97],[0.90,4.07],[1.0,4.20]];
 let OCV = OCV0.slice();
 
-function loadCalibration(obj) {
+// Twin of load_calibration() in bess_platform.py: always starts from the data-sheet values; Q_cell and R25 are
+// written into the bench cell's library entry, so code that scales a cell's resistance scales the calibrated value.
+function loadCalibration(obj, source) {
   CALIB = {};
   for (const k in PARAMS) P[k] = PARAMS[k][0];
   OCV = OCV0.slice();
-  for (const k in obj) {
+  CELLS[CALIB_CELL].Q = CELLS_DS[CALIB_CELL].Q; CELLS[CALIB_CELL].R25 = CELLS_DS[CALIB_CELL].R25;
+  for (const k in (obj || {})) {
     if (k in P || k === "Q_cell" || k === "R25" || k === "OCV") {
       CALIB[k] = obj[k];
       if (k in P) P[k] = obj[k];
     }
   }
+  if ("Q_cell" in CALIB) CELLS[CALIB_CELL].Q = CALIB.Q_cell;
+  if ("R25" in CALIB) CELLS[CALIB_CELL].R25 = CALIB.R25;
   if (CALIB.OCV) OCV = CALIB.OCV.map(x => [x[0], x[1]]);
+  CALIB_SOURCE = Object.keys(CALIB).length ? (source || "inline") : null;
   MC_CACHE.clear();
 }
 
@@ -145,8 +153,7 @@ function currentShareMC(R25, R_ic, NP, n, seed = 1) {
 }
 
 function build(cfg, mission) {
-  const c = Object.assign({}, CELLS[cfg.cell]);
-  if (cfg.cell === CALIB_CELL) { if ("Q_cell" in CALIB) c.Q = CALIB.Q_cell; if ("R25" in CALIB) c.R25 = CALIB.R25; }
+  const c = Object.assign({}, CELLS[cfg.cell]);   // a calibration is already in the library entry (loadCalibration)
   const NS = cfg.NS | 0, NP = cfg.NP | 0, N = NS * NP, s = N / 16.0;
   const cool = Object.assign({}, COOL[cfg.cooling]);
   for (const k of ["G_ca", "G_cp", "G_pa", "m"]) if (k in cool) cool[k] *= s;
@@ -419,8 +426,21 @@ const UQ_RANGES = {cp_cell:[850.0,1050.0], R_T_slope:[0.010,0.020], soc_gain:[0.
 // and design doc 5.10). Widens sink_offset_liquid to 3-15 K per the air-cooled-heat-exchanger approach
 // temperature in Rules of Thumb for Chemical Engineers (Hall, 5th ed., 2012); everything else unchanged.
 const UQ_RANGES_LIT_CONSERVATIVE = Object.assign({}, UQ_RANGES, {sink_offset_liquid: [3.0, 15.0]});
+// Bench calibration: a calibrated parameter is drawn from a range around its fitted value (factors and basis:
+// UQ_CAL_FACTORS in bess_platform.py); uncalibrated parameters keep their ASM ranges.
+const UQ_CAL_FACTORS = {cp_cell:[0.76,1.00], R25_scale:[0.97,1.10], R_p:[0.84,1.68], tau_p:[0.68,1.70], soc_gain:[0.70,1.30],
+  R_T_slope:[0.89,1.13], R_ic_Ni:[0.90,1.15], R_ic_CuNi:[0.86,1.17]};
+function uqRanges(litConservative) {
+  const r = Object.assign({}, litConservative ? UQ_RANGES_LIT_CONSERVATIVE : UQ_RANGES);
+  for (const k in UQ_CAL_FACTORS) {
+    const [lo, hi] = UQ_CAL_FACTORS[k];
+    if (k === "R25_scale") { if ("R25" in CALIB) r[k] = [lo, hi]; }
+    else if (k in CALIB) r[k] = [lo * CALIB[k], hi * CALIB[k]];
+  }
+  return r;
+}
 function uncertainty(cfg, n = 300, seed = 7, mission, ranges) {
-  ranges = ranges || UQ_RANGES;
+  ranges = ranges || uqRanges();
   const rnd = mulberry32(seed), keep = Object.assign({}, P), keepR = CELLS[cfg.cell].R25, mcn = MC_N; MC_N = 4000;
   const out = [];
   const ok5 = z => z.t >= DEFAULT_REQ.R5_s && z.Wh >= DEFAULT_REQ.R5_Wh;
@@ -1103,7 +1123,8 @@ function passport(cfg, mission, r) {
   const by = w => rnd(b.items.filter(i => i.item.includes(w) && !i.vehicle_side).reduce((a, i) => a + i.g, 0), 1);
   const lv = r.verdicts.filter(v => v[0] !== "C10").map(v => v[2]), cnt = x => lv.filter(v => v === x).length, id = designId(cfg);
   return {
-    design_id: id, engine_version: "3.0",
+    design_id: id, engine_version: ENGINE_VERSION,
+    calibrated_parameters: Object.keys(CALIB).filter(k => k !== "OCV").sort(),
     status: "design-stage draft: BPAN not issued (assigned by the producer at manufacture)",
     BMI: {producer: "to be assigned by the producer on the BPAN portal"},
     BDS: {chemistry: (c.chem === "LFP" ? "Li-ion LFP" : "Li-ion") + `, ${c.fmt} cylindrical`, cell: cfg.cell, configuration: `${d.NS}S${d.NP}P`,
@@ -1172,7 +1193,7 @@ function ais156Readiness(cfg, mission, r) {
 }
 
 const API = {CELLS, PARAMS, P, COOL, COOL_LABEL, REFERENCE, BMS_OPT, DEFAULT_MISSION, DEFAULT_REQ, MARGIN_K,
-             get CALIB() { return CALIB; }, get OCV() { return OCV; },
+             get CALIB() { return CALIB; }, get OCV() { return OCV; }, get CALIB_SOURCE() { return CALIB_SOURCE; }, CELLS_DS, uqRanges, UQ_CAL_FACTORS,
              loadCalibration, mulberry32, currentShareMC, build, sim, missionProfile, maxDerate, maxConstCurrent,
              charge, bom, geometry, inr, balancing, verdicts, trace, evaluate, label, uncertainty, designSearch, quickEval, targetFinder, conditionRun, missionOutcome, whatIfCurrent, whatIfCoolant, withCoolantOffset, COOLANT_SUPPORTED_K, AGES, TDIS_BASIS, T_CELL_CEILING_C, SEARCH_CELLS, UQ_RANGES, UQ_RANGES_LIT_CONSERVATIVE, SEARCH_SPACE, cyclesToRetention, CYCLE_LIFE_ANCHOR, bootstrapCi, compareDesignsHolm, thermalRunawayMargin, THERMAL_RUNAWAY_ONSET_C, AI_SPACE, AI_THRESHOLD_C, aiT40, gpFit, gpPredict, aiCopilot, aiCopilotStart, aiCopilotStep, aiCopilotFinish, CITY_CLIMATE, CLIMATE_SOURCE, climateCheck, climateAt, climateSummary, designId, passport, femBounded, ais156Readiness, FEM_G_RANGE, FEM_G_RATIO,
              ENGINE_VERSION, HORIZONS, verdictContract, horizonRun, horizonVerdict, currentRange, costScope, smallestChange, assumptionCrossing, designDelta,

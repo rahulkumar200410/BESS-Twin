@@ -346,9 +346,7 @@ class TestTraceability:
             tag_after = [row for row in r_after["trace"] if row[0] == "R1"][0][-1]
             assert tag_after == "calibrated"
         finally:
-            bp.CALIB.clear()
-            for k, v in bp.PARAMS.items():
-                bp.P[k] = v[0]
+            bp.load_calibration({})   # documented reset: data-sheet values, ASM parameters, default OCV
             os.unlink(path)
 
 

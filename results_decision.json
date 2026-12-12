@@ -13,51 +13,51 @@
  "horizons_RB_40C": {
   "new_task": {
    "t": 480.0,
-   "Wh": 126.382998,
-   "peak": 57.696101,
+   "Wh": 128.66823,
+   "peak": 54.284716,
    "t_peak": 320.0,
-   "headroom": 2.303899,
-   "Vmin": 12.810143,
+   "headroom": 5.715284,
+   "Vmin": 13.166856,
+   "reason": "profile complete",
+   "code": "met",
+   "limiting": null,
+   "text": "Meets 480 s and 100 Wh with the preferred thermal margin in the task window"
+  },
+  "new_endurance": {
+   "t": 748.25,
+   "Wh": 191.031762,
+   "peak": 54.808558,
+   "t_peak": 620.0,
+   "headroom": 5.191442,
+   "Vmin": 10.955663,
+   "reason": "capacity exhausted",
+   "code": "met",
+   "limiting": null,
+   "text": "Capacity exhausted after meeting the minimum mission"
+  },
+  "eol_task": {
+   "t": 480.0,
+   "Wh": 123.212383,
+   "peak": 57.826132,
+   "t_peak": 320.0,
+   "headroom": 2.173868,
+   "Vmin": 12.231018,
    "reason": "profile complete",
    "code": "marginal",
    "limiting": "thermal headroom",
    "text": "Meets minimum duration and energy, misses preferred thermal margin"
   },
-  "new_endurance": {
-   "t": 760.25,
-   "Wh": 189.787462,
-   "peak": 58.186466,
-   "t_peak": 620.0,
-   "headroom": 1.813534,
-   "Vmin": 10.548062,
-   "reason": "capacity exhausted",
+  "eol_endurance": {
+   "t": 600.0,
+   "Wh": 147.559876,
+   "peak": 57.826132,
+   "t_peak": 320.0,
+   "headroom": 2.173868,
+   "Vmin": 10.888328,
+   "reason": "undervoltage cutoff",
    "code": "marginal",
    "limiting": "thermal headroom",
    "text": "Meets minimum duration and energy, misses preferred thermal margin"
-  },
-  "eol_task": {
-   "t": 314.75,
-   "Wh": 83.843355,
-   "peak": 60.003132,
-   "t_peak": 314.75,
-   "headroom": -0.003132,
-   "Vmin": 11.919378,
-   "reason": "hot-cell limit",
-   "code": "thermal_cutoff",
-   "limiting": "thermal ceiling",
-   "text": "Thermal cutoff before 480 s and 100 Wh"
-  },
-  "eol_endurance": {
-   "t": 314.75,
-   "Wh": 83.843355,
-   "peak": 60.003132,
-   "t_peak": 314.75,
-   "headroom": -0.003132,
-   "Vmin": 11.919378,
-   "reason": "hot-cell limit",
-   "code": "thermal_cutoff",
-   "limiting": "thermal ceiling",
-   "text": "Thermal cutoff before 480 s and 100 Wh"
   }
  },
  "finder_counts_by_horizon": {
@@ -67,11 +67,11 @@
    "no_hard_failure_excluding_budget": 8,
    "within_budget_and_no_hard_failure": 7,
    "complete_the_mission": 7,
-   "meet_every_selected_target": 0,
-   "pick": "4S5P Molicel P28A, Cu-Ni busbar, passive balancing, liquid cold plates, low-loss BMS",
-   "pick_headroom": 2.303899,
-   "pick_shortfall_C": 0.696101,
-   "pick_outcome": "marginal"
+   "meet_every_selected_target": 7,
+   "pick": "4S5P Molicel P28A, Ni busbar, passive balancing, liquid cold plates",
+   "pick_headroom": 4.598746,
+   "pick_shortfall_C": -1.598746,
+   "pick_outcome": "met"
   },
   "new_endurance": {
    "searched": 640,
@@ -79,35 +79,35 @@
    "no_hard_failure_excluding_budget": 8,
    "within_budget_and_no_hard_failure": 7,
    "complete_the_mission": 7,
-   "meet_every_selected_target": 0,
-   "pick": "4S5P Molicel P28A, Cu-Ni busbar, passive balancing, liquid cold plates, low-loss BMS",
-   "pick_headroom": 1.813534,
-   "pick_shortfall_C": 1.186466,
-   "pick_outcome": "marginal"
+   "meet_every_selected_target": 7,
+   "pick": "4S5P Molicel P28A, Ni busbar, passive balancing, liquid cold plates",
+   "pick_headroom": 4.071282,
+   "pick_shortfall_C": -1.071282,
+   "pick_outcome": "met"
   },
   "eol_task": {
    "searched": 640,
    "within_budget": 440,
    "no_hard_failure_excluding_budget": 8,
    "within_budget_and_no_hard_failure": 7,
-   "complete_the_mission": 0,
+   "complete_the_mission": 7,
    "meet_every_selected_target": 0,
    "pick": "4S5P Molicel P28A, Cu-Ni busbar, passive balancing, liquid cold plates, low-loss BMS",
-   "pick_headroom": -0.003132,
-   "pick_shortfall_C": 3.003132,
-   "pick_outcome": "thermal_cutoff"
+   "pick_headroom": 2.173868,
+   "pick_shortfall_C": 0.826132,
+   "pick_outcome": "marginal"
   },
   "eol_endurance": {
    "searched": 640,
    "within_budget": 440,
    "no_hard_failure_excluding_budget": 8,
    "within_budget_and_no_hard_failure": 7,
-   "complete_the_mission": 0,
+   "complete_the_mission": 7,
    "meet_every_selected_target": 0,
    "pick": "4S5P Molicel P28A, Cu-Ni busbar, passive balancing, liquid cold plates, low-loss BMS",
-   "pick_headroom": -0.003132,
-   "pick_shortfall_C": 3.003132,
-   "pick_outcome": "thermal_cutoff"
+   "pick_headroom": 2.173868,
+   "pick_shortfall_C": 0.826132,
+   "pick_outcome": "marginal"
   }
  },
  "current_range_RB_40C": {
@@ -125,9 +125,9 @@
    },
    "intervals": [
     {
-     "lo": 0.795313,
+     "lo": 0.780625,
      "lo_binding": "energy",
-     "hi": 0.8325,
+     "hi": 0.965625,
      "hi_binding": "thermal headroom"
     }
    ],
@@ -135,13 +135,13 @@
     "k": 1.0,
     "burst_A": 140.0,
     "base_A": 60.0,
-    "t": 314.75,
-    "Wh": 83.843355,
-    "peak": 60.003132,
-    "headroom": -0.003132,
-    "reason": "hot-cell limit",
+    "t": 480.0,
+    "Wh": 123.212383,
+    "peak": 57.826132,
+    "headroom": 2.173868,
+    "reason": "profile complete",
     "ok": false,
-    "limiting": "thermal ceiling"
+    "limiting": "thermal headroom"
    },
    "compare": {
     "75%": {
@@ -149,9 +149,9 @@
      "burst_A": 105.0,
      "base_A": 45.0,
      "t": 480.0,
-     "Wh": 95.159316,
-     "peak": 54.85013,
-     "headroom": 5.14987,
+     "Wh": 96.631375,
+     "peak": 52.336321,
+     "headroom": 7.663679,
      "reason": "profile complete",
      "ok": false,
      "limiting": "energy"
@@ -161,9 +161,9 @@
      "burst_A": 112.0,
      "base_A": 48.0,
      "t": 480.0,
-     "Wh": 100.496172,
-     "peak": 56.130975,
-     "headroom": 3.869025,
+     "Wh": 102.149825,
+     "peak": 53.331174,
+     "headroom": 6.668826,
      "reason": "profile complete",
      "ok": true,
      "limiting": null
@@ -173,24 +173,24 @@
      "burst_A": 119.0,
      "base_A": 51.0,
      "t": 480.0,
-     "Wh": 105.724836,
-     "peak": 57.474163,
-     "headroom": 2.525837,
+     "Wh": 107.566685,
+     "peak": 54.379232,
+     "headroom": 5.620768,
      "reason": "profile complete",
-     "ok": false,
-     "limiting": "thermal headroom"
+     "ok": true,
+     "limiting": null
     },
     "100%": {
      "k": 1.0,
      "burst_A": 140.0,
      "base_A": 60.0,
-     "t": 314.75,
-     "Wh": 83.843355,
-     "peak": 60.003132,
-     "headroom": -0.003132,
-     "reason": "hot-cell limit",
+     "t": 480.0,
+     "Wh": 123.212383,
+     "peak": 57.826132,
+     "headroom": 2.173868,
+     "reason": "profile complete",
      "ok": false,
-     "limiting": "thermal ceiling"
+     "limiting": "thermal headroom"
     }
    }
   },
@@ -210,7 +210,13 @@
     {
      "lo": 0.3,
      "lo_binding": "scan limit",
-     "hi": 0.8125,
+     "hi": 0.909063,
+     "hi_binding": "thermal headroom"
+    },
+    {
+     "lo": 0.9175,
+     "lo_binding": "thermal headroom",
+     "hi": 0.965625,
      "hi_binding": "thermal headroom"
     }
    ],
@@ -218,23 +224,23 @@
     "k": 1.0,
     "burst_A": 140.0,
     "base_A": 60.0,
-    "t": 314.75,
-    "Wh": 83.843355,
-    "peak": 60.003132,
-    "headroom": -0.003132,
-    "reason": "hot-cell limit",
+    "t": 600.0,
+    "Wh": 147.559876,
+    "peak": 57.826132,
+    "headroom": 2.173868,
+    "reason": "undervoltage cutoff",
     "ok": false,
-    "limiting": "thermal ceiling"
+    "limiting": "thermal headroom"
    },
    "compare": {
     "75%": {
      "k": 0.75,
      "burst_A": 105.0,
      "base_A": 45.0,
-     "t": 816.0,
-     "Wh": 151.826777,
-     "peak": 55.127888,
-     "headroom": 4.872112,
+     "t": 803.25,
+     "Wh": 152.411542,
+     "peak": 52.719861,
+     "headroom": 7.280139,
      "reason": "capacity exhausted",
      "ok": true,
      "limiting": null
@@ -243,10 +249,10 @@
      "k": 0.8,
      "burst_A": 112.0,
      "base_A": 48.0,
-     "t": 760.25,
-     "Wh": 150.84015,
-     "peak": 56.59337,
-     "headroom": 3.40663,
+     "t": 748.25,
+     "Wh": 151.589141,
+     "peak": 53.82839,
+     "headroom": 6.17161,
      "reason": "capacity exhausted",
      "ok": true,
      "limiting": null
@@ -255,25 +261,25 @@
      "k": 0.85,
      "burst_A": 119.0,
      "base_A": 51.0,
-     "t": 710.75,
-     "Wh": 149.791883,
-     "peak": 58.311964,
-     "headroom": 1.688036,
+     "t": 699.5,
+     "Wh": 150.712083,
+     "peak": 55.103528,
+     "headroom": 4.896472,
      "reason": "capacity exhausted",
-     "ok": false,
-     "limiting": "thermal headroom"
+     "ok": true,
+     "limiting": null
     },
     "100%": {
      "k": 1.0,
      "burst_A": 140.0,
      "base_A": 60.0,
-     "t": 314.75,
-     "Wh": 83.843355,
-     "peak": 60.003132,
-     "headroom": -0.003132,
-     "reason": "hot-cell limit",
+     "t": 600.0,
+     "Wh": 147.559876,
+     "peak": 57.826132,
+     "headroom": 2.173868,
+     "reason": "undervoltage cutoff",
      "ok": false,
-     "limiting": "thermal ceiling"
+     "limiting": "thermal headroom"
     }
    }
   },
@@ -291,10 +297,10 @@
    },
    "intervals": [
     {
-     "lo": 0.7625,
+     "lo": 0.750938,
      "lo_binding": "energy",
-     "hi": 0.970312,
-     "hi_binding": "thermal headroom"
+     "hi": 1.0,
+     "hi_binding": "scan limit"
     }
    ],
    "original": {
@@ -302,12 +308,12 @@
     "burst_A": 140.0,
     "base_A": 60.0,
     "t": 480.0,
-    "Wh": 126.382998,
-    "peak": 57.696101,
-    "headroom": 2.303899,
+    "Wh": 128.66823,
+    "peak": 54.284716,
+    "headroom": 5.715284,
     "reason": "profile complete",
-    "ok": false,
-    "limiting": "thermal headroom"
+    "ok": true,
+    "limiting": null
    },
    "compare": {
     "75%": {
@@ -315,9 +321,9 @@
      "burst_A": 105.0,
      "base_A": 45.0,
      "t": 480.0,
-     "Wh": 98.578274,
-     "peak": 52.326126,
-     "headroom": 7.673874,
+     "Wh": 99.913965,
+     "peak": 50.238919,
+     "headroom": 9.761081,
      "reason": "profile complete",
      "ok": false,
      "limiting": "energy"
@@ -327,9 +333,9 @@
      "burst_A": 112.0,
      "base_A": 48.0,
      "t": 480.0,
-     "Wh": 104.304361,
-     "peak": 53.300096,
-     "headroom": 6.699904,
+     "Wh": 105.813555,
+     "peak": 50.967296,
+     "headroom": 9.032704,
      "reason": "profile complete",
      "ok": true,
      "limiting": null
@@ -339,9 +345,9 @@
      "burst_A": 119.0,
      "base_A": 51.0,
      "t": 480.0,
-     "Wh": 109.945167,
-     "peak": 54.325825,
-     "headroom": 5.674175,
+     "Wh": 111.637663,
+     "peak": 51.737015,
+     "headroom": 8.262985,
      "reason": "profile complete",
      "ok": true,
      "limiting": null
@@ -351,12 +357,12 @@
      "burst_A": 140.0,
      "base_A": 60.0,
      "t": 480.0,
-     "Wh": 126.382998,
-     "peak": 57.696101,
-     "headroom": 2.303899,
+     "Wh": 128.66823,
+     "peak": 54.284716,
+     "headroom": 5.715284,
      "reason": "profile complete",
-     "ok": false,
-     "limiting": "thermal headroom"
+     "ok": true,
+     "limiting": null
     }
    }
   },
@@ -376,31 +382,31 @@
     {
      "lo": 0.3,
      "lo_binding": "scan limit",
-     "hi": 0.955625,
-     "hi_binding": "thermal headroom"
+     "hi": 1.0,
+     "hi_binding": "scan limit"
     }
    ],
    "original": {
     "k": 1.0,
     "burst_A": 140.0,
     "base_A": 60.0,
-    "t": 760.25,
-    "Wh": 189.787462,
-    "peak": 58.186466,
-    "headroom": 1.813534,
+    "t": 748.25,
+    "Wh": 191.031762,
+    "peak": 54.808558,
+    "headroom": 5.191442,
     "reason": "capacity exhausted",
-    "ok": false,
-    "limiting": "thermal headroom"
+    "ok": true,
+    "limiting": null
    },
    "compare": {
     "75%": {
      "k": 0.75,
      "burst_A": 105.0,
      "base_A": 45.0,
-     "t": 1013.5,
-     "Wh": 193.89426,
-     "peak": 53.118603,
-     "headroom": 6.881397,
+     "t": 997.5,
+     "Wh": 194.272906,
+     "peak": 50.91648,
+     "headroom": 9.08352,
      "reason": "capacity exhausted",
      "ok": true,
      "limiting": null
@@ -409,10 +415,10 @@
      "k": 0.8,
      "burst_A": 112.0,
      "base_A": 48.0,
-     "t": 943.5,
-     "Wh": 192.833154,
-     "peak": 55.009639,
-     "headroom": 4.990361,
+     "t": 928.5,
+     "Wh": 193.429956,
+     "peak": 52.195411,
+     "headroom": 7.804589,
      "reason": "capacity exhausted",
      "ok": true,
      "limiting": null
@@ -421,11 +427,11 @@
      "k": 0.85,
      "burst_A": 119.0,
      "base_A": 51.0,
-     "t": 900.0,
-     "Wh": 191.305064,
-     "peak": 54.507181,
-     "headroom": 5.492819,
-     "reason": "undervoltage cutoff",
+     "t": 894.25,
+     "Wh": 193.269912,
+     "peak": 52.063118,
+     "headroom": 7.936882,
+     "reason": "capacity exhausted",
      "ok": true,
      "limiting": null
     },
@@ -433,13 +439,13 @@
      "k": 1.0,
      "burst_A": 140.0,
      "base_A": 60.0,
-     "t": 760.25,
-     "Wh": 189.787462,
-     "peak": 58.186466,
-     "headroom": 1.813534,
+     "t": 748.25,
+     "Wh": 191.031762,
+     "peak": 54.808558,
+     "headroom": 5.191442,
      "reason": "capacity exhausted",
-     "ok": false,
-     "limiting": "thermal headroom"
+     "ok": true,
+     "limiting": null
     }
    }
   }
@@ -453,14 +459,14 @@
     15.0
    ],
    "crossings": [
-    3.630028
+    7.414215
    ],
    "at_assumed": {
-    "meets": false,
-    "peak": 58.186466,
-    "code": "marginal"
+    "meets": true,
+    "peak": 54.808558,
+    "code": "met"
    },
-   "dpeak_doffset": 0.867248
+   "dpeak_doffset": 0.906489
   },
   "new_task": {
    "status": "crossing in supported range",
@@ -470,44 +476,48 @@
     15.0
    ],
    "crossings": [
-    4.19179
+    8.094722
    ],
    "at_assumed": {
-    "meets": false,
-    "peak": 57.696101,
-    "code": "marginal"
+    "meets": true,
+    "peak": 54.284716,
+    "code": "met"
    },
-   "dpeak_doffset": 0.861937
+   "dpeak_doffset": 0.876048
   },
   "eol_endurance": {
-   "status": "no supported solution",
+   "status": "crossing in supported range",
    "assumed_K": 5.0,
    "supported_K": [
     2.0,
     15.0
    ],
-   "crossings": [],
+   "crossings": [
+    4.015724
+   ],
    "at_assumed": {
     "meets": false,
-    "peak": 60.003132,
-    "code": "thermal_cutoff"
+    "peak": 57.826132,
+    "code": "marginal"
    },
-   "dpeak_doffset": 0.376403
+   "dpeak_doffset": 0.839931
   },
   "eol_task": {
-   "status": "no supported solution",
+   "status": "crossing in supported range",
    "assumed_K": 5.0,
    "supported_K": [
     2.0,
     15.0
    ],
-   "crossings": [],
+   "crossings": [
+    4.015724
+   ],
    "at_assumed": {
     "meets": false,
-    "peak": 60.003132,
-    "code": "thermal_cutoff"
+    "peak": 57.826132,
+    "code": "marginal"
    },
-   "dpeak_doffset": 0.376403
+   "dpeak_doffset": 0.839931
   }
  },
  "break_my_design_RC_to_RB": {
@@ -517,33 +527,46 @@
   "d_inr": 1068,
   "d_inr_system": 1068,
   "d_mass_g": 31,
-  "d_peak": -1.055473,
-  "d_headroom": 1.055473,
+  "d_peak": -1.12016,
+  "d_headroom": 1.12016,
   "status_changes": [],
   "verdict_changed": false,
   "RC": {
-   "peak": 59.241939,
-   "headroom": 0.758061,
-   "outcome": "marginal"
+   "peak": 55.928718,
+   "headroom": 4.071282,
+   "outcome": "met"
   },
   "RB": {
-   "peak": 58.186466,
-   "headroom": 1.813534,
-   "outcome": "marginal"
+   "peak": 54.808558,
+   "headroom": 5.191442,
+   "outcome": "met"
   }
  },
  "smallest_change": {
   "nominal_no_solution": {
    "anchor": "4S5P Molicel P28A, Cu-Ni busbar, passive balancing, liquid cold plates, low-loss BMS",
-   "anchor_meets": false,
+   "anchor_meets": true,
    "locks": [],
    "scope": "module",
    "max_extra_inr": null,
    "singles_checked": 13,
    "searched": 640,
-   "singles": [],
-   "least_cost": null,
-   "nearest": [
+   "singles": [
+    {
+     "label": "4S5P Molicel P28A, Ni busbar, passive balancing, liquid cold plates, low-loss BMS",
+     "changed": [
+      {
+       "input": "busbar",
+       "from": "CuNi",
+       "to": "Ni"
+      }
+     ],
+     "extra_inr": -1068,
+     "headroom": 4.071282,
+     "outcome": "met",
+     "limiting": null,
+     "shortfall": null
+    },
     {
      "label": "4S5P Molicel P28A, Cu-Ni busbar, passive balancing, liquid cold plates",
      "changed": [
@@ -554,81 +577,19 @@
       }
      ],
      "extra_inr": -760,
-     "headroom": 1.813534,
-     "outcome": "marginal",
-     "limiting": "thermal headroom",
-     "shortfall": {
-      "what": "thermal headroom",
-      "value": 1.186466,
-      "unit": "C"
-     }
-    },
-    {
-     "label": "4S5P Molicel P28A, Cu-Ni busbar, active balancing, liquid cold plates",
-     "changed": [
-      {
-       "input": "bal",
-       "from": "passive",
-       "to": "active"
-      },
-      {
-       "input": "bms",
-       "from": "lowloss",
-       "to": "standard"
-      }
-     ],
-     "extra_inr": 475,
-     "headroom": 1.813534,
-     "outcome": "marginal",
-     "limiting": "thermal headroom",
-     "shortfall": {
-      "what": "thermal headroom",
-      "value": 1.186466,
-      "unit": "C"
-     }
-    }
-   ],
-   "revised_mission": {
-    "k": 0.955625,
-    "interval": [
-     0.3,
-     0.955625
-    ],
-    "headroom": 3.003023
-   }
-  },
-  "feasible_RC_head_1_5": {
-   "anchor": "4S5P Molicel P28A, Ni busbar, passive balancing, liquid cold plates, low-loss BMS",
-   "anchor_meets": false,
-   "locks": [],
-   "scope": "module",
-   "max_extra_inr": null,
-   "singles_checked": 13,
-   "searched": 640,
-   "singles": [
-    {
-     "label": "4S5P Molicel P28A, Cu-Ni busbar, passive balancing, liquid cold plates, low-loss BMS",
-     "changed": [
-      {
-       "input": "busbar",
-       "from": "Ni",
-       "to": "CuNi"
-      }
-     ],
-     "extra_inr": 1068,
-     "headroom": 1.813534,
+     "headroom": 5.191442,
      "outcome": "met",
      "limiting": null,
      "shortfall": null
     }
    ],
    "least_cost": {
-    "label": "4S5P Molicel P28A, Cu-Ni busbar, passive balancing, liquid cold plates",
+    "label": "4S5P Molicel P28A, Ni busbar, passive balancing, liquid cold plates",
     "changed": [
      {
       "input": "busbar",
-      "from": "Ni",
-      "to": "CuNi"
+      "from": "CuNi",
+      "to": "Ni"
      },
      {
       "input": "bms",
@@ -636,54 +597,24 @@
       "to": "standard"
      }
     ],
-    "extra_inr": 308,
-    "headroom": 1.813534,
+    "extra_inr": -1828,
+    "headroom": 4.071282,
     "outcome": "met",
     "limiting": null,
     "shortfall": null
    },
    "nearest": [],
-   "revised_mission": {
-    "k": 0.974375,
-    "interval": [
-     0.3,
-     0.974375
-    ],
-    "headroom": 1.5062
-   }
+   "revised_mission": null
   },
-  "locked_busbar_RC_head_1_5": {
+  "feasible_RC_head_1_5": {
    "anchor": "4S5P Molicel P28A, Ni busbar, passive balancing, liquid cold plates, low-loss BMS",
-   "anchor_meets": false,
-   "locks": [
-    "busbar"
-   ],
+   "anchor_meets": true,
+   "locks": [],
    "scope": "module",
    "max_extra_inr": null,
-   "singles_checked": 12,
-   "searched": 320,
-   "singles": [],
-   "least_cost": null,
-   "nearest": [
-    {
-     "label": "4S5P Molicel P28A, Ni busbar, active balancing, liquid cold plates, low-loss BMS",
-     "changed": [
-      {
-       "input": "bal",
-       "from": "passive",
-       "to": "active"
-      }
-     ],
-     "extra_inr": 1235,
-     "headroom": 0.758061,
-     "outcome": "marginal",
-     "limiting": "thermal headroom",
-     "shortfall": {
-      "what": "thermal headroom",
-      "value": 0.741939,
-      "unit": "C"
-     }
-    },
+   "singles_checked": 13,
+   "searched": 640,
+   "singles": [
     {
      "label": "4S5P Molicel P28A, Ni busbar, passive balancing, liquid cold plates",
      "changed": [
@@ -694,63 +625,162 @@
       }
      ],
      "extra_inr": -760,
-     "headroom": 0.758061,
-     "outcome": "marginal",
-     "limiting": "thermal headroom",
-     "shortfall": {
-      "what": "thermal headroom",
-      "value": 0.741939,
-      "unit": "C"
-     }
+     "headroom": 4.071282,
+     "outcome": "met",
+     "limiting": null,
+     "shortfall": null
+    },
+    {
+     "label": "4S5P Molicel P28A, Cu-Ni busbar, passive balancing, liquid cold plates, low-loss BMS",
+     "changed": [
+      {
+       "input": "busbar",
+       "from": "Ni",
+       "to": "CuNi"
+      }
+     ],
+     "extra_inr": 1068,
+     "headroom": 5.191442,
+     "outcome": "met",
+     "limiting": null,
+     "shortfall": null
+    },
+    {
+     "label": "4S5P Molicel P28A, Ni busbar, active balancing, liquid cold plates, low-loss BMS",
+     "changed": [
+      {
+       "input": "bal",
+       "from": "passive",
+       "to": "active"
+      }
+     ],
+     "extra_inr": 1235,
+     "headroom": 4.071282,
+     "outcome": "met",
+     "limiting": null,
+     "shortfall": null
     }
    ],
-   "revised_mission": {
-    "k": 0.974375,
-    "interval": [
-     0.3,
-     0.974375
-    ],
-    "headroom": 1.5062
-   }
-  },
-  "cap_500_RC_head_1_5": {
-   "anchor": "4S5P Molicel P28A, Ni busbar, passive balancing, liquid cold plates, low-loss BMS",
-   "anchor_meets": false,
-   "locks": [],
-   "scope": "module",
-   "max_extra_inr": 500,
-   "singles_checked": 13,
-   "searched": 640,
-   "singles": [],
    "least_cost": {
-    "label": "4S5P Molicel P28A, Cu-Ni busbar, passive balancing, liquid cold plates",
+    "label": "4S5P Molicel P28A, Ni busbar, passive balancing, liquid cold plates",
     "changed": [
-     {
-      "input": "busbar",
-      "from": "Ni",
-      "to": "CuNi"
-     },
      {
       "input": "bms",
       "from": "lowloss",
       "to": "standard"
      }
     ],
-    "extra_inr": 308,
-    "headroom": 1.813534,
+    "extra_inr": -760,
+    "headroom": 4.071282,
     "outcome": "met",
     "limiting": null,
     "shortfall": null
    },
    "nearest": [],
-   "revised_mission": {
-    "k": 0.974375,
-    "interval": [
-     0.3,
-     0.974375
+   "revised_mission": null
+  },
+  "locked_busbar_RC_head_1_5": {
+   "anchor": "4S5P Molicel P28A, Ni busbar, passive balancing, liquid cold plates, low-loss BMS",
+   "anchor_meets": true,
+   "locks": [
+    "busbar"
+   ],
+   "scope": "module",
+   "max_extra_inr": null,
+   "singles_checked": 12,
+   "searched": 320,
+   "singles": [
+    {
+     "label": "4S5P Molicel P28A, Ni busbar, passive balancing, liquid cold plates",
+     "changed": [
+      {
+       "input": "bms",
+       "from": "lowloss",
+       "to": "standard"
+      }
+     ],
+     "extra_inr": -760,
+     "headroom": 4.071282,
+     "outcome": "met",
+     "limiting": null,
+     "shortfall": null
+    },
+    {
+     "label": "4S5P Molicel P28A, Ni busbar, active balancing, liquid cold plates, low-loss BMS",
+     "changed": [
+      {
+       "input": "bal",
+       "from": "passive",
+       "to": "active"
+      }
+     ],
+     "extra_inr": 1235,
+     "headroom": 4.071282,
+     "outcome": "met",
+     "limiting": null,
+     "shortfall": null
+    }
+   ],
+   "least_cost": {
+    "label": "4S5P Molicel P28A, Ni busbar, passive balancing, liquid cold plates",
+    "changed": [
+     {
+      "input": "bms",
+      "from": "lowloss",
+      "to": "standard"
+     }
     ],
-    "headroom": 1.5062
-   }
+    "extra_inr": -760,
+    "headroom": 4.071282,
+    "outcome": "met",
+    "limiting": null,
+    "shortfall": null
+   },
+   "nearest": [],
+   "revised_mission": null
+  },
+  "cap_500_RC_head_1_5": {
+   "anchor": "4S5P Molicel P28A, Ni busbar, passive balancing, liquid cold plates, low-loss BMS",
+   "anchor_meets": true,
+   "locks": [],
+   "scope": "module",
+   "max_extra_inr": 500,
+   "singles_checked": 13,
+   "searched": 640,
+   "singles": [
+    {
+     "label": "4S5P Molicel P28A, Ni busbar, passive balancing, liquid cold plates",
+     "changed": [
+      {
+       "input": "bms",
+       "from": "lowloss",
+       "to": "standard"
+      }
+     ],
+     "extra_inr": -760,
+     "headroom": 4.071282,
+     "outcome": "met",
+     "limiting": null,
+     "shortfall": null
+    }
+   ],
+   "least_cost": {
+    "label": "4S5P Molicel P28A, Ni busbar, passive balancing, liquid cold plates",
+    "changed": [
+     {
+      "input": "bms",
+      "from": "lowloss",
+      "to": "standard"
+     }
+    ],
+    "extra_inr": -760,
+    "headroom": 4.071282,
+    "outcome": "met",
+    "limiting": null,
+    "shortfall": null
+   },
+   "nearest": [],
+   "revised_mission": null
   }
  },
  "cost_scope_RB": {
@@ -794,70 +824,64 @@
  },
  "decision_verdicts": {
   "nominal_RB": {
-   "mission_meets": false,
-   "mission_code": "marginal",
-   "Wh": 189.78746178669311,
-   "peak": 58.18646646837122,
-   "t": 760.25,
+   "mission_meets": true,
+   "mission_code": "met",
+   "Wh": 191.03176179284816,
+   "peak": 54.80855842751865,
+   "t": 748.25,
    "fixed_fails": [],
    "fixed_warns": [],
-   "fixed_marginal": [
-    "R4 / C1"
-   ],
-   "derate40_3K": 0.9554687500000001,
-   "qualifies": false,
-   "every_target": false,
-   "blocked_by": "selected mission"
+   "fixed_marginal": [],
+   "derate40_3K": 1.0,
+   "qualifies": true,
+   "every_target": true,
+   "blocked_by": null
   },
   "nominal_RC": {
-   "mission_meets": false,
-   "mission_code": "marginal",
-   "Wh": 188.0845403878683,
-   "peak": 59.24193949426468,
-   "t": 760.25,
+   "mission_meets": true,
+   "mission_code": "met",
+   "Wh": 189.15034164443372,
+   "peak": 55.92871794484094,
+   "t": 748.25,
    "fixed_fails": [],
    "fixed_warns": [],
-   "fixed_marginal": [
-    "R4 / C1"
-   ],
-   "derate40_3K": 0.91905517578125,
-   "qualifies": false,
-   "every_target": false,
-   "blocked_by": "selected mission"
+   "fixed_marginal": [],
+   "derate40_3K": 1.0,
+   "qualifies": true,
+   "every_target": true,
+   "blocked_by": null
   },
   "aged_task_80pct_RB": {
    "mission_meets": true,
    "mission_code": "met",
-   "Wh": 100.49617166840189,
-   "peak": 56.13097469057476,
+   "Wh": 102.14982494324975,
+   "peak": 53.33117355128923,
    "t": 480.0,
    "fixed_fails": [],
    "fixed_warns": [],
-   "fixed_marginal": [
-    "R4 / C1"
-   ],
-   "derate40_3K": 0.9554687500000001,
+   "fixed_marginal": [],
+   "derate40_3K": 1.0,
    "qualifies": true,
-   "every_target": false,
+   "every_target": true,
    "blocked_by": null
   },
   "regression_4S4P_25C_400s": {
    "mission_meets": true,
    "mission_code": "met",
-   "Wh": 102.8027941598236,
-   "peak": 51.65141504736616,
+   "Wh": 105.50922827014764,
+   "peak": 46.01186296200359,
    "t": 400.0,
-   "fixed_fails": [
-    "R4 / C1"
-   ],
+   "fixed_fails": [],
    "fixed_warns": [
     "C2"
    ],
-   "fixed_marginal": [],
-   "derate40_3K": 0.7740966796875001,
-   "qualifies": false,
+   "fixed_marginal": [
+    "R4 / C1"
+   ],
+   "derate40_3K": 0.8835693359375,
+   "qualifies": true,
    "every_target": false,
-   "blocked_by": "fixed requirement"
+   "blocked_by": null
   }
  },
  "review_ids": {

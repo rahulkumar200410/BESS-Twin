@@ -4,6 +4,7 @@
 const {execFileSync} = require("child_process");
 const path = require("path");
 const B = require("./engine.js");
+const CAL = require("./calibration_in_force.js")(B);   // same calibration as bess_platform.py on import
 const root = path.resolve(__dirname, "..");
 const DESIGNS = {
   "LFP backup 15S18P air": [{cell: "A123 ANR26650M1B", NS: 15, NP: 18, busbar: "CuNi", cooling: "air", bal: "passive", bms: "standard"}, {burst: 20, base: 20, burst_s: 10, period_s: 60}],
@@ -32,5 +33,5 @@ for (const k in DESIGNS) {
   const vj = r.verdicts.map(v => v[2]); if (JSON.stringify(vj) !== JSON.stringify(p.verdicts)) { mism++; console.log("VERDICT MISMATCH", k, vj, p.verdicts); }
 }
 cmp(B.cyclesToRetention("A123 ANR26650M1B", 0.80), py.cycles, "LFP cycles");
-console.log(`LFP parity: ${Object.keys(DESIGNS).length} designs, ${n} numeric comparisons, largest relative difference ${worst.toExponential(2)}, verdict mismatches ${mism}`);
+console.log(`LFP parity: ${Object.keys(DESIGNS).length} designs, ${n} numeric comparisons, largest relative difference ${worst.toExponential(2)}, verdict mismatches ${mism} · calibration ${CAL || "none (pre-bench)"}`);
 process.exit(mism || worst > 1e-3 ? 1 : 0);
