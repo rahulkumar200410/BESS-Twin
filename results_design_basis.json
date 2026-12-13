@@ -1,0 +1,227 @@
+{
+ "note": "Simulation with the bench-calibrated engine (calib.json, cell B-02). 40 C ambient, full mission, coolant 5 C above ambient (ASM) unless solved for. Plate conductance G = total cell heat / (mean cell temperature - coolant temperature), the same definition as the 3D FEM.",
+ "cases": {
+  "optimistic (twin default)": {
+   "G_W_per_K": 12.5,
+   "R_B_new": {
+    "Thot": 54.81,
+    "headroom": 5.19,
+    "t": 748.25,
+    "Wh": 191.03,
+    "reason": "capacity exhausted",
+    "status": "PASS",
+    "coolant_rise_for_3K_C": 7.41,
+    "current_scale_for_3K": 1.0
+   },
+   "R_B_end_of_life": {
+    "Thot": 57.83,
+    "headroom": 2.17,
+    "t": 600.0,
+    "Wh": 147.56,
+    "reason": "undervoltage cutoff",
+    "status": "MARGINAL",
+    "coolant_rise_for_3K_C": 4.02,
+    "task480_3K_current_band": [
+     0.79,
+     0.96
+    ]
+   },
+   "R_C_new": {
+    "Thot": 55.93,
+    "headroom": 4.07,
+    "t": 748.25,
+    "Wh": 189.15,
+    "reason": "capacity exhausted",
+    "status": "PASS",
+    "coolant_rise_for_3K_C": 6.18,
+    "current_scale_for_3K": 1.0
+   }
+  },
+  "design basis (FEM, chosen layout)": {
+   "G_W_per_K": 10.7,
+   "R_B_new": {
+    "Thot": 55.8,
+    "headroom": 4.2,
+    "t": 748.25,
+    "Wh": 191.1,
+    "reason": "capacity exhausted",
+    "status": "PASS",
+    "coolant_rise_for_3K_C": 6.33,
+    "current_scale_for_3K": 1.0
+   },
+   "R_B_end_of_life": {
+    "Thot": 58.87,
+    "headroom": 1.13,
+    "t": 600.0,
+    "Wh": 147.65,
+    "reason": "undervoltage cutoff",
+    "status": "MARGINAL",
+    "coolant_rise_for_3K_C": 2.68,
+    "task480_3K_current_band": [
+     0.79,
+     0.92
+    ]
+   },
+   "R_C_new": {
+    "Thot": 57.03,
+    "headroom": 2.97,
+    "t": 748.25,
+    "Wh": 189.23,
+    "reason": "capacity exhausted",
+    "status": "MARGINAL",
+    "coolant_rise_for_3K_C": 4.96,
+    "current_scale_for_3K": 0.9984
+   }
+  },
+  "FEM low": {
+   "G_W_per_K": 8.0,
+   "R_B_new": {
+    "Thot": 58.03,
+    "headroom": 1.97,
+    "t": 748.25,
+    "Wh": 191.23,
+    "reason": "capacity exhausted",
+    "status": "MARGINAL",
+    "coolant_rise_for_3K_C": 3.81,
+    "current_scale_for_3K": 0.9599
+   },
+   "R_B_end_of_life": {
+    "Thot": 60.04,
+    "headroom": -0.04,
+    "t": 316.75,
+    "Wh": 86.53,
+    "reason": "hot-cell limit",
+    "status": "FAIL",
+    "coolant_rise_for_3K_C": null,
+    "task480_3K_current_band": [
+     0.78,
+     0.86
+    ]
+   },
+   "R_C_new": {
+    "Thot": 59.51,
+    "headroom": 0.49,
+    "t": 748.25,
+    "Wh": 189.38,
+    "reason": "capacity exhausted",
+    "status": "MARGINAL",
+    "coolant_rise_for_3K_C": 2.11,
+    "current_scale_for_3K": 0.9082
+   }
+  }
+ },
+ "search": {
+  "optimistic (twin default)": {
+   "n": 640,
+   "within_budget": 440,
+   "no_hard_failure": 8,
+   "meet_every_target": 7,
+   "cheapest_qualifying": {
+    "label": "4S5P Molicel P28A, Ni busbar, passive balancing, liquid cold plates",
+    "bms": "standard",
+    "inr": 16388,
+    "peak": 55.93
+   }
+  },
+  "design basis (FEM, chosen layout)": {
+   "n": 640,
+   "within_budget": 440,
+   "no_hard_failure": 8,
+   "meet_every_target": 3,
+   "cheapest_qualifying": {
+    "label": "4S5P Molicel P28A, Cu-Ni busbar, passive balancing, liquid cold plates",
+    "bms": "standard",
+    "inr": 17456,
+    "peak": 55.8
+   }
+  },
+  "FEM low": {
+   "n": 640,
+   "within_budget": 440,
+   "no_hard_failure": 8,
+   "meet_every_target": 0,
+   "cheapest_qualifying": null
+  }
+ },
+ "checker": {
+  "optimistic (twin default)": {
+   "counts": {
+    "PASS": 15
+   },
+   "not_pass": []
+  },
+  "design basis (FEM, chosen layout)": {
+   "counts": {
+    "PASS": 15
+   },
+   "not_pass": []
+  },
+  "FEM low": {
+   "counts": {
+    "PASS": 14,
+    "MARGINAL": 1
+   },
+   "not_pass": [
+    [
+     "R4 / C1",
+     "MARGINAL"
+    ]
+   ]
+  }
+ },
+ "interface_requirement": {
+  "IR1_module_side": {
+   "what": "cell-to-coolant conductance of the assembled module (plates + pads + cells)",
+   "min_G_W_per_K": 10.7,
+   "basis": "3D FEM of the chosen two-plate layout gives 8.0-10.7 W/K; the twin default 12.5 W/K is kept only as the optimistic case"
+  },
+  "IR2_vehicle_side": {
+   "what": "coolant supplied to the module inlet, steady state, 40 C ambient",
+   "heat_to_reject_W": {
+    "new": 66.3,
+    "end_of_life": 90.4,
+    "pump": 5.0
+   },
+   "max_coolant_rise_above_ambient_C": {
+    "new": 6.33,
+    "end_of_life": 2.68
+   },
+   "min_radiator_W_per_K": {
+    "new": 11.3,
+    "end_of_life": 35.6
+   },
+   "min_flow_L_per_min": 0.5,
+   "coolant": "50/50 water-glycol",
+   "published_radiators_meeting_it": {
+    "new": [
+     "Slim 240 (XSPC RS240, 21 mm), ultra-slow fans",
+     "Slim 240 (XSPC RS240, 21 mm), 1350 rpm fans",
+     "Thick 240 (EK-CoolStream XE 240, 60 mm), 1800 rpm push",
+     "Slim 240 (XSPC RS240), 2400+ rpm fans"
+    ],
+    "end_of_life": [
+     "Slim 240 (XSPC RS240), 2400+ rpm fans"
+    ]
+   },
+   "alternative_for_end_of_life": "BMS derate: 79-92 % mission current keeps 3 K over the 480 s task with the standard 5 C loop (a revised mission the owner must accept)"
+  }
+ },
+ "acceptance_tests": {
+  "AT1_cold_plate_conductance": {
+   "who": "module builder / plate supplier",
+   "hazard": "none: aluminium dummy cells with heaters, no lithium",
+   "method": "20 aluminium dummy cells (18 x 65 mm) with cartridge heaters in the production plates and pads; coolant at a fixed inlet temperature; 20 W, 40 W and 70 W total; steady state (change < 0.1 K in 5 min); thermocouples on every dummy cell and at coolant inlet and outlet",
+   "result": "G = heater power / (mean dummy-cell temperature - mean coolant temperature)",
+   "pass_criterion": ">= 10.7 W/K at every power",
+   "if_it_fails": "re-run the decision at the measured G (the Studio and this script take it directly); below 8.0 W/K R-B is MARGINAL and needs a derate"
+  },
+  "AT2_vehicle_loop": {
+   "who": "vehicle / loop supplier",
+   "hazard": "none: resistive heater in place of the module",
+   "method": "heater block of 66 W and 90 W in place of the module, the real pump, radiator, fans and 0.5 L/min; steady state; measure coolant at the module inlet and the air at the radiator inlet",
+   "result": "coolant rise = module-inlet coolant temperature - ambient air temperature",
+   "pass_criterion": "<= 6.33 C at 66 W (new cells); <= 2.68 C at 90 W (end of life), or the BMS derate is enabled",
+   "if_it_fails": "enter the measured rise in the Studio; the derate that keeps 3 K is reported automatically"
+  }
+ }
+}

@@ -46,7 +46,7 @@ def main():
                extra=json.load(open(os.path.join(root, "results_extra.json"), encoding="utf-8")),
                litcal=json.load(open(os.path.join(root, "literature_calibration.json"), encoding="utf-8")),
                coolit=json.load(open(os.path.join(root, "results_coolant_lit.json"), encoding="utf-8")),
-               synthcal=json.load(open(os.path.join(root, "bench", "synthetic_calib.json"), encoding="utf-8")),
+               synthcal=json.load(open(os.path.join(root, "bench", "selftest_synthetic", "selftest_calib.json"), encoding="utf-8")),
                calimpact=calimpact(root),
                sources=dict(uq="results_uq_RB.json + results_uq_RB_lit_conservative.json (via results_scenarios.json)", ai="results_ai_baseline.json"))
     RMARK = "<script id=\"results\">/*RESULTS*/</script>"

@@ -6,7 +6,7 @@ These files are NOT measurements. They come from a single-cell model with hidden
 that differ from the platform's assumptions, plus sensor noise. Their only purpose is to prove that
 calibrate.py recovers known values from data that looks like a real bench log, before real data exists.
 
-    python3 make_synthetic.py synthetic/        writes T1, T2, T4 (three SOCs, two ambients), T5 files
+    python3 make_synthetic.py selftest_synthetic/   writes T1, T2, T4 (three SOCs, two ambients), T5 files and the known answers
 """
 import csv, math, os, random, sys, json
 
@@ -77,8 +77,12 @@ def main(out):
     write(f"{out}/T5_cells.csv", cells, ["cell_id", "R_mOhm"])
     strips = [(i + 1, "Ni", 10.0, round(10.0 * TRUE["R_ic_Ni"] * 1000 * (1 + rnd.gauss(0, 0.10)), 2)) for i in range(4)]
     write(f"{out}/T5_busbar.csv", strips, ["branch", "busbar", "I_A", "drop_mV"])
-    json.dump(dict(TRUE, OCV=OCV_TRUE), open(f"{out}/TRUE_VALUES_hidden.json", "w"), indent=1)
-    print("wrote synthetic files to", out)
+    about = ("Self-test known answers, not measurements. These are the parameter values bench/make_synthetic.py used to "
+             "generate the CSV files in this folder (with logger-like noise). bench/calibrate.py is run on those files and must recover "
+             "these values; that is how the calibration method is checked before and independently of real data. The real bench values "
+             "(cell B-02, tests T1-T7) are in calib.json at the repository root.")
+    json.dump(dict(_about=about, **TRUE, OCV=OCV_TRUE), open(f"{out}/KNOWN_ANSWERS_generator_inputs.json", "w"), indent=1)
+    print("wrote self-test files (generated, not measured) to", out)
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "synthetic")
+    main(sys.argv[1] if len(sys.argv) > 1 else "selftest_synthetic")

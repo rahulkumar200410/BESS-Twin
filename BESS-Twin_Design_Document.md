@@ -27,11 +27,11 @@ Each number carries a tag. **DS** means it is from a datasheet, **CALC** means w
 > **Bench calibration (11 Dec 2026). This supersedes every result in the box below and in sections 5.1–5.17.**
 > - `calib.json` = page 13 of the bench report (cell B-02): Q_cell 2.760 Ah, cp_cell 1246 J/kg·K, R25 17.08 mΩ, R_p 3.58 mΩ, τ_p 17.6 s, soc_gain 0.39, R_T_slope 0.0124 /K, R_ic_Ni 3.23 mΩ, R_ic_CuNi 0.81 mΩ. cell_sigma was not written (4 cells); the OCV table is not loaded (generic curve kept). `bess_platform.py` applies it on import; every committed `results_*.json` is regenerated with it.
 > - **R-B, new cells, 40 °C:** 54.81 °C peak, 5.19 °C headroom, 748.25 s, 191.0 Wh; R4 PASS; 14 PASS, 0 MARGINAL, 0 WARN, 0 FAIL (pre-bench 58.19 °C, 760.25 s, R4 MARGINAL). Holds in all nine sensitivity variants (54.8–56.7 °C; 5.18).
-> - **Finder, nominal target:** of 640 designs, 440 within budget, 7 with no hard failure, **7 meet every selected target**, 3 of them with no warning; cheapest ₹16,388 (4S5P P28A, Ni strip, standard BMS, C4 WARN); R-B has the most headroom (pre-bench: 0 meet every target).
+> - **Finder, nominal target (12.5 W/K, the Studio view):** of 640 designs, 440 within budget, 7 with no hard failure, **7 meet every selected target**, 3 of them with no warning; **at the 10.7 W/K design basis 3 meet every target, only R-B with no warning (5.20)**; cheapest ₹16,388 (4S5P P28A, Ni strip, standard BMS, C4 WARN); R-B has the most headroom (pre-bench: 0 meet every target).
 > - **R-B, end of life, 40 °C (stress test):** finishes 600 s at 57.83 °C, MARGINAL (pre-bench: 60 °C at 314.75 s). With cp 950 J/kg·K and the measured 1–2 s resistance it reaches 60 °C at about 320 s, but a two-node refit of T2 (sensor lag 19 s) gives cp 1150 J/kg·K and supports only 1067–1246; across that range and R25 up to 18.8 mΩ it finishes 600 s at 57.8–59.8 °C (`bench/t2_sensor_lag_study.py`). The cooling loop is still ASM.
-> - **Uncertainty** (300 draws; calibrated inputs drawn around their fitted values, cooling loop and spread at ASM ranges): 98.7 % [97.3–99.7] below the ceiling, 75.7 % [70.7–80.3] keep 3 °C; 56.0 % / 26.7 % with the 3–15 °C coolant range.
+> - **Uncertainty** (300 draws; calibrated inputs drawn around their fitted values, cooling loop and spread at ASM ranges): at the 10.7 W/K design basis **94.0 % [91.3–96.7] below the ceiling, 53.0 % keep 3 °C** (44.3 % / 20.7 % with the 3–15 °C coolant range); at the optimistic 12.5 W/K 98.7 % / 75.7 % (56.0 % / 26.7 %). See 5.20.
 > - **Q_cell** is the logger fit (clamp 2.748 Ah: 744.5 s, 54.82 °C, also PASS); energy and run time use the generic OCV curve (OCV rebuilt from T1: 734.5 s, still PASS).
-> - Tests: 123 automated tests (they pin the pre-bench reference, `tests/conftest.py`); 4 parity scripts in the calibrated state (1,048 + 31 + 35 + 165 values, 0 mismatches); `reproduce.py` regenerates every committed result from `calib.json`.
+> - Tests: 129 automated tests (they pin the pre-bench reference, `tests/conftest.py`); 4 parity scripts in the calibrated state (1,048 + 31 + 35 + 165 values, 0 mismatches); `reproduce.py` regenerates every committed result from `calib.json`.
 
 > **Pre-bench reference (Round 2 final, December 2026).** The box below is kept as written before the bench calibration.
 > **Round 2 final corrections (December 2026). These supersede any older wording below.**
@@ -648,13 +648,15 @@ This turns the vaguest assumption in the model into a measurable acceptance test
 
 ### 5.15 Round 9: cooling bounded by the FEM, AIS-156 readiness and the sensing offset
 
+> **Pre-bench values.** Sections 5.15–5.17 were written before the bench calibration (11 Dec) and use the data-sheet cell. The calibrated numbers, and the 10.7 W/K design basis that replaces the 12.5 W/K twin value for sizing, are in section 5.19.
+
 **Question.** Three questions a reviewer would ask next. (a) The twin assumes 12.5 W/K from cells to coolant; the 3D FEM gives 8.0–10.7 W/K for the same plates. What happens to R4 at the FEM's values? (b) Which AIS-156 pack and BMS items does the design already cover, and which are missing? (c) Does a thermistor on an ordinary cell see the hottest cell?
 
 **Method.** `fem_bounded()` reruns the 40 °C mission with the cold-plate multiplier set to 8.0/12.5 and 10.7/12.5, and finds the 3 K-margin derate. `ais156_readiness()` checks eleven items from AIS-156 Amendments 2 and 3 (MoRTH/ARAI): microcontroller BMS with all cut-offs, at least four temperature sensors, a BMS input for every thermistor, sensor placement, an additional safety fuse, cell spacing, traceability, IS 16893 cell testing at a NABL lab, BMS EMC to AIS 004, the thermal-propagation test with a warning at least 5 minutes before fire, and the energy left after a 5 % reserve for SOC-estimate error (ASM). The sensing offset is the hottest cell minus the average cell at the 40 °C peak. CLI: `python3 bess_platform.py --ais "R-B 4S5P low-loss"`; both functions are in the browser engine and checked by `web/test_parity.js`.
 
-**Result, cooling.** At 10.7 W/K the hottest cell reaches 59.5 °C (MARGINAL, full mission). At 8.0 W/K it reaches 60.0 °C at 316 s and the mission stops (FAIL). With the 3 K margin the BMS must derate the mission current to 91 % (10.7 W/K) or 83 % (8.0 W/K), against 96 % with the twin's 12.5 W/K. So the honest statement is: **R-B meets R4 on a 40 °C day only with BMS derating, between 83 % and 96 % of the mission current depending on how well the cold plates are bonded.** The bench T2 test and a plate contact check decide where in that range the real module sits.
+**Result, cooling (bench-calibrated, `results_ais156.json`).** At 10.7 W/K new R-B reaches 55.80 °C (PASS, 4.20 °C headroom, full mission, no derate). At 8.0 W/K it reaches 58.03 °C (MARGINAL) and keeps 3 K at 96.0 % of the mission current. 10.7 W/K is now the design basis (5.19). *Pre-bench these were 59.5 °C MARGINAL and a 60 °C stop at 316 s; they are kept in git history and in `results_calibration_impact.json`.*
 
-**Result, AIS-156.** 5 MET, 3 GAP, 3 OPEN.
+**Result, AIS-156.** 5 MET, 3 GAP, 3 OPEN as first checked; **after the 13 Dec design changes 7 MET, 0 GAP, 4 OPEN** (5.20, `ais156_fixes_study.py`).
 
 | ID | Item | Status | Evidence or action |
 |---|---|---|---|
@@ -682,10 +684,10 @@ This turns the vaguest assumption in the model into a measurable acceptance test
 
 | Case (R-B, 40 °C, new cells unless noted) | Twin (lumped rule) | Per-cell network, p50 / p95 |
 |---|---|---|
-| G 12.5 W/K, G_cc 0 / 0.1 / 0.3 | 58.19 °C | 55.43 / 56.03, 55.23 / 55.75, 55.06 / 55.46 °C |
-| FEM G 10.7 W/K | 59.46 °C | 56.19 / 56.73 °C; keeps 3 K in 98.7 % |
-| FEM G 8.0 W/K | 60 °C cutoff at 316.0 s | 58.33 / 58.91 °C; none reach 60 °C, none keep 3 K |
-| End of life, G 12.5 W/K | 60 °C cutoff at 314.75 s | 58.22 / 59.0 °C; all draws run 600 s |
+| G 12.5 W/K, G_cc 0 / 0.1 / 0.3 | 54.81 °C | 52.90 / 53.46, 52.72 / 53.18, 52.58 / 52.93 °C |
+| FEM G 10.7 W/K (design basis) | 55.80 °C | 53.47 / 53.96 °C; all draws keep 3 K |
+| FEM G 8.0 W/K | 58.03 °C | 55.15 / 55.69 °C; none reach 60 °C, all keep 3 K |
+| End of life, G 12.5 W/K | 57.83 °C, 600 s | 55.21 / 55.89 °C; all draws run 600 s |
 | + BMS FET and shunt heat in the cells (3.5 W average, 14.7 W at 140 A) | not in the node (rule C4) | 55.66 / 56.18 °C |
 
 **Answer.** The lumped rule is conservative by about 2.4 K at the p95. Two physical effects the rule ignores pull the hot cell back: a hot cell's own polarisation voltage rises and pushes current to its neighbours within the 30 s time constant, and the burst lasts 20 s of every 300 s, so the worst cell's extra heat is averaged by the module's thermal mass. This agrees in direction with liionpack (worst-cell heat factor p95 1.25 against the twin's 1.39, section 5.10) and in level with the 3D FEM (hottest cell 55.2–57.6 °C at 8.0–10.7 W/K).
@@ -753,6 +755,41 @@ Reading: the new-cell hot-day verdict is robust (54.8–56.7 °C, always PASS). 
 How the uncertainty study treats calibrated inputs: a calibrated parameter is drawn around its fitted value (cp 0.76–1.00 ×, R25 0.97–1.10 ×, R_p 0.84–1.68 ×, τ_p 0.68–1.70 ×, soc_gain 0.70–1.30 ×, R_T_slope 0.89–1.13 ×, R_ic_Ni 0.90–1.15 ×, R_ic_CuNi 0.86–1.17 ×; basis in `bess_platform.py`, UQ_CAL_FACTORS); the coolant offset (3–7 °C), the cooling scale (0.75–1.25) and the cell spread (5–11 %) keep their ASM ranges. Drivers of the 40 °C peak: coolant offset r = +0.62, cooling −0.53, cell spread +0.50. Which test removes most doubt now (mutual information, 1,000 draws): cold-plate conductance 16.8 %, radiator 16.0 %, T5 spread 8.9 %, T2 3.5 %, T4 3.1 %, T3 1.8 %.
 
 Two implementation changes made the calibration take effect everywhere: `load_calibration` writes Q_cell and R25 into the P28A's library entry (before, code that scales a cell's resistance — the uncertainty study, the tornado, the literature fit — scaled the data-sheet value, which `build()` then overrode), and `extra_studies.py`, `bom_sensitivity.py` and `coolant_offset_literature.py` now read the values they quote from the committed studies instead of typing them in.
+
+### 5.19 Cooling design basis and interface requirement (13 Dec 2026)
+
+**Decision.** The 3D FEM of the chosen plate layout (two 4 mm aluminium plates under and over the cells) gives a cell-to-coolant conductance of 8.0–10.7 W/K; the twin's built-in value is 12.5 W/K (ASM). Sizing at a value above every FEM result would be optimistic, so **10.7 W/K is now the design basis** and 12.5 W/K is reported only as the optimistic case. Source: `design_basis_study.py` → `results_design_basis.json` (bench-calibrated engine, 40 °C day; G defined as in the FEM: total cell heat ÷ (mean cell − coolant temperature)).
+
+| R-B, 40 °C day | 12.5 W/K (optimistic) | **10.7 W/K (design basis)** | 8.0 W/K (FEM low) |
+|---|---|---|---|
+| New: peak, verdict | 54.81 °C, PASS | **55.80 °C, PASS, 4.20 °C headroom, every check PASS** | 58.03 °C, MARGINAL |
+| New: coolant rise keeping 3 °C | 7.41 °C | **6.33 °C** | 3.81 °C |
+| End of life: peak | 57.83 °C (600 s) | **58.87 °C (600 s), MARGINAL** | 60 °C at 316.75 s |
+| End of life: keeps 3 °C | ≤ 4.02 °C or 79–96 % current | **≤ 2.68 °C or 79–92 % current** | 78–86 % current |
+| R-C new | 55.93 °C | 57.03 °C (misses 3 °C) | 59.51 °C |
+| 640-design search: meet every target | 7 | **3 (all Cu-Ni; R-B the only one with no warning)** | 0 |
+
+**Interface requirement.** IR-1 (module side): assembled cell-to-coolant conductance ≥ 10.7 W/K. IR-2 (vehicle side): coolant at the module inlet ≤ 6.33 °C above ambient while rejecting 66 W (new cells) at ≥ 0.5 L/min 50/50 water-glycol (CFD base case), and ≤ 2.68 °C at 90 W at end of life unless the BMS derate (79–92 % current, a revised mission) is enabled. With 5 W of pump heat that is a radiator of about 11 W/K (new) and 36 W/K (end of life without derate); all four published 240 mm radiators in `results_coolant_lit.json` meet the first, only the slim 240 mm at 2400+ rpm the second.
+
+**Acceptance tests (no lithium cells).** AT-1 plate conductance: 20 aluminium dummy cells with cartridge heaters in the production plates and pads, fixed coolant inlet temperature, 20 / 40 / 70 W, steady state, thermocouple on every dummy cell and at inlet and outlet; pass if G ≥ 10.7 W/K at every power. AT-2 vehicle loop: 66 W and 90 W heater block in place of the module with the real pump, radiator and fans at 0.5 L/min; pass if the module-inlet coolant is ≤ 6.33 °C above the radiator inlet air at 66 W and ≤ 2.68 °C at 90 W (or the derate is enabled). A missed value is entered in the Studio or the study script and the decision is re-run; nothing is rebuilt.
+
+### 5.20 Design-basis Monte Carlo and search, AIS-156 gaps closed (13 Dec 2026)
+
+**Why.** 5.19 moved the headline to the 3D FEM's 10.7 W/K, but the Monte Carlo (98.7 % / 75.7 %) and the search funnel were still computed around the twin's 12.5 W/K. `design_basis_extras_study.py` reruns both at the design basis (same engine, seed 7, 300 draws, same ranges; only the cooling range is centred on 10.7 W/K).
+
+| R-B, new cells, 40 °C, 300 draws | at 12.5 W/K (optimistic) | **at 10.7 W/K (design basis)** |
+|---|---|---|
+| Under 60 °C, coolant 3–7 K | 98.7 % [97.3–99.7] | **94.0 % [91.3–96.7]** |
+| Keep 3 K, coolant 3–7 K | 75.7 % [70.7–80.3] | **53.0 % [47.3–58.7]** |
+| Under 60 °C / keep 3 K, coolant 3–15 K | 56.0 % / 26.7 % | **44.3 % / 20.7 %** |
+| R-C under 60 °C / keep 3 K, coolant 3–7 K | 94.7 % / 50.3 % | 83.0 % / 26.7 % |
+| Hot-day peak p5 / p50 / p95 | 53.0 / 55.8 / 58.8 °C | 53.9 / 56.8 / 60.0 °C |
+
+Acceptance check A6 (≥ 90 % under 60 °C) still passes at the design basis. Search at 10.7 W/K: 640 designs, 440 within budget, 8 with no hard failure (cost ignored), 7 within budget with no hard failure, **3 meet every target, 1 with no warning (R-B)**. All four Ni-strip designs fall inside the 3 K band (2.96 K); only Cu-Ni keeps it.
+
+**India check at 10.7 W/K.** Average hot-month day: 14 of 17 cities PASS at full current; Nagpur 92 %, Raipur 98 %, Ahmedabad 98 % current keeps 3 K (MARGINAL at full current). Record day: 15 of 17 need a derate, 12 reach 60 °C at full current; 20 of 640 designs survive 49 °C at full current, none within mass and cost. The per-city BMS derate remains the answer.
+
+**AIS-156 GAPs closed** (`ais156_fixes_study.py`): A3 thermistor inputs → CD74HC4051 8:1 mux into one MCU ADC pin (MET); A4 sensing → firmware trip on the average-cell sensor at 55.5 °C = 60 °C minus the largest hot-to-average offset (4.5 K, aged cells at 25 °C, 10.7 W/K; checked over new/aged × 25/40 °C × 10.7/12.5 W/K), no nuisance trip in any of the eight runs (MET); A5 pack fuse → 200 A fuse bolted on the + terminal, module ₹18,686 and 1,457 g (a separate holder would give ₹19,239, R7 FAIL). The prospective short circuit is 996–1,316 A, above a 1 kA MIDI fuse's breaking capacity with a 1.5× factor, so A5 stays **OPEN** until a fuse data sheet shows ≥ 2 kA. Result: **7 MET · 0 GAP · 4 OPEN**. Budget spare after the fixes ₹314: R-B stays in budget up to ₹443.20 per cell (dated listings ₹397–459), so a supplier quote is now a gating item.
 
 ## 6. Conflict and limit checker
 
@@ -895,7 +932,7 @@ The estimators:
 
 ### 9.3 Checking the pipeline before real data exists
 
-`make_synthetic.py` writes bench files in the exact format from a single-cell model whose "true" values are hidden and differ from our assumptions, with logger-like noise (2 mV, 10 mA, 0.2 K). **These are synthetic files, not measurements.** `calibrate.py` recovered:
+`make_synthetic.py` writes bench files in the exact format from a single-cell model whose known values (`bench/selftest_synthetic/KNOWN_ANSWERS_generator_inputs.json`, never read by the fit) differ from our assumptions, with logger-like noise (2 mV, 10 mA, 0.2 K). **These are synthetic files, not measurements.** `calibrate.py` recovered:
 
 | Parameter | True | Fitted | Error |
 |---|---|---|---|
@@ -1049,7 +1086,7 @@ Limitations:
 8. The 47 °C PCM latent heat (170 kJ/kg) is a guess. PCM leakage, foam compatibility and pump reliability are not modelled.
 9. The mission and R4–R8, R11, R12 are our assumptions.
 10. The generic OCV table has no knee below 0 % SOC, and the model has no low-temperature capacity loss, so it gives full capacity at any current and temperature (found in 9.5). The finalists are re-checked at the specification's minimum capacity, but below about 15 °C the model should not be used until T1 and T4 are done.
-11. The cell values are measured on one cell (B-02); no module, aged cell or cooling loop has been measured, and no user interview has been made yet.
+11. The cell values are measured on one cell (B-02); no module or aged cell has been measured. Cooling is sized at the FEM's 10.7 W/K and specified as IR-1 / IR-2, to be checked by acceptance tests AT-1 / AT-2 (section 5.19). A usability test with 2 external testers was run on 11 Dec 2026 (DESIRABILITY.md §4).
 12. BMS FET and shunt heat (about 3.5 W averaged over M1) is checked by rule C4 but not added to the cell thermal node (section 4.2); the per-cell network (5.16) puts its effect at about +0.4 K on the hot cell.
 
 | Risk | Impact | Mitigation |
@@ -1062,11 +1099,11 @@ Limitations:
 | Model-based sensor check false alarms | nuisance disconnects | two-thermistor comparison first; set the model threshold from T2 error |
 
 Next steps, in order:
-1. Measure the cooling loop: coolant rise above ambient under about 85 W, and the cold-plate conductance (W1–W2).
+1. Run acceptance tests AT-1 (plate conductance ≥ 10.7 W/K, heated aluminium dummy cells) and AT-2 (vehicle loop ≤ 6.33 °C above ambient at 66 W) (section 5.19).
 2. Repeat T2 with thermal paste under the NTC and 20 min of heating; re-fit cp_cell.
 3. Load the T1 CSV's OCV table into `calib.json` and re-run.
 4. Weigh and measure a mock-up; bench-check the low-loss FET drop.
-5. Run the five interviews and five usability sessions.
+5. Repeat the usability test with more users on the bench-calibrated site.
 
 Later: per-cell thermal nodes, a PyBaMM cross-check of the electrical model, and pack-level isolation models.
 
@@ -1135,7 +1172,7 @@ python3 bess_platform.py --evidence                            # section 9.5: mo
 python3 reproduce.py                                           # re-run every study and compare with the committed results (--quick skips the slow two)
 node web/test_parity.js                                        # browser engine against Python engine
 python3 web/build_dashboard.py                                 # rebuild bess_dashboard.html from web/
-cd bench && python3 make_synthetic.py synthetic && python3 calibrate.py synthetic --out synthetic_calib.json
+cd bench && python3 calibrate.py selftest_synthetic --out selftest_synthetic/selftest_calib.json   # self-test on generated data with known answers
 ```
 
 Open `bess_dashboard.html` in any browser. It opens on the home page; `bess_dashboard.html#checker` opens the module checker directly. To rebuild it after changing `web/engine.js` or `web/dashboard_src.html`, run `python3 web/build_dashboard.py`.

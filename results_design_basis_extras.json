@@ -1,0 +1,857 @@
+{
+ "design": "R-B 4S5P low-loss",
+ "G_basis_W_per_K": 10.7,
+ "cool_scale_range": {
+  "twin": [
+   0.75,
+   1.25
+  ],
+  "design_basis": [
+   0.642,
+   1.07
+  ]
+ },
+ "note": "Fractions of 300 simulated hot days under stated ranges (seed 7), not measured probabilities. Same inputs as results_uq_RB.json except the cooling range, centred on 10.7 W/K.",
+ "nominal_coolant": {
+  "n": 300,
+  "p_R3": 1.0,
+  "p_R4": 0.94,
+  "p_R4_margin": 0.53,
+  "p_R5": 1.0,
+  "p_R11": 1.0,
+  "p_all": 0.94,
+  "p_R4_ci95": [
+   0.9133333333333333,
+   0.9666666666666667
+  ],
+  "p_R4_margin_ci95": [
+   0.47333333333333333,
+   0.5866666666666667
+  ],
+  "T40_p5_p50_p95": [
+   53.85025966489203,
+   56.840634532916596,
+   60.01004928455937
+  ],
+  "drivers_T40": [
+   [
+    "sink_offset_liquid",
+    0.5765980015228491
+   ],
+   [
+    "cool_scale",
+    -0.5653627572815133
+   ],
+   [
+    "cell_sigma",
+    0.4974936192328493
+   ],
+   [
+    "R_p",
+    0.28102857914794166
+   ],
+   [
+    "R25_scale",
+    0.13274844912025457
+   ]
+  ]
+ },
+ "wider_coolant": {
+  "n": 300,
+  "p_R3": 1.0,
+  "p_R4": 0.44333333333333336,
+  "p_R4_margin": 0.20666666666666667,
+  "p_R5": 1.0,
+  "p_R11": 0.9966666666666667,
+  "p_all": 0.44333333333333336,
+  "p_R4_ci95": [
+   0.38666666666666666,
+   0.5033333333333333
+  ],
+  "p_R4_margin_ci95": [
+   0.16,
+   0.25333333333333335
+  ],
+  "T40_p5_p50_p95": [
+   54.674622039460594,
+   60.00353891449974,
+   60.09989071407389
+  ],
+  "drivers_T40": [
+   [
+    "sink_offset_liquid",
+    0.7813466227454998
+   ],
+   [
+    "cell_sigma",
+    0.2845088415219764
+   ],
+   [
+    "cool_scale",
+    -0.21401834006604611
+   ],
+   [
+    "R_p",
+    0.14593299462329754
+   ],
+   [
+    "R_T_slope",
+    -0.1021474634508093
+   ]
+  ]
+ },
+ "R_C_nominal_coolant": {
+  "n": 300,
+  "p_R3": 1.0,
+  "p_R4": 0.83,
+  "p_R4_margin": 0.26666666666666666,
+  "p_R5": 1.0,
+  "p_R11": 1.0,
+  "p_all": 0.83,
+  "p_R4_ci95": [
+   0.7866666666666666,
+   0.8733333333333333
+  ],
+  "p_R4_margin_ci95": [
+   0.21666666666666667,
+   0.31333333333333335
+  ],
+  "T40_p5_p50_p95": [
+   55.18540866491139,
+   58.135964869418004,
+   60.099454846244704
+  ],
+  "drivers_T40": [
+   [
+    "cool_scale",
+    -0.586879635454673
+   ],
+   [
+    "sink_offset_liquid",
+    0.5613602733169459
+   ],
+   [
+    "cell_sigma",
+    0.44285678544805374
+   ],
+   [
+    "R_p",
+    0.2545196370332604
+   ],
+   [
+    "cp_cell",
+    -0.1379798549097872
+   ]
+  ]
+ },
+ "search": {
+  "n": 640,
+  "within_budget": 440,
+  "no_hard_failure_cost_ignored": 8,
+  "budget_and_no_hard_failure": 7,
+  "meet_every_target": 3,
+  "meet_every_target_no_warning": 1,
+  "qualifying": [
+   {
+    "cfg": {
+     "cell": "Molicel P28A",
+     "NS": 4,
+     "NP": 5,
+     "busbar": "CuNi",
+     "cooling": "liquid",
+     "bal": "passive",
+     "bms": "standard"
+    },
+    "inr": 17456,
+    "margin40": 4.19,
+    "warns": [
+     "C4"
+    ]
+   },
+   {
+    "cfg": {
+     "cell": "Molicel P28A",
+     "NS": 4,
+     "NP": 5,
+     "busbar": "CuNi",
+     "cooling": "liquid",
+     "bal": "passive",
+     "bms": "lowloss"
+    },
+    "inr": 18216,
+    "margin40": 4.19,
+    "warns": []
+   },
+   {
+    "cfg": {
+     "cell": "Molicel P28A",
+     "NS": 4,
+     "NP": 5,
+     "busbar": "CuNi",
+     "cooling": "liquid",
+     "bal": "active",
+     "bms": "standard"
+    },
+    "inr": 18691,
+    "margin40": 4.19,
+    "warns": [
+     "C4"
+    ]
+   }
+  ],
+  "fail_count": {
+   "R4 / C1": 400,
+   "C5": 368,
+   "R11": 344,
+   "R6": 322,
+   "C2": 280,
+   "C9": 256,
+   "R3 / C1": 240,
+   "R12": 224,
+   "R7": 200,
+   "R5": 188
+  }
+ },
+ "histogram_nominal": {
+  "cats": [
+   "52.0",
+   "52.5",
+   "53.0",
+   "53.5",
+   "54.0",
+   "54.5",
+   "55.0",
+   "55.5",
+   "56.0",
+   "56.5",
+   "57.0",
+   "57.5",
+   "58.0",
+   "58.5",
+   "59.0",
+   "59.5",
+   "60.0"
+  ],
+  "counts": [
+   1,
+   2,
+   4,
+   10,
+   13,
+   11,
+   29,
+   31,
+   31,
+   27,
+   28,
+   34,
+   22,
+   16,
+   13,
+   10,
+   18
+  ],
+  "n": 300,
+  "at_60": 18
+ },
+ "climate": {
+  "rows": [
+   {
+    "city": "Raipur",
+    "lat": 21.25,
+    "lon": 81.63,
+    "month": "May",
+    "scenario": "normal",
+    "T_amb": 41.8,
+    "Thot": 57.42,
+    "margin_K": 2.58,
+    "level": "MARGINAL",
+    "t": 748.25,
+    "Wh": 191.32,
+    "k3": 0.9803,
+    "charge_Thot": 47.15,
+    "charge_ok": true
+   },
+   {
+    "city": "Raipur",
+    "lat": 21.25,
+    "lon": 81.63,
+    "month": "May",
+    "scenario": "record",
+    "T_amb": 47.9,
+    "Thot": 60.03,
+    "margin_K": -0.03,
+    "level": "FAIL",
+    "t": 308.5,
+    "Wh": 86.2,
+    "k3": 0.5967,
+    "charge_Thot": 53.25,
+    "charge_ok": true
+   },
+   {
+    "city": "Nagpur",
+    "lat": 21.15,
+    "lon": 79.09,
+    "month": "May",
+    "scenario": "normal",
+    "T_amb": 43.1,
+    "Thot": 58.6,
+    "margin_K": 1.4,
+    "level": "MARGINAL",
+    "t": 748.25,
+    "Wh": 191.48,
+    "k3": 0.9218,
+    "charge_Thot": 48.45,
+    "charge_ok": true
+   },
+   {
+    "city": "Nagpur",
+    "lat": 21.15,
+    "lon": 79.09,
+    "month": "May",
+    "scenario": "record",
+    "T_amb": 47.9,
+    "Thot": 60.03,
+    "margin_K": -0.03,
+    "level": "FAIL",
+    "t": 308.5,
+    "Wh": 86.2,
+    "k3": 0.5967,
+    "charge_Thot": 53.25,
+    "charge_ok": true
+   },
+   {
+    "city": "Jaipur",
+    "lat": 26.91,
+    "lon": 75.79,
+    "month": "May",
+    "scenario": "normal",
+    "T_amb": 41.1,
+    "Thot": 56.79,
+    "margin_K": 3.21,
+    "level": "PASS",
+    "t": 748.25,
+    "Wh": 191.23,
+    "k3": 1.0,
+    "charge_Thot": 46.45,
+    "charge_ok": true
+   },
+   {
+    "city": "Jaipur",
+    "lat": 26.91,
+    "lon": 75.79,
+    "month": "May",
+    "scenario": "record",
+    "T_amb": 49.0,
+    "Thot": 60.0,
+    "margin_K": -0.0,
+    "level": "FAIL",
+    "t": 303.0,
+    "Wh": 83.37,
+    "k3": 0.534,
+    "charge_Thot": 54.35,
+    "charge_ok": true
+   },
+   {
+    "city": "Jodhpur",
+    "lat": 26.24,
+    "lon": 73.02,
+    "month": "May",
+    "scenario": "normal",
+    "T_amb": 41.2,
+    "Thot": 56.88,
+    "margin_K": 3.12,
+    "level": "PASS",
+    "t": 748.25,
+    "Wh": 191.25,
+    "k3": 1.0,
+    "charge_Thot": 46.55,
+    "charge_ok": true
+   },
+   {
+    "city": "Jodhpur",
+    "lat": 26.24,
+    "lon": 73.02,
+    "month": "May",
+    "scenario": "record",
+    "T_amb": 48.8,
+    "Thot": 60.01,
+    "margin_K": -0.01,
+    "level": "FAIL",
+    "t": 304.0,
+    "Wh": 83.89,
+    "k3": 0.548,
+    "charge_Thot": 54.15,
+    "charge_ok": true
+   },
+   {
+    "city": "Ahmedabad",
+    "lat": 23.02,
+    "lon": 72.57,
+    "month": "May",
+    "scenario": "normal",
+    "T_amb": 41.8,
+    "Thot": 57.42,
+    "margin_K": 2.58,
+    "level": "MARGINAL",
+    "t": 748.25,
+    "Wh": 191.32,
+    "k3": 0.9803,
+    "charge_Thot": 47.15,
+    "charge_ok": true
+   },
+   {
+    "city": "Ahmedabad",
+    "lat": 23.02,
+    "lon": 72.57,
+    "month": "May",
+    "scenario": "record",
+    "T_amb": 48.0,
+    "Thot": 60.03,
+    "margin_K": -0.03,
+    "level": "FAIL",
+    "t": 308.0,
+    "Wh": 85.95,
+    "k3": 0.5925,
+    "charge_Thot": 53.35,
+    "charge_ok": true
+   },
+   {
+    "city": "Bhopal",
+    "lat": 23.26,
+    "lon": 77.41,
+    "month": "May",
+    "scenario": "normal",
+    "T_amb": 41.1,
+    "Thot": 56.79,
+    "margin_K": 3.21,
+    "level": "PASS",
+    "t": 748.25,
+    "Wh": 191.23,
+    "k3": 1.0,
+    "charge_Thot": 46.45,
+    "charge_ok": true
+   },
+   {
+    "city": "Bhopal",
+    "lat": 23.26,
+    "lon": 77.41,
+    "month": "May",
+    "scenario": "record",
+    "T_amb": 46.0,
+    "Thot": 60.0,
+    "margin_K": -0.0,
+    "level": "FAIL",
+    "t": 317.5,
+    "Wh": 90.78,
+    "k3": 0.7423,
+    "charge_Thot": 51.35,
+    "charge_ok": true
+   },
+   {
+    "city": "Delhi",
+    "lat": 28.61,
+    "lon": 77.21,
+    "month": "May",
+    "scenario": "normal",
+    "T_amb": 39.9,
+    "Thot": 55.71,
+    "margin_K": 4.29,
+    "level": "PASS",
+    "t": 748.25,
+    "Wh": 191.08,
+    "k3": 1.0,
+    "charge_Thot": 45.25,
+    "charge_ok": true
+   },
+   {
+    "city": "Delhi",
+    "lat": 28.61,
+    "lon": 77.21,
+    "month": "May",
+    "scenario": "record",
+    "T_amb": 47.2,
+    "Thot": 60.01,
+    "margin_K": -0.01,
+    "level": "FAIL",
+    "t": 311.75,
+    "Wh": 87.86,
+    "k3": 0.6776,
+    "charge_Thot": 52.55,
+    "charge_ok": true
+   },
+   {
+    "city": "Lucknow",
+    "lat": 26.85,
+    "lon": 80.95,
+    "month": "May",
+    "scenario": "normal",
+    "T_amb": 39.9,
+    "Thot": 55.71,
+    "margin_K": 4.29,
+    "level": "PASS",
+    "t": 748.25,
+    "Wh": 191.08,
+    "k3": 1.0,
+    "charge_Thot": 45.25,
+    "charge_ok": true
+   },
+   {
+    "city": "Lucknow",
+    "lat": 26.85,
+    "lon": 80.95,
+    "month": "May",
+    "scenario": "record",
+    "T_amb": 47.7,
+    "Thot": 60.04,
+    "margin_K": -0.04,
+    "level": "FAIL",
+    "t": 309.5,
+    "Wh": 86.72,
+    "k3": 0.6449,
+    "charge_Thot": 53.05,
+    "charge_ok": true
+   },
+   {
+    "city": "Patna",
+    "lat": 25.59,
+    "lon": 85.14,
+    "month": "May",
+    "scenario": "normal",
+    "T_amb": 37.5,
+    "Thot": 53.56,
+    "margin_K": 6.44,
+    "level": "PASS",
+    "t": 748.25,
+    "Wh": 190.78,
+    "k3": 1.0,
+    "charge_Thot": 42.85,
+    "charge_ok": true
+   },
+   {
+    "city": "Patna",
+    "lat": 25.59,
+    "lon": 85.14,
+    "month": "May",
+    "scenario": "record",
+    "T_amb": 46.6,
+    "Thot": 60.03,
+    "margin_K": -0.03,
+    "level": "FAIL",
+    "t": 314.75,
+    "Wh": 89.39,
+    "k3": 0.7124,
+    "charge_Thot": 51.95,
+    "charge_ok": true
+   },
+   {
+    "city": "Bhubaneswar",
+    "lat": 20.3,
+    "lon": 85.82,
+    "month": "Apr-May",
+    "scenario": "normal",
+    "T_amb": 37.7,
+    "Thot": 53.74,
+    "margin_K": 6.26,
+    "level": "PASS",
+    "t": 748.25,
+    "Wh": 190.81,
+    "k3": 1.0,
+    "charge_Thot": 43.05,
+    "charge_ok": true
+   },
+   {
+    "city": "Bhubaneswar",
+    "lat": 20.3,
+    "lon": 85.82,
+    "month": "Apr-May",
+    "scenario": "record",
+    "T_amb": 46.7,
+    "Thot": 60.02,
+    "margin_K": -0.02,
+    "level": "FAIL",
+    "t": 314.25,
+    "Wh": 89.14,
+    "k3": 0.7068,
+    "charge_Thot": 52.05,
+    "charge_ok": true
+   },
+   {
+    "city": "Hyderabad",
+    "lat": 17.39,
+    "lon": 78.49,
+    "month": "May",
+    "scenario": "normal",
+    "T_amb": 38.8,
+    "Thot": 54.73,
+    "margin_K": 5.27,
+    "level": "PASS",
+    "t": 748.25,
+    "Wh": 190.95,
+    "k3": 1.0,
+    "charge_Thot": 44.15,
+    "charge_ok": true
+   },
+   {
+    "city": "Hyderabad",
+    "lat": 17.39,
+    "lon": 78.49,
+    "month": "May",
+    "scenario": "record",
+    "T_amb": 45.5,
+    "Thot": 60.02,
+    "margin_K": -0.02,
+    "level": "FAIL",
+    "t": 320.0,
+    "Wh": 92.05,
+    "k3": 0.7637,
+    "charge_Thot": 50.85,
+    "charge_ok": true
+   },
+   {
+    "city": "Pune",
+    "lat": 18.52,
+    "lon": 73.86,
+    "month": "Apr",
+    "scenario": "normal",
+    "T_amb": 37.9,
+    "Thot": 53.92,
+    "margin_K": 6.08,
+    "level": "PASS",
+    "t": 748.25,
+    "Wh": 190.83,
+    "k3": 1.0,
+    "charge_Thot": 43.25,
+    "charge_ok": true
+   },
+   {
+    "city": "Pune",
+    "lat": 18.52,
+    "lon": 73.86,
+    "month": "Apr",
+    "scenario": "record",
+    "T_amb": 44.4,
+    "Thot": 59.77,
+    "margin_K": 0.23,
+    "level": "MARGINAL",
+    "t": 748.25,
+    "Wh": 191.63,
+    "k3": 0.8564,
+    "charge_Thot": 49.75,
+    "charge_ok": true
+   },
+   {
+    "city": "Chennai",
+    "lat": 13.08,
+    "lon": 80.27,
+    "month": "May",
+    "scenario": "normal",
+    "T_amb": 37.1,
+    "Thot": 53.2,
+    "margin_K": 6.8,
+    "level": "PASS",
+    "t": 748.25,
+    "Wh": 190.73,
+    "k3": 1.0,
+    "charge_Thot": 42.45,
+    "charge_ok": true
+   },
+   {
+    "city": "Chennai",
+    "lat": 13.08,
+    "lon": 80.27,
+    "month": "May",
+    "scenario": "record",
+    "T_amb": 45.0,
+    "Thot": 60.02,
+    "margin_K": -0.02,
+    "level": "FAIL",
+    "t": 618.5,
+    "Wh": 164.78,
+    "k3": 0.8237,
+    "charge_Thot": 50.35,
+    "charge_ok": true
+   },
+   {
+    "city": "Kolkata",
+    "lat": 22.57,
+    "lon": 88.36,
+    "month": "May",
+    "scenario": "normal",
+    "T_amb": 35.5,
+    "Thot": 51.77,
+    "margin_K": 8.23,
+    "level": "PASS",
+    "t": 748.25,
+    "Wh": 190.52,
+    "k3": 1.0,
+    "charge_Thot": 40.85,
+    "charge_ok": true
+   },
+   {
+    "city": "Kolkata",
+    "lat": 22.57,
+    "lon": 88.36,
+    "month": "May",
+    "scenario": "record",
+    "T_amb": 43.9,
+    "Thot": 59.32,
+    "margin_K": 0.68,
+    "level": "MARGINAL",
+    "t": 748.25,
+    "Wh": 191.57,
+    "k3": 0.8826,
+    "charge_Thot": 49.25,
+    "charge_ok": true
+   },
+   {
+    "city": "Mumbai",
+    "lat": 19.08,
+    "lon": 72.88,
+    "month": "May",
+    "scenario": "normal",
+    "T_amb": 33.7,
+    "Thot": 50.16,
+    "margin_K": 9.84,
+    "level": "PASS",
+    "t": 748.25,
+    "Wh": 190.28,
+    "k3": 1.0,
+    "charge_Thot": 39.05,
+    "charge_ok": true
+   },
+   {
+    "city": "Mumbai",
+    "lat": 19.08,
+    "lon": 72.88,
+    "month": "May",
+    "scenario": "record",
+    "T_amb": 42.2,
+    "Thot": 57.79,
+    "margin_K": 2.21,
+    "level": "MARGINAL",
+    "t": 748.25,
+    "Wh": 191.37,
+    "k3": 0.9631,
+    "charge_Thot": 47.55,
+    "charge_ok": true
+   },
+   {
+    "city": "Bengaluru",
+    "lat": 12.97,
+    "lon": 77.59,
+    "month": "Apr",
+    "scenario": "normal",
+    "T_amb": 34.1,
+    "Thot": 50.52,
+    "margin_K": 9.48,
+    "level": "PASS",
+    "t": 748.25,
+    "Wh": 190.34,
+    "k3": 1.0,
+    "charge_Thot": 39.45,
+    "charge_ok": true
+   },
+   {
+    "city": "Bengaluru",
+    "lat": 12.97,
+    "lon": 77.59,
+    "month": "Apr",
+    "scenario": "record",
+    "T_amb": 39.2,
+    "Thot": 55.08,
+    "margin_K": 4.92,
+    "level": "PASS",
+    "t": 748.25,
+    "Wh": 191.0,
+    "k3": 1.0,
+    "charge_Thot": 44.55,
+    "charge_ok": true
+   },
+   {
+    "city": "Guwahati",
+    "lat": 26.14,
+    "lon": 91.74,
+    "month": "Aug",
+    "scenario": "normal",
+    "T_amb": 33.2,
+    "Thot": 49.71,
+    "margin_K": 10.29,
+    "level": "PASS",
+    "t": 748.25,
+    "Wh": 190.22,
+    "k3": 1.0,
+    "charge_Thot": 38.55,
+    "charge_ok": true
+   },
+   {
+    "city": "Guwahati",
+    "lat": 26.14,
+    "lon": 91.74,
+    "month": "Aug",
+    "scenario": "record",
+    "T_amb": 40.6,
+    "Thot": 56.34,
+    "margin_K": 3.66,
+    "level": "PASS",
+    "t": 748.25,
+    "Wh": 191.17,
+    "k3": 1.0,
+    "charge_Thot": 45.95,
+    "charge_ok": true
+   }
+  ],
+  "summary": {
+   "normal": {
+    "n": 17,
+    "PASS": 14,
+    "MARGINAL": 3,
+    "FAIL": 0,
+    "worst": "Nagpur",
+    "k3_min": 0.9218
+   },
+   "record": {
+    "n": 17,
+    "PASS": 2,
+    "MARGINAL": 3,
+    "FAIL": 12,
+    "worst": "Jaipur",
+    "k3_min": 0.534
+   }
+  },
+  "record_heat_scan": {
+   "T_amb": 49.0,
+   "n_designs": 640,
+   "n_survive": 20,
+   "n_survive_within_mass_and_cost": 0,
+   "lightest": {
+    "cfg": {
+     "cell": "Samsung 40T",
+     "NS": 4,
+     "NP": 6,
+     "busbar": "CuNi",
+     "cooling": "liquid",
+     "bal": "passive",
+     "bms": "standard"
+    },
+    "Thot": 59.22,
+    "mass_g": 2238,
+    "inr": 23608
+   },
+   "cheapest": {
+    "cfg": {
+     "cell": "Samsung 40T",
+     "NS": 4,
+     "NP": 6,
+     "busbar": "CuNi",
+     "cooling": "liquid",
+     "bal": "passive",
+     "bms": "standard"
+    },
+    "Thot": 59.22,
+    "mass_g": 2238,
+    "inr": 23608
+   }
+  }
+ }
+}

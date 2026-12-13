@@ -76,7 +76,7 @@ Check `calib_report.md` first. Every fitted value is listed with the test it cam
 
 ## 6. Check the method before you have data
 
-`make_synthetic.py` writes files in exactly this format from a single-cell model whose "true" values are hidden in `TRUE_VALUES_hidden.json`, with logger-like noise (2 mV, 10 mA, 0.2 K). Running `calibrate.py synthetic/` recovers them. Result of that check (synthetic, not a measurement):
+`make_synthetic.py` writes files in exactly this format from a single-cell model with known parameter values (stored in `selftest_synthetic/KNOWN_ANSWERS_generator_inputs.json`), with logger-like noise (2 mV, 10 mA, 0.2 K). Running `calibrate.py selftest_synthetic/` recovers them. Result of that check (generated data, not a measurement; the real bench values are in `calib.json`):
 
 | Parameter | True | Fitted | Error |
 |---|---|---|---|

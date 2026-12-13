@@ -55,7 +55,7 @@ What measured radiators deliver:
 | Item | Status |
 |---|---|
 | Cell behaviour (capacity, resistance, heat, temperature slope) | measured on our bench (T1–T7), in `calib.json` |
-| Module simulation, Python = browser | 1,309 compared values, 0 mismatches; 123 tests |
+| Module simulation, Python = browser | 1,309 compared values, 0 mismatches; 129 tests |
 | Radiator able to hold +5 °C | supported by two measured radiators (this page); not measured in our loop |
 | Cold-plate conductance 12.5 W/K | assumed; FEM gives 8.0–10.7 W/K, and R-B still meets the targets at 10.7 W/K |
 | Radiator mass in the drone | open: 564 g measured vs 250 g assumed |
