@@ -1,0 +1,12 @@
+{
+ "dataset": "Ecker 2015 Kokam SLPB75106100 7.5 Ah, 1C/5C (RWTH Aachen, Germany)",
+ "R_eff_mohm": 7.585,
+ "rms_fit_mV": 18.2,
+ "rms_heldout_mV": 115.2,
+ "max_heldout_mV": 299.9,
+ "bias_heldout_mV": 71.9,
+ "t_cutoff_measured_s": 706.0,
+ "t_cutoff_pred_s": 735.3,
+ "n_fit": 12,
+ "n_test": 19
+}

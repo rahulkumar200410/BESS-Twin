@@ -1253,9 +1253,9 @@ h2#lifeh::before{content:"";display:inline-block;width:.92em;height:.92em;margin
 <script>
 {
 const B = window.BESS;
-// Cooling basis: the twin's 12.5 W/K (optimistic, default, matches the film) or the 3D FEM's 10.7 W/K design basis (deck headline).
+// Cooling basis: the 3D FEM's 10.7 W/K design basis (default, deck headline) or the twin's 12.5 W/K optimistic case (matches the film).
 // Chosen with ?basis=10.7 or the header switch; kept for this browser. Re-applied after every calibration load and sent to the workers.
-const BASIS = (() => { let v = new URLSearchParams(location.search).get("basis"); if (!v) { try { v = localStorage.getItem("bess_basis"); } catch (e) {} } return v === "10.7" ? "10.7" : "12.5"; })();
+const BASIS = (() => { let v = new URLSearchParams(location.search).get("basis"); if (!v) { try { v = localStorage.getItem("bess_basis"); } catch (e) {} } return v === "12.5" ? "12.5" : "10.7"; })();
 const BASIS_CS = BASIS === "10.7" ? 10.7 / 12.5 : 1.0;
 B.P.cool_scale = BASIS_CS;
 { const _lc = B.loadCalibration; B.loadCalibration = (o, src) => { _lc(o, src); B.P.cool_scale = BASIS_CS; }; }

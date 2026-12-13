@@ -138,7 +138,7 @@ canvas.chart{width:100%;height:190px;display:block;border-radius:10px;border:1px
 .partlist button:hover,.partlist button[aria-pressed="true"]{border-color:var(--cyan);color:var(--ink);background:var(--panel2)}
 .fem-cases{display:grid;gap:6px}
 .fem-cases button{display:flex;justify-content:space-between;gap:8px;padding:9px 10px;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer;text-align:left;font-size:12.5px;transition:all .18s}
-.fem-cases button b{font:500 12.5px var(--mono);color:var(--ink)}
+.fem-cases button b{font:500 12.5px var(--mono);color:var(--ink);white-space:nowrap;flex:0 0 auto;align-self:center}
 .fem-cases button[aria-pressed="true"]{border-color:var(--cyan);background:var(--panel2);color:var(--ink)}
 .loading{position:absolute;inset:0;display:grid;place-items:center;z-index:9;background:var(--bg);transition:opacity .5s}
 .loading.gone{opacity:0;pointer-events:none}
@@ -236,6 +236,9 @@ main.wide aside{overflow:hidden;border:0}
 .tab[data-tab="xc"]::before{content:"";display:inline-block;width:15px;height:15px;margin-right:6px;vertical-align:-.12em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203l9%205-9%205-9-5z%22/%3E%3Cpath%20d%3D%22M3%2013l9%205%209-5%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203l9%205-9%205-9-5z%22/%3E%3Cpath%20d%3D%22M3%2013l9%205%209-5%22/%3E%3C/svg%3E") center/contain no-repeat;}
 .tab[data-tab="fem"]::before{content:"";display:inline-block;width:15px;height:15px;margin-right:6px;vertical-align:-.12em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%202l9%205v10l-9%205-9-5V7z%22/%3E%3Cpath%20d%3D%22M3%207l9%205%209-5M12%2012v10%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%202l9%205v10l-9%205-9-5V7z%22/%3E%3Cpath%20d%3D%22M3%207l9%205%209-5M12%2012v10%22/%3E%3C/svg%3E") center/contain no-repeat;}
 .tab{white-space:nowrap}
+.tabs{gap:0;padding:10px 6px 0}
+.tab{flex:1 1 auto;min-width:0;padding:9px 3px 10px;font-size:12.5px;display:inline-flex;align-items:center;justify-content:center}
+.tab::before{flex:0 0 auto;margin-right:5px!important}
 </style>
 </head>
 <body>
