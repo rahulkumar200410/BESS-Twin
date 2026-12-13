@@ -356,13 +356,15 @@ The dashboard has two pages. Everything below is computed live in the browser by
 
 #### Measurable: what is measured, for three designs on the same duty cycle
 
+Twin default plates (12.5 W/K, optimistic). At the 10.7 W/K design basis the 40 °C row reads: v2 pick 60 °C at 320 s (R4 FAIL), end of life 476.75 s; R-B 55.80 °C, 4.20 °C headroom, PASS.
+
 | Indicator | Baseline (4S4P, air) | v2 pick (4S4P, liquid) | **R-B (4S5P, liquid)** |
 |---|---|---|---|
 | Usable energy at 25 °C | 67 Wh, stops at 255 s (60 °C ceiling) | 147 Wh, 600 s | **189 Wh, 748 s** |
 | Hot-cell peak at 25 °C | 60.0 °C (limit hit) | 46.0 °C | **41.3 °C** |
 | 40 °C day | stops at 123 s | finishes 600 s, peak 58.9 °C (MARGINAL) | **finishes 748 s, peak 54.8 °C (PASS, 5.2 °C headroom)** |
 | End of life, 25 °C | 164 s, 44 Wh | 477 s, 114 Wh (R11 FAIL) | **600 s, 145 Wh** |
-| Charge time at 1C | 1.30 h | 1.30 h | 1.30 h |
+| Charge time at 1C | 1.30 h (planning rule) | 1.30 h (planning rule) | 1.30 h planning rule; **1.44 h measured on our bench (T6)**, 0.06 h (4 %) under the 1.5 h limit (R8 PASS) |
 | Mass (module) | 961 g | 1201 g | 1434 g |
 | Size | 0.59 L | 0.66 L | 0.82 L, 139 Wh/kg, 242 Wh/L (nominal 198.7 Wh with Q 2.760 Ah) |
 | Cost (module) | ₹10,545 | ₹15,960 | ₹18,216 |
@@ -454,9 +456,9 @@ The comparison with published data also exposed two real model gaps (it loses no
 
 We do not claim liquid cooling, PCM, or active balancing as new. The contribution is the workflow around them:
 
-- **A checker that steers the design.** It rejected the earlier 4S4P candidate (476.5 s at end of life against 480 s; 471.5 s pre-bench) and led us through a cell and layout search to R-B, which with the bench calibration meets every nominal target with the most headroom.
-- **Search of all 640 combinations** (480 in round 1 with a 3-cell library; a 4th cell, Samsung 40T, was added in round 2 and found to pass none of the 160 new combinations). 7 fit the module budget with no hard failure, all 4S5P P28A with liquid cooling; bench-calibrated, all 7 keep the 3 °C headroom (pre-bench: none did). Two sit on the cost, mass and hot-day-margin front.
-- **Probability, not just pass or fail.** Bench-calibrated, at the 10.7 W/K design basis R-B stays under the ceiling in 94.0 % of simulated hot days and keeps the 3 °C margin in 53.0 % (44.3 % / 20.7 % with the wider coolant range); at the optimistic 12.5 W/K 98.7 % / 75.7 % (pre-bench 78.7 % / 31.7 %). The Cu-Ni busbar buys about 25 points of the margin share, and about 1.12 °C of simulated headroom, for ₹1,068. The study also ranks which bench test to run first.
+- **A checker that steers the design.** It rejected the earlier 4S4P candidate (476.75 s at end of life against 480 s at the 10.7 W/K design basis; 476.5 s at 12.5 W/K; 471.5 s pre-bench) and led us through a cell and layout search to R-B, which with the bench calibration meets every nominal target with the most headroom.
+- **Search of all 640 combinations** (480 in round 1 with a 3-cell library; a 4th cell, Samsung 40T, was added in round 2 and found to pass none of the 160 new combinations). 7 fit the module budget with no hard failure, all 4S5P P28A with liquid cooling. At the 10.7 W/K design basis 3 of them meet every target (all Cu-Ni busbar) and only R-B has no warning; at the optimistic 12.5 W/K all 7 keep the 3 °C headroom (pre-bench: none did). Two sit on the cost, mass and hot-day-margin front.
+- **Probability, not just pass or fail.** Bench-calibrated, at the 10.7 W/K design basis R-B stays under the ceiling in 94.0 % of simulated hot days and keeps the 3 °C margin in 53.0 % (44.3 % / 20.7 % with the wider coolant range); at the optimistic 12.5 W/K 98.7 % / 75.7 % (pre-bench 78.7 % / 31.7 %). The Cu-Ni busbar buys about 25 points of the margin share, and about 1.23 °C of simulated headroom at 10.7 W/K (1.12 °C at 12.5 W/K), for ₹1,068. The study also ranks which bench test to run first.
 - **Ablation.** Taking the PCM out keeps the same 143 Wh and 600 s at 25 °C, costs about 7 K of temperature margin, and saves 123 g and ₹1,425. At 40 °C the 35 °C PCM is already molten, so it does not help there either.
 - **One engine in two places,** Python and browser, with a parity test.
 - **New chemistry as data.** The A123 ANR26650M1-B LFP cell was added as one library entry (its own OCV curve and its 55 °C upper discharge figure, whose basis the data sheet does not state; DC resistance, 0 °C charge limit, OCV and price are ASM). On the 48 V home-backup mission LFP runs cooler (41.2 °C) and has an estimated cost per rated cycle about 31 % lower under stated assumptions, but none of its 88 designs meets the 20 kg / 15 L limits (`lfp_study.py`, technical appendix Annex 22). The published 640-design search keeps the original four cells.

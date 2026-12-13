@@ -232,9 +232,17 @@ if os.path.exists(src):
     im = Image.open(src).convert("RGB"); dr = ImageDraw.Draw(im)
     lato = "/usr/share/fonts/truetype/lato/Lato-Regular.ttf"
     fnt = ImageFont.truetype(lato if os.path.exists(lato) else "/usr/share/fonts/opentype/inter/Inter-Regular.otf", 21)
-    dr.rounded_rectangle([150, 18, 680, 125], radius=16, fill="#fff8dc", outline="#d4a017", width=2)
-    for k, line in enumerate(("Each dot = one design. Down-left = cheaper,", "lighter. Grey: hard failure or over budget.", "Coloured: no hard failure; all 7 meet every target.")):
+    dr.rounded_rectangle([150, 18, 690, 155], radius=16, fill="#fff8dc", outline="#d4a017", width=2)
+    for k, line in enumerate(("Each dot = one design. Down-left = cheaper,", "lighter. Grey: hard failure or over budget.",
+                              "Coloured: no hard failure (7). At 10.7 W/K 3 meet", "every target (all Cu-Ni); only R-B with no warning.")):
         dr.text((165, 30 + k * 30), line, font=fnt, fill="#1b2a4a")
+    # legend: same dot colours, labels say which warning (C4, BMS heat) separates the two coloured groups
+    fl = ImageFont.truetype(lato if os.path.exists(lato) else "/usr/share/fonts/opentype/inter/Inter-Regular.otf", 18)
+    dr.rectangle([150, 712, im.width - 1, 750], fill="white")
+    items = (("#c8c8c3", "Hard failure or over budget (633)"), ("#b8860c", "No hard failure, BMS warning (4)"), ("#228b57", "No hard failure, no BMS warning (3)"))
+    x = (im.width - (sum(18 + dr.textlength(t, font=fl) + 28 for _, t in items) - 28)) / 2
+    for col, t in items:
+        dr.ellipse([x, 724, x + 14, 738], fill=col); dr.text((x + 20, 731), t, font=fl, fill="#3a4256", anchor="lm"); x += 18 + dr.textlength(t, font=fl) + 28
     im.save(os.path.join(OUT, "s8_scatter.png")); print("wrote deck/figures/s8_scatter.png")
 
 # 15 slide 20: risk matrix, right-hand list rewritten (matrix unchanged)

@@ -20,19 +20,19 @@ Not written: cell_sigma (4 cells), OCV table (generic curve kept). Still ASM: co
 
 ## Headline numbers (R-B 4S5P low-loss)
 
-| | Pre-bench | Calibrated |
-|---|---|---|
-| New, 40 °C | 58.19 °C, 760.25 s, R4 MARGINAL | **54.81 °C, 748.25 s, R4 PASS (5.19 °C headroom)** |
-| New, 25 °C | 187.04 Wh, 760.25 s, 45.38 °C | 188.97 Wh, 748.25 s, 41.32 °C |
-| EOL, 25 °C (R11) | 141.74 Wh, 600 s | 145.27 Wh, 600 s |
-| EOL, 40 °C (stress) | 60 °C at 314.75 s | 57.83 °C, 600 s, MARGINAL; **57.8–59.8 °C** across the heat capacity T2 supports (12 Dec refit, below) |
-| Checker | 13 PASS, 1 MARGINAL | 14 PASS |
-| 640-design search | 0 of 640 meet every target | **7 of 640** (3 with no warning); cheapest ₹16,388 (Ni strip, standard BMS, C4 WARN) |
-| Monte Carlo (300) | 78.7 % / 31.7 % | 98.7 % / 75.7 % |
-| Wider coolant range | 32.7 % / 10.7 % | 56.0 % / 26.7 % |
-| Coolant offset keeping 3 °C | ≤ 3.63 °C new, none aged | ≤ 7.41 °C new, ≤ 4.02 °C aged |
-| R-C new, 40 °C | 59.24 °C | 55.93 °C |
-| Runaway gap (context) | 72.8 K | 76.2 K |
+| | Pre-bench | Calibrated, twin default 12.5 W/K (optimistic) | Calibrated, 10.7 W/K design basis |
+|---|---|---|---|
+| New, 40 °C | 58.19 °C, 760.25 s, R4 MARGINAL | **54.81 °C, 748.25 s, R4 PASS (5.19 °C headroom)** | **55.80 °C, 748.25 s, R4 PASS (4.20 °C headroom)** |
+| New, 25 °C | 187.04 Wh, 760.25 s, 45.38 °C | 188.97 Wh, 748.25 s, 41.32 °C | 189.06 Wh, 748.25 s, 42.44 °C |
+| EOL, 25 °C (R11) | 141.74 Wh, 600 s | 145.27 Wh, 600 s | 145.39 Wh, 600 s |
+| EOL, 40 °C (stress) | 60 °C at 314.75 s | 57.83 °C, 600 s, MARGINAL; **57.8–59.8 °C** across the heat capacity T2 supports (12 Dec refit, below) | 58.87 °C, 600 s, MARGINAL; 58.9–59.9 °C across c_p 1067–1246; 79–92 % current keeps 3 °C |
+| Checker | 13 PASS, 1 MARGINAL | 14 PASS | 14 PASS |
+| 640-design search | 0 of 640 meet every target | **7 of 640** (3 with no warning); cheapest ₹16,388 (Ni strip, standard BMS, C4 WARN) | **3 of 640** (all Cu-Ni; only R-B with no warning); cheapest ₹17,456 (Cu-Ni, standard BMS, C4 WARN) |
+| Monte Carlo (300) | 78.7 % / 31.7 % | 98.7 % / 75.7 % | 94.0 % / 53.0 % |
+| Wider coolant range | 32.7 % / 10.7 % | 56.0 % / 26.7 % | 44.3 % / 20.7 % |
+| Coolant offset keeping 3 °C | ≤ 3.63 °C new, none aged | ≤ 7.41 °C new, ≤ 4.02 °C aged | ≤ 6.33 °C new, ≤ 2.68 °C aged |
+| R-C new, 40 °C | 59.24 °C | 55.93 °C | 57.03 °C (MARGINAL, 2.97 °C headroom) |
+| Runaway gap (context) | 72.8 K | 76.2 K | 75.2 K |
 
 Robustness (`results_calibration_impact.json`): new-cell 40 °C peak 54.81–56.69 °C, R4 PASS in all nine variants; aged 40 °C reaches 60 °C again only with cp 950 J/kg·K plus R25 18.0–18.8 mΩ.
 
