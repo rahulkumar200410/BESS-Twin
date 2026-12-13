@@ -464,19 +464,23 @@ We do not claim liquid cooling, PCM, or active balancing as new. The contributio
 
 ### 7. Business viability (10 %)
 
-- **Cost.** Near zero to run: a static page and a script on the user's laptop. One avoided wrong prototype is ₹10,545–₹20,473 of parts plus days of build and test.
+- **Demand.** User test, 11 Dec (2 external testers): both would use it (4/5); verdict found unaided in 1.5–2 min. Informal walkthroughs, Dec 2026: 13 more eBAJA team members, professors, faculty and batchmates tried the live site and said they would use it (verbal, not recorded). Raw forms: `docs/usertest/`; details in [`DESIRABILITY.md`](DESIRABILITY.md).
+- **Unit economics.** Near-zero cost to serve (one offline HTML file, no server); calibration service ₹25k per cell type, 78.4 % margin before labour and equipment. Direct cost of a calibration = the ₹5,400 bench day; one avoided wrong prototype is ₹10,545–₹20,473 of parts plus days of build and test.
+- **Go-to-market.** First pilot: NIT Raipur eBAJA team (W7) → 90 eBAJA teams via SAEINDIA → paid Team / Start-up tiers.
+- **Tata fit.** Pre-hardware front end: the design record we check can feed a Battery Aadhaar / predictive-BMS system such as Tata Elxsi MOBIUS+ [24]; partner or licensing path.
 - **Market context** (context, not our addressable market): India's BMS market was about USD 280 million in 2024 and is forecast to reach about USD 700 million by 2029; eBAJA SAEINDIA 2026 ran 90 electric teams, up from 8 when it started. The comparable commercial tool, MATLAB with Simscape Battery, lists at USD 330 + USD 330 per year academically and needs Simulink and Simscape too. PyBaMM is free, so the paid value has to come from the workflow, not the solver. Sources in design doc §12.
 - **Offer (hypotheses, not findings).**
 
 | Tier | Who | Price |
 |---|---|---|
 | Free | students, teaching | ₹0, open source |
-| Team | student and research teams | ₹10,000–20,000 / year |
-| Start-up seat | battery, drone and EV firms | ₹28,500–57,000 / year |
-| Calibration | anyone with cells or logs | ₹25,000 per cell type |
+| Team | student and research teams | ₹10–20k / year |
+| Start-up seat | battery, drone and EV firms | ₹28.5–57k / year |
+| Calibration | anyone with cells or logs | ₹25k per cell type |
 
 - **Scaling.** The same parameter store handles larger series and parallel counts; new cells are one library entry; the BQ769x0 variant is chosen from the series count. A 96S pack needs isolation and contactor models this version does not have.
-- **Open.** Prices are untested. `INTERVIEW_KIT.md` holds the Van Westendorp questions and decision rules.
+- **Market and scenario.** India battery-simulation software: US$42.5 M (2025) → US$109 M (2030) (MarketsandMarkets, Aug 2026). Reachable: (222 e-2W + 95 DGCA drone makers) × ₹57k + 90 eBAJA teams × ₹20k ≈ ₹2.0 cr/yr. 3-year scenario (ASM): FY27 3+5+3 paying, ₹2.8 L revenue, ₹0.16 L direct cost, 94 %; FY28 8+12+6, ₹6.7 L, ₹0.32 L, 95 %; FY29 16+20+10, ₹12.3 L, ₹0.54 L, 96 %. FY29 = 16 × ₹42.75k + 20 × ₹15k + 10 × ₹25k ≈ ₹12.3 lakh/yr (seats + team plans + calibrations).
+- **Open.** Prices and adoption are hypotheses; a Van Westendorp price test comes next. `INTERVIEW_KIT.md` holds the Van Westendorp questions and decision rules.
 
 ---
 

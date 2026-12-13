@@ -1,6 +1,6 @@
 # BESS-Twin business case: evidence behind slide 11 (12 Dec 2026)
 
-Every figure below comes from a public source, read on 12 Dec 2026, linked in the last column. Prices and adoption for BESS-Twin itself are **hypotheses** until the validation plan on slide 11 has run. We have no supplier quote and no paying customer yet; this page says what the public evidence supports and what it does not.
+Every figure below comes from a public source, read on 12 Dec 2026, linked in the last column. Prices and adoption for BESS-Twin itself are **hypotheses** until the validation plan on slide 11 has run. We have no supplier quote and no paying user yet; this page says what the public evidence supports and what it does not.
 
 ## 1. Why someone would pay: the problem is expensive
 
@@ -23,6 +23,14 @@ Every figure below comes from a public source, read on 12 Dec 2026, linked in th
 | Policy money | Drone PLI ₹120 crore (completed); Mission Drone Shakti ₹1,600–1,800 crore proposed, PLI 2.0 reportedly over ₹1,000 crore | [Kotak MF](https://www.kotakmf.com/Information/blogs/india-drone-revolution), [Business Standard](https://www.business-standard.com/industry/news/govt-needs-to-expand-pli-scheme-to-make-india-global-drone-hub-report-124052101084_1.html) |
 | EV packs | Draft Battery Pack Aadhaar (MoRTH, 30 Dec 2025): a 21-character ID for every EV battery pack (L, M, N categories) and larger industrial batteries, with data uploaded to a government portal | [MoRTH draft](https://morth.nic.in/sites/default/files/Battery%20Pack%20Aadhaar%20Guideline_30122025.pdf), [pv magazine India](https://www.pv-magazine-india.com/2026/01/05/india-introduces-battery-aadhaar-system-to-track-ev-batteries-across-lifecycle) |
 
+| Battery-simulation software | India: US$42.5 M (2025) → US$109 M (2030) | MarketsandMarkets, Aug 2026 (deck slide 11) |
+| Grid storage | ₹14,500 cr storage VGF, 92 GWh | pv magazine / Energetica India, 4–6 Nov 2026 (deck ref [21]) |
+| Pack cost pressure | US$108 per kWh pack, 2025 | BloombergNEF, 9 Dec 2025 (deck ref [8]) |
+
+**Reachable (deck slide 11):** (222 e-2W + 95 DGCA drone makers) × ₹57k + 90 eBAJA teams × ₹20k ≈ ₹2.0 cr/yr.
+
+**Tata fit:** Pre-hardware front end: the design record we check can feed a Battery Aadhaar / predictive-BMS system such as Tata Elxsi MOBIUS+ [24]; partner or licensing path. ([24] = S&P Global AutoTechInsight, Tata Elxsi unveils Battery Aadhaar (MOBIUS+), 2025.)
+
 Drone batteries are not named in the Battery Pack Aadhaar draft; the policy pull applies to the EV-pack start-ups in our user list, not to the drone case.
 
 ## 3. Pricing against the anchors
@@ -38,15 +46,25 @@ The calibration service is not the same product as Batemo's full characterisatio
 
 ## 4. Unit economics (estimates)
 
+**In one line:** Near-zero cost to serve (one offline HTML file, no server); calibration service ₹25k per cell type, 78.4 % margin before labour and equipment.
+
 * **Software tiers:** the tool is one static HTML file on GitHub Pages; hosting is ₹0 and a new user costs nothing to serve. Support time is the real cost and is not yet measured.
-* **Calibration service:** ₹25,000 price against ₹2,300–5,400 of bench parts per cell type (deck slide 11): 78–91 % before labour, equipment and support. If a team has no bench, a commercial battery cycler costs ₹200–500 an hour and an impedance measurement ₹700–2,800 a sample at one Indian research facility ([TCG CREST RISE price list](https://www.tcgcrest.org/wp-content/uploads/2023/05/RISE-Services.pdf)).
+* **Calibration service:** ₹25,000 price against ₹2,300–5,400 of bench parts per cell type (deck slide 11): 78.4 % at the ₹5,400 bench day (up to 91 % at ₹2,300) before labour, equipment and support. If a team has no bench, a commercial battery cycler costs ₹200–500 an hour and an impedance measurement ₹700–2,800 a sample at one Indian research facility ([TCG CREST RISE price list](https://www.tcgcrest.org/wp-content/uploads/2023/05/RISE-Services.pdf)).
 * **Module BOM:** P28A cell listings on 12 Dec 2026, quantity 1, incl. GST: ₹397.00 ([Indian Hobby Center](https://www.indianhobbycenter.com/products/molicel-inr-18650-p28a)), ₹459.00 ([Hubtronics](https://hubtronics.in/molicel-inr18650-p28a)), ₹424.80, out of stock ([Zbotic](https://zbotic.in/shop/brand/molicel/)); unchanged since 6 Dec. Volume listings abroad fall to US$4.15 at 1,000 cells ([18650 Battery Store](https://18650batterystore.com/products/molicel-p28a)) before shipping, duty and GST. R-B stays inside the ₹19,000 module budget while a cell costs at most ₹466.70 (`tables_bom_sensitivity.md`).
 
-## 5. What is still missing, and how we close it
+## 5. Demand so far, first users and the 3-year scenario
+
+* **Demand:** User test, 11 Dec (2 external testers): both would use it (4/5); verdict found unaided in 1.5–2 min.
+* Informal walkthroughs, Dec 2026: 13 more eBAJA team members, professors, faculty and batchmates tried the live site and said they would use it (verbal, not recorded).
+* **Go-to-market:** First pilot: NIT Raipur eBAJA team (W7) → 90 eBAJA teams via SAEINDIA → paid Team / Start-up tiers.
+* **3-year scenario (ASM):** FY27 3+5+3 paying, ₹2.8 L revenue, ₹0.16 L direct cost, 94 %; FY28 8+12+6, ₹6.7 L, ₹0.32 L, 95 %; FY29 16+20+10, ₹12.3 L, ₹0.54 L, 96 %. FY29 = 16 × ₹42.75k + 20 × ₹15k + 10 × ₹25k ≈ ₹12.3 lakh/yr (seats + team plans + calibrations).
+* Prices and adoption are hypotheses; a Van Westendorp price test comes next.
+
+## 6. What is still missing, and how we close it
 
 | Gap | Next step | By |
 |---|---|---|
 | No supplier quote | Ask two Indian distributors for a written quote for 20 and 200 P28A cells (price, GST, lead time) | before the finale |
-| No user evidence | Remote test (`docs/usertest.html`) with 5–10 users; report raw counts | before the finale |
+| User evidence thin (2 testers + 13 informal walkthroughs) | Remote test (`docs/usertest.html`) with 5–10 users; report raw counts | before the finale |
 | Price acceptance unknown | Van Westendorp questions (slide 11, step 3) | W6 |
 | Calibration demand unknown | One pilot calibration with an eBAJA or drone team | W7 |

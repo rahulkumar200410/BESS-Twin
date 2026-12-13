@@ -65,6 +65,19 @@ Version note: form v2 was written before the bench calibration (12 Dec). Tasks 2
 
 Limits: two testers, neither from a battery or drone team.
 
+**Demand, in one line (deck slides 11 and 20):** User test, 11 Dec (2 external testers): both would use it (4/5); verdict found unaided in 1.5–2 min.
+
+### Informal walkthroughs (December 2026)
+
+Informal walkthroughs, Dec 2026: 13 more eBAJA team members, professors, faculty and batchmates tried the live site and said they would use it (verbal, not recorded). No forms or names were collected, so these are not counted as test results.
+
+### What this means for the business (deck slide 11)
+
+- **Unit economics.** Near-zero cost to serve (one offline HTML file, no server); calibration service ₹25k per cell type, 78.4 % margin before labour and equipment.
+- **Go-to-market.** First pilot: NIT Raipur eBAJA team (W7) → 90 eBAJA teams via SAEINDIA → paid Team / Start-up tiers.
+- **Tata fit.** Pre-hardware front end: the design record we check can feed a Battery Aadhaar / predictive-BMS system such as Tata Elxsi MOBIUS+ [24]; partner or licensing path.
+- Prices and adoption are hypotheses; a Van Westendorp price test comes next.
+
 ### Remote test
 
 `docs/usertest.html` (4 tasks in the live Studio, about 10 minutes, no login). Report counts, never percentages.
