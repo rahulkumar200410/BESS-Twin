@@ -8,7 +8,8 @@ Re-run every published result and compare it with the committed file.
 Coverage, stated precisely: every committed results_*.json file EXCEPT results_test_value_RB.json (the test-value ranking,
 regenerated only by hand with bess_platform.test_value_ranking) is regenerated and compared, plus
 literature_calibration.json and the four browser-against-Python parity tests. Not covered here: the FEM / CFD
-cooling runs (cfd/ with OpenFOAM and crosscheck/, separate solvers; results quoted in the design doc) and bench/calibrate.py (needs real
+cooling runs (cfd/ with OpenFOAM and crosscheck/, separate solvers; results quoted in the design doc), datasets/mendeley_status.py
+(network check, results_mendeley_datasets.json), bench/report_tables.py (PDF table extraction; pinned by tests/test_challengers.py) and bench/calibrate.py (needs real
 or synthetic bench CSV files; its self-test is bench/validation_selftest). results_tables.md / tables_*.md are written but not compared, and numbers typed into
 the deck, README and docs are checked by the test suite only where a test names them.
 
@@ -18,7 +19,7 @@ a pre-bench literature study, it always runs on data-sheet and ASM values. BESS_
 re-runs everything on the pre-bench reference instead (it will then differ from the committed, calibrated files).
 
 Each study is run into a temporary folder. Strings, booleans and integers must match exactly; floats must
-agree to a relative 1e-9 (the last digits can differ between machines because the maths library differs).
+agree to a relative 1e-9 (1e-4 for the three least-squares challenger studies, marked in SCRIPTS) (the last digits can differ between machines because the maths library differs).
 The Monte Carlo and uncertainty studies use a fixed seed, so they repeat. Exit code 0 = everything reproduced.
 Also runs the browser-against-Python parity test when node is installed.
 """
@@ -71,6 +72,14 @@ SCRIPTS = [  # (what, script, file it writes, slow?) -- run in a temporary folde
     ("India joint feasibility: 480 s + 100 Wh + 57 C together per city, new and aged, 10.7 W/K (14 Dec)", "india_joint_study.py", "results_india_joint.json", False),
     ("paired McNemar / Holm at the 10.7 W/K design basis (14 Dec)", "paired_study.py --basis 10.7", "results_paired_10p7.json", True),
     ("real drone flight loads (CMU AirLab, 196 flights) replayed through R-B, R-C, 2a (14 Dec; needs datasets/processed)", "flight_replay_study.py", "results_flight_replay.json", True),
+    # challengers (14 Dec): the engine, calib.json and the verdicts are unchanged by them. The two least-squares studies
+    # compare at a relative 1e-4: their weakly identified fits (three least-squares studies) (tau2, soc_gain) move in the 6th digit between SciPy builds.
+    ("challenger: 2RC vs 1RC on the bench T4 pulse tables, held-out tests, identifiability (needs scipy)", "ecm2rc_study.py", "results_ecm_2rc.json", True, 1e-4),
+    ("challenger: 2RC vs 1RC on public HPPC data (Panasonic 18650PF, 12 SOC x 5 pulses; needs scipy and datasets/processed)", "ecm2rc_public_study.py", "results_ecm_2rc_public.json", True, 1e-4),
+    ("challenger: parallel current sharing vs measured branch currents (Stanford ladder modules; needs datasets/processed)", "stanford_parallel_study.py", "results_stanford_parallel.json", False),
+    ("challenger: bench posterior (bootstrap of the report tables) and the hot-day Monte Carlo at 10.7 W/K (needs scipy; also writes calib_posterior.json)", "bench_posterior_study.py", "results_bench_posterior.json", True, 1e-4),
+    ("challenger: FMI 2.0 co-simulation FMU of R-B run in FMPy against the engine (needs pythonfmu, fmpy)", "fmu_export_study.py", "results_fmu_export.json", False),
+    ("challenger: BPX-style export of the P28A ECM, bpx validation, round trip, PyBaMM Thevenin cross-check (needs bpx; pybamm)", "bpx_export_study.py", "results_bpx_export.json", True),
 ]
 NODE_TESTS = ["test_parity.js", "test_parity_lfp.js", "test_parity_finder.js", "test_parity_decision.js", "test_parity_chargelife.js", "test_parity_network.js"]
 
@@ -118,7 +127,8 @@ def main():
             diff = same(json.load(open(out)), json.load(open(os.path.join(HERE, committed))))
             print(f"{'PASS ' if not diff else 'FAIL '}  {what}  [{time.time()-t0:.1f} s]" + (f"\n         first difference {diff}" if diff else ""))
             ok_all &= diff is None
-        for what, script, committed, slow in SCRIPTS:
+        for what, script, committed, slow, *opt in SCRIPTS:
+            tol = opt[0] if opt else 1e-9
             if quick and slow:
                 print(f"SKIP   {what}"); continue
             work = tempfile.mkdtemp(dir=tmp)
@@ -132,7 +142,7 @@ def main():
             r = subprocess.run([sys.executable, os.path.join(HERE, script), *sargs], cwd=work, capture_output=True, text=True, env=env)
             if r.returncode or not os.path.exists(os.path.join(work, committed)):
                 print(f"ERROR  {what}\n{r.stderr[-400:]}"); ok_all = False; continue
-            diff = same(json.load(open(os.path.join(work, committed))), json.load(open(os.path.join(HERE, committed))))
+            diff = same(json.load(open(os.path.join(work, committed))), json.load(open(os.path.join(HERE, committed))), tol=tol)
             print(f"{'PASS ' if not diff else 'FAIL '}  {what}  [{time.time()-t0:.1f} s]" + (f"\n         first difference {diff}" if diff else ""))
             ok_all &= diff is None
         node = shutil.which("node")

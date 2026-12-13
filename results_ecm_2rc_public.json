@@ -1,0 +1,444 @@
+{
+ "study": "2RC vs 1RC on a public HPPC test (challenger; engine unchanged)",
+ "data": "Panasonic NCR18650PF 25 C 5-pulse HPPC, Kollmeyer (UW-Madison), Mendeley wykht8y7tg (CC BY 4.0); GitHub mirror fededc88/panasonic-18650pf-data",
+ "sha256": "21f5d94812f5059bc484ce44cccf1485c3b0dc02e36f36d80f9d24173ac1a8e6",
+ "cell": "Panasonic NCR18650PF (NCA, 2.9 Ah) -- not the P28A",
+ "socs": [
+  1.0,
+  0.95,
+  0.9,
+  0.8,
+  0.7,
+  0.6,
+  0.5,
+  0.4,
+  0.3,
+  0.25,
+  0.2,
+  0.15
+ ],
+ "sigma_V": 0.001,
+ "limits": {
+  "tau1_s": [
+   0.05,
+   300.0
+  ],
+  "tau2_minus_tau1_s": [
+   0.1,
+   20000.0
+  ],
+  "R_ohm": [
+   1e-05,
+   0.2
+  ]
+ },
+ "models": {
+  "1RC": {
+   "shared_fit": {
+    "rc": [
+     {
+      "R_mOhm": 14.8796,
+      "tau_s": 12.599
+     }
+    ],
+    "rms_mV": 15.2674,
+    "n_points": 3812,
+    "n_params": 14,
+    "bic": 888669.9,
+    "R0_mOhm": {
+     "1.0": 34.067,
+     "0.95": 31.789,
+     "0.9": 30.669,
+     "0.8": 29.703,
+     "0.7": 29.481,
+     "0.6": 29.016,
+     "0.5": 28.824,
+     "0.4": 29.531,
+     "0.3": 31.099,
+     "0.25": 33.129,
+     "0.2": 38.122,
+     "0.15": 45.841
+    },
+    "at_bound": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "rc_log_sd": [
+    0.001,
+    0.0016
+   ],
+   "heldout_A_current": [
+    {
+     "soc": 1.0,
+     "train_rms_mV": 4.0379,
+     "heldout_rms_mV": 40.4727
+    },
+    {
+     "soc": 0.95,
+     "train_rms_mV": 3.0278,
+     "heldout_rms_mV": 25.7748
+    },
+    {
+     "soc": 0.9,
+     "train_rms_mV": 3.2279,
+     "heldout_rms_mV": 24.9758
+    },
+    {
+     "soc": 0.8,
+     "train_rms_mV": 3.5325,
+     "heldout_rms_mV": 27.9956
+    },
+    {
+     "soc": 0.7,
+     "train_rms_mV": 3.7326,
+     "heldout_rms_mV": 28.7324
+    },
+    {
+     "soc": 0.6,
+     "train_rms_mV": 4.3971,
+     "heldout_rms_mV": 33.1679
+    },
+    {
+     "soc": 0.5,
+     "train_rms_mV": 2.7589,
+     "heldout_rms_mV": 10.8075
+    },
+    {
+     "soc": 0.4,
+     "train_rms_mV": 2.7285,
+     "heldout_rms_mV": 11.0995
+    },
+    {
+     "soc": 0.3,
+     "train_rms_mV": 2.8732,
+     "heldout_rms_mV": 11.9359
+    },
+    {
+     "soc": 0.25,
+     "train_rms_mV": 2.9166,
+     "heldout_rms_mV": 13.9527
+    },
+    {
+     "soc": 0.2,
+     "train_rms_mV": 3.8827,
+     "heldout_rms_mV": 26.9766
+    },
+    {
+     "soc": 0.15,
+     "train_rms_mV": 7.885,
+     "heldout_rms_mV": 40.5428
+    }
+   ],
+   "heldout_A_rms_mean_mV": 24.7029,
+   "heldout_B_soc": [
+    {
+     "soc": 1.0,
+     "R0_mOhm": 35.4022,
+     "heldout_rms_mV": 14.6723
+    },
+    {
+     "soc": 0.95,
+     "R0_mOhm": 31.4781,
+     "heldout_rms_mV": 9.1677
+    },
+    {
+     "soc": 0.9,
+     "R0_mOhm": 29.8001,
+     "heldout_rms_mV": 11.4451
+    },
+    {
+     "soc": 0.8,
+     "R0_mOhm": 28.1846,
+     "heldout_rms_mV": 14.6748
+    },
+    {
+     "soc": 0.7,
+     "R0_mOhm": 27.9617,
+     "heldout_rms_mV": 15.3344
+    },
+    {
+     "soc": 0.6,
+     "R0_mOhm": 27.9994,
+     "heldout_rms_mV": 13.1798
+    },
+    {
+     "soc": 0.5,
+     "R0_mOhm": 27.5406,
+     "heldout_rms_mV": 11.3645
+    },
+    {
+     "soc": 0.4,
+     "R0_mOhm": 27.9858,
+     "heldout_rms_mV": 12.2307
+    },
+    {
+     "soc": 0.3,
+     "R0_mOhm": 28.8897,
+     "heldout_rms_mV": 15.6182
+    },
+    {
+     "soc": 0.25,
+     "R0_mOhm": 30.2954,
+     "heldout_rms_mV": 19.0683
+    },
+    {
+     "soc": 0.2,
+     "R0_mOhm": 32.9435,
+     "heldout_rms_mV": 34.8113
+    },
+    {
+     "soc": 0.15,
+     "R0_mOhm": 39.2555,
+     "heldout_rms_mV": 58.7243
+    }
+   ],
+   "heldout_B_rms_mean_mV": 19.1909,
+   "bootstrap": {
+    "B": 100,
+    "seed": 7,
+    "tau_p5_p50_p95": [
+     [
+      13.017,
+      13.691,
+      14.363
+     ]
+    ],
+    "fits_at_a_bound": 0
+   }
+  },
+  "2RC": {
+   "shared_fit": {
+    "rc": [
+     {
+      "R_mOhm": 5.6622,
+      "tau_s": 0.52
+     },
+     {
+      "R_mOhm": 20.4543,
+      "tau_s": 28.58
+     }
+    ],
+    "rms_mV": 13.3992,
+    "n_points": 3812,
+    "n_params": 16,
+    "bic": 684532.6,
+    "R0_mOhm": {
+     "1.0": 30.311,
+     "0.95": 28.033,
+     "0.9": 26.914,
+     "0.8": 25.947,
+     "0.7": 25.726,
+     "0.6": 25.261,
+     "0.5": 25.068,
+     "0.4": 25.775,
+     "0.3": 27.344,
+     "0.25": 29.374,
+     "0.2": 34.366,
+     "0.15": 42.797
+    },
+    "at_bound": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "rc_log_sd": [
+    0.0009,
+    0.0024,
+    0.0018,
+    0.0028
+   ],
+   "heldout_A_current": [
+    {
+     "soc": 1.0,
+     "train_rms_mV": 2.6982,
+     "heldout_rms_mV": 40.2755
+    },
+    {
+     "soc": 0.95,
+     "train_rms_mV": 1.5974,
+     "heldout_rms_mV": 25.2813
+    },
+    {
+     "soc": 0.9,
+     "train_rms_mV": 1.6046,
+     "heldout_rms_mV": 24.1128
+    },
+    {
+     "soc": 0.8,
+     "train_rms_mV": 1.8709,
+     "heldout_rms_mV": 26.3079
+    },
+    {
+     "soc": 0.7,
+     "train_rms_mV": 2.0109,
+     "heldout_rms_mV": 26.8482
+    },
+    {
+     "soc": 0.6,
+     "train_rms_mV": 2.7541,
+     "heldout_rms_mV": 31.0634
+    },
+    {
+     "soc": 0.5,
+     "train_rms_mV": 1.5159,
+     "heldout_rms_mV": 9.112
+    },
+    {
+     "soc": 0.4,
+     "train_rms_mV": 1.4331,
+     "heldout_rms_mV": 8.6387
+    },
+    {
+     "soc": 0.3,
+     "train_rms_mV": 1.5606,
+     "heldout_rms_mV": 7.989
+    },
+    {
+     "soc": 0.25,
+     "train_rms_mV": 1.5871,
+     "heldout_rms_mV": 11.1742
+    },
+    {
+     "soc": 0.2,
+     "train_rms_mV": 2.1156,
+     "heldout_rms_mV": 25.0497
+    },
+    {
+     "soc": 0.15,
+     "train_rms_mV": 4.9144,
+     "heldout_rms_mV": 30.8725
+    }
+   ],
+   "heldout_A_rms_mean_mV": 22.2271,
+   "heldout_B_soc": [
+    {
+     "soc": 1.0,
+     "R0_mOhm": 33.6618,
+     "heldout_rms_mV": 24.501
+    },
+    {
+     "soc": 0.95,
+     "R0_mOhm": 29.6762,
+     "heldout_rms_mV": 14.5226
+    },
+    {
+     "soc": 0.9,
+     "R0_mOhm": 27.9458,
+     "heldout_rms_mV": 12.496
+    },
+    {
+     "soc": 0.8,
+     "R0_mOhm": 26.2809,
+     "heldout_rms_mV": 11.1288
+    },
+    {
+     "soc": 0.7,
+     "R0_mOhm": 26.0384,
+     "heldout_rms_mV": 11.9155
+    },
+    {
+     "soc": 0.6,
+     "R0_mOhm": 26.0771,
+     "heldout_rms_mV": 13.2441
+    },
+    {
+     "soc": 0.5,
+     "R0_mOhm": 25.6684,
+     "heldout_rms_mV": 9.8355
+    },
+    {
+     "soc": 0.4,
+     "R0_mOhm": 26.0776,
+     "heldout_rms_mV": 8.3227
+    },
+    {
+     "soc": 0.3,
+     "R0_mOhm": 26.9524,
+     "heldout_rms_mV": 6.911
+    },
+    {
+     "soc": 0.25,
+     "R0_mOhm": 28.3433,
+     "heldout_rms_mV": 7.8383
+    },
+    {
+     "soc": 0.2,
+     "R0_mOhm": 31.0052,
+     "heldout_rms_mV": 21.9506
+    },
+    {
+     "soc": 0.15,
+     "R0_mOhm": 39.1891,
+     "heldout_rms_mV": 57.075
+    }
+   ],
+   "heldout_B_rms_mean_mV": 16.6451,
+   "bootstrap": {
+    "B": 100,
+    "seed": 7,
+    "tau_p5_p50_p95": [
+     [
+      0.479,
+      0.529,
+      0.574
+     ],
+     [
+      29.52,
+      31.226,
+      33.237
+     ]
+    ],
+    "fits_at_a_bound": 0
+   }
+  }
+ },
+ "decision": {
+  "rule": "2RC better only if both held-out tests improve by >= 20 % and >= 0.5 mV AND both taus identifiable",
+  "heldout": {
+   "heldout_A_rms_mean_mV": {
+    "rc1": 24.7029,
+    "rc2": 22.2271,
+    "rel_gain": 0.1002,
+    "abs_gain_mV": 2.4758,
+    "clear": false
+   },
+   "heldout_B_rms_mean_mV": {
+    "rc1": 19.1909,
+    "rc2": 16.6451,
+    "rel_gain": 0.1327,
+    "abs_gain_mV": 2.5458,
+    "clear": false
+   }
+  },
+  "taus_identifiable": true,
+  "two_rc_better": false,
+  "verdict": "2RC NOT shown better on this public test"
+ }
+}

@@ -20,6 +20,13 @@
 - **Real drone loads.** 196 measured multirotor flights (CMU AirLab, CC BY 4.0) were replayed through R-B, R-C and 2a at M1's mean power. R-B meets the 480 s task on 195, R-C on 170, 2a on 56. The real shape runs 0.7 °C cooler than M1 (median), so M1 is a conservative envelope; 9 flights run hotter (worst +0.63 °C), and we report them. `flight_replay_study.py`, `results_flight_replay.json`.
 - **India, joint check.** The per-city "current %" was heat-only. Checked together with 480 s and 100 Wh, the record day leaves 7 of 17 cities with no workable current (Raipur 47.9 °C: 59.7 % keeps 56.1 °C but gives 81.5 Wh). `india_joint_study.py`, `results_india_joint.json`.
 - **Statistics at the design basis.** R-B vs R-C paired at 10.7 W/K: 33–0 under 60 °C, 79–0 for the 3 °C margin (`results_paired_10p7.json`).
+- **Challenger studies (engine, calib.json and verdicts unchanged; [`docs/RESEARCH_LOG.md`](docs/RESEARCH_LOG.md) section 5).**
+  - 2RC vs 1RC, on the bench T4 tables and on a public HPPC test (Panasonic 18650PF): 2RC is not clearly better, so 1RC stays.
+  - Bench posterior (bootstrap, `calib_posterior.json`): the published 53 % stays.
+  - Stanford measured parallel strings: a ladder network predicts held-out modules within 0.6 percentage points. The engine's independent-branch factor holds only if R-B's busbar takes its terminals from opposite ends; this is now a stated layout requirement.
+  - FMI 2.0 FMU: matches the engine in FMPy with 0 difference.
+  - BPX-style export: not BPX-compliant, and not claimed.
+  - Tests: 190.
 - **Site and deck agree.** Home, Quick Checker and 3D Lab now open at the 10.7 W/K design basis (`?basis=12.5` for the optimistic case). The deck is 20 pages (A1–A9), with corrected references [7], [9], [12], [21], [22] and new [42], [43]. 177 tests pass; `deck/verify_deck.py` gives 104 PASS, 0 FAIL.
 
 **Proposed next step:** prototype **R-B** (4S5P Molicel P28A, Cu-Ni busbar, liquid cold plates, low-loss BMS) against the cooling interface requirement below, and run the two acceptance tests (plate conductance AT-1, vehicle loop AT-2) before the first module is built. **At the design basis (10.7 W/K, the FEM value for the chosen plates)** R-B meets every selected target for new cells on a 40 °C day: **55.80 °C, 4.20 °C headroom, 748.25 s, 191.1 Wh, every design check PASS**. At the twin's default 12.5 W/K (kept as the optimistic case) it is 54.81 °C; at the FEM's low 8.0 W/K it is 58.03 °C, MARGINAL. With end-of-life cells at the design basis it finishes 600 s at 58.87 °C (MARGINAL); a firmware derate to 79–92 % current, or coolant within 2.68 °C of ambient, keeps 3 °C. The cell model is bench-calibrated; the heat-capacity caveat (sensor lag) is bounded in `bench/t2_sensor_lag_study.py`.
@@ -530,7 +537,7 @@ python3 ai_baseline_study.py                               # equal-budget AI: 21
 python3 web/build_dashboard.py                             # rebuild the dashboard after editing web/
 python3 web/build_studio.py                                # rebuild BESS-Twin Studio (inlines web/engine.js)
 python3 -m pip install pytest hypothesis                   # once
-python3 -m pytest tests/                                   # 177 tests (about 7 minutes; they pin the pre-bench reference, see tests/conftest.py)
+python3 -m pytest tests/                                   # 190 tests (about 10 minutes; they pin the pre-bench reference, see tests/conftest.py)
 python3 reuse_study.py                                     # three products, reduced spaces (160 / 240 / 280 designs) -> results_reuse.json
 python3 lfp_study.py                                       # LFP (A123 ANR26650M1-B) on the home-backup mission, 88 designs -> results_lfp.json
 python3 paired_study.py                                    # R-B vs R-C vs the 4S4P candidate on the same 300 draws (exact McNemar, Holm) -> results_paired.json

@@ -1,0 +1,79 @@
+{
+ "study": "BPX-style export of the P28A ECM (+ ecm_extension), bpx validation, engine round trip, optional PyBaMM cross-check",
+ "export_file": "exports/P28A_bpx_style.json",
+ "compliance": "NOT BPX-compliant (ECM is not a BPX model type; electrode/electrolyte/separator data do not exist for P28A here)",
+ "bpx_package": "1.1.1",
+ "validation": {
+  "as_exported": {
+   "valid": false,
+   "n_errors": 1,
+   "errors": [
+    "Model: Input should be 'SPM', 'SPMe', 'DFN' or 'Partial'"
+   ]
+  },
+  "model_Partial": {
+   "valid": false,
+   "n_errors": 1,
+   "errors": [
+    "parse error in a User-defined text value: Expected '(', found ','  (at char 4), (line:1, col:5)"
+   ]
+  },
+  "model_Partial_without_ecm_extension": {
+   "valid": false,
+   "n_errors": 2,
+   "errors": [
+    "Cell.Electrode area [m2]: Field required",
+    "Cell.Number of electrode pairs connected in parallel to make a cell: Field required"
+   ]
+  },
+  "model_SPM_without_ecm_extension": {
+   "valid": false,
+   "n_errors": 4,
+   "errors": [
+    "Cell.Electrode area [m2]: Field required",
+    "Cell.Number of electrode pairs connected in parallel to make a cell: Field required",
+    "Negative electrode: Field required",
+    "Positive electrode: Field required"
+   ]
+  },
+  "model_DFN_without_ecm_extension": {
+   "valid": false,
+   "n_errors": 6,
+   "errors": [
+    "Cell.Electrode area [m2]: Field required",
+    "Cell.Number of electrode pairs connected in parallel to make a cell: Field required",
+    "Electrolyte: Field required",
+    "Negative electrode: Field required",
+    "Positive electrode: Field required",
+    "Separator: Field required"
+   ]
+  }
+ },
+ "round_trip": {
+  "engine": {
+   "peak": 55.803747141,
+   "Wh": 191.096942065,
+   "t": 748.25,
+   "reason": "capacity exhausted"
+  },
+  "from_export": {
+   "peak": 55.803747141,
+   "Wh": 191.096942065,
+   "t": 748.25,
+   "reason": "capacity exhausted"
+  },
+  "identical": true
+ },
+ "pybamm": {
+  "status": "run",
+  "pybamm_version": "26.10.1.1",
+  "model": "pybamm.equivalent_circuit.Thevenin, 1 RC element, IDAKLU solver rtol 1e-8; SoC-limit events removed (start at SOC = 1, like the engine)",
+  "case": "R-B average cell, M1 per cell (28 A / 12 A), 40 C, 480 s, coolant at ambient + 5 C",
+  "max_abs_dT_avg_K": 0.1827,
+  "dT_end_K": -0.0119,
+  "max_abs_dV_cell_mV": 1.063,
+  "hot_cell_peak_engine_C": 55.039,
+  "hot_cell_peak_pybamm_rule_C": 55.292,
+  "note": "differences include the RC heat term (I x v_RC in PyBaMM vs v_RC^2 / R_p in the engine) and explicit Euler (0.25 s) vs an implicit solver"
+ }
+}

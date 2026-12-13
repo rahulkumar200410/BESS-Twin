@@ -31,7 +31,7 @@ Each number carries a tag. **DS** means it is from a datasheet, **CALC** means w
 > - **R-B, end of life, 40 °C (stress test):** finishes 600 s at 57.83 °C, MARGINAL (pre-bench: 60 °C at 314.75 s). With cp 950 J/kg·K and the measured 1–2 s resistance it reaches 60 °C at about 320 s, but a two-node refit of T2 (sensor lag 19 s) gives cp 1150 J/kg·K and supports only 1067–1246; across that range and R25 up to 18.8 mΩ it finishes 600 s at 57.8–59.8 °C (`bench/t2_sensor_lag_study.py`). The cooling loop is still ASM.
 > - **Uncertainty** (300 draws; calibrated inputs drawn around their fitted values, cooling loop and spread at ASM ranges): at the 10.7 W/K design basis **94.0 % [91.3–96.7] below the ceiling, 53.0 % keep 3 °C** (44.3 % / 20.7 % with the 3–15 °C coolant range); at the optimistic 12.5 W/K 98.7 % / 75.7 % (56.0 % / 26.7 %). See 5.20.
 > - **Q_cell** is the logger fit (clamp 2.748 Ah: 744.5 s, 54.82 °C, also PASS); energy and run time use the generic OCV curve (OCV rebuilt from T1: 734.5 s, still PASS).
-> - Tests: 177 automated tests (they pin the pre-bench reference, `tests/conftest.py`); 4 parity scripts in the calibrated state (1,048 + 31 + 35 + 165 values, 0 mismatches); `reproduce.py` regenerates every committed result from `calib.json`.
+> - Tests: 190 automated tests (they pin the pre-bench reference, `tests/conftest.py`); 4 parity scripts in the calibrated state (1,048 + 31 + 35 + 165 values, 0 mismatches); `reproduce.py` regenerates every committed result from `calib.json`.
 
 > **Pre-bench reference (Round 2 final, December 2026).** The box below is kept as written before the bench calibration.
 > **Round 2 final corrections (December 2026). These supersede any older wording below.**
@@ -412,6 +412,7 @@ What we learned:
 
 - **A fifth P28A in parallel (R-A) passes every requirement.** It also clears C2, because the worst branch falls to 33.0 A. It adds 238 g and ₹2,731 to design 2a, and it stays under the 1.5 kg and ₹19,000 limits, though only just.
 - **The P42A has more energy per cell but is the wrong cell for a 40 °C day.** Its 45 °C charge limit fails C5. As 4S3P it carries 46.7 A per branch against a 45 A rating. As 4S4P it is 85 g over the mass limit.
+- **Busbar layout requirement for C2 (challenger study, 14 Dec, `results_stanford_parallel.json`).** The worst-branch factor (1.1769) treats the five branches as independent. Measured Stanford ladder modules show that strip resistance between positions adds a geometric gradient. The same ladder solve with our Cu-Ni strip (0.81 mΩ) gives f ≈ 1.0889 with the module terminals at opposite ends, but ≈ 1.473 with both terminals on one side (≈ 41 A, C2 FAIL). R-B's busbar must therefore take its terminals from opposite ends. The verdicts above assume that layout.
 - **The 30Q is a 15 A cell.** At 140 A over five branches each carries 28 A, so C2 fails outright. This is the kind of mistake the checker exists to catch before anyone orders cells.
 - Adding the 47 °C PCM to 4S5P buys almost nothing (k 0.96 to 0.99) and breaks R6 and R7. This repeats v2's ablation lesson: find out which part is doing the work before you pay for it.
 

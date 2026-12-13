@@ -1,0 +1,375 @@
+{
+ "study": "bench posterior (bootstrap of the report tables) and the hot-day Monte Carlo at 10.7 W/K",
+ "design": "R-B 4S5P low-loss",
+ "G_basis_W_per_K": 10.7,
+ "method": "residual bootstrap B=400 seed 7 (T4, T2), resampled readings + meter quantisation (T3), resampled strips (T5b), uniform instrument band (T1 Q); flat prior; not PyBOP",
+ "recentring": "engine value = calib.json x (bootstrap draw / table point estimate)",
+ "calib_json_unchanged": true,
+ "posterior": {
+  "Q_cell": {
+   "calib_json": 2.76,
+   "table_point": 2.754,
+   "boot_p2_5_p50_p97_5": [
+    2.74829,
+    2.75454,
+    2.75969
+   ],
+   "factor_p2_5_p97_5": [
+    0.9979,
+    1.0021
+   ],
+   "recentred_p2_5_p97_5": [
+    2.75428,
+    2.7657
+   ],
+   "uq_cal_factor_range": null
+  },
+  "cp_cell": {
+   "calib_json": 1246.0,
+   "table_point": 1333.63,
+   "boot_p2_5_p50_p97_5": [
+    1309.36,
+    1351.69,
+    1391.25
+   ],
+   "factor_p2_5_p97_5": [
+    0.9818,
+    1.0432
+   ],
+   "recentred_p2_5_p97_5": [
+    1223.33,
+    1299.84
+   ],
+   "uq_cal_factor_range": [
+    0.76,
+    1.0
+   ]
+  },
+  "R25": {
+   "calib_json": 0.01708,
+   "table_point": 0.01722,
+   "boot_p2_5_p50_p97_5": [
+    0.0168329,
+    0.0173627,
+    0.0178681
+   ],
+   "factor_p2_5_p97_5": [
+    0.9775,
+    1.0376
+   ],
+   "recentred_p2_5_p97_5": [
+    0.0166961,
+    0.0177228
+   ],
+   "uq_cal_factor_range": [
+    0.97,
+    1.1
+   ]
+  },
+  "R_p": {
+   "calib_json": 0.00358,
+   "table_point": 0.00541005,
+   "boot_p2_5_p50_p97_5": [
+    0.00494618,
+    0.0054115,
+    0.00602444
+   ],
+   "factor_p2_5_p97_5": [
+    0.9143,
+    1.1136
+   ],
+   "recentred_p2_5_p97_5": [
+    0.00327304,
+    0.00398656
+   ],
+   "uq_cal_factor_range": [
+    0.84,
+    1.68
+   ]
+  },
+  "tau_p": {
+   "calib_json": 17.6,
+   "table_point": 7.91747,
+   "boot_p2_5_p50_p97_5": [
+    6.293,
+    8.57658,
+    12.4566
+   ],
+   "factor_p2_5_p97_5": [
+    0.7948,
+    1.5733
+   ],
+   "recentred_p2_5_p97_5": [
+    13.9889,
+    27.6902
+   ],
+   "uq_cal_factor_range": [
+    0.68,
+    1.7
+   ]
+  },
+  "soc_gain": {
+   "calib_json": 0.39,
+   "table_point": 0.721806,
+   "boot_p2_5_p50_p97_5": [
+    0.559582,
+    0.723665,
+    0.900875
+   ],
+   "factor_p2_5_p97_5": [
+    0.7753,
+    1.2481
+   ],
+   "recentred_p2_5_p97_5": [
+    0.302349,
+    0.486753
+   ],
+   "uq_cal_factor_range": [
+    0.7,
+    1.3
+   ]
+  },
+  "R_T_slope": {
+   "calib_json": 0.0124,
+   "table_point": 0.0132602,
+   "boot_p2_5_p50_p97_5": [
+    0.0122795,
+    0.0132308,
+    0.0142968
+   ],
+   "factor_p2_5_p97_5": [
+    0.926,
+    1.0782
+   ],
+   "recentred_p2_5_p97_5": [
+    0.0114829,
+    0.0133694
+   ],
+   "uq_cal_factor_range": [
+    0.89,
+    1.13
+   ]
+  },
+  "R_ic_Ni": {
+   "calib_json": 0.00323,
+   "table_point": 0.00322791,
+   "boot_p2_5_p50_p97_5": [
+    0.00317771,
+    0.00322791,
+    0.00328564
+   ],
+   "factor_p2_5_p97_5": [
+    0.9844,
+    1.0179
+   ],
+   "recentred_p2_5_p97_5": [
+    0.00317977,
+    0.00328777
+   ],
+   "uq_cal_factor_range": [
+    0.9,
+    1.15
+   ]
+  },
+  "R_ic_CuNi": {
+   "calib_json": 0.00081,
+   "table_point": 0.000813253,
+   "boot_p2_5_p50_p97_5": [
+    0.000803213,
+    0.000813253,
+    0.000823293
+   ],
+   "factor_p2_5_p97_5": [
+    0.9877,
+    1.0123
+   ],
+   "recentred_p2_5_p97_5": [
+    0.0008,
+    0.00082
+   ],
+   "uq_cal_factor_range": [
+    0.86,
+    1.17
+   ]
+  }
+ },
+ "fit": {
+  "T4_rms_mV": 3.2312,
+  "T2_rms_K": 0.0715,
+  "T2_G_W_per_K": 0.05804
+ },
+ "table_point_over_calib_json": {
+  "Q_cell": 0.9978,
+  "cp_cell": 1.0703,
+  "R25": 1.0082,
+  "R_p": 1.5112,
+  "tau_p": 0.4499,
+  "soc_gain": 1.8508,
+  "R_T_slope": 1.0694,
+  "R_ic_Ni": 0.9994,
+  "R_ic_CuNi": 1.004
+ },
+ "mc": {
+  "published_ranges": {
+   "n": 300,
+   "p_R4": 0.94,
+   "p_R4_margin": 0.53,
+   "p_R4_margin_ci95": [
+    0.4733,
+    0.5867
+   ],
+   "p_all": 0.94,
+   "T40_p5_p50_p95": [
+    53.85,
+    56.841,
+    60.01
+   ],
+   "drivers_T40": [
+    [
+     "sink_offset_liquid",
+     0.577
+    ],
+    [
+     "cool_scale",
+     -0.565
+    ],
+    [
+     "cell_sigma",
+     0.497
+    ],
+    [
+     "R_p",
+     0.281
+    ],
+    [
+     "R25_scale",
+     0.133
+    ]
+   ]
+  },
+  "a_posterior_95_as_uniform_ranges": {
+   "n": 300,
+   "p_R4": 0.9967,
+   "p_R4_margin": 0.7667,
+   "p_R4_margin_ci95": [
+    0.72,
+    0.8133
+   ],
+   "p_all": 0.9967,
+   "T40_p5_p50_p95": [
+    53.089,
+    55.807,
+    58.817
+   ],
+   "drivers_T40": [
+    [
+     "sink_offset_liquid",
+     0.617
+    ],
+    [
+     "cool_scale",
+     -0.592
+    ],
+    [
+     "cell_sigma",
+     0.51
+    ],
+    [
+     "R_p",
+     0.147
+    ],
+    [
+     "R_T_slope",
+     -0.067
+    ]
+   ]
+  },
+  "b_joint_posterior_plus_asm_ranges": {
+   "n": 300,
+   "p_R4": 0.9967,
+   "p_R4_margin": 0.7267,
+   "T40_p5_p50_p95": [
+    53.383,
+    56.069,
+    58.597
+   ]
+  },
+  "c_joint_posterior_asm_nominal": {
+   "n": 300,
+   "p_R4": 1.0,
+   "p_R4_margin": 1.0,
+   "T40_p5_p50_p95": [
+    55.591,
+    55.78,
+    55.969
+   ]
+  },
+  "d_table_centred_posterior_plus_asm_ranges": {
+   "n": 300,
+   "p_R4": 0.96,
+   "p_R4_margin": 0.4833,
+   "T40_p5_p50_p95": [
+    54.34,
+    57.08,
+    59.802
+   ]
+  },
+  "e_table_centred_posterior_asm_nominal": {
+   "n": 300,
+   "p_R4": 1.0,
+   "p_R4_margin": 0.8833,
+   "T40_p5_p50_p95": [
+    56.571,
+    56.806,
+    57.052
+   ]
+  },
+  "ranges_used_in_a": {
+   "cp_cell": [
+    1223.33,
+    1299.84
+   ],
+   "R_T_slope": [
+    0.0114829,
+    0.0133694
+   ],
+   "soc_gain": [
+    0.302349,
+    0.486753
+   ],
+   "R_p": [
+    0.00327304,
+    0.00398656
+   ],
+   "tau_p": [
+    13.9889,
+    27.6902
+   ],
+   "R_ic_CuNi": [
+    0.0008,
+    0.00082
+   ],
+   "R_ic_Ni": [
+    0.00317977,
+    0.00328777
+   ],
+   "sink_offset_liquid": [
+    3.0,
+    7.0
+   ],
+   "cell_sigma": [
+    0.05,
+    0.11
+   ],
+   "cool_scale": [
+    0.642,
+    1.07
+   ],
+   "R25_scale": [
+    0.9775,
+    1.0376
+   ]
+  }
+ },
+ "reading": "fractions of 300 simulated hot days under stated ranges/draws (seed 7), not measured probabilities; the posterior covers measurement and fit noise of the tables, not model-form error or cell-to-cell spread"
+}

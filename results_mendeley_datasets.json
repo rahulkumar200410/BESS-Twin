@@ -1,0 +1,159 @@
+{
+ "checked_utc": "2026-12-13T22:20:51Z",
+ "api": "https://data.mendeley.com/public-api/datasets/",
+ "datasets": {
+  "zh58byr53c": {
+   "use": "study 3: Stanford parallel strings",
+   "name": "Full factorial design of experiments dataset for parallel-connected lithium-ion cells imbalanced performance investigation",
+   "version": 2,
+   "licence": "CC BY 4.0",
+   "n_files": 194,
+   "total_MB": 762.5,
+   "files_sample": [
+    {
+     "name": "H1_Calibration.mat",
+     "MB": 0.05
+    },
+    {
+     "name": "H2_Calibration.mat",
+     "MB": 0.05
+    },
+    {
+     "name": "H3_Calibration.mat",
+     "MB": 0.05
+    },
+    {
+     "name": "H4_Calibration.mat",
+     "MB": 0.05
+    },
+    {
+     "name": "H5_Calibration.mat",
+     "MB": 0.05
+    },
+    {
+     "name": "H6_Calibration.mat",
+     "MB": 0.05
+    },
+    {
+     "name": "H7_Calibration.mat",
+     "MB": 0.05
+    },
+    {
+     "name": "H8_Calibration.mat",
+     "MB": 0.05
+    },
+    {
+     "name": "HPPC_MultiSine_F1.mat",
+     "MB": 0.53
+    },
+    {
+     "name": "HPPC_MultiSine_F10.mat",
+     "MB": 0.52
+    },
+    {
+     "name": "HPPC_MultiSine_F11.mat",
+     "MB": 0.51
+    },
+    {
+     "name": "HPPC_MultiSine_F12.mat",
+     "MB": 0.51
+    }
+   ],
+   "download_test": {
+    "file": "H1_Calibration.mat",
+    "http_code": "403"
+   },
+   "status": "BLOCKED: file download refused (HTTP 403); metadata only"
+  },
+  "bf6fksxpp2": {
+   "use": "study 4: LG M50 core/surface",
+   "name": "Dataset of internal temperature during lithium-ion battery ageing",
+   "version": 2,
+   "licence": "CC BY 4.0",
+   "n_files": 3,
+   "total_MB": 2330.0,
+   "files_sample": [
+    {
+     "name": "CoreTemperature_AgeingStudy.7z",
+     "MB": 2330.01
+    },
+    {
+     "name": "READ ME.md",
+     "MB": 0.0
+    },
+    {
+     "name": "READ ME.txt",
+     "MB": 0.0
+    }
+   ],
+   "download_test": {
+    "file": "CoreTemperature_AgeingStudy.7z",
+    "http_code": "403"
+   },
+   "status": "BLOCKED: file download refused (HTTP 403); metadata only"
+  },
+  "ssrgfmb8vw": {
+   "use": "study 3 (alternative)",
+   "name": "Experimental Characterization Data for Battery Modules with Parallel-Connected Cells across Diverse Module-Level State of Health and Cell-to-Cell Variations",
+   "version": 2,
+   "licence": "CC BY 4.0",
+   "n_files": 395,
+   "total_MB": 191.0,
+   "files_sample": [
+    {
+     "name": "Cell_A.csv",
+     "MB": 0.81
+    },
+    {
+     "name": "Cell_A.csv",
+     "MB": 0.71
+    },
+    {
+     "name": "Cell_A.csv",
+     "MB": 0.87
+    },
+    {
+     "name": "Cell_A.csv",
+     "MB": 0.85
+    },
+    {
+     "name": "Cell_A.csv",
+     "MB": 0.77
+    },
+    {
+     "name": "Cell_A.csv",
+     "MB": 0.68
+    },
+    {
+     "name": "Cell_A.csv",
+     "MB": 0.94
+    },
+    {
+     "name": "Cell_A.csv",
+     "MB": 0.87
+    },
+    {
+     "name": "Cell_A.csv",
+     "MB": 0.87
+    },
+    {
+     "name": "Cell_A.csv",
+     "MB": 0.77
+    },
+    {
+     "name": "Cell_A.csv",
+     "MB": 0.68
+    },
+    {
+     "name": "Cell_A.csv",
+     "MB": 0.67
+    }
+   ],
+   "download_test": {
+    "file": "Cell_A.csv",
+    "http_code": "403"
+   },
+   "status": "BLOCKED: file download refused (HTTP 403); metadata only"
+  }
+ }
+}

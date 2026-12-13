@@ -9,3 +9,7 @@ datasets/raw/
 .cache_paired_*.json
 .~lock.*#
 _to_delete/
+.cache_ecm2rc_*.json
+.cache_bench_posterior*.json
+fmu/*.fmu
+.cache_ecm2rc_public_*.json

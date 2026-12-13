@@ -1,0 +1,129 @@
+{
+ "Header": {
+  "BPX": "1.0.0",
+  "Title": "Molicel INR-18650-P28A, BESS-Twin ECM (BPX-style, not BPX-compliant)",
+  "Description": "Cylindrical 18650 (18.6 x 65.2 mm, data sheet). Cell fields in BPX naming where a value exists; volume, area and density derived from data-sheet size and mass. ECM under User-defined/ecm_extension.",
+  "References": "Molicel INR-18650-P28A data sheet; BESS-Twin Laboratory Bench Test Report T1-T7 (bench/report/)",
+  "Model": "ECM"
+ },
+ "Parameterisation": {
+  "Cell": {
+   "Lower voltage cut-off [V]": 2.5,
+   "Upper voltage cut-off [V]": 4.2,
+   "Nominal cell capacity [A.h]": 2.76,
+   "Reference temperature [K]": 298.15,
+   "Specific heat capacity [J.K-1.kg-1]": 1246.0,
+   "Volume [m3]": 1.77159e-05,
+   "External surface area [m2]": 0.0043533,
+   "Density [kg.m-3]": 2596.54
+  },
+  "User-defined": {
+   "description": "BESS-Twin extension",
+   "ecm_extension": {
+    "description": "BESS-Twin equivalent-circuit cell model (one RC branch) and lumped thermal node, as used by bess_platform.py. Not a BPX model type; carried in BPX's free-form User-defined block.",
+    "model": "R0(T, SOC) + one RC branch + OCV(SOC); lumped cell heat capacity; module hot-cell rule T_hot = T + (f^2 - 1)(T - T_sink)",
+    "equations": {
+     "R0": "max(R25 * exp(-R_T_slope * (T - 25)), R_floor) * (1 + soc_gain * exp(-SOC / soc_width))",
+     "V": "OCV(SOC) - I * (R0 + R_interconnect) - v_p",
+     "dv_p_dt": "(I * R_p - v_p) / tau_p",
+     "heat": "I^2 * (R0 + R_interconnect) + v_p^2 / R_p",
+     "units": "ohm, s, degC, A per cell"
+    },
+    "parameters": {
+     "R25 [Ohm]": {
+      "value": 0.01708,
+      "source": "calibrated (bench report T1-T7, calib.json)"
+     },
+     "R_T_slope [K-1]": {
+      "value": 0.0124,
+      "source": "calibrated (bench report T1-T7, calib.json)"
+     },
+     "R_floor [Ohm]": {
+      "value": 0.008,
+      "source": "ASM"
+     },
+     "soc_gain [-]": {
+      "value": 0.39,
+      "source": "calibrated (bench report T1-T7, calib.json)"
+     },
+     "soc_width [-]": {
+      "value": 0.08,
+      "source": "ASM"
+     },
+     "R_p [Ohm]": {
+      "value": 0.00358,
+      "source": "calibrated (bench report T1-T7, calib.json)"
+     },
+     "tau_p [s]": {
+      "value": 17.6,
+      "source": "calibrated (bench report T1-T7, calib.json)"
+     },
+     "Specific heat capacity [J.K-1.kg-1]": {
+      "value": 1246.0,
+      "source": "calibrated (bench report T1-T7, calib.json)"
+     },
+     "Mass [kg]": {
+      "value": 0.046,
+      "source": "data sheet"
+     },
+     "R_interconnect Cu-Ni [Ohm]": {
+      "value": 0.00081,
+      "source": "calibrated (bench report T1-T7, calib.json)"
+     },
+     "R_interconnect Ni [Ohm]": {
+      "value": 0.00323,
+      "source": "calibrated (bench report T1-T7, calib.json)"
+     },
+     "Capacity [A.h]": {
+      "value": 2.76,
+      "source": "calibrated (bench T1)"
+     },
+     "End of life capacity factor [-]": {
+      "value": 0.8,
+      "source": "ASM"
+     },
+     "End of life resistance factor [-]": {
+      "value": 1.5,
+      "source": "ASM"
+     }
+    },
+    "ocv_table": {
+     "soc": [
+      0.0,
+      0.05,
+      0.1,
+      0.2,
+      0.4,
+      0.5,
+      0.6,
+      0.8,
+      0.9,
+      1.0
+     ],
+     "voltage_V": [
+      3.0,
+      3.25,
+      3.38,
+      3.5,
+      3.64,
+      3.7,
+      3.78,
+      3.97,
+      4.07,
+      4.2
+     ],
+     "source": "generic NMC table, ASM (bess_platform.OCV); calib.json has no OCV table"
+    },
+    "module_context": {
+     "design": "R-B 4S5P, Cu-Ni busbar, liquid cold plates",
+     "plate_conductance_W_per_K": 10.7,
+     "coolant_above_ambient_K": {
+      "value": 5.0,
+      "source": "ASM"
+     },
+     "note": "module-level values, for use with the hot-cell rule; not cell properties"
+    }
+   }
+  }
+ }
+}

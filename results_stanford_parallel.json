@@ -1,0 +1,220 @@
+{
+ "study": "parallel current sharing: engine rules vs measured branch currents (Stanford ladder modules, challenger; engine unchanged)",
+ "data": "Piombo et al. 2024, Data in Brief 53:110227; Mendeley zh58byr53c v2 (CC BY 4.0)",
+ "layout": "4 cells in parallel, ladder (terminals on one side), position 1 nearest the terminals",
+ "fits": {
+  "NMC": {
+   "rho_per_mOhm": 0.03162,
+   "implied_cell_R_mOhm": 31.63,
+   "fit_module": "M2_NMC_Unaged_R1_T25.mat",
+   "fit_share_mae": 0.0059
+  },
+  "NCA": {
+   "rho_per_mOhm": 0.029004,
+   "implied_cell_R_mOhm": 34.48,
+   "fit_module": "M2_NCA_Unaged_R1_T25.mat",
+   "fit_share_mae": 0.0015
+  }
+ },
+ "modules": [
+  {
+   "module": "M1_NCA_Unaged_R0_T25.mat",
+   "chemistry": "NCA",
+   "R_added_mOhm": 0,
+   "closure_p50": 0.9849,
+   "measured_shares_5_65s": [
+    0.2447,
+    0.2575,
+    0.2456,
+    0.2522
+   ],
+   "measured_f_5_65s": 1.0298,
+   "measured_f_max_discharge": 1.0437,
+   "ladder_shares": [
+    0.25,
+    0.25,
+    0.25,
+    0.25
+   ],
+   "ladder_f": 1.0,
+   "ladder_share_mae": 0.0048,
+   "engine_mc_p95_f": 1.1694,
+   "engine_mc_mean_f": 1.0863,
+   "role": "held out",
+   "engine_p95_covers_f0": true,
+   "engine_p95_covers_fmax": true,
+   "ladder_covers_f0": false
+  },
+  {
+   "module": "M1_NCA_Unaged_R3_T25.mat",
+   "chemistry": "NCA",
+   "R_added_mOhm": 3,
+   "closure_p50": 0.8819,
+   "measured_shares_5_65s": [
+    0.3776,
+    0.2635,
+    0.1921,
+    0.1668
+   ],
+   "measured_f_5_65s": 1.5104,
+   "measured_f_max_discharge": 1.511,
+   "ladder_shares": [
+    0.3713,
+    0.2619,
+    0.1981,
+    0.1687
+   ],
+   "ladder_f": 1.4852,
+   "ladder_share_mae": 0.0039,
+   "engine_mc_p95_f": 1.1567,
+   "engine_mc_mean_f": 1.0802,
+   "role": "held out",
+   "engine_p95_covers_f0": false,
+   "engine_p95_covers_fmax": false,
+   "ladder_covers_f0": false
+  },
+  {
+   "module": "M1_NMC_Unaged_R0_T25.mat",
+   "chemistry": "NMC",
+   "R_added_mOhm": 0,
+   "closure_p50": 0.8843,
+   "measured_shares_5_65s": [
+    0.2507,
+    0.2506,
+    0.2481,
+    0.2506
+   ],
+   "measured_f_5_65s": 1.0053,
+   "measured_f_max_discharge": 1.0414,
+   "ladder_shares": [
+    0.25,
+    0.25,
+    0.25,
+    0.25
+   ],
+   "ladder_f": 1.0,
+   "ladder_share_mae": 0.0009,
+   "engine_mc_p95_f": 1.1694,
+   "engine_mc_mean_f": 1.0863,
+   "role": "held out",
+   "engine_p95_covers_f0": true,
+   "engine_p95_covers_fmax": true,
+   "ladder_covers_f0": false
+  },
+  {
+   "module": "M1_NMC_Unaged_R3_T25.mat",
+   "chemistry": "NMC",
+   "R_added_mOhm": 3,
+   "closure_p50": 1.1065,
+   "measured_shares_5_65s": [
+    0.3512,
+    0.2711,
+    0.1991,
+    0.1786
+   ],
+   "measured_f_5_65s": 1.4048,
+   "measured_f_max_discharge": 1.4069,
+   "ladder_shares": [
+    0.3799,
+    0.2623,
+    0.1944,
+    0.1634
+   ],
+   "ladder_f": 1.5197,
+   "ladder_share_mae": 0.0144,
+   "engine_mc_p95_f": 1.1558,
+   "engine_mc_mean_f": 1.0798,
+   "role": "held out",
+   "engine_p95_covers_f0": false,
+   "engine_p95_covers_fmax": false,
+   "ladder_covers_f0": true
+  },
+  {
+   "module": "M2_NCA_Unaged_R1_T25.mat",
+   "chemistry": "NCA",
+   "R_added_mOhm": 1,
+   "closure_p50": 1.1299,
+   "measured_shares_5_65s": [
+    0.2961,
+    0.258,
+    0.2276,
+    0.2183
+   ],
+   "measured_f_5_65s": 1.1845,
+   "measured_f_max_discharge": 1.1803,
+   "ladder_shares": [
+    0.2967,
+    0.2559,
+    0.23,
+    0.2174
+   ],
+   "ladder_f": 1.1869,
+   "ladder_share_mae": 0.0015,
+   "engine_mc_p95_f": 1.1647,
+   "engine_mc_mean_f": 1.0839,
+   "role": "fit",
+   "engine_p95_covers_f0": false,
+   "engine_p95_covers_fmax": false,
+   "ladder_covers_f0": true
+  },
+  {
+   "module": "M2_NMC_Unaged_R1_T25.mat",
+   "chemistry": "NMC",
+   "R_added_mOhm": 1,
+   "closure_p50": 0.9964,
+   "measured_shares_5_65s": [
+    0.2981,
+    0.2586,
+    0.2378,
+    0.2055
+   ],
+   "measured_f_5_65s": 1.1924,
+   "measured_f_max_discharge": 1.1926,
+   "ladder_shares": [
+    0.3006,
+    0.2563,
+    0.2283,
+    0.2147
+   ],
+   "ladder_f": 1.2023,
+   "ladder_share_mae": 0.0059,
+   "engine_mc_p95_f": 1.1643,
+   "engine_mc_mean_f": 1.0837,
+   "role": "fit",
+   "engine_p95_covers_f0": false,
+   "engine_p95_covers_fmax": false,
+   "ladder_covers_f0": true
+  }
+ ],
+ "heldout": {
+  "n": 4,
+  "share_mae_mean": 0.006,
+  "ladder_under_predicts_f0": [
+   "M1_NCA_Unaged_R0_T25.mat",
+   "M1_NCA_Unaged_R3_T25.mat",
+   "M1_NMC_Unaged_R0_T25.mat"
+  ],
+  "engine_p95_under_predicts_f0": [
+   "M1_NCA_Unaged_R3_T25.mat",
+   "M1_NMC_Unaged_R3_T25.mat",
+   "M2_NCA_Unaged_R1_T25.mat",
+   "M2_NMC_Unaged_R1_T25.mat"
+  ],
+  "engine_p95_under_predicts_fmax": [
+   "M1_NCA_Unaged_R3_T25.mat",
+   "M1_NMC_Unaged_R3_T25.mat",
+   "M2_NCA_Unaged_R1_T25.mat",
+   "M2_NMC_Unaged_R1_T25.mat"
+  ]
+ },
+ "R_B_context": {
+  "design_f": 1.1769,
+  "NP": 5,
+  "R_ic_CuNi_mOhm": 0.81,
+  "cell_R25_mOhm": 17.08,
+  "ladder_f_same_side_terminals": 1.473,
+  "ladder_f_opposite_terminals": 1.0889,
+  "note": "What-if for R-B, same ladder solve with the bench Cu-Ni strip (0.81 mOhm per segment) and the calibrated cell R25; the engine treats branches as independent with a random spread, not as a ladder"
+ },
+ "limits": "4-cell 21700 modules of other cells; Hall closure 0.88-1.13; equal-EMF static ladder; one chemistry-specific rho fitted on one module each"
+}
