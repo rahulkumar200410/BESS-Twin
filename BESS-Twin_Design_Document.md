@@ -31,7 +31,7 @@ Each number carries a tag. **DS** means it is from a datasheet, **CALC** means w
 > - **R-B, end of life, 40 °C (stress test):** finishes 600 s at 57.83 °C, MARGINAL (pre-bench: 60 °C at 314.75 s). With cp 950 J/kg·K and the measured 1–2 s resistance it reaches 60 °C at about 320 s, but a two-node refit of T2 (sensor lag 19 s) gives cp 1150 J/kg·K and supports only 1067–1246; across that range and R25 up to 18.8 mΩ it finishes 600 s at 57.8–59.8 °C (`bench/t2_sensor_lag_study.py`). The cooling loop is still ASM.
 > - **Uncertainty** (300 draws; calibrated inputs drawn around their fitted values, cooling loop and spread at ASM ranges): at the 10.7 W/K design basis **94.0 % [91.3–96.7] below the ceiling, 53.0 % keep 3 °C** (44.3 % / 20.7 % with the 3–15 °C coolant range); at the optimistic 12.5 W/K 98.7 % / 75.7 % (56.0 % / 26.7 %). See 5.20.
 > - **Q_cell** is the logger fit (clamp 2.748 Ah: 744.5 s, 54.82 °C, also PASS); energy and run time use the generic OCV curve (OCV rebuilt from T1: 734.5 s, still PASS).
-> - Tests: 129 automated tests (they pin the pre-bench reference, `tests/conftest.py`); 4 parity scripts in the calibrated state (1,048 + 31 + 35 + 165 values, 0 mismatches); `reproduce.py` regenerates every committed result from `calib.json`.
+> - Tests: 141 automated tests (they pin the pre-bench reference, `tests/conftest.py`); 4 parity scripts in the calibrated state (1,048 + 31 + 35 + 165 values, 0 mismatches); `reproduce.py` regenerates every committed result from `calib.json`.
 
 > **Pre-bench reference (Round 2 final, December 2026).** The box below is kept as written before the bench calibration.
 > **Round 2 final corrections (December 2026). These supersede any older wording below.**

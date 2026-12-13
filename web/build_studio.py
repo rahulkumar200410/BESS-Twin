@@ -48,6 +48,7 @@ def main():
                coolit=json.load(open(os.path.join(root, "results_coolant_lit.json"), encoding="utf-8")),
                synthcal=json.load(open(os.path.join(root, "bench", "selftest_synthetic", "selftest_calib.json"), encoding="utf-8")),
                calimpact=calimpact(root),
+               litchk=(json.load(open(os.path.join(root, "results_literature_checks.json"), encoding="utf-8")) if os.path.exists(os.path.join(root, "results_literature_checks.json")) else None),
                sources=dict(uq="results_uq_RB.json + results_uq_RB_lit_conservative.json (via results_scenarios.json)", ai="results_ai_baseline.json"))
     RMARK = "<script id=\"results\">/*RESULTS*/</script>"
     if out.count(RMARK) != 1: raise SystemExit("results marker missing")

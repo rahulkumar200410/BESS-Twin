@@ -941,7 +941,7 @@ function heroInit() {
     ["4S4P Molicel P42A, liquid", P42, "C5", "keep the P28A for a 40 °C climate"],
     ["4S5P Samsung 30Q, liquid", Q30, "C2", "reject: a 15 A cell for a 28 A branch"],
     ["R-A · 4S5P P28A, standard BMS", B.REFERENCE["R-A 4S5P"], "C4", "low-loss FET path and a 0.25 mΩ shunt"],
-    ["R-B · 4S5P P28A, low-loss BMS", cfg, "C10", "closest design; test the cooling loop first"],
+    ["R-B · 4S5P P28A, low-loss BMS", cfg, "C10", "closest design; cooling to spec, tests AT-1 / AT-2 first"],
   ];
   const lb = $("#log tbody"); lb.replaceChildren();
   for (const [name, c2, rule, led] of findings) {

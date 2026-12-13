@@ -1,0 +1,943 @@
+{
+ "engine": "3.2.0",
+ "ea_band_eV": [
+  0.33,
+  0.83
+ ],
+ "t_age_ref_C": 25.0,
+ "charge_rules": {
+  "Molicel P28A": {
+   "T_fast": 45.0,
+   "I_std": 2.8,
+   "tag": "DS",
+   "src": "P28A data sheet v1.3: max charge 8.4 A at 23-45 C, standard 2.8 A"
+  }
+ },
+ "note": "simulation; life is a planning band from one data-sheet anchor, not a warranty",
+ "bases": {
+  "design_basis_10.7": {
+   "designs": {
+    "R-B": {
+     "25C_1C": {
+      "mission_s": 748.25,
+      "mission_reason": "capacity exhausted",
+      "charge_min": 71.85,
+      "slowed_min": 0.0,
+      "T_mean_hot": 31.7526,
+      "T_peak_hot": 42.44,
+      "cycles_lo": 232.9657,
+      "cycles_hi": 373.9394,
+      "cycles_nom": 357.35,
+      "inr_per_sortie_nom": 50.9752
+     },
+     "25C_2C": {
+      "mission_s": 748.25,
+      "mission_reason": "capacity exhausted",
+      "charge_min": 47.0167,
+      "slowed_min": 0.0,
+      "T_mean_hot": 33.0045,
+      "T_peak_hot": 42.44,
+      "cycles_lo": 204.2736,
+      "cycles_hi": 355.0081,
+      "cycles_nom": 336.5679,
+      "inr_per_sortie_nom": 54.1228
+     },
+     "40C_1C": {
+      "mission_s": 748.25,
+      "mission_reason": "capacity exhausted",
+      "charge_min": 71.3667,
+      "slowed_min": 0.0,
+      "T_mean_hot": 46.5381,
+      "T_peak_hot": 55.8,
+      "cycles_lo": 55.1013,
+      "cycles_hi": 209.6764,
+      "cycles_nom": 183.6564,
+      "inr_per_sortie_nom": 99.1852
+     },
+     "40C_2C": {
+      "mission_s": 748.25,
+      "mission_reason": "capacity exhausted",
+      "charge_min": 70.6167,
+      "slowed_min": 70.6167,
+      "T_mean_hot": 46.5574,
+      "T_peak_hot": 55.8,
+      "cycles_lo": 54.9956,
+      "cycles_hi": 209.5216,
+      "cycles_nom": 183.4996,
+      "inr_per_sortie_nom": 99.27
+     },
+     "40C_1C_eol": {
+      "mission_s": 600.0,
+      "mission_reason": "undervoltage cutoff",
+      "charge_min": 71.9667,
+      "slowed_min": 0.0,
+      "T_mean_hot": 46.5842,
+      "T_peak_hot": 58.87,
+      "cycles_lo": 54.178,
+      "cycles_hi": 209.0145,
+      "cycles_nom": 182.926,
+      "inr_per_sortie_nom": 99.5813
+     }
+    },
+    "R-C": {
+     "25C_1C": {
+      "mission_s": 748.25,
+      "mission_reason": "capacity exhausted",
+      "charge_min": 72.3,
+      "slowed_min": 0.0,
+      "T_mean_hot": 31.8948,
+      "T_peak_hot": 43.62,
+      "cycles_lo": 227.2281,
+      "cycles_hi": 371.3075,
+      "cycles_nom": 354.3553,
+      "inr_per_sortie_nom": 48.3921
+     },
+     "25C_2C": {
+      "mission_s": 748.25,
+      "mission_reason": "capacity exhausted",
+      "charge_min": 47.5667,
+      "slowed_min": 0.0,
+      "T_mean_hot": 33.2123,
+      "T_peak_hot": 43.62,
+      "cycles_lo": 197.849,
+      "cycles_hi": 351.5382,
+      "cycles_nom": 332.6824,
+      "inr_per_sortie_nom": 51.5447
+     },
+     "40C_1C": {
+      "mission_s": 748.25,
+      "mission_reason": "capacity exhausted",
+      "charge_min": 71.8,
+      "slowed_min": 0.0,
+      "T_mean_hot": 46.69,
+      "T_peak_hot": 57.03,
+      "cycles_lo": 53.9206,
+      "cycles_hi": 208.3011,
+      "cycles_nom": 182.2323,
+      "inr_per_sortie_nom": 94.0997
+     },
+     "40C_2C": {
+      "mission_s": 748.25,
+      "mission_reason": "capacity exhausted",
+      "charge_min": 71.05,
+      "slowed_min": 71.05,
+      "T_mean_hot": 46.7109,
+      "T_peak_hot": 57.03,
+      "cycles_lo": 53.8081,
+      "cycles_hi": 208.1346,
+      "cycles_nom": 182.0639,
+      "inr_per_sortie_nom": 94.1867
+     },
+     "40C_1C_eol": {
+      "mission_s": 600.0,
+      "mission_reason": "undervoltage cutoff",
+      "charge_min": 72.3167,
+      "slowed_min": 0.0,
+      "T_mean_hot": 46.6868,
+      "T_peak_hot": 59.96,
+      "cycles_lo": 53.2745,
+      "cycles_hi": 208.0398,
+      "cycles_nom": 181.9082,
+      "inr_per_sortie_nom": 94.2673
+     }
+    },
+    "R-B air-cooled": {
+     "25C_1C": {
+      "mission_s": 400.5,
+      "mission_reason": "hot-cell limit",
+      "charge_min": 44.25,
+      "slowed_min": 0.0,
+      "T_mean_hot": 53.204,
+      "T_peak_hot": 59.98,
+      "cycles_lo": 28.111,
+      "cycles_hi": 162.4095,
+      "cycles_nom": 136.6024,
+      "inr_per_sortie_nom": 104.6687
+     },
+     "25C_2C": {
+      "mission_s": 400.5,
+      "mission_reason": "hot-cell limit",
+      "charge_min": 43.8833,
+      "slowed_min": 43.8833,
+      "T_mean_hot": 53.3189,
+      "T_peak_hot": 59.98,
+      "cycles_lo": 27.8238,
+      "cycles_hi": 161.7329,
+      "cycles_nom": 135.9474,
+      "inr_per_sortie_nom": 105.173
+     },
+     "40C_1C": {
+      "mission_s": 270.25,
+      "mission_reason": "hot-cell limit",
+      "charge_min": 32.5667,
+      "slowed_min": 0.0,
+      "T_mean_hot": 57.7918,
+      "T_peak_hot": 59.99,
+      "cycles_lo": 19.9059,
+      "cycles_hi": 139.5304,
+      "cycles_nom": 114.9162,
+      "inr_per_sortie_nom": 124.421
+     },
+     "40C_2C": {
+      "mission_s": 270.25,
+      "mission_reason": "hot-cell limit",
+      "charge_min": 32.35,
+      "slowed_min": 32.35,
+      "T_mean_hot": 57.8511,
+      "T_peak_hot": 59.99,
+      "cycles_lo": 19.7977,
+      "cycles_hi": 139.2353,
+      "cycles_nom": 114.6356,
+      "inr_per_sortie_nom": 124.7257
+     },
+     "40C_1C_eol": {
+      "mission_s": 168.75,
+      "mission_reason": "hot-cell limit",
+      "charge_min": 30.0,
+      "slowed_min": 0.0,
+      "T_mean_hot": 57.6099,
+      "T_peak_hot": 59.95,
+      "cycles_lo": 20.3556,
+      "cycles_hi": 140.5757,
+      "cycles_nom": 115.9313,
+      "inr_per_sortie_nom": 123.3317
+     }
+    },
+    "2a 4S4P": {
+     "25C_1C": {
+      "mission_s": 600.0,
+      "mission_reason": "undervoltage cutoff",
+      "charge_min": 71.0333,
+      "slowed_min": 0.0,
+      "T_mean_hot": 32.0169,
+      "T_peak_hot": 47.33,
+      "cycles_lo": 217.9939,
+      "cycles_hi": 368.2833,
+      "cycles_nom": 350.7623,
+      "inr_per_sortie_nom": 45.5009
+     },
+     "25C_2C": {
+      "mission_s": 600.0,
+      "mission_reason": "undervoltage cutoff",
+      "charge_min": 46.6,
+      "slowed_min": 0.0,
+      "T_mean_hot": 33.4092,
+      "T_peak_hot": 47.33,
+      "cycles_lo": 187.5477,
+      "cycles_hi": 347.3719,
+      "cycles_nom": 327.8446,
+      "inr_per_sortie_nom": 48.6816
+     },
+     "40C_1C": {
+      "mission_s": 320.0,
+      "mission_reason": "hot-cell limit",
+      "charge_min": 45.2,
+      "slowed_min": 0.0,
+      "T_mean_hot": 46.606,
+      "T_peak_hot": 60.06,
+      "cycles_lo": 54.2174,
+      "cycles_hi": 208.9083,
+      "cycles_nom": 182.8329,
+      "inr_per_sortie_nom": 87.2928
+     },
+     "40C_2C": {
+      "mission_s": 320.0,
+      "mission_reason": "hot-cell limit",
+      "charge_min": 44.8167,
+      "slowed_min": 44.8,
+      "T_mean_hot": 46.6225,
+      "T_peak_hot": 60.06,
+      "cycles_lo": 54.1249,
+      "cycles_hi": 208.7745,
+      "cycles_nom": 182.6973,
+      "inr_per_sortie_nom": 87.3576
+     },
+     "40C_1C_eol": {
+      "mission_s": 306.5,
+      "mission_reason": "hot-cell limit",
+      "charge_min": 51.4833,
+      "slowed_min": 0.0,
+      "T_mean_hot": 46.6788,
+      "T_peak_hot": 59.87,
+      "cycles_lo": 53.0267,
+      "cycles_hi": 207.9683,
+      "cycles_nom": 181.8087,
+      "inr_per_sortie_nom": 87.7846
+     }
+    }
+   },
+   "coolant_lever_RB_40C": {
+    "0": {
+     "1C": {
+      "mission_s": 748.25,
+      "mission_reason": "capacity exhausted",
+      "charge_min": 71.5167,
+      "slowed_min": 0.0,
+      "T_mean_hot": 41.737,
+      "T_peak_hot": 51.34,
+      "cycles_lo": 86.5127,
+      "cycles_hi": 251.4263,
+      "cycles_nom": 226.3152,
+      "inr_per_sortie_nom": 80.4895
+     },
+     "2C": {
+      "mission_s": 748.25,
+      "mission_reason": "capacity exhausted",
+      "charge_min": 47.1333,
+      "slowed_min": 1.0833,
+      "T_mean_hot": 42.9314,
+      "T_peak_hot": 51.34,
+      "cycles_lo": 77.0395,
+      "cycles_hi": 240.0742,
+      "cycles_nom": 214.5835,
+      "inr_per_sortie_nom": 84.89
+     }
+    },
+    "1": {
+     "1C": {
+      "mission_s": 748.25,
+      "mission_reason": "capacity exhausted",
+      "charge_min": 71.4833,
+      "slowed_min": 0.0,
+      "T_mean_hot": 42.6964,
+      "T_peak_hot": 52.23,
+      "cycles_lo": 79.0019,
+      "cycles_hi": 242.3726,
+      "cycles_nom": 216.9699,
+      "inr_per_sortie_nom": 83.9564
+     },
+     "2C": {
+      "mission_s": 748.25,
+      "mission_reason": "capacity exhausted",
+      "charge_min": 47.3,
+      "slowed_min": 1.5167,
+      "T_mean_hot": 43.8594,
+      "T_peak_hot": 52.23,
+      "cycles_lo": 70.6088,
+      "cycles_hi": 231.7738,
+      "cycles_nom": 206.0752,
+      "inr_per_sortie_nom": 88.3949
+     }
+    },
+    "2": {
+     "1C": {
+      "mission_s": 748.25,
+      "mission_reason": "capacity exhausted",
+      "charge_min": 71.4667,
+      "slowed_min": 0.0,
+      "T_mean_hot": 43.656,
+      "T_peak_hot": 53.12,
+      "cycles_lo": 72.1657,
+      "cycles_hi": 233.6894,
+      "cycles_nom": 208.0545,
+      "inr_per_sortie_nom": 87.554
+     },
+     "2C": {
+      "mission_s": 748.25,
+      "mission_reason": "capacity exhausted",
+      "charge_min": 47.55,
+      "slowed_min": 2.0833,
+      "T_mean_hot": 44.7834,
+      "T_peak_hot": 53.12,
+      "cycles_lo": 64.7538,
+      "cycles_hi": 223.8313,
+      "cycles_nom": 197.9747,
+      "inr_per_sortie_nom": 92.0118
+     }
+    },
+    "3": {
+     "1C": {
+      "mission_s": 748.25,
+      "mission_reason": "capacity exhausted",
+      "charge_min": 71.4333,
+      "slowed_min": 0.0,
+      "T_mean_hot": 44.6163,
+      "T_peak_hot": 54.01,
+      "cycles_lo": 65.9382,
+      "cycles_hi": 225.3541,
+      "cycles_nom": 199.5417,
+      "inr_per_sortie_nom": 91.2892
+     },
+     "2C": {
+      "mission_s": 748.25,
+      "mission_reason": "capacity exhausted",
+      "charge_min": 49.2667,
+      "slowed_min": 6.3,
+      "T_mean_hot": 45.6046,
+      "T_peak_hot": 54.01,
+      "cycles_lo": 59.9816,
+      "cycles_hi": 217.0407,
+      "cycles_nom": 191.0832,
+      "inr_per_sortie_nom": 95.3302
+     }
+    },
+    "4": {
+     "1C": {
+      "mission_s": 748.25,
+      "mission_reason": "capacity exhausted",
+      "charge_min": 71.4,
+      "slowed_min": 0.0,
+      "T_mean_hot": 45.5771,
+      "T_peak_hot": 54.91,
+      "cycles_lo": 60.2661,
+      "cycles_hi": 217.3537,
+      "cycles_nom": 191.4143,
+      "inr_per_sortie_nom": 95.1653
+     },
+     "2C": {
+      "mission_s": 748.25,
+      "mission_reason": "capacity exhausted",
+      "charge_min": 60.85,
+      "slowed_min": 32.8667,
+      "T_mean_hot": 45.9435,
+      "T_peak_hot": 54.91,
+      "cycles_lo": 58.1688,
+      "cycles_hi": 214.3471,
+      "cycles_nom": 188.3639,
+      "inr_per_sortie_nom": 96.7064
+     }
+    },
+    "5": {
+     "1C": {
+      "mission_s": 748.25,
+      "mission_reason": "capacity exhausted",
+      "charge_min": 71.3667,
+      "slowed_min": 0.0,
+      "T_mean_hot": 46.5381,
+      "T_peak_hot": 55.8,
+      "cycles_lo": 55.1013,
+      "cycles_hi": 209.6764,
+      "cycles_nom": 183.6564,
+      "inr_per_sortie_nom": 99.1852
+     },
+     "2C": {
+      "mission_s": 748.25,
+      "mission_reason": "capacity exhausted",
+      "charge_min": 70.6167,
+      "slowed_min": 70.6167,
+      "T_mean_hot": 46.5574,
+      "T_peak_hot": 55.8,
+      "cycles_lo": 54.9956,
+      "cycles_hi": 209.5216,
+      "cycles_nom": 183.4996,
+      "inr_per_sortie_nom": 99.27
+     }
+    },
+    "6": {
+     "1C": {
+      "mission_s": 748.25,
+      "mission_reason": "capacity exhausted",
+      "charge_min": 71.35,
+      "slowed_min": 0.0,
+      "T_mean_hot": 47.4997,
+      "T_peak_hot": 56.7,
+      "cycles_lo": 50.3965,
+      "cycles_hi": 202.3058,
+      "cycles_nom": 176.2476,
+      "inr_per_sortie_nom": 103.3546
+     },
+     "2C": {
+      "mission_s": 748.25,
+      "mission_reason": "capacity exhausted",
+      "charge_min": 70.5833,
+      "slowed_min": 70.5833,
+      "T_mean_hot": 47.5189,
+      "T_peak_hot": 56.7,
+      "cycles_lo": 50.3005,
+      "cycles_hi": 202.1577,
+      "cycles_nom": 176.0986,
+      "inr_per_sortie_nom": 103.4421
+     }
+    },
+    "7": {
+     "1C": {
+      "mission_s": 748.25,
+      "mission_reason": "capacity exhausted",
+      "charge_min": 71.3167,
+      "slowed_min": 0.0,
+      "T_mean_hot": 48.4626,
+      "T_peak_hot": 57.6,
+      "cycles_lo": 46.1056,
+      "cycles_hi": 195.2219,
+      "cycles_nom": 169.1647,
+      "inr_per_sortie_nom": 107.6821
+     },
+     "2C": {
+      "mission_s": 748.25,
+      "mission_reason": "capacity exhausted",
+      "charge_min": 70.5667,
+      "slowed_min": 70.5667,
+      "T_mean_hot": 48.4812,
+      "T_peak_hot": 57.6,
+      "cycles_lo": 46.0212,
+      "cycles_hi": 195.0847,
+      "cycles_nom": 169.0272,
+      "inr_per_sortie_nom": 107.7696
+     }
+    }
+   }
+  },
+  "twin_12.5": {
+   "designs": {
+    "R-B": {
+     "25C_1C": {
+      "mission_s": 748.25,
+      "mission_reason": "capacity exhausted",
+      "charge_min": 71.85,
+      "slowed_min": 0.0,
+      "T_mean_hot": 31.5082,
+      "T_peak_hot": 41.32,
+      "cycles_lo": 241.6796,
+      "cycles_hi": 378.2461,
+      "cycles_nom": 362.2082,
+      "inr_per_sortie_nom": 50.2915
+     },
+     "25C_2C": {
+      "mission_s": 748.25,
+      "mission_reason": "capacity exhausted",
+      "charge_min": 47.0167,
+      "slowed_min": 0.0,
+      "T_mean_hot": 32.5847,
+      "T_peak_hot": 41.32,
+      "cycles_lo": 215.7018,
+      "cycles_hi": 361.684,
+      "cycles_nom": 343.977,
+      "inr_per_sortie_nom": 52.957
+     },
+     "40C_1C": {
+      "mission_s": 748.25,
+      "mission_reason": "capacity exhausted",
+      "charge_min": 71.3667,
+      "slowed_min": 0.0,
+      "T_mean_hot": 46.3226,
+      "T_peak_hot": 54.81,
+      "cycles_lo": 56.6165,
+      "cycles_hi": 211.5556,
+      "cycles_nom": 185.5887,
+      "inr_per_sortie_nom": 98.1526
+     },
+     "40C_2C": {
+      "mission_s": 748.25,
+      "mission_reason": "capacity exhausted",
+      "charge_min": 70.6167,
+      "slowed_min": 70.6167,
+      "T_mean_hot": 46.3392,
+      "T_peak_hot": 54.81,
+      "cycles_lo": 56.5232,
+      "cycles_hi": 211.4214,
+      "cycles_nom": 185.4526,
+      "inr_per_sortie_nom": 98.2246
+     },
+     "40C_1C_eol": {
+      "mission_s": 600.0,
+      "mission_reason": "undervoltage cutoff",
+      "charge_min": 71.9667,
+      "slowed_min": 0.0,
+      "T_mean_hot": 46.3637,
+      "T_peak_hot": 57.83,
+      "cycles_lo": 55.8578,
+      "cycles_hi": 210.9926,
+      "cycles_nom": 184.971,
+      "inr_per_sortie_nom": 98.4803
+     }
+    },
+    "R-C": {
+     "25C_1C": {
+      "mission_s": 748.25,
+      "mission_reason": "capacity exhausted",
+      "charge_min": 72.3,
+      "slowed_min": 0.0,
+      "T_mean_hot": 31.6307,
+      "T_peak_hot": 42.39,
+      "cycles_lo": 236.7904,
+      "cycles_hi": 375.9913,
+      "cycles_nom": 359.6457,
+      "inr_per_sortie_nom": 47.6803
+     },
+     "25C_2C": {
+      "mission_s": 748.25,
+      "mission_reason": "capacity exhausted",
+      "charge_min": 47.5667,
+      "slowed_min": 0.0,
+      "T_mean_hot": 32.7637,
+      "T_peak_hot": 42.39,
+      "cycles_lo": 210.0353,
+      "cycles_hi": 358.6711,
+      "cycles_nom": 340.6004,
+      "inr_per_sortie_nom": 50.3464
+     },
+     "40C_1C": {
+      "mission_s": 748.25,
+      "mission_reason": "capacity exhausted",
+      "charge_min": 71.8,
+      "slowed_min": 0.0,
+      "T_mean_hot": 46.453,
+      "T_peak_hot": 55.93,
+      "cycles_lo": 55.6142,
+      "cycles_hi": 210.3796,
+      "cycles_nom": 184.3723,
+      "inr_per_sortie_nom": 93.0074
+     },
+     "40C_2C": {
+      "mission_s": 748.25,
+      "mission_reason": "capacity exhausted",
+      "charge_min": 71.05,
+      "slowed_min": 71.05,
+      "T_mean_hot": 46.4709,
+      "T_peak_hot": 55.93,
+      "cycles_lo": 55.5145,
+      "cycles_hi": 210.2351,
+      "cycles_nom": 184.2259,
+      "inr_per_sortie_nom": 93.0814
+     },
+     "40C_1C_eol": {
+      "mission_s": 600.0,
+      "mission_reason": "undervoltage cutoff",
+      "charge_min": 72.3167,
+      "slowed_min": 0.0,
+      "T_mean_hot": 46.4521,
+      "T_peak_hot": 58.83,
+      "cycles_lo": 55.0944,
+      "cycles_hi": 210.1596,
+      "cycles_nom": 184.1027,
+      "inr_per_sortie_nom": 93.1437
+     }
+    },
+    "R-B air-cooled": {
+     "25C_1C": {
+      "mission_s": 407.0,
+      "mission_reason": "hot-cell limit",
+      "charge_min": 44.7833,
+      "slowed_min": 0.0,
+      "T_mean_hot": 51.9465,
+      "T_peak_hot": 60.0,
+      "cycles_lo": 31.2109,
+      "cycles_hi": 169.7967,
+      "cycles_nom": 143.7431,
+      "inr_per_sortie_nom": 99.4691
+     },
+     "25C_2C": {
+      "mission_s": 407.0,
+      "mission_reason": "hot-cell limit",
+      "charge_min": 44.4167,
+      "slowed_min": 44.4,
+      "T_mean_hot": 52.0669,
+      "T_peak_hot": 60.0,
+      "cycles_lo": 30.8888,
+      "cycles_hi": 169.0623,
+      "cycles_nom": 143.0295,
+      "inr_per_sortie_nom": 99.9654
+     },
+     "40C_1C": {
+      "mission_s": 273.0,
+      "mission_reason": "hot-cell limit",
+      "charge_min": 32.7833,
+      "slowed_min": 0.0,
+      "T_mean_hot": 57.1884,
+      "T_peak_hot": 60.0,
+      "cycles_lo": 20.9835,
+      "cycles_hi": 142.5117,
+      "cycles_nom": 117.7471,
+      "inr_per_sortie_nom": 121.4297
+     },
+     "40C_2C": {
+      "mission_s": 273.0,
+      "mission_reason": "hot-cell limit",
+      "charge_min": 32.5667,
+      "slowed_min": 32.5667,
+      "T_mean_hot": 57.25,
+      "T_peak_hot": 60.0,
+      "cycles_lo": 20.8667,
+      "cycles_hi": 142.1996,
+      "cycles_nom": 117.4497,
+      "inr_per_sortie_nom": 121.7372
+     },
+     "40C_1C_eol": {
+      "mission_s": 170.25,
+      "mission_reason": "hot-cell limit",
+      "charge_min": 30.15,
+      "slowed_min": 0.0,
+      "T_mean_hot": 57.0533,
+      "T_peak_hot": 59.99,
+      "cycles_lo": 21.3364,
+      "cycles_hi": 143.31,
+      "cycles_nom": 118.5248,
+      "inr_per_sortie_nom": 120.633
+     }
+    },
+    "2a 4S4P": {
+     "25C_1C": {
+      "mission_s": 600.0,
+      "mission_reason": "undervoltage cutoff",
+      "charge_min": 71.0333,
+      "slowed_min": 0.0,
+      "T_mean_hot": 31.7385,
+      "T_peak_hot": 46.01,
+      "cycles_lo": 229.0359,
+      "cycles_hi": 373.3994,
+      "cycles_nom": 356.5793,
+      "inr_per_sortie_nom": 44.7586
+     },
+     "25C_2C": {
+      "mission_s": 600.0,
+      "mission_reason": "undervoltage cutoff",
+      "charge_min": 46.6,
+      "slowed_min": 0.0,
+      "T_mean_hot": 32.9373,
+      "T_peak_hot": 46.01,
+      "cycles_lo": 201.0179,
+      "cycles_hi": 355.0363,
+      "cycles_nom": 336.386,
+      "inr_per_sortie_nom": 47.4455
+     },
+     "40C_1C": {
+      "mission_s": 600.0,
+      "mission_reason": "undervoltage cutoff",
+      "charge_min": 70.55,
+      "slowed_min": 0.0,
+      "T_mean_hot": 46.5281,
+      "T_peak_hot": 58.91,
+      "cycles_lo": 54.5606,
+      "cycles_hi": 209.4963,
+      "cycles_nom": 183.4205,
+      "inr_per_sortie_nom": 87.0132
+     },
+     "40C_2C": {
+      "mission_s": 600.0,
+      "mission_reason": "undervoltage cutoff",
+      "charge_min": 69.8167,
+      "slowed_min": 69.8167,
+      "T_mean_hot": 46.5468,
+      "T_peak_hot": 58.91,
+      "cycles_lo": 54.4546,
+      "cycles_hi": 209.3443,
+      "cycles_nom": 183.2663,
+      "inr_per_sortie_nom": 87.0864
+     },
+     "40C_1C_eol": {
+      "mission_s": 310.0,
+      "mission_reason": "hot-cell limit",
+      "charge_min": 52.4333,
+      "slowed_min": 0.0,
+      "T_mean_hot": 46.4877,
+      "T_peak_hot": 60.07,
+      "cycles_lo": 54.4439,
+      "cycles_hi": 209.6703,
+      "cycles_nom": 183.5659,
+      "inr_per_sortie_nom": 86.9442
+     }
+    }
+   },
+   "coolant_lever_RB_40C": {
+    "0": {
+     "1C": {
+      "mission_s": 748.25,
+      "mission_reason": "capacity exhausted",
+      "charge_min": 71.5167,
+      "slowed_min": 0.0,
+      "T_mean_hot": 41.4938,
+      "T_peak_hot": 50.29,
+      "cycles_lo": 89.3624,
+      "cycles_hi": 254.077,
+      "cycles_nom": 229.1216,
+      "inr_per_sortie_nom": 79.5036
+     },
+     "2C": {
+      "mission_s": 748.25,
+      "mission_reason": "capacity exhausted",
+      "charge_min": 46.9333,
+      "slowed_min": 0.6833,
+      "T_mean_hot": 42.5312,
+      "T_peak_hot": 50.29,
+      "cycles_lo": 80.736,
+      "cycles_hi": 244.0531,
+      "cycles_nom": 218.7358,
+      "inr_per_sortie_nom": 83.2785
+     }
+    },
+    "1": {
+     "1C": {
+      "mission_s": 748.25,
+      "mission_reason": "capacity exhausted",
+      "charge_min": 71.4833,
+      "slowed_min": 0.0,
+      "T_mean_hot": 42.4588,
+      "T_peak_hot": 51.19,
+      "cycles_lo": 81.5104,
+      "cycles_hi": 244.8472,
+      "cycles_nom": 219.574,
+      "inr_per_sortie_nom": 82.9606
+     },
+     "2C": {
+      "mission_s": 748.25,
+      "mission_reason": "capacity exhausted",
+      "charge_min": 47.0667,
+      "slowed_min": 1.0333,
+      "T_mean_hot": 43.4709,
+      "T_peak_hot": 51.19,
+      "cycles_lo": 73.8678,
+      "cycles_hi": 235.4759,
+      "cycles_nom": 209.9175,
+      "inr_per_sortie_nom": 86.777
+     }
+    },
+    "2": {
+     "1C": {
+      "mission_s": 748.25,
+      "mission_reason": "capacity exhausted",
+      "charge_min": 71.4667,
+      "slowed_min": 0.0,
+      "T_mean_hot": 43.4239,
+      "T_peak_hot": 52.09,
+      "cycles_lo": 74.3749,
+      "cycles_hi": 235.999,
+      "cycles_nom": 210.4708,
+      "inr_per_sortie_nom": 86.5488
+     },
+     "2C": {
+      "mission_s": 748.25,
+      "mission_reason": "capacity exhausted",
+      "charge_min": 47.2667,
+      "slowed_min": 1.5167,
+      "T_mean_hot": 44.4078,
+      "T_peak_hot": 52.09,
+      "cycles_lo": 67.621,
+      "cycles_hi": 227.2647,
+      "cycles_nom": 201.5191,
+      "inr_per_sortie_nom": 90.3934
+     }
+    },
+    "3": {
+     "1C": {
+      "mission_s": 748.25,
+      "mission_reason": "capacity exhausted",
+      "charge_min": 71.4333,
+      "slowed_min": 0.0,
+      "T_mean_hot": 44.3899,
+      "T_peak_hot": 53.0,
+      "cycles_lo": 67.8841,
+      "cycles_hi": 227.5089,
+      "cycles_nom": 201.7829,
+      "inr_per_sortie_nom": 90.2752
+     },
+     "2C": {
+      "mission_s": 748.25,
+      "mission_reason": "capacity exhausted",
+      "charge_min": 47.6333,
+      "slowed_min": 2.4,
+      "T_mean_hot": 45.3364,
+      "T_peak_hot": 53.0,
+      "cycles_lo": 61.9701,
+      "cycles_hi": 219.4483,
+      "cycles_nom": 193.5657,
+      "inr_per_sortie_nom": 94.1076
+     }
+    },
+    "4": {
+     "1C": {
+      "mission_s": 748.25,
+      "mission_reason": "capacity exhausted",
+      "charge_min": 71.4,
+      "slowed_min": 0.0,
+      "T_mean_hot": 45.3561,
+      "T_peak_hot": 53.9,
+      "cycles_lo": 61.9832,
+      "cycles_hi": 219.3667,
+      "cycles_nom": 193.4959,
+      "inr_per_sortie_nom": 94.1415
+     },
+     "2C": {
+      "mission_s": 748.25,
+      "mission_reason": "capacity exhausted",
+      "charge_min": 57.7333,
+      "slowed_min": 25.8667,
+      "T_mean_hot": 45.7873,
+      "T_peak_hot": 53.9,
+      "cycles_lo": 59.4507,
+      "cycles_hi": 215.7981,
+      "cycles_nom": 189.8707,
+      "inr_per_sortie_nom": 95.939
+     }
+    },
+    "5": {
+     "1C": {
+      "mission_s": 748.25,
+      "mission_reason": "capacity exhausted",
+      "charge_min": 71.3667,
+      "slowed_min": 0.0,
+      "T_mean_hot": 46.3226,
+      "T_peak_hot": 54.81,
+      "cycles_lo": 56.6165,
+      "cycles_hi": 211.5556,
+      "cycles_nom": 185.5887,
+      "inr_per_sortie_nom": 98.1526
+     },
+     "2C": {
+      "mission_s": 748.25,
+      "mission_reason": "capacity exhausted",
+      "charge_min": 70.6167,
+      "slowed_min": 70.6167,
+      "T_mean_hot": 46.3392,
+      "T_peak_hot": 54.81,
+      "cycles_lo": 56.5232,
+      "cycles_hi": 211.4214,
+      "cycles_nom": 185.4526,
+      "inr_per_sortie_nom": 98.2246
+     }
+    },
+    "6": {
+     "1C": {
+      "mission_s": 748.25,
+      "mission_reason": "capacity exhausted",
+      "charge_min": 71.35,
+      "slowed_min": 0.0,
+      "T_mean_hot": 47.2897,
+      "T_peak_hot": 55.72,
+      "cycles_lo": 51.7334,
+      "cycles_hi": 204.059,
+      "cycles_nom": 178.0402,
+      "inr_per_sortie_nom": 102.3139
+     },
+     "2C": {
+      "mission_s": 748.25,
+      "mission_reason": "capacity exhausted",
+      "charge_min": 70.5833,
+      "slowed_min": 70.5833,
+      "T_mean_hot": 47.3063,
+      "T_peak_hot": 55.72,
+      "cycles_lo": 51.6488,
+      "cycles_hi": 203.9306,
+      "cycles_nom": 177.9108,
+      "inr_per_sortie_nom": 102.3884
+     }
+    },
+    "7": {
+     "1C": {
+      "mission_s": 748.25,
+      "mission_reason": "capacity exhausted",
+      "charge_min": 71.3167,
+      "slowed_min": 0.0,
+      "T_mean_hot": 48.2578,
+      "T_peak_hot": 56.62,
+      "cycles_lo": 47.2882,
+      "cycles_hi": 196.8612,
+      "cycles_nom": 170.8315,
+      "inr_per_sortie_nom": 106.6314
+     },
+     "2C": {
+      "mission_s": 748.25,
+      "mission_reason": "capacity exhausted",
+      "charge_min": 70.5667,
+      "slowed_min": 70.5667,
+      "T_mean_hot": 48.2738,
+      "T_peak_hot": 56.62,
+      "cycles_lo": 47.2138,
+      "cycles_hi": 196.7423,
+      "cycles_nom": 170.7122,
+      "inr_per_sortie_nom": 106.7059
+     }
+    }
+   }
+  }
+ }
+}

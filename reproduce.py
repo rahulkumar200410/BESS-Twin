@@ -60,9 +60,12 @@ SCRIPTS = [  # (what, script, file it writes, slow?) -- run in a temporary folde
     ("cooling design basis (FEM 10.7 W/K), optimistic 12.5 and FEM low 8.0: interface requirement and acceptance tests", "design_basis_study.py", "results_design_basis.json", False),
     ("design-basis extras: Monte Carlo (R-B, R-C) and the 640-design search funnel at 10.7 W/K (13 Dec)", "design_basis_extras_study.py", "results_design_basis_extras.json", True),
     ("AIS-156 GAPs A3-A5 closed as costed design changes: mux, sensor trip over both plate values, pack fuse (13 Dec)", "ais156_fixes_study.py", "results_ais156_fixes.json", False),
+    ("charge and life: thermally coupled CC-CV with the BMS charge window, Arrhenius duty-cycle life (13 Dec)", "charge_life_study.py", "results_charge_life.json", False),
+    ("system scope: R6 / R7 with the module carrying its own cooling loop, all 640 designs (13 Dec)", "system_scope_study.py", "results_system_scope.json", False),
+    ("literature checks: charge model vs P28A data sheet, plate conductance vs a measured 18650 cooling coefficient, ageing Ea (13 Dec)", "literature_checks_study.py", "results_literature_checks.json", False),
     ("bench calibration impact: pre-bench vs calib.json, cp / Q / R25 / OCV variants", "calibration_impact_study.py", "results_calibration_impact.json", True),
 ]
-NODE_TESTS = ["test_parity.js", "test_parity_lfp.js", "test_parity_finder.js", "test_parity_decision.js"]
+NODE_TESTS = ["test_parity.js", "test_parity_lfp.js", "test_parity_finder.js", "test_parity_decision.js", "test_parity_chargelife.js"]
 
 WALL_CLOCK = {"seconds"}   # run-time stamps some scripts record; not a result
 

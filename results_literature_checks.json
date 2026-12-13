@@ -1,0 +1,292 @@
+{
+ "engine": "3.2.0",
+ "charge_vs_datasheet": {
+  "source": "Molicel INR-18650-P28A data sheet v1.3: CC-CV 4.2 V, 50 mA, 23 C",
+  "ds_min": {
+   "2.8": 79.0,
+   "5.6": 53.0
+  },
+  "model_min": {
+   "2.8": 79.0,
+   "5.6": 54.6667
+  },
+  "error_pct": {
+   "2.8": 0.0,
+   "5.6": 3.1447
+  },
+  "fitted": "R_d at 2.8 A only; 5.6 A is a prediction",
+  "chg_diff": {
+   "R_d": 0.0125,
+   "tau_d": 300.0,
+   "tag": "fitted to DS 2.8 A charge time; tau ASM"
+  },
+  "tau_sensitivity": {
+   "150": {
+    "R_d": 0.0194,
+    "pred_5p6_min": 54.25
+   },
+   "300": {
+    "R_d": 0.0125,
+    "pred_5p6_min": 54.65
+   },
+   "600": {
+    "R_d": 0.0075,
+    "pred_5p6_min": 56.6333
+   }
+  },
+  "without_slow_branch_min": {
+   "2.8": 67.7,
+   "5.6": 40.0667
+  }
+ },
+ "plate_conductance": {
+  "measured_ccc_base_W_per_K_cell": 0.115,
+  "ccc_source": "J. Energy Storage 2022 (ScienceDirect S2352152X22012166): Samsung 30Q 18650 base cooling, max 0.115 W/K",
+  "fem_bottom_W_per_K_cell": 0.2262,
+  "measured_over_fem": 0.5085,
+  "fem_W_per_K": {
+   "bottom": 4.5231,
+   "top+bottom (design basis)": 10.6952,
+   "top+bottom+fins, gap filler": 12.3838
+  },
+  "indicative_W_per_K": {
+   "top+bottom": 5.4385,
+   "top+bottom+fins, gap filler": 7.1271
+  },
+  "mission_at_indicative": {
+   "top+bottom, +5": {
+    "peak": 60.044,
+    "t": 612.25,
+    "reason": "hot-cell limit",
+    "margin": -0.044
+   },
+   "fins+gap filler, +5": {
+    "peak": 59.0507,
+    "t": 748.25,
+    "reason": "capacity exhausted",
+    "margin": 0.9493
+   },
+   "fins+gap filler, +3": {
+    "peak": 57.3471,
+    "t": 748.25,
+    "reason": "capacity exhausted",
+    "margin": 2.6529
+   },
+   "fins+gap filler, +2": {
+    "peak": 56.4973,
+    "t": 748.25,
+    "reason": "capacity exhausted",
+    "margin": 3.5027
+   }
+  },
+  "g_min_W_per_K": {
+   "under 60 C, coolant +5": 6.4436,
+   "under 60 C, coolant +3": 5.4909,
+   "under 60 C, coolant +2": 5.1127,
+   "3 C margin (57 C), coolant +5": 9.0817,
+   "3 C margin (57 C), coolant +3": 7.3971,
+   "3 C margin (57 C), coolant +2": 6.7692
+  },
+  "fallback_at_top_bottom_indicative": {
+   "coolant +5": {
+    "k_3K": 0.8448,
+    "burst_A_3K": 118.2771,
+    "k_under_60": 0.9469,
+    "t_s": 900.25,
+    "Wh": 193.6525,
+    "peak": 56.9953
+   },
+   "coolant +3": {
+    "k_3K": 0.9021,
+    "burst_A_3K": 126.2974,
+    "k_under_60": 0.9968,
+    "t_s": 838.0,
+    "Wh": 192.6489,
+    "peak": 56.9911
+   },
+   "coolant +2": {
+    "k_3K": 0.929,
+    "burst_A_3K": 130.064,
+    "k_under_60": 1.0,
+    "t_s": 811.5,
+    "Wh": 192.2017,
+    "peak": 56.9947
+   }
+  },
+  "sweep_new_40C": {
+   "4": {
+    "+5": {
+     "peak": 60.0062,
+     "t": 323.5,
+     "reason": "hot-cell limit",
+     "margin": -0.0062
+    },
+    "+3": {
+     "peak": 60.0381,
+     "t": 603.5,
+     "reason": "hot-cell limit",
+     "margin": -0.0381
+    },
+    "+2": {
+     "peak": 60.0359,
+     "t": 607.0,
+     "reason": "hot-cell limit",
+     "margin": -0.0359
+    }
+   },
+   "5": {
+    "+5": {
+     "peak": 60.031,
+     "t": 608.0,
+     "reason": "hot-cell limit",
+     "margin": -0.031
+    },
+    "+3": {
+     "peak": 60.0296,
+     "t": 615.5,
+     "reason": "hot-cell limit",
+     "margin": -0.0296
+    },
+    "+2": {
+     "peak": 60.0032,
+     "t": 619.0,
+     "reason": "hot-cell limit",
+     "margin": -0.0032
+    }
+   },
+   "6": {
+    "+5": {
+     "peak": 60.0002,
+     "t": 616.75,
+     "reason": "hot-cell limit",
+     "margin": -0.0002
+    },
+    "+3": {
+     "peak": 59.0582,
+     "t": 748.25,
+     "reason": "capacity exhausted",
+     "margin": 0.9418
+    },
+    "+2": {
+     "peak": 58.2383,
+     "t": 748.25,
+     "reason": "capacity exhausted",
+     "margin": 1.7617
+    }
+   },
+   "7": {
+    "+5": {
+     "peak": 59.2163,
+     "t": 748.25,
+     "reason": "capacity exhausted",
+     "margin": 0.7837
+    },
+    "+3": {
+     "peak": 57.5181,
+     "t": 748.25,
+     "reason": "capacity exhausted",
+     "margin": 2.4819
+    },
+    "+2": {
+     "peak": 56.6711,
+     "t": 748.25,
+     "reason": "capacity exhausted",
+     "margin": 3.3289
+    }
+   },
+   "8": {
+    "+5": {
+     "peak": 58.0309,
+     "t": 748.25,
+     "reason": "capacity exhausted",
+     "margin": 1.9691
+    },
+    "+3": {
+     "peak": 56.2962,
+     "t": 748.25,
+     "reason": "capacity exhausted",
+     "margin": 3.7038
+    },
+    "+2": {
+     "peak": 55.4308,
+     "t": 748.25,
+     "reason": "capacity exhausted",
+     "margin": 4.5692
+    }
+   },
+   "9": {
+    "+5": {
+     "peak": 57.0705,
+     "t": 748.25,
+     "reason": "capacity exhausted",
+     "margin": 2.9295
+    },
+    "+3": {
+     "peak": 55.3096,
+     "t": 748.25,
+     "reason": "capacity exhausted",
+     "margin": 4.6904
+    },
+    "+2": {
+     "peak": 54.4309,
+     "t": 748.25,
+     "reason": "capacity exhausted",
+     "margin": 5.5691
+    }
+   },
+   "10.7": {
+    "+5": {
+     "peak": 55.8037,
+     "t": 748.25,
+     "reason": "capacity exhausted",
+     "margin": 4.1963
+    },
+    "+3": {
+     "peak": 54.013,
+     "t": 748.25,
+     "reason": "capacity exhausted",
+     "margin": 5.987
+    },
+    "+2": {
+     "peak": 53.1193,
+     "t": 748.25,
+     "reason": "capacity exhausted",
+     "margin": 6.8807
+    }
+   },
+   "12.4": {
+    "+5": {
+     "peak": 54.8568,
+     "t": 748.25,
+     "reason": "capacity exhausted",
+     "margin": 5.1432
+    },
+    "+3": {
+     "peak": 53.0468,
+     "t": 748.25,
+     "reason": "capacity exhausted",
+     "margin": 6.9532
+    },
+    "+2": {
+     "peak": 52.1434,
+     "t": 748.25,
+     "reason": "capacity exhausted",
+     "margin": 7.8566
+    }
+   }
+  },
+  "note": "indicative: one measured CCC (different 18650 cell, base cooling only) scales the FEM's axial paths"
+ },
+ "ageing_activation_energy": {
+  "nominal_eV": 0.38,
+  "band_eV": [
+   0.33,
+   0.83
+  ],
+  "sources": [
+   "Waldmann et al. 2014, J. Power Sources 262, 129: 0.38 eV above 25 C, NMC/LMO 18650, 1C cycling (nominal)",
+   "Wang et al. 2011, J. Power Sources 196, 3942: 31.7 kJ/mol (0.33 eV), graphite-LFP",
+   "Cloos et al. 2024, J. Electrochem. Soc. 171, 040538: 0.83 +- 0.17 eV, NMC-LMO 18650"
+  ]
+ }
+}

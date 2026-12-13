@@ -421,6 +421,102 @@ def charge(d, crate=1.0, Tamb=25.0):
     return dict(hours=t_cc / 3600 + t_cv, dT_cc=th.Tc - Tamb, heat_W=q, I_cell=Ic,
                 Thot_end=hot(th.Tc, th.Tsink, d["f"]))
 
+# ---- thermally coupled CC-CV charge and duty-cycle life (added 13 Dec 2026; additive: no verdict above uses it) ----
+# charge() above stays the planning rule behind R8/C5/C6. charge_cccv() integrates the same cell model while
+# charging: CC until the cell reaches Vmax, then CV with the current set by (Vmax - OCV - V_pol) / R, ending at
+# C/20. The BMS limits the current by the hot-cell temperature: above the cell's fast-charge window it drops to
+# the standard charge current, above the charge limit it stops. So charge time now depends on cooling,
+# ambient, busbar, ageing and the parallel count, which the planning rule could not show.
+CHG_RULES = {   # T_fast: top of the window for the cell's max charge current; I_std: standard charge current, A
+    "Molicel P28A": dict(T_fast=45.0, I_std=2.8, tag="DS", src="P28A data sheet v1.3: max charge 8.4 A at 23-45 C, standard 2.8 A"),
+}
+# Slow (diffusion) branch used in charging only, so the CV taper is right: one RC pair at 17.6 s cannot hold the voltage
+# up for the long CV phase. tau_d = 300 s (ASM, inside the usual 100-1,000 s of two-branch cell models); R_d fitted so the
+# model gives the P28A data sheet's 79 min at 2.8 A (CC-CV to 4.2 V, 50 mA, 23 C). Checked, not fitted, at 5.6 A: 53 min.
+CHG_DIFF = dict(R_d=0.0125, tau_d=300.0, tag="fitted to DS 2.8 A charge time; tau ASM")
+def chg_rule(cell_name, c):
+    r = CHG_RULES.get(cell_name)
+    if r: return r
+    return dict(T_fast=float(c["Tchg"][1]), I_std=0.5 * c["Q"], tag="ASM", src="no fast-charge window found: 0.5 C above it (ASM)")
+
+def charge_cccv(d, crate=1.0, Tamb=25.0, soc0=0.10, T0=None, eol=False, dt=1.0, t_limit=6 * 3600.0, trace=False, i_end=None):
+    c = d["cell"]; NS, NP, N, f = d["NS"], d["NP"], d["N"], d["f"]
+    Q = c["Q"] * (P["eol_cap"] if eol else 1.0); R25 = c["R25"] * (P["eol_res"] if eol else 1.0)
+    rule = chg_rule(d["cfg"]["cell"], c); otab = c.get("ocv")
+    th = Thermal(d, Tamb)
+    if T0 is not None: th.Tc = T0
+    I_set = min(crate * Q, c["Ichg_max"]); capped = crate * Q > c["Ichg_max"] + 1e-12
+    soc, vp, vd, t, cv = soc0, 0.0, 0.0, 0.0, False
+    Rd, td = CHG_DIFF["R_d"] * (P["eol_res"] if eol else 1.0), CHG_DIFF["tau_d"]
+    t_cv = t80 = None; t_slow = t_stop = 0.0; Ah = Wh = Qloss = 0.0; Thmax = hot(th.Tc, th.Tsink, f); curve = []
+    I_end = Q / 20.0 if i_end is None else i_end
+    while t < t_limit:
+        Th = hot(th.Tc, th.Tsink, f)
+        if Th >= c["Tchg"][1]: I_lim = 0.0
+        elif Th > rule["T_fast"]: I_lim = min(I_set, rule["I_std"])
+        else: I_lim = I_set
+        R = max(R25 * math.exp(-P["R_T_slope"] * (th.Tc - 25.0)), P["R_floor"])
+        R *= 1.0 + P["soc_gain"] * math.exp(-soc / P["soc_width"])
+        Reff = R + d["ric"]
+        if not cv and ocv(soc, otab) + I_lim * Reff + vp + vd >= c["Vmax"]:
+            cv = True; t_cv = t
+        Ic = min(I_lim, max(0.0, (c["Vmax"] - ocv(soc, otab) - vp - vd) / Reff)) if cv else I_lim
+        if cv and Ic <= I_end and I_lim > I_end: break
+        if soc >= 1.0: break
+        if I_lim == 0.0: t_stop += dt
+        elif I_lim < I_set: t_slow += dt
+        Vc = ocv(soc, otab) + Ic * Reff + vp + vd
+        q = N * (Ic * Ic * Reff + vp * vp / P["R_p"] + vd * vd / Rd)
+        Ah += Ic * NP * dt / 3600; Wh += NS * Vc * Ic * NP * dt / 3600; Qloss += q * dt
+        th.step(q, dt)
+        vp += dt * (Ic * P["R_p"] - vp) / P["tau_p"]
+        vd += dt * (Ic * Rd - vd) / td
+        soc += Ic * dt / 3600 / Q
+        t += dt
+        Th = hot(th.Tc, th.Tsink, f); Thmax = max(Thmax, Th)
+        if t80 is None and soc >= 0.80: t80 = t
+        curve.append((t, Th))
+    out = dict(hours=t / 3600, t80_h=None if t80 is None else t80 / 3600, t_cv_h=None if t_cv is None else t_cv / 3600,
+               soc_end=min(soc, 1.0), Thot_max=Thmax, slow_min=t_slow / 60, paused_min=t_stop / 60, Ah=Ah, Wh_in=Wh,
+               loss_Wh=Qloss / 3600, I_cell_set=I_set, capped_by_cell_limit=capped, rule=rule)
+    out["curve"] = curve if trace else None
+    return out
+
+# Arrhenius life over the duty cycle: ageing rate r = A exp(-Ea / kB T). Above about 25 C ageing speeds up with
+# temperature (Waldmann et al. 2014, J. Power Sources 262, 129); below it other mechanisms take over, so no credit
+# is given for running colder than 25 C. Ea band: 0.33 eV (Wang et al. 2011, J. Power Sources 196, 3942,
+# graphite-LFP cycling, 31.7 kJ/mol) to 0.83 eV (Cloos et al. 2024, J. Electrochem. Soc. 171, 040538,
+# NMC-LMO 18650, +-0.17 eV). The data-sheet anchor (cycles to 80 %) is taken as the 25 C rate: the anchor
+# cells self-heat in their own test, so this is conservative. Planning number (ASM), not a warranty.
+KB_EV = 8.617333262e-5
+EA_BAND_EV = (0.33, 0.83)
+EA_NOMINAL_EV = 0.38   # Waldmann et al. 2014, NMC/LMO 18650, 1C cycling, branch above 25 C (closest published match to the P28A duty)
+T_AGE_REF_C = 25.0
+def accel_factor(T_c, Ea):
+    return math.exp(Ea / KB_EV * (1.0 / (T_AGE_REF_C + 273.15) - 1.0 / (max(T_c, T_AGE_REF_C) + 273.15)))
+
+def duty_cycle_life(cfg, mission=None, Tamb=25.0, crate=1.0, eol=False):
+    d = build(cfg, mission)
+    run = sim(d, mission_profile(d["mission"]), Tamb, trace=True, eol=eol)
+    Qc = d["cell"]["Q"] * (P["eol_cap"] if eol else 1.0)
+    soc_end = max(0.0, 1.0 - run["Ah"] / d["NP"] / Qc)
+    f2 = d["f"] ** 2; Tsink = Tamb + (P["sink_offset_liquid"] if d["cool"].get("sink") else 0.0)
+    Th_end = run["curve"][-1][1] if run["curve"] else Tamb
+    T0 = (Th_end + (f2 - 1.0) * Tsink) / f2 if Th_end > Tsink else Th_end   # module node at landing: charge starts hot
+    ch = charge_cccv(d, crate, Tamb, soc0=soc_end, T0=T0, eol=eol, trace=True)
+    seg = [(1.0, row[1]) for row in run["curve"]] + [(1.0, row[1]) for row in ch["curve"]]
+    tt = sum(w for w, _ in seg)
+    T_mean = sum(w * T for w, T in seg) / tt
+    n_ds = cycles_to_retention(cfg["cell"], 0.80)
+    band = {}
+    for Ea in EA_BAND_EV + (EA_NOMINAL_EV,):
+        af = sum(w * accel_factor(T, Ea) for w, T in seg) / tt
+        band[f"{Ea:.2f}"] = dict(af=af, cycles=n_ds / af)
+    return dict(Tamb=Tamb, crate=crate, mission_s=run["t"], mission_reason=run["reason"], charge_h=ch["hours"], charge_slow_min=ch["slow_min"],
+                T_mean_hot=T_mean, T_peak_hot=max(T for _, T in seg), cycles_ds=n_ds, band=band,
+                cycles_lo=min(band[f"{e:.2f}"]["cycles"] for e in EA_BAND_EV), cycles_hi=max(band[f"{e:.2f}"]["cycles"] for e in EA_BAND_EV),
+                cycles_nom=band[f"{EA_NOMINAL_EV:.2f}"]["cycles"])
+
 # ---- bill of materials (g, USD; small-quantity retail, +-30 %, ASM) ------------------------------
 BMS_OPT = {   # sense resistor and FET path (both ASM); low-loss = 4 parallel FETs per direction, 0.25 mOhm shunt
     "standard": dict(R_shunt=None, R_fet=None, g=0, usd=0.0),

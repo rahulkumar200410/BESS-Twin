@@ -1,0 +1,30 @@
+{
+ "engine": "3.2.0",
+ "question": "no hard fail (R6, R7 set aside), then R7 and R6 checked on module and on installed scope",
+ "bases": {
+  "design_basis_10.7": {
+   "searched": 640,
+   "meet_R6_R7_module_scope": 7,
+   "meet_R6_R7_with_own_loop": 0,
+   "cheapest_self_contained": {
+    "design": "4S5P Molicel P28A, Ni busbar, passive balancing, liquid cold plates",
+    "inr_installed": 19713,
+    "g_installed": 1703,
+    "inr_module": 16388,
+    "g_module": 1393
+   }
+  },
+  "twin_12.5": {
+   "searched": 640,
+   "meet_R6_R7_module_scope": 7,
+   "meet_R6_R7_with_own_loop": 0,
+   "cheapest_self_contained": {
+    "design": "4S5P Molicel P28A, Ni busbar, passive balancing, liquid cold plates",
+    "inr_installed": 19713,
+    "g_installed": 1703,
+    "inr_module": 16388,
+    "g_module": 1393
+   }
+  }
+ }
+}
