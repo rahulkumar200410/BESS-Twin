@@ -52,7 +52,7 @@ def fill_home(out):
     eol_head = r["T_MAX"] - eol40["peak"]
     vals["SAY"] = (f"On a 40 °C day the hottest cell reaches {pk:.1f} °C, {head:.1f} °C below the 60 °C ceiling: more than the 3 °C headroom we ask for. "
                    f"With end-of-life cells the margin shrinks to {eol_head:.1f} °C ({eol40['peak']:.1f} °C, MARGINAL), and <b>{min(ks) * 100:.0f}–{min(1.0, max(ks)) * 100:.0f} %</b> of the mission current keeps 3 °C if the cold plates conduct only as well as the 3D FEM says. "
-                   "Cell values come from our bench test; the cooling loop is still assumed.")
+                   "Cell values come from our bench test. Cooling is sized at the 3D FEM's 10.7 W/K (55.8 °C, PASS; this page shows the optimistic 12.5 W/K) and handed to suppliers as a spec with acceptance tests AT-1 / AT-2.")
     d4 = json.load(open(os.path.join(ROOT, "results.json"), encoding="utf-8"))["designs"]
     vals["EOL4P"] = f"{d4['Ablation 2a']['mission25_eol']['t']:g}"
     # replay data: the engine's 40 C run, every 4 s: t, average cell, hottest cell, current (bursts of 140 A for 20 s every 300 s)
