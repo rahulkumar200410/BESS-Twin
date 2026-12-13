@@ -4,5 +4,3 @@ __pycache__/
 .DS_Store
 bench/calib.json
 bench/data/
-
-lab_reference/
