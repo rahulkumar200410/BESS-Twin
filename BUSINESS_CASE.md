@@ -7,7 +7,7 @@ Every figure below comes from a public source, read on 12 Dec 2026, linked in th
 | Evidence | Figure | Source |
 |---|---|---|
 | Cost of the data a battery simulation needs | One cell characterised in-house ≈ €10,000 and 30 days; a lab-measured cell-data platform costs €4,900 a year (enterprise from €29,900) | [Batemo Insights](https://www.batemo.com/ja/?p=132836), [Batemo pricing (DE)](https://www.batemo.com/de/?p=132836) |
-| Cost of a simulation licence | Simscape Battery US$1,585 a year (commercial, individual), plus Simulink US$1,585 and Simscape US$1,050; academic US$330 each | [MathWorks commercial annual](https://www.mathworks.com/store/products/standard/annual/ML), [MathWorks academic annual](https://www.mathworks.com/store/products/academic/annual/ML) |
+| Cost of a simulation licence | Simscape Battery US$1,585 a year (commercial, individual), plus Simulink US$1,585 and Simscape US$1,050 it requires (≥ US$4,220 a year before MATLAB itself; deck slides 2 and 11); academic US$330 each | [MathWorks commercial annual](https://www.mathworks.com/store/products/standard/annual/ML), [MathWorks academic annual](https://www.mathworks.com/store/products/academic/annual/ML) |
 | Large firms vs small ones | Lucid spent years and about £10 M collecting test data for its battery simulations; start-ups cannot | [EEPower](https://eepower.com/industry-articles/ev-designers-toolbox-virtual-battery-prototyping/) |
 | Late discovery is real | Wisconsin Racing's FSAE pack hit the 60 °C limit at 80 kW and the car was cut to 20 kW | [UW–Madison senior design](https://seniordesign.me.wisc.edu/2023/03/07/formula-e) |
 
@@ -24,7 +24,7 @@ Every figure below comes from a public source, read on 12 Dec 2026, linked in th
 | EV packs | Draft Battery Pack Aadhaar (MoRTH, 30 Dec 2025): a 21-character ID for every EV battery pack (L, M, N categories) and larger industrial batteries, with data uploaded to a government portal | [MoRTH draft](https://morth.nic.in/sites/default/files/Battery%20Pack%20Aadhaar%20Guideline_30122025.pdf), [pv magazine India](https://www.pv-magazine-india.com/2026/01/05/india-introduces-battery-aadhaar-system-to-track-ev-batteries-across-lifecycle) |
 
 | Battery-simulation software | India: US$42.5 M (2025) → US$109 M (2030) | MarketsandMarkets, Aug 2026 (deck slide 11) |
-| Grid storage | ₹14,500 cr storage VGF, 92 GWh | pv magazine / Energetica India, 4–6 Nov 2026 (deck ref [21]) |
+| Grid storage | ₹14,500 cr storage VGF, 92 GWh | pv magazine / Energetica India, 4–6 Nov 2026 (context only; not cited in the deck) |
 | Pack cost pressure | US$108 per kWh pack, 2025 | BloombergNEF, 9 Dec 2025 (deck ref [8]) |
 
 **Reachable (deck slide 11):** (222 e-2W + 95 DGCA drone makers) × ₹57k + 90 eBAJA teams × ₹20k ≈ ₹2.0 cr/yr.
@@ -57,7 +57,7 @@ The calibration service is not the same product as Batemo's full characterisatio
 * **Demand:** User test, 11 Dec (2 external testers): both would use it (4/5); verdict found unaided in 1.5–2 min.
 * Informal walkthroughs, Dec 2026: 13 more eBAJA team members, professors, faculty and batchmates tried the live site and said they would use it (verbal, not recorded).
 * **Go-to-market:** First pilot: NIT Raipur eBAJA team (W7) → 90 eBAJA teams via SAEINDIA → paid Team / Start-up tiers.
-* **3-year scenario (ASM):** FY27 3+5+3 paying, ₹2.8 L revenue, ₹0.16 L direct cost, 94 %; FY28 8+12+6, ₹6.7 L, ₹0.32 L, 95 %; FY29 16+20+10, ₹12.3 L, ₹0.54 L, 96 %. FY29 = 16 × ₹42.75k + 20 × ₹15k + 10 × ₹25k ≈ ₹12.3 lakh/yr (seats + team plans + calibrations).
+* **3-year scenario (ASM):** FY27 3+5+3 paying, ₹2.8 L revenue, ₹0.16 L direct cost, 94 %; FY28 8+12+6 paying + 100 design records, ₹8.8 L, ₹0.32 L, 96 %; FY29 16+20+10 paying + 300 design records, ₹18.6 L, ₹0.54 L, 97 % (deck slide 11). Formula, written once: subscriptions FY29 = 16 × ₹42.75k + 20 × ₹15k + 10 × ₹25k ≈ ₹12.3 L; design records via the partner channel = records × ₹3k × 70 % (the partner keeps 30 %), i.e. 100 → ₹2.1 L and 300 → ₹6.3 L; revenue is counted net of the partner share, so the margin deducts only our direct cost (hosting nil, calibration consumables), never the partner share a second time. FY28 = ₹6.7 L + ₹2.1 L = ₹8.8 L; FY29 = ₹12.3 L + ₹6.3 L = ₹18.6 L. Labour and support time are excluded (stated assumption).
 * Prices and adoption are hypotheses; a Van Westendorp price test comes next.
 
 ## 6. What is still missing, and how we close it

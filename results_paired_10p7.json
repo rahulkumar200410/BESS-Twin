@@ -1,0 +1,84 @@
+{
+ "basis_W_per_K": 10.7,
+ "cool_scale_range": [
+  0.642,
+  1.07
+ ],
+ "n_draws": 300,
+ "seed": 7,
+ "test": "exact McNemar on discordant draws (paired), Holm-corrected over the pairs and metrics shown",
+ "rows": [
+  {
+   "metric": "R4 (stays under 60 C)",
+   "a": "2a 4S4P (v2 pick)",
+   "b": "R-B 4S5P low-loss",
+   "p_a": 0.22333333333333333,
+   "p_b": 0.94,
+   "a_only": 0,
+   "b_only": 215,
+   "both": 67,
+   "p_raw": 3.7982270983039195e-65,
+   "p_holm": 2.2789362589823517e-64
+  },
+  {
+   "metric": "R4 (stays under 60 C)",
+   "a": "2a 4S4P (v2 pick)",
+   "b": "R-C 4S5P Ni low-loss",
+   "p_a": 0.22333333333333333,
+   "p_b": 0.83,
+   "a_only": 0,
+   "b_only": 182,
+   "both": 67,
+   "p_raw": 3.2626522339992623e-55,
+   "p_holm": 1.631326116999631e-54
+  },
+  {
+   "metric": "R4 (stays under 60 C)",
+   "a": "R-B 4S5P low-loss",
+   "b": "R-C 4S5P Ni low-loss",
+   "p_a": 0.94,
+   "p_b": 0.83,
+   "a_only": 33,
+   "b_only": 0,
+   "both": 249,
+   "p_raw": 2.3283064365386963e-10,
+   "p_holm": 2.3283064365386963e-10
+  },
+  {
+   "metric": "R4 with 3 K margin",
+   "a": "2a 4S4P (v2 pick)",
+   "b": "R-B 4S5P low-loss",
+   "p_a": 0.006666666666666667,
+   "p_b": 0.53,
+   "a_only": 0,
+   "b_only": 157,
+   "both": 2,
+   "p_raw": 1.0947644252537633e-47,
+   "p_holm": 4.3790577010150533e-47
+  },
+  {
+   "metric": "R4 with 3 K margin",
+   "a": "2a 4S4P (v2 pick)",
+   "b": "R-C 4S5P Ni low-loss",
+   "p_a": 0.006666666666666667,
+   "p_b": 0.26666666666666666,
+   "a_only": 0,
+   "b_only": 78,
+   "both": 2,
+   "p_raw": 6.617444900424222e-24,
+   "p_holm": 1.3234889800848443e-23
+  },
+  {
+   "metric": "R4 with 3 K margin",
+   "a": "R-B 4S5P low-loss",
+   "b": "R-C 4S5P Ni low-loss",
+   "p_a": 0.53,
+   "p_b": 0.26666666666666666,
+   "a_only": 79,
+   "b_only": 0,
+   "both": 80,
+   "p_raw": 3.308722450212111e-24,
+   "p_holm": 9.926167350636332e-24
+  }
+ ]
+}

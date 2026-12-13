@@ -1,0 +1,1841 @@
+{
+ "design": "R-B 4S5P low-loss",
+ "cfg": {
+  "cell": "Molicel P28A",
+  "NS": 4,
+  "NP": 5,
+  "busbar": "CuNi",
+  "cooling": "liquid",
+  "bal": "passive",
+  "bms": "lowloss"
+ },
+ "G_basis_W_per_K": 10.7,
+ "calibration": "calib.json",
+ "requirement": {
+  "t_s": 480,
+  "Wh": 100.0,
+  "hottest_cell_max_C": 57.0
+ },
+ "energy_bound": {
+  "task_Ah_at_k1": 8.8889,
+  "V_max": 16.8,
+  "Wh_ceiling_per_k": 149.33
+ },
+ "rows": [
+  {
+   "city": "Raipur",
+   "scenario": "normal",
+   "T_amb": 41.8,
+   "age": "new",
+   "status": "meets at full current",
+   "full_current": {
+    "t": 480.0,
+    "Wh": 128.84,
+    "peak": 56.67,
+    "limiting": null
+   },
+   "thermal_only_k3": {
+    "k": 0.9803,
+    "t": 480.0,
+    "Wh": 126.63,
+    "peak": 56.29,
+    "meets_energy": true
+   },
+   "intervals": [
+    {
+     "lo": 0.75,
+     "hi": 1.0,
+     "lo_binding": "energy",
+     "hi_binding": "scan limit",
+     "Wh_at_lo": 100.0,
+     "peak_at_hi": 56.67
+    }
+   ],
+   "refined_scan": null
+  },
+  {
+   "city": "Raipur",
+   "scenario": "normal",
+   "T_amb": 41.8,
+   "age": "eol",
+   "status": "meets only at reduced current",
+   "full_current": {
+    "t": 318.5,
+    "Wh": 87.46,
+    "peak": 60.03,
+    "limiting": "thermal ceiling"
+   },
+   "thermal_only_k3": null,
+   "intervals": [
+    {
+     "lo": 0.779063,
+     "hi": 0.860938,
+     "lo_binding": "energy",
+     "hi_binding": "thermal headroom",
+     "Wh_at_lo": 100.0,
+     "peak_at_hi": 57.0
+    }
+   ],
+   "refined_scan": null
+  },
+  {
+   "city": "Raipur",
+   "scenario": "record",
+   "T_amb": 47.9,
+   "age": "new",
+   "status": "no current meets energy and heat together",
+   "full_current": {
+    "t": 308.5,
+    "Wh": 86.2,
+    "peak": 60.03,
+    "limiting": "thermal ceiling"
+   },
+   "thermal_only_k3": {
+    "k": 0.5967,
+    "t": 480.0,
+    "Wh": 81.52,
+    "peak": 56.09,
+    "meets_energy": false
+   },
+   "intervals": [],
+   "refined_scan": {
+    "step": 0.0025,
+    "lo": 0.66,
+    "n_intervals": 0
+   }
+  },
+  {
+   "city": "Raipur",
+   "scenario": "record",
+   "T_amb": 47.9,
+   "age": "eol",
+   "status": "no current meets energy and heat together",
+   "full_current": {
+    "t": 226.0,
+    "Wh": 61.72,
+    "peak": 60.0,
+    "limiting": "thermal ceiling"
+   },
+   "thermal_only_k3": null,
+   "intervals": [],
+   "refined_scan": {
+    "step": 0.0025,
+    "lo": 0.66,
+    "n_intervals": 0
+   }
+  },
+  {
+   "city": "Nagpur",
+   "scenario": "normal",
+   "T_amb": 43.1,
+   "age": "new",
+   "status": "meets only at reduced current",
+   "full_current": {
+    "t": 480.0,
+    "Wh": 128.94,
+    "peak": 57.84,
+    "limiting": "thermal headroom"
+   },
+   "thermal_only_k3": {
+    "k": 0.9218,
+    "t": 480.0,
+    "Wh": 120.11,
+    "peak": 56.39,
+    "meets_energy": true
+   },
+   "intervals": [
+    {
+     "lo": 0.749688,
+     "hi": 0.955313,
+     "lo_binding": "energy",
+     "hi_binding": "thermal headroom",
+     "Wh_at_lo": 100.03,
+     "peak_at_hi": 57.0
+    }
+   ],
+   "refined_scan": null
+  },
+  {
+   "city": "Nagpur",
+   "scenario": "normal",
+   "T_amb": 43.1,
+   "age": "eol",
+   "status": "meets only at reduced current",
+   "full_current": {
+    "t": 314.25,
+    "Wh": 85.53,
+    "peak": 60.03,
+    "limiting": "thermal ceiling"
+   },
+   "thermal_only_k3": null,
+   "intervals": [
+    {
+     "lo": 0.778438,
+     "hi": 0.809063,
+     "lo_binding": "energy",
+     "hi_binding": "thermal headroom",
+     "Wh_at_lo": 100.03,
+     "peak_at_hi": 57.0
+    }
+   ],
+   "refined_scan": null
+  },
+  {
+   "city": "Nagpur",
+   "scenario": "record",
+   "T_amb": 47.9,
+   "age": "new",
+   "status": "no current meets energy and heat together",
+   "full_current": {
+    "t": 308.5,
+    "Wh": 86.2,
+    "peak": 60.03,
+    "limiting": "thermal ceiling"
+   },
+   "thermal_only_k3": {
+    "k": 0.5967,
+    "t": 480.0,
+    "Wh": 81.52,
+    "peak": 56.09,
+    "meets_energy": false
+   },
+   "intervals": [],
+   "refined_scan": {
+    "step": 0.0025,
+    "lo": 0.66,
+    "n_intervals": 0
+   }
+  },
+  {
+   "city": "Nagpur",
+   "scenario": "record",
+   "T_amb": 47.9,
+   "age": "eol",
+   "status": "no current meets energy and heat together",
+   "full_current": {
+    "t": 226.0,
+    "Wh": 61.72,
+    "peak": 60.0,
+    "limiting": "thermal ceiling"
+   },
+   "thermal_only_k3": null,
+   "intervals": [],
+   "refined_scan": {
+    "step": 0.0025,
+    "lo": 0.66,
+    "n_intervals": 0
+   }
+  },
+  {
+   "city": "Jaipur",
+   "scenario": "normal",
+   "T_amb": 41.1,
+   "age": "new",
+   "status": "meets at full current",
+   "full_current": {
+    "t": 480.0,
+    "Wh": 128.78,
+    "peak": 56.03,
+    "limiting": null
+   },
+   "thermal_only_k3": null,
+   "intervals": [
+    {
+     "lo": 0.750312,
+     "hi": 1.0,
+     "lo_binding": "energy",
+     "hi_binding": "scan limit",
+     "Wh_at_lo": 100.01,
+     "peak_at_hi": 56.03
+    }
+   ],
+   "refined_scan": null
+  },
+  {
+   "city": "Jaipur",
+   "scenario": "normal",
+   "T_amb": 41.1,
+   "age": "eol",
+   "status": "meets only at reduced current",
+   "full_current": {
+    "t": 480.0,
+    "Wh": 123.4,
+    "peak": 59.82,
+    "limiting": "thermal headroom"
+   },
+   "thermal_only_k3": null,
+   "intervals": [
+    {
+     "lo": 0.779688,
+     "hi": 0.8875,
+     "lo_binding": "energy",
+     "hi_binding": "thermal headroom",
+     "Wh_at_lo": 100.02,
+     "peak_at_hi": 57.0
+    }
+   ],
+   "refined_scan": null
+  },
+  {
+   "city": "Jaipur",
+   "scenario": "record",
+   "T_amb": 49.0,
+   "age": "new",
+   "status": "no current meets energy and heat together",
+   "full_current": {
+    "t": 303.0,
+    "Wh": 83.37,
+    "peak": 60.0,
+    "limiting": "thermal ceiling"
+   },
+   "thermal_only_k3": {
+    "k": 0.534,
+    "t": 480.0,
+    "Wh": 73.64,
+    "peak": 56.47,
+    "meets_energy": false
+   },
+   "intervals": [],
+   "refined_scan": {
+    "step": 0.0025,
+    "lo": 0.66,
+    "n_intervals": 0
+   }
+  },
+  {
+   "city": "Jaipur",
+   "scenario": "record",
+   "T_amb": 49.0,
+   "age": "eol",
+   "status": "no current meets energy and heat together",
+   "full_current": {
+    "t": 145.25,
+    "Wh": 42.39,
+    "peak": 60.0,
+    "limiting": "thermal ceiling"
+   },
+   "thermal_only_k3": null,
+   "intervals": [],
+   "refined_scan": {
+    "step": 0.0025,
+    "lo": 0.66,
+    "n_intervals": 0
+   }
+  },
+  {
+   "city": "Jodhpur",
+   "scenario": "normal",
+   "T_amb": 41.2,
+   "age": "new",
+   "status": "meets at full current",
+   "full_current": {
+    "t": 480.0,
+    "Wh": 128.79,
+    "peak": 56.12,
+    "limiting": null
+   },
+   "thermal_only_k3": null,
+   "intervals": [
+    {
+     "lo": 0.750312,
+     "hi": 1.0,
+     "lo_binding": "energy",
+     "hi_binding": "scan limit",
+     "Wh_at_lo": 100.01,
+     "peak_at_hi": 56.12
+    }
+   ],
+   "refined_scan": null
+  },
+  {
+   "city": "Jodhpur",
+   "scenario": "normal",
+   "T_amb": 41.2,
+   "age": "eol",
+   "status": "meets only at reduced current",
+   "full_current": {
+    "t": 480.0,
+    "Wh": 123.41,
+    "peak": 59.91,
+    "limiting": "thermal headroom"
+   },
+   "thermal_only_k3": null,
+   "intervals": [
+    {
+     "lo": 0.779688,
+     "hi": 0.88375,
+     "lo_binding": "energy",
+     "hi_binding": "thermal headroom",
+     "Wh_at_lo": 100.03,
+     "peak_at_hi": 57.0
+    }
+   ],
+   "refined_scan": null
+  },
+  {
+   "city": "Jodhpur",
+   "scenario": "record",
+   "T_amb": 48.8,
+   "age": "new",
+   "status": "no current meets energy and heat together",
+   "full_current": {
+    "t": 304.0,
+    "Wh": 83.89,
+    "peak": 60.01,
+    "limiting": "thermal ceiling"
+   },
+   "thermal_only_k3": {
+    "k": 0.548,
+    "t": 480.0,
+    "Wh": 75.4,
+    "peak": 56.42,
+    "meets_energy": false
+   },
+   "intervals": [],
+   "refined_scan": {
+    "step": 0.0025,
+    "lo": 0.66,
+    "n_intervals": 0
+   }
+  },
+  {
+   "city": "Jodhpur",
+   "scenario": "record",
+   "T_amb": 48.8,
+   "age": "eol",
+   "status": "no current meets energy and heat together",
+   "full_current": {
+    "t": 155.75,
+    "Wh": 44.94,
+    "peak": 60.0,
+    "limiting": "thermal ceiling"
+   },
+   "thermal_only_k3": null,
+   "intervals": [],
+   "refined_scan": {
+    "step": 0.0025,
+    "lo": 0.66,
+    "n_intervals": 0
+   }
+  },
+  {
+   "city": "Ahmedabad",
+   "scenario": "normal",
+   "T_amb": 41.8,
+   "age": "new",
+   "status": "meets at full current",
+   "full_current": {
+    "t": 480.0,
+    "Wh": 128.84,
+    "peak": 56.67,
+    "limiting": null
+   },
+   "thermal_only_k3": {
+    "k": 0.9803,
+    "t": 480.0,
+    "Wh": 126.63,
+    "peak": 56.29,
+    "meets_energy": true
+   },
+   "intervals": [
+    {
+     "lo": 0.75,
+     "hi": 1.0,
+     "lo_binding": "energy",
+     "hi_binding": "scan limit",
+     "Wh_at_lo": 100.0,
+     "peak_at_hi": 56.67
+    }
+   ],
+   "refined_scan": null
+  },
+  {
+   "city": "Ahmedabad",
+   "scenario": "normal",
+   "T_amb": 41.8,
+   "age": "eol",
+   "status": "meets only at reduced current",
+   "full_current": {
+    "t": 318.5,
+    "Wh": 87.46,
+    "peak": 60.03,
+    "limiting": "thermal ceiling"
+   },
+   "thermal_only_k3": null,
+   "intervals": [
+    {
+     "lo": 0.779063,
+     "hi": 0.860938,
+     "lo_binding": "energy",
+     "hi_binding": "thermal headroom",
+     "Wh_at_lo": 100.0,
+     "peak_at_hi": 57.0
+    }
+   ],
+   "refined_scan": null
+  },
+  {
+   "city": "Ahmedabad",
+   "scenario": "record",
+   "T_amb": 48.0,
+   "age": "new",
+   "status": "no current meets energy and heat together",
+   "full_current": {
+    "t": 308.0,
+    "Wh": 85.95,
+    "peak": 60.03,
+    "limiting": "thermal ceiling"
+   },
+   "thermal_only_k3": {
+    "k": 0.5925,
+    "t": 480.0,
+    "Wh": 81.0,
+    "peak": 56.14,
+    "meets_energy": false
+   },
+   "intervals": [],
+   "refined_scan": {
+    "step": 0.0025,
+    "lo": 0.66,
+    "n_intervals": 0
+   }
+  },
+  {
+   "city": "Ahmedabad",
+   "scenario": "record",
+   "T_amb": 48.0,
+   "age": "eol",
+   "status": "no current meets energy and heat together",
+   "full_current": {
+    "t": 215.25,
+    "Wh": 59.18,
+    "peak": 60.0,
+    "limiting": "thermal ceiling"
+   },
+   "thermal_only_k3": null,
+   "intervals": [],
+   "refined_scan": {
+    "step": 0.0025,
+    "lo": 0.66,
+    "n_intervals": 0
+   }
+  },
+  {
+   "city": "Bhopal",
+   "scenario": "normal",
+   "T_amb": 41.1,
+   "age": "new",
+   "status": "meets at full current",
+   "full_current": {
+    "t": 480.0,
+    "Wh": 128.78,
+    "peak": 56.03,
+    "limiting": null
+   },
+   "thermal_only_k3": null,
+   "intervals": [
+    {
+     "lo": 0.750312,
+     "hi": 1.0,
+     "lo_binding": "energy",
+     "hi_binding": "scan limit",
+     "Wh_at_lo": 100.01,
+     "peak_at_hi": 56.03
+    }
+   ],
+   "refined_scan": null
+  },
+  {
+   "city": "Bhopal",
+   "scenario": "normal",
+   "T_amb": 41.1,
+   "age": "eol",
+   "status": "meets only at reduced current",
+   "full_current": {
+    "t": 480.0,
+    "Wh": 123.4,
+    "peak": 59.82,
+    "limiting": "thermal headroom"
+   },
+   "thermal_only_k3": null,
+   "intervals": [
+    {
+     "lo": 0.779688,
+     "hi": 0.8875,
+     "lo_binding": "energy",
+     "hi_binding": "thermal headroom",
+     "Wh_at_lo": 100.02,
+     "peak_at_hi": 57.0
+    }
+   ],
+   "refined_scan": null
+  },
+  {
+   "city": "Bhopal",
+   "scenario": "record",
+   "T_amb": 46.0,
+   "age": "new",
+   "status": "meets only at reduced current",
+   "full_current": {
+    "t": 317.5,
+    "Wh": 90.78,
+    "peak": 60.0,
+    "limiting": "thermal ceiling"
+   },
+   "thermal_only_k3": {
+    "k": 0.7423,
+    "t": 480.0,
+    "Wh": 99.27,
+    "peak": 56.18,
+    "meets_energy": false
+   },
+   "intervals": [
+    {
+     "lo": 0.748438,
+     "hi": 0.796875,
+     "lo_binding": "energy",
+     "hi_binding": "thermal headroom",
+     "Wh_at_lo": 100.01,
+     "peak_at_hi": 57.0
+    }
+   ],
+   "refined_scan": null
+  },
+  {
+   "city": "Bhopal",
+   "scenario": "record",
+   "T_amb": 46.0,
+   "age": "eol",
+   "status": "no current meets energy and heat together",
+   "full_current": {
+    "t": 304.75,
+    "Wh": 81.15,
+    "peak": 60.01,
+    "limiting": "thermal ceiling"
+   },
+   "thermal_only_k3": null,
+   "intervals": [],
+   "refined_scan": {
+    "step": 0.0025,
+    "lo": 0.66,
+    "n_intervals": 0
+   }
+  },
+  {
+   "city": "Delhi",
+   "scenario": "normal",
+   "T_amb": 39.9,
+   "age": "new",
+   "status": "meets at full current",
+   "full_current": {
+    "t": 480.0,
+    "Wh": 128.69,
+    "peak": 54.95,
+    "limiting": null
+   },
+   "thermal_only_k3": null,
+   "intervals": [
+    {
+     "lo": 0.750938,
+     "hi": 1.0,
+     "lo_binding": "energy",
+     "hi_binding": "scan limit",
+     "Wh_at_lo": 100.03,
+     "peak_at_hi": 54.95
+    }
+   ],
+   "refined_scan": null
+  },
+  {
+   "city": "Delhi",
+   "scenario": "normal",
+   "T_amb": 39.9,
+   "age": "eol",
+   "status": "meets only at reduced current",
+   "full_current": {
+    "t": 480.0,
+    "Wh": 123.26,
+    "peak": 58.79,
+    "limiting": "thermal headroom"
+   },
+   "thermal_only_k3": null,
+   "intervals": [
+    {
+     "lo": 0.780313,
+     "hi": 0.930625,
+     "lo_binding": "energy",
+     "hi_binding": "thermal headroom",
+     "Wh_at_lo": 100.0,
+     "peak_at_hi": 57.0
+    }
+   ],
+   "refined_scan": null
+  },
+  {
+   "city": "Delhi",
+   "scenario": "record",
+   "T_amb": 47.2,
+   "age": "new",
+   "status": "no current meets energy and heat together",
+   "full_current": {
+    "t": 311.75,
+    "Wh": 87.86,
+    "peak": 60.01,
+    "limiting": "thermal ceiling"
+   },
+   "thermal_only_k3": {
+    "k": 0.6776,
+    "t": 480.0,
+    "Wh": 91.49,
+    "peak": 56.43,
+    "meets_energy": false
+   },
+   "intervals": [],
+   "refined_scan": {
+    "step": 0.0025,
+    "lo": 0.66,
+    "n_intervals": 0
+   }
+  },
+  {
+   "city": "Delhi",
+   "scenario": "record",
+   "T_amb": 47.2,
+   "age": "eol",
+   "status": "no current meets energy and heat together",
+   "full_current": {
+    "t": 301.0,
+    "Wh": 79.4,
+    "peak": 60.07,
+    "limiting": "thermal ceiling"
+   },
+   "thermal_only_k3": null,
+   "intervals": [],
+   "refined_scan": {
+    "step": 0.0025,
+    "lo": 0.66,
+    "n_intervals": 0
+   }
+  },
+  {
+   "city": "Lucknow",
+   "scenario": "normal",
+   "T_amb": 39.9,
+   "age": "new",
+   "status": "meets at full current",
+   "full_current": {
+    "t": 480.0,
+    "Wh": 128.69,
+    "peak": 54.95,
+    "limiting": null
+   },
+   "thermal_only_k3": null,
+   "intervals": [
+    {
+     "lo": 0.750938,
+     "hi": 1.0,
+     "lo_binding": "energy",
+     "hi_binding": "scan limit",
+     "Wh_at_lo": 100.03,
+     "peak_at_hi": 54.95
+    }
+   ],
+   "refined_scan": null
+  },
+  {
+   "city": "Lucknow",
+   "scenario": "normal",
+   "T_amb": 39.9,
+   "age": "eol",
+   "status": "meets only at reduced current",
+   "full_current": {
+    "t": 480.0,
+    "Wh": 123.26,
+    "peak": 58.79,
+    "limiting": "thermal headroom"
+   },
+   "thermal_only_k3": null,
+   "intervals": [
+    {
+     "lo": 0.780313,
+     "hi": 0.930625,
+     "lo_binding": "energy",
+     "hi_binding": "thermal headroom",
+     "Wh_at_lo": 100.0,
+     "peak_at_hi": 57.0
+    }
+   ],
+   "refined_scan": null
+  },
+  {
+   "city": "Lucknow",
+   "scenario": "record",
+   "T_amb": 47.7,
+   "age": "new",
+   "status": "no current meets energy and heat together",
+   "full_current": {
+    "t": 309.5,
+    "Wh": 86.72,
+    "peak": 60.04,
+    "limiting": "thermal ceiling"
+   },
+   "thermal_only_k3": {
+    "k": 0.6449,
+    "t": 480.0,
+    "Wh": 87.5,
+    "peak": 56.49,
+    "meets_energy": false
+   },
+   "intervals": [],
+   "refined_scan": {
+    "step": 0.0025,
+    "lo": 0.66,
+    "n_intervals": 0
+   }
+  },
+  {
+   "city": "Lucknow",
+   "scenario": "record",
+   "T_amb": 47.7,
+   "age": "eol",
+   "status": "no current meets energy and heat together",
+   "full_current": {
+    "t": 251.5,
+    "Wh": 67.69,
+    "peak": 60.0,
+    "limiting": "thermal ceiling"
+   },
+   "thermal_only_k3": null,
+   "intervals": [],
+   "refined_scan": {
+    "step": 0.0025,
+    "lo": 0.66,
+    "n_intervals": 0
+   }
+  },
+  {
+   "city": "Patna",
+   "scenario": "normal",
+   "T_amb": 37.5,
+   "age": "new",
+   "status": "meets at full current",
+   "full_current": {
+    "t": 480.0,
+    "Wh": 128.49,
+    "peak": 52.78,
+    "limiting": null
+   },
+   "thermal_only_k3": null,
+   "intervals": [
+    {
+     "lo": 0.751875,
+     "hi": 1.0,
+     "lo_binding": "energy",
+     "hi_binding": "scan limit",
+     "Wh_at_lo": 100.02,
+     "peak_at_hi": 52.78
+    }
+   ],
+   "refined_scan": null
+  },
+  {
+   "city": "Patna",
+   "scenario": "normal",
+   "T_amb": 37.5,
+   "age": "eol",
+   "status": "meets at full current",
+   "full_current": {
+    "t": 480.0,
+    "Wh": 122.98,
+    "peak": 56.72,
+    "limiting": null
+   },
+   "thermal_only_k3": null,
+   "intervals": [
+    {
+     "lo": 0.782188,
+     "hi": 1.0,
+     "lo_binding": "energy",
+     "hi_binding": "scan limit",
+     "Wh_at_lo": 100.03,
+     "peak_at_hi": 56.72
+    }
+   ],
+   "refined_scan": null
+  },
+  {
+   "city": "Patna",
+   "scenario": "record",
+   "T_amb": 46.6,
+   "age": "new",
+   "status": "meets only at reduced current",
+   "full_current": {
+    "t": 314.75,
+    "Wh": 89.39,
+    "peak": 60.03,
+    "limiting": "thermal ceiling"
+   },
+   "thermal_only_k3": {
+    "k": 0.7124,
+    "t": 480.0,
+    "Wh": 95.7,
+    "peak": 56.33,
+    "meets_energy": false
+   },
+   "intervals": [
+    {
+     "lo": 0.748438,
+     "hi": 0.759375,
+     "lo_binding": "energy",
+     "hi_binding": "thermal headroom",
+     "Wh_at_lo": 100.03,
+     "peak_at_hi": 57.0
+    }
+   ],
+   "refined_scan": null
+  },
+  {
+   "city": "Patna",
+   "scenario": "record",
+   "T_amb": 46.6,
+   "age": "eol",
+   "status": "no current meets energy and heat together",
+   "full_current": {
+    "t": 302.75,
+    "Wh": 80.22,
+    "peak": 60.0,
+    "limiting": "thermal ceiling"
+   },
+   "thermal_only_k3": null,
+   "intervals": [],
+   "refined_scan": {
+    "step": 0.0025,
+    "lo": 0.66,
+    "n_intervals": 0
+   }
+  },
+  {
+   "city": "Bhubaneswar",
+   "scenario": "normal",
+   "T_amb": 37.7,
+   "age": "new",
+   "status": "meets at full current",
+   "full_current": {
+    "t": 480.0,
+    "Wh": 128.51,
+    "peak": 52.96,
+    "limiting": null
+   },
+   "thermal_only_k3": null,
+   "intervals": [
+    {
+     "lo": 0.751875,
+     "hi": 1.0,
+     "lo_binding": "energy",
+     "hi_binding": "scan limit",
+     "Wh_at_lo": 100.03,
+     "peak_at_hi": 52.96
+    }
+   ],
+   "refined_scan": null
+  },
+  {
+   "city": "Bhubaneswar",
+   "scenario": "normal",
+   "T_amb": 37.7,
+   "age": "eol",
+   "status": "meets at full current",
+   "full_current": {
+    "t": 480.0,
+    "Wh": 123.01,
+    "peak": 56.9,
+    "limiting": null
+   },
+   "thermal_only_k3": null,
+   "intervals": [
+    {
+     "lo": 0.781875,
+     "hi": 1.0,
+     "lo_binding": "energy",
+     "hi_binding": "scan limit",
+     "Wh_at_lo": 100.01,
+     "peak_at_hi": 56.9
+    }
+   ],
+   "refined_scan": null
+  },
+  {
+   "city": "Bhubaneswar",
+   "scenario": "record",
+   "T_amb": 46.7,
+   "age": "new",
+   "status": "meets only at reduced current",
+   "full_current": {
+    "t": 314.25,
+    "Wh": 89.14,
+    "peak": 60.02,
+    "limiting": "thermal ceiling"
+   },
+   "thermal_only_k3": {
+    "k": 0.7068,
+    "t": 480.0,
+    "Wh": 95.03,
+    "peak": 56.34,
+    "meets_energy": false
+   },
+   "intervals": [
+    {
+     "lo": 0.748438,
+     "hi": 0.752812,
+     "lo_binding": "energy",
+     "hi_binding": "thermal headroom",
+     "Wh_at_lo": 100.04,
+     "peak_at_hi": 57.0
+    }
+   ],
+   "refined_scan": null
+  },
+  {
+   "city": "Bhubaneswar",
+   "scenario": "record",
+   "T_amb": 46.7,
+   "age": "eol",
+   "status": "no current meets energy and heat together",
+   "full_current": {
+    "t": 302.5,
+    "Wh": 80.1,
+    "peak": 60.03,
+    "limiting": "thermal ceiling"
+   },
+   "thermal_only_k3": null,
+   "intervals": [],
+   "refined_scan": {
+    "step": 0.0025,
+    "lo": 0.66,
+    "n_intervals": 0
+   }
+  },
+  {
+   "city": "Hyderabad",
+   "scenario": "normal",
+   "T_amb": 38.8,
+   "age": "new",
+   "status": "meets at full current",
+   "full_current": {
+    "t": 480.0,
+    "Wh": 128.6,
+    "peak": 53.96,
+    "limiting": null
+   },
+   "thermal_only_k3": null,
+   "intervals": [
+    {
+     "lo": 0.75125,
+     "hi": 1.0,
+     "lo_binding": "energy",
+     "hi_binding": "scan limit",
+     "Wh_at_lo": 100.01,
+     "peak_at_hi": 53.96
+    }
+   ],
+   "refined_scan": null
+  },
+  {
+   "city": "Hyderabad",
+   "scenario": "normal",
+   "T_amb": 38.8,
+   "age": "eol",
+   "status": "meets only at reduced current",
+   "full_current": {
+    "t": 480.0,
+    "Wh": 123.14,
+    "peak": 57.84,
+    "limiting": "thermal headroom"
+   },
+   "thermal_only_k3": null,
+   "intervals": [
+    {
+     "lo": 0.78125,
+     "hi": 0.968125,
+     "lo_binding": "energy",
+     "hi_binding": "thermal headroom",
+     "Wh_at_lo": 100.02,
+     "peak_at_hi": 57.0
+    }
+   ],
+   "refined_scan": null
+  },
+  {
+   "city": "Hyderabad",
+   "scenario": "record",
+   "T_amb": 45.5,
+   "age": "new",
+   "status": "meets only at reduced current",
+   "full_current": {
+    "t": 320.0,
+    "Wh": 92.05,
+    "peak": 60.02,
+    "limiting": "thermal ceiling"
+   },
+   "thermal_only_k3": {
+    "k": 0.7637,
+    "t": 480.0,
+    "Wh": 101.8,
+    "peak": 56.02,
+    "meets_energy": true
+   },
+   "intervals": [
+    {
+     "lo": 0.74875,
+     "hi": 0.826875,
+     "lo_binding": "energy",
+     "hi_binding": "thermal headroom",
+     "Wh_at_lo": 100.02,
+     "peak_at_hi": 57.0
+    }
+   ],
+   "refined_scan": null
+  },
+  {
+   "city": "Hyderabad",
+   "scenario": "record",
+   "T_amb": 45.5,
+   "age": "eol",
+   "status": "no current meets energy and heat together",
+   "full_current": {
+    "t": 306.5,
+    "Wh": 81.97,
+    "peak": 60.04,
+    "limiting": "thermal ceiling"
+   },
+   "thermal_only_k3": null,
+   "intervals": [],
+   "refined_scan": {
+    "step": 0.0025,
+    "lo": 0.66,
+    "n_intervals": 0
+   }
+  },
+  {
+   "city": "Pune",
+   "scenario": "normal",
+   "T_amb": 37.9,
+   "age": "new",
+   "status": "meets at full current",
+   "full_current": {
+    "t": 480.0,
+    "Wh": 128.53,
+    "peak": 53.15,
+    "limiting": null
+   },
+   "thermal_only_k3": null,
+   "intervals": [
+    {
+     "lo": 0.751562,
+     "hi": 1.0,
+     "lo_binding": "energy",
+     "hi_binding": "scan limit",
+     "Wh_at_lo": 100.01,
+     "peak_at_hi": 53.15
+    }
+   ],
+   "refined_scan": null
+  },
+  {
+   "city": "Pune",
+   "scenario": "normal",
+   "T_amb": 37.9,
+   "age": "eol",
+   "status": "meets only at reduced current",
+   "full_current": {
+    "t": 480.0,
+    "Wh": 123.03,
+    "peak": 57.07,
+    "limiting": "thermal headroom"
+   },
+   "thermal_only_k3": null,
+   "intervals": [
+    {
+     "lo": 0.781875,
+     "hi": 0.9975,
+     "lo_binding": "energy",
+     "hi_binding": "thermal headroom",
+     "Wh_at_lo": 100.02,
+     "peak_at_hi": 57.0
+    }
+   ],
+   "refined_scan": null
+  },
+  {
+   "city": "Pune",
+   "scenario": "record",
+   "T_amb": 44.4,
+   "age": "new",
+   "status": "meets only at reduced current",
+   "full_current": {
+    "t": 480.0,
+    "Wh": 129.04,
+    "peak": 59.02,
+    "limiting": "thermal headroom"
+   },
+   "thermal_only_k3": {
+    "k": 0.8564,
+    "t": 480.0,
+    "Wh": 112.65,
+    "peak": 56.46,
+    "meets_energy": true
+   },
+   "intervals": [
+    {
+     "lo": 0.749063,
+     "hi": 0.888438,
+     "lo_binding": "energy",
+     "hi_binding": "thermal headroom",
+     "Wh_at_lo": 100.01,
+     "peak_at_hi": 57.0
+    }
+   ],
+   "refined_scan": null
+  },
+  {
+   "city": "Pune",
+   "scenario": "record",
+   "T_amb": 44.4,
+   "age": "eol",
+   "status": "no current meets energy and heat together",
+   "full_current": {
+    "t": 310.0,
+    "Wh": 83.59,
+    "peak": 60.02,
+    "limiting": "thermal ceiling"
+   },
+   "thermal_only_k3": null,
+   "intervals": [],
+   "refined_scan": {
+    "step": 0.0025,
+    "lo": 0.66,
+    "n_intervals": 0
+   }
+  },
+  {
+   "city": "Chennai",
+   "scenario": "normal",
+   "T_amb": 37.1,
+   "age": "new",
+   "status": "meets at full current",
+   "full_current": {
+    "t": 480.0,
+    "Wh": 128.46,
+    "peak": 52.42,
+    "limiting": null
+   },
+   "thermal_only_k3": null,
+   "intervals": [
+    {
+     "lo": 0.751875,
+     "hi": 1.0,
+     "lo_binding": "energy",
+     "hi_binding": "scan limit",
+     "Wh_at_lo": 100.0,
+     "peak_at_hi": 52.42
+    }
+   ],
+   "refined_scan": null
+  },
+  {
+   "city": "Chennai",
+   "scenario": "normal",
+   "T_amb": 37.1,
+   "age": "eol",
+   "status": "meets at full current",
+   "full_current": {
+    "t": 480.0,
+    "Wh": 122.94,
+    "peak": 56.38,
+    "limiting": null
+   },
+   "thermal_only_k3": null,
+   "intervals": [
+    {
+     "lo": 0.7825,
+     "hi": 1.0,
+     "lo_binding": "energy",
+     "hi_binding": "scan limit",
+     "Wh_at_lo": 100.03,
+     "peak_at_hi": 56.38
+    }
+   ],
+   "refined_scan": null
+  },
+  {
+   "city": "Chennai",
+   "scenario": "record",
+   "T_amb": 45.0,
+   "age": "new",
+   "status": "meets only at reduced current",
+   "full_current": {
+    "t": 480.0,
+    "Wh": 129.09,
+    "peak": 59.57,
+    "limiting": "thermal headroom"
+   },
+   "thermal_only_k3": {
+    "k": 0.8237,
+    "t": 480.0,
+    "Wh": 108.87,
+    "peak": 56.48,
+    "meets_energy": true
+   },
+   "intervals": [
+    {
+     "lo": 0.749063,
+     "hi": 0.855312,
+     "lo_binding": "energy",
+     "hi_binding": "thermal headroom",
+     "Wh_at_lo": 100.04,
+     "peak_at_hi": 57.0
+    }
+   ],
+   "refined_scan": null
+  },
+  {
+   "city": "Chennai",
+   "scenario": "record",
+   "T_amb": 45.0,
+   "age": "eol",
+   "status": "no current meets energy and heat together",
+   "full_current": {
+    "t": 308.0,
+    "Wh": 82.66,
+    "peak": 60.01,
+    "limiting": "thermal ceiling"
+   },
+   "thermal_only_k3": null,
+   "intervals": [],
+   "refined_scan": {
+    "step": 0.0025,
+    "lo": 0.66,
+    "n_intervals": 0
+   }
+  },
+  {
+   "city": "Kolkata",
+   "scenario": "normal",
+   "T_amb": 35.5,
+   "age": "new",
+   "status": "meets at full current",
+   "full_current": {
+    "t": 480.0,
+    "Wh": 128.33,
+    "peak": 50.99,
+    "limiting": null
+   },
+   "thermal_only_k3": null,
+   "intervals": [
+    {
+     "lo": 0.752812,
+     "hi": 1.0,
+     "lo_binding": "energy",
+     "hi_binding": "scan limit",
+     "Wh_at_lo": 100.04,
+     "peak_at_hi": 50.99
+    }
+   ],
+   "refined_scan": null
+  },
+  {
+   "city": "Kolkata",
+   "scenario": "normal",
+   "T_amb": 35.5,
+   "age": "eol",
+   "status": "meets at full current",
+   "full_current": {
+    "t": 480.0,
+    "Wh": 122.74,
+    "peak": 55.01,
+    "limiting": null
+   },
+   "thermal_only_k3": null,
+   "intervals": [
+    {
+     "lo": 0.783438,
+     "hi": 1.0,
+     "lo_binding": "energy",
+     "hi_binding": "scan limit",
+     "Wh_at_lo": 100.01,
+     "peak_at_hi": 55.01
+    }
+   ],
+   "refined_scan": null
+  },
+  {
+   "city": "Kolkata",
+   "scenario": "record",
+   "T_amb": 43.9,
+   "age": "new",
+   "status": "meets only at reduced current",
+   "full_current": {
+    "t": 480.0,
+    "Wh": 129.0,
+    "peak": 58.57,
+    "limiting": "thermal headroom"
+   },
+   "thermal_only_k3": {
+    "k": 0.8826,
+    "t": 480.0,
+    "Wh": 115.66,
+    "peak": 56.44,
+    "meets_energy": true
+   },
+   "intervals": [
+    {
+     "lo": 0.749375,
+     "hi": 0.914688,
+     "lo_binding": "energy",
+     "hi_binding": "thermal headroom",
+     "Wh_at_lo": 100.03,
+     "peak_at_hi": 57.0
+    }
+   ],
+   "refined_scan": null
+  },
+  {
+   "city": "Kolkata",
+   "scenario": "record",
+   "T_amb": 43.9,
+   "age": "eol",
+   "status": "no current meets energy and heat together",
+   "full_current": {
+    "t": 311.75,
+    "Wh": 84.39,
+    "peak": 60.05,
+    "limiting": "thermal ceiling"
+   },
+   "thermal_only_k3": null,
+   "intervals": [],
+   "refined_scan": {
+    "step": 0.0025,
+    "lo": 0.66,
+    "n_intervals": 0
+   }
+  },
+  {
+   "city": "Mumbai",
+   "scenario": "normal",
+   "T_amb": 33.7,
+   "age": "new",
+   "status": "meets at full current",
+   "full_current": {
+    "t": 480.0,
+    "Wh": 128.17,
+    "peak": 49.37,
+    "limiting": null
+   },
+   "thermal_only_k3": null,
+   "intervals": [
+    {
+     "lo": 0.753438,
+     "hi": 1.0,
+     "lo_binding": "energy",
+     "hi_binding": "scan limit",
+     "Wh_at_lo": 100.02,
+     "peak_at_hi": 49.37
+    }
+   ],
+   "refined_scan": null
+  },
+  {
+   "city": "Mumbai",
+   "scenario": "normal",
+   "T_amb": 33.7,
+   "age": "eol",
+   "status": "meets at full current",
+   "full_current": {
+    "t": 480.0,
+    "Wh": 122.52,
+    "peak": 53.48,
+    "limiting": null
+   },
+   "thermal_only_k3": null,
+   "intervals": [
+    {
+     "lo": 0.784688,
+     "hi": 1.0,
+     "lo_binding": "energy",
+     "hi_binding": "scan limit",
+     "Wh_at_lo": 100.0,
+     "peak_at_hi": 53.48
+    }
+   ],
+   "refined_scan": null
+  },
+  {
+   "city": "Mumbai",
+   "scenario": "record",
+   "T_amb": 42.2,
+   "age": "new",
+   "status": "meets only at reduced current",
+   "full_current": {
+    "t": 480.0,
+    "Wh": 128.87,
+    "peak": 57.03,
+    "limiting": "thermal headroom"
+   },
+   "thermal_only_k3": {
+    "k": 0.9631,
+    "t": 480.0,
+    "Wh": 124.73,
+    "peak": 56.32,
+    "meets_energy": true
+   },
+   "intervals": [
+    {
+     "lo": 0.75,
+     "hi": 0.998438,
+     "lo_binding": "energy",
+     "hi_binding": "thermal headroom",
+     "Wh_at_lo": 100.02,
+     "peak_at_hi": 57.0
+    }
+   ],
+   "refined_scan": null
+  },
+  {
+   "city": "Mumbai",
+   "scenario": "record",
+   "T_amb": 42.2,
+   "age": "eol",
+   "status": "meets only at reduced current",
+   "full_current": {
+    "t": 317.25,
+    "Wh": 86.9,
+    "peak": 60.04,
+    "limiting": "thermal ceiling"
+   },
+   "thermal_only_k3": null,
+   "intervals": [
+    {
+     "lo": 0.779063,
+     "hi": 0.845312,
+     "lo_binding": "energy",
+     "hi_binding": "thermal headroom",
+     "Wh_at_lo": 100.03,
+     "peak_at_hi": 56.99
+    }
+   ],
+   "refined_scan": null
+  },
+  {
+   "city": "Bengaluru",
+   "scenario": "normal",
+   "T_amb": 34.1,
+   "age": "new",
+   "status": "meets at full current",
+   "full_current": {
+    "t": 480.0,
+    "Wh": 128.21,
+    "peak": 49.73,
+    "limiting": null
+   },
+   "thermal_only_k3": null,
+   "intervals": [
+    {
+     "lo": 0.753125,
+     "hi": 1.0,
+     "lo_binding": "energy",
+     "hi_binding": "scan limit",
+     "Wh_at_lo": 100.0,
+     "peak_at_hi": 49.73
+    }
+   ],
+   "refined_scan": null
+  },
+  {
+   "city": "Bengaluru",
+   "scenario": "normal",
+   "T_amb": 34.1,
+   "age": "eol",
+   "status": "meets at full current",
+   "full_current": {
+    "t": 480.0,
+    "Wh": 122.57,
+    "peak": 53.82,
+    "limiting": null
+   },
+   "thermal_only_k3": null,
+   "intervals": [
+    {
+     "lo": 0.784375,
+     "hi": 1.0,
+     "lo_binding": "energy",
+     "hi_binding": "scan limit",
+     "Wh_at_lo": 100.0,
+     "peak_at_hi": 53.82
+    }
+   ],
+   "refined_scan": null
+  },
+  {
+   "city": "Bengaluru",
+   "scenario": "record",
+   "T_amb": 39.2,
+   "age": "new",
+   "status": "meets at full current",
+   "full_current": {
+    "t": 480.0,
+    "Wh": 128.63,
+    "peak": 54.32,
+    "limiting": null
+   },
+   "thermal_only_k3": null,
+   "intervals": [
+    {
+     "lo": 0.75125,
+     "hi": 1.0,
+     "lo_binding": "energy",
+     "hi_binding": "scan limit",
+     "Wh_at_lo": 100.03,
+     "peak_at_hi": 54.32
+    }
+   ],
+   "refined_scan": null
+  },
+  {
+   "city": "Bengaluru",
+   "scenario": "record",
+   "T_amb": 39.2,
+   "age": "eol",
+   "status": "meets only at reduced current",
+   "full_current": {
+    "t": 480.0,
+    "Wh": 123.18,
+    "peak": 58.18,
+    "limiting": "thermal headroom"
+   },
+   "thermal_only_k3": null,
+   "intervals": [
+    {
+     "lo": 0.780938,
+     "hi": 0.954687,
+     "lo_binding": "energy",
+     "hi_binding": "thermal headroom",
+     "Wh_at_lo": 100.02,
+     "peak_at_hi": 57.0
+    }
+   ],
+   "refined_scan": null
+  },
+  {
+   "city": "Guwahati",
+   "scenario": "normal",
+   "T_amb": 33.2,
+   "age": "new",
+   "status": "meets at full current",
+   "full_current": {
+    "t": 480.0,
+    "Wh": 128.13,
+    "peak": 48.93,
+    "limiting": null
+   },
+   "thermal_only_k3": null,
+   "intervals": [
+    {
+     "lo": 0.75375,
+     "hi": 1.0,
+     "lo_binding": "energy",
+     "hi_binding": "scan limit",
+     "Wh_at_lo": 100.03,
+     "peak_at_hi": 48.93
+    }
+   ],
+   "refined_scan": null
+  },
+  {
+   "city": "Guwahati",
+   "scenario": "normal",
+   "T_amb": 33.2,
+   "age": "eol",
+   "status": "meets at full current",
+   "full_current": {
+    "t": 480.0,
+    "Wh": 122.46,
+    "peak": 53.05,
+    "limiting": null
+   },
+   "thermal_only_k3": null,
+   "intervals": [
+    {
+     "lo": 0.785313,
+     "hi": 1.0,
+     "lo_binding": "energy",
+     "hi_binding": "scan limit",
+     "Wh_at_lo": 100.03,
+     "peak_at_hi": 53.05
+    }
+   ],
+   "refined_scan": null
+  },
+  {
+   "city": "Guwahati",
+   "scenario": "record",
+   "T_amb": 40.6,
+   "age": "new",
+   "status": "meets at full current",
+   "full_current": {
+    "t": 480.0,
+    "Wh": 128.74,
+    "peak": 55.58,
+    "limiting": null
+   },
+   "thermal_only_k3": null,
+   "intervals": [
+    {
+     "lo": 0.750625,
+     "hi": 1.0,
+     "lo_binding": "energy",
+     "hi_binding": "scan limit",
+     "Wh_at_lo": 100.02,
+     "peak_at_hi": 55.58
+    }
+   ],
+   "refined_scan": null
+  },
+  {
+   "city": "Guwahati",
+   "scenario": "record",
+   "T_amb": 40.6,
+   "age": "eol",
+   "status": "meets only at reduced current",
+   "full_current": {
+    "t": 480.0,
+    "Wh": 123.34,
+    "peak": 59.39,
+    "limiting": "thermal headroom"
+   },
+   "thermal_only_k3": null,
+   "intervals": [
+    {
+     "lo": 0.78,
+     "hi": 0.905938,
+     "lo_binding": "energy",
+     "hi_binding": "thermal headroom",
+     "Wh_at_lo": 100.02,
+     "peak_at_hi": 57.0
+    }
+   ],
+   "refined_scan": null
+  }
+ ],
+ "summary": {
+  "normal_new": {
+   "meets at full current": [
+    "Raipur",
+    "Jaipur",
+    "Jodhpur",
+    "Ahmedabad",
+    "Bhopal",
+    "Delhi",
+    "Lucknow",
+    "Patna",
+    "Bhubaneswar",
+    "Hyderabad",
+    "Pune",
+    "Chennai",
+    "Kolkata",
+    "Mumbai",
+    "Bengaluru",
+    "Guwahati"
+   ],
+   "meets only at reduced current": [
+    "Nagpur"
+   ],
+   "no current meets energy and heat together": []
+  },
+  "normal_eol": {
+   "meets at full current": [
+    "Patna",
+    "Bhubaneswar",
+    "Chennai",
+    "Kolkata",
+    "Mumbai",
+    "Bengaluru",
+    "Guwahati"
+   ],
+   "meets only at reduced current": [
+    "Raipur",
+    "Nagpur",
+    "Jaipur",
+    "Jodhpur",
+    "Ahmedabad",
+    "Bhopal",
+    "Delhi",
+    "Lucknow",
+    "Hyderabad",
+    "Pune"
+   ],
+   "no current meets energy and heat together": []
+  },
+  "record_new": {
+   "meets at full current": [
+    "Bengaluru",
+    "Guwahati"
+   ],
+   "meets only at reduced current": [
+    "Bhopal",
+    "Patna",
+    "Bhubaneswar",
+    "Hyderabad",
+    "Pune",
+    "Chennai",
+    "Kolkata",
+    "Mumbai"
+   ],
+   "no current meets energy and heat together": [
+    "Raipur",
+    "Nagpur",
+    "Jaipur",
+    "Jodhpur",
+    "Ahmedabad",
+    "Delhi",
+    "Lucknow"
+   ]
+  },
+  "record_eol": {
+   "meets at full current": [],
+   "meets only at reduced current": [
+    "Mumbai",
+    "Bengaluru",
+    "Guwahati"
+   ],
+   "no current meets energy and heat together": [
+    "Raipur",
+    "Nagpur",
+    "Jaipur",
+    "Jodhpur",
+    "Ahmedabad",
+    "Bhopal",
+    "Delhi",
+    "Lucknow",
+    "Patna",
+    "Bhubaneswar",
+    "Hyderabad",
+    "Pune",
+    "Chennai",
+    "Kolkata"
+   ]
+  }
+ },
+ "record_new_thermal_derate_misses_energy": [
+  "Raipur",
+  "Nagpur",
+  "Jaipur",
+  "Jodhpur",
+  "Ahmedabad",
+  "Bhopal",
+  "Delhi",
+  "Lucknow",
+  "Patna",
+  "Bhubaneswar"
+ ],
+ "note": "k < 1 is a revised mission; the host's minimum burst/base current is unknown to the model. Simulation only; city temperatures are IMD 1991-2020 normals and records (via each city's climate table)."
+}

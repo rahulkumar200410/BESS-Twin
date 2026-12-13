@@ -5,3 +5,7 @@ __pycache__/
 bench/calib.json
 bench/data/
 datasets/raw/
+.cache_flight_replay_*.json
+.cache_paired_*.json
+.~lock.*#
+_to_delete/

@@ -258,7 +258,8 @@ a.cta.primary:hover{background-image:repeating-linear-gradient(115deg,rgba(255,2
       <p class="lead">Choose the cell, the series and parallel count, busbar, cooling, balancing and BMS. BESS-Twin runs the duty cycle at 25&nbsp;°C, on a 40&nbsp;°C day and at end of life. It checks 12 requirements and 12 interface rules, and links each result to the bench test that would confirm it.</p>
       <div class="ctas"><a class="cta primary" href="#check">Check this design (R-B)</a><a class="cta" href="#checker">Open the module checker</a><a class="cta" href="#how" id="to-how">How it works</a></div>
       <p class="chk-banner">This is the <b>quick module checker</b>: one or two designs at a time. The 640-design search, the 40&nbsp;°C battery-age comparison, the what-ifs and the AI co-pilot are in the <a href="bess_studio.html">full BESS-Twin Studio</a>.</p>
-      <p class="meta">TELIPORT Season 4 · Case Study 2<br>Worked example: a 14.4&nbsp;V burst-power module for a heavy-lift drone or a hybrid-vehicle auxiliary supply. Duty cycle M1: 140&nbsp;A for 20&nbsp;s every 300&nbsp;s on a 60&nbsp;A base load.</p>
+      <p class="chk-banner" id="basisnote" role="status"></p>
+      <p class="meta">TELIPORT Season 4 · Case Study 2<br>Worked example: a 14.4&nbsp;V burst-power module for a hybrid heavy-lift drone (engine-generator hybrid with its own coolant loop) or a hybrid-vehicle auxiliary supply; a pure-electric multirotor without a loop would need air cooling, which fails the 40&nbsp;°C check. Duty cycle M1: 140&nbsp;A for 20&nbsp;s every 300&nbsp;s on a 60&nbsp;A base load.</p>
     </div>
     <figure class="stage" style="margin:0">
       <div class="viewport">
@@ -283,17 +284,17 @@ a.cta.primary:hover{background-image:repeating-linear-gradient(115deg,rgba(255,2
     <div class="panel">
       <div class="panel-head"><h2><span class="n">02</span><svg class="hx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search and confidence</h2><span class="sub">document §5.8, §5.9</span></div>
       <table class="spec"><tbody>
-        <tr class="grp"><th colspan="2">Every combination at 4S</th></tr>
+        <tr class="grp"><th colspan="2">Every combination at 4S (10.7 W/K design basis; committed results, results_design_basis_extras.json)</th></tr>
         <tr><th>Designs checked</th><td>640</td></tr>
         <tr><th>Within the ₹19,000 budget, no hard failure</th><td>7, all 4S5P P28A with liquid cooling</td></tr>
-        <tr><th>Of those, also free of warnings</th><td>3 (all keep the 3 °C margin: 4.07, 4.07, 5.19 °C)</td></tr>
-        <tr><th>Meet every selected target (40 °C, 3 °C headroom)</th><td><b>7</b> · cheapest ₹16,388 (C4 WARN); R-B has the most headroom, 5.19 °C over the full run (5.72 °C over the first 480 s)</td></tr>
-        <tr><th>On the cost, mass and margin front</th><td>2: R-B and R-C</td></tr>
-        <tr class="grp"><th colspan="2">300 random draws of every assumption</th></tr>
-        <tr><th>R-B meets R3, R5 and R11</th><td>100 %</td></tr>
-        <tr><th>R-B stays under the 60 °C ceiling, 40 °C mission</th><td>98.7 % of simulated draws (56.0 % with the wider 3–15 °C coolant range)</td></tr>
-        <tr><th>R-C, nickel busbar, ₹1,068 cheaper</th><td>94.7 %</td></tr>
-        <tr><th>v2 pick meets all four</th><td>0 % (fails R11 at end of life)</td></tr>
+        <tr><th>Meet every selected target (40 °C, 3 °C headroom)</th><td><b>3</b> · ₹17,456 (passive balancing, standard BMS, C4 WARN); ₹18,216 (passive balancing, low-loss BMS); ₹18,691 (active balancing, standard BMS, C4 WARN)</td></tr>
+        <tr><th>Of those, also free of warnings</th><td>1: R-B</td></tr>
+        <tr><th>On the cost, mass and margin front</th><td>2: R-B and R-C (R-C is ₹1,068 cheaper but misses the 3 °C headroom)</td></tr>
+        <tr class="grp"><th colspan="2">300 random draws of every assumption (10.7 W/K design basis)</th></tr>
+        <tr><th>R-B meets R3, R5 and R11</th><td>R3 100.0 % · R5 100.0 % · R11 100.0 %</td></tr>
+        <tr><th>R-B stays under the 60 °C ceiling, 40 °C mission</th><td>94.0 % of simulated draws (44.3 % with the wider 3–15 °C coolant range)</td></tr>
+        <tr><th>R-B keeps the full 3 °C headroom</th><td>53.0 % (20.7 % with the wider coolant range)</td></tr>
+        <tr><th>R-C, nickel busbar, ₹1,068 cheaper: under 60 °C</th><td>83.0 % (keeps 3 °C: 26.7 %)</td></tr>
         <tr class="grp"><th colspan="2">Cycle life — one real anchor per cell, §5.11</th></tr>
         <tr><th>Molicel P28A (chosen cell)</th><td>500 cyc → 80 % (datasheet anchor, 10 A)</td></tr>
         <tr><th>Molicel P42A</th><td>500 cyc → 80 % (datasheet anchor, 10 A)</td></tr>
@@ -1827,6 +1828,19 @@ window.BESS_BENCH_CAL = {"file":"calib.json","values":{"Q_cell":2.76,"cp_cell":1
 const B = window.BESS;
 // start in the bench-calibrated state (calib.json: Molicel P28A cell B-02, T1-T7), as bess_platform.py does; "Back to assumptions" = pre-bench
 const BENCH = window.BESS_BENCH_CAL || null; if (BENCH && !/[?&]cal=none(&|$)/.test(location.search)) B.loadCalibration(BENCH.values, BENCH.file);   // ?cal=none: pre-bench reference
+// Cooling basis, shared with the Studio: the 3D FEM's 10.7 W/K design basis (default, deck headline) or the twin's 12.5 W/K
+// optimistic case (?basis=12.5, or the Studio's header switch, remembered in this browser). Re-applied after every calibration load.
+const BASIS = (() => { let v = new URLSearchParams(location.search).get("basis"); if (!v) { try { v = localStorage.getItem("bess_basis"); } catch (e) {} } return v === "12.5" ? "12.5" : "10.7"; })();
+const BASIS_CS = BASIS === "10.7" ? 10.7 / 12.5 : 1.0;
+B.P.cool_scale = BASIS_CS;
+{ const _lc = B.loadCalibration; B.loadCalibration = (o, src) => { _lc(o, src); B.P.cool_scale = BASIS_CS; }; }
+function setBasis(v) { try { localStorage.setItem("bess_basis", v); } catch (e) {}
+  if (window.parent !== window || location.protocol === "about:") { try { parent.location.hash = "#app-checker"; parent.location.reload(); return; } catch (e) {} }
+  const u = new URL(location.href); u.searchParams.set("basis", v); location.href = u.toString(); }
+document.addEventListener("DOMContentLoaded", () => { const el = document.getElementById("basisnote"); if (!el) return;
+  el.innerHTML = BASIS === "10.7" ? 'Cold plates: <b>10.7 W/K design basis</b> (3D FEM, deck headline) · <a href="#" id="basis-alt">show the 12.5 W/K optimistic case</a>'
+                                  : 'Cold plates: <b>12.5 W/K optimistic case</b> · <a href="#" id="basis-alt">back to the 10.7 W/K design basis</a>';
+  document.getElementById("basis-alt").onclick = e => { e.preventDefault(); setBasis(BASIS === "10.7" ? "12.5" : "10.7"); }; });
 const $ = s => document.querySelector(s);
 const state = {
   A: Object.assign({bms: "standard"}, B.REFERENCE["R-B 4S5P low-loss"]), B: Object.assign({bms: "standard"}, B.REFERENCE["Baseline"]),

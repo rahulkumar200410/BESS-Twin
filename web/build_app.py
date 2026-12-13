@@ -35,30 +35,37 @@ def fill_home(out):
     import json
     r = json.load(open(os.path.join(ROOT, "results_recommended.json"), encoding="utf-8"))["designs"]["R-B 4S5P low-loss"]
     a = json.load(open(os.path.join(ROOT, "results_ais156.json"), encoding="utf-8"))
-    pk = r["mission40"]["Thot_max"]; ks = [r["derate40_3K"]] + [x["k3"] for x in a["fem_bounded"]]
+    # Headline numbers at the 10.7 W/K design basis (3D FEM of the chosen plates), the same basis as the deck and the Studio default.
+    db = json.load(open(os.path.join(ROOT, "results_design_basis.json"), encoding="utf-8"))["cases"]["design basis (FEM, chosen layout)"]
+    new, eol = db["R_B_new"], db["R_B_end_of_life"]
+    pk = new["Thot"]; T_MAX = r["T_MAX"]; head = T_MAX - pk; klo, khi = eol["task480_3K_current_band"]
     pct = lambda t: max(0.0, min(100.0, (t - 40.0) / 20.0 * 100.0))
-    vals = {"PEAK40": f"{pk:.1f}", "MARGIN": f"{r['T_MAX'] - pk:.1f}", "PINPCT": f"{pct(pk):.1f}", "LIMPCT": f"{pct(r['T_MAX'] - 3.0):.1f}",
-            "KLO": f"{min(ks) * 100:.0f}", "KHI": f"{min(1.0, max(ks)) * 100:.0f}",
+    vals = {"PEAK40": f"{pk:.1f}", "MARGIN": f"{head:.1f}", "PINPCT": f"{pct(pk):.1f}", "LIMPCT": f"{pct(T_MAX - 3.0):.1f}",
+            "KLO": f"{klo * 100:.0f}", "KHI": f"{khi * 100:.0f}",
             "WH": f"{r['mission25']['Wh']:.0f}", "WHEOL": f"{r['mission25_eol']['Wh']:.0f}", "KG": f"{r['bom']['mass_module'] / 1000:.3f}",
             "INR": f"{r['bom']['inr_module']:,}", "VOL": f"{r['geom']['volume_L']:.2f}", "WHL": f"{r['geom']['Wh_per_L']:.0f}",
             "OFFSET": f"{a['ais156']['sensor_offset_K']:.1f}"}
-    # verdict wording follows the committed numbers (bench-calibrated since 11 Dec 2026)
-    imp = json.load(open(os.path.join(ROOT, "results_calibration_impact.json"), encoding="utf-8"))
-    eol40 = imp["variants"]["calibrated"]["RB_eol_40C"] if "variants" in imp else imp["calibrated"]["RB_eol_40C"]
-    head = r["T_MAX"] - pk
     fem = sorted(x["Thot"] for x in a["fem_bounded"])
     vals["FEMLO"], vals["FEMHI"] = f"{fem[0]:.1f}", f"{fem[-1]:.1f}"
     vals["B40CLS"], vals["B40TXT"] = ("green", "40 °C day: PASS") if head >= 3.0 else ("amber", "40 °C day: MARGINAL")
-    eol_head = r["T_MAX"] - eol40["peak"]
     vals["SAY"] = (f"On a 40 °C day the hottest cell reaches {pk:.1f} °C, {head:.1f} °C below the 60 °C ceiling: more than the 3 °C headroom we ask for. "
-                   f"With end-of-life cells the margin shrinks to {eol_head:.1f} °C ({eol40['peak']:.1f} °C, MARGINAL), and <b>{min(ks) * 100:.0f}–{min(1.0, max(ks)) * 100:.0f} %</b> of the mission current keeps 3 °C if the cold plates conduct only as well as the 3D FEM says. "
-                   "Cell values come from our bench test. Cooling is sized at the 3D FEM's 10.7 W/K (55.8 °C, PASS; this page shows the optimistic 12.5 W/K) and handed to suppliers as a spec with acceptance tests AT-1 / AT-2.")
+                   f"With end-of-life cells the margin shrinks to {eol['headroom']:.2f} °C ({eol['Thot']:.2f} °C, MARGINAL), and <b>{klo * 100:.0f}–{khi * 100:.0f} %</b> of the mission current keeps 3 °C over the 480 s task. "
+                   "Cell values come from our bench test. Cooling is the 3D FEM's 10.7 W/K design basis (the twin's 12.5 W/K is the optimistic case, one click away in the simulator below); "
+                   "plates and coolant loop go to suppliers as a spec with acceptance tests AT-1 / AT-2.")
     d4 = json.load(open(os.path.join(ROOT, "results.json"), encoding="utf-8"))["designs"]
     vals["EOL4P"] = f"{d4['Ablation 2a']['mission25_eol']['t']:g}"
-    # replay data: the engine's 40 C run, every 4 s: t, average cell, hottest cell, current (bursts of 140 A for 20 s every 300 s)
-    P = r["mission40"]["curve"]; f = r["current_factor"] if isinstance(r.get("current_factor"), (int, float)) else r["mc"]["p95"]
+    # replay data: the engine's 40 C run at the design basis, every 4 s: t, average cell, hottest cell, current
+    import sys; sys.path.insert(0, ROOT); import bess_platform as bp
+    keep = dict(bp.P)
+    try:
+        bp.P["cool_scale"] = keep["cool_scale"] * 10.7 / bp.FEM_G_TWIN
+        cfg = dict(cell="Molicel P28A", NS=4, NP=5, busbar="CuNi", cooling="liquid", bal="passive", bms="lowloss")
+        dd = bp.build(cfg); mm = bp.sim(dd, bp.mission_profile(dd["mission"]), 40.0, trace=True)
+        assert abs(mm["Thot_max"] - pk) < 0.01, (mm["Thot_max"], pk)
+        P, f, sink = mm["curve"], dd["f"], 40.0 + bp.P["sink_offset_liquid"]
+    finally:
+        bp.P.clear(); bp.P.update(keep)
     import math
-    sink = 40.0 + 5.0
     rows = []
     for t, Th, V in P[3::4]:          # the stored curve is the hottest cell; invert the hot-cell rule for the average
         Ta = (Th + (f * f - 1.0) * sink) / (f * f) if Th > sink else Th

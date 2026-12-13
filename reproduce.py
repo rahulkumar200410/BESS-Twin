@@ -68,8 +68,11 @@ SCRIPTS = [  # (what, script, file it writes, slow?) -- run in a temporary folde
     ("why few of 640 qualify: the same verdicts as an engineering cascade, one design family survives (13 Dec)", "search_explained_study.py", "results_search_explained.json", False),
     ("six public datasets (LG HG2, Molicel P42A, Panasonic 18650PF, Samsung 20R, NASA randomized usage, TUM VTC5A): cell model, R(T), heat, spread, ageing Ea (13 Dec; raw data optional)", "public_datasets_study.py", "results_public_datasets.json", True),
     ("bench calibration impact: pre-bench vs calib.json, cp / Q / R25 / OCV variants", "calibration_impact_study.py", "results_calibration_impact.json", True),
+    ("India joint feasibility: 480 s + 100 Wh + 57 C together per city, new and aged, 10.7 W/K (14 Dec)", "india_joint_study.py", "results_india_joint.json", False),
+    ("paired McNemar / Holm at the 10.7 W/K design basis (14 Dec)", "paired_study.py --basis 10.7", "results_paired_10p7.json", True),
+    ("real drone flight loads (CMU AirLab, 196 flights) replayed through R-B, R-C, 2a (14 Dec; needs datasets/processed)", "flight_replay_study.py", "results_flight_replay.json", True),
 ]
-NODE_TESTS = ["test_parity.js", "test_parity_lfp.js", "test_parity_finder.js", "test_parity_decision.js", "test_parity_chargelife.js"]
+NODE_TESTS = ["test_parity.js", "test_parity_lfp.js", "test_parity_finder.js", "test_parity_decision.js", "test_parity_chargelife.js", "test_parity_network.js"]
 
 WALL_CLOCK = {"seconds"}   # run-time stamps some scripts record; not a result
 
@@ -125,7 +128,8 @@ def main():
                     os.symlink(os.path.join(HERE, f), os.path.join(work, f))
             t0 = time.time()
             env = dict(os.environ, PYTHONPATH=HERE)
-            r = subprocess.run([sys.executable, os.path.join(HERE, script)], cwd=work, capture_output=True, text=True, env=env)
+            script, *sargs = script.split()
+            r = subprocess.run([sys.executable, os.path.join(HERE, script), *sargs], cwd=work, capture_output=True, text=True, env=env)
             if r.returncode or not os.path.exists(os.path.join(work, committed)):
                 print(f"ERROR  {what}\n{r.stderr[-400:]}"); ok_all = False; continue
             diff = same(json.load(open(os.path.join(work, committed))), json.load(open(os.path.join(HERE, committed))))

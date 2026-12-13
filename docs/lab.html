@@ -320,7 +320,7 @@ main.wide aside{overflow:hidden;border:0}
         <h3>Conditions</h3>
         <div class="slider"><div class="top"><span>Ambient</span><b id="o-amb">40 °C</b></div><input type="range" id="s-amb" min="0" max="50" step="1" value="40"></div>
         <div class="slider" id="row-off"><div class="top"><span>Coolant above ambient <span class="tag asm">ASM</span></span><b id="o-off">5.0 K</b></div><input type="range" id="s-off" min="2" max="15" step="0.5" value="5"></div>
-        <div class="slider"><div class="top"><span>Cooling conductance G <span class="tag asm">ASM</span></span><b id="o-g">×1.00</b></div><input type="range" id="s-g" min="0.25" max="3" step="0.05" value="1"></div>
+        <div class="slider"><div class="top"><span>Cold-plate conductance G <span class="tag asm">ASM</span></span><b id="o-g">×1.00</b></div><input type="range" id="s-g" min="0.25" max="3" step="0.05" value="1"></div>
         <div class="slider"><div class="top"><span>Mission current scale</span><b id="o-k">100 %</b></div><input type="range" id="s-k" min="0.5" max="1.2" step="0.01" value="1"></div>
         <div class="seg" role="group" aria-label="Battery age"><button type="button" data-age="new" aria-pressed="true">New cells</button><button type="button" data-age="eol">End of life</button></div>
       </div>
@@ -1721,6 +1721,12 @@ window.BESS_XC = {"note":"Cross-checks of the BESS-Twin lumped model. None of th
 (function () {
 const B = window.BESS, XC = window.BESS_XC || null;
 if (window.BESS_BENCH_CAL && !/[?&]cal=none(&|$)/.test(location.search)) B.loadCalibration(window.BESS_BENCH_CAL.values, window.BESS_BENCH_CAL.file);   // bench-calibrated start (calib.json, cell B-02), as in the Studio
+// Cooling basis, shared with the Studio and the Quick Checker: 10.7 W/K design basis (3D FEM, deck headline) by default,
+// 12.5 W/K optimistic with ?basis=12.5 or the Studio's switch (remembered in this browser). The G slider multiplies this basis.
+const BASIS = (() => { let v = new URLSearchParams(location.search).get("basis"); if (!v) { try { v = localStorage.getItem("bess_basis"); } catch (e) {} } return v === "12.5" ? "12.5" : "10.7"; })();
+const G_BASIS = BASIS === "10.7" ? 10.7 : 12.5;
+B.P.cool_scale = G_BASIS / 12.5;
+{ const _lc = B.loadCalibration; B.loadCalibration = (o, src) => { _lc(o, src); B.P.cool_scale = G_BASIS / 12.5; }; }
 const CALT = k => k in B.CALIB ? "CAL" : null;   /* tag for a bench-fitted value */
 const STATS = window.BESS_LAB_STATS = {renders: 0, lastMs: 0};
 const $ = id => document.getElementById(id);
@@ -1772,7 +1778,7 @@ function syncForm() {
 }));
 const sl = (id, out, f, key) => { const el = $(id); const upd = () => { S[key] = +el.value; $(out).textContent = f(+el.value); }; el.addEventListener("input", upd); el.addEventListener("change", runMission); upd(); };
 sl("s-amb", "o-amb", v => `${v} °C`, "amb"); sl("s-off", "o-off", v => `${v.toFixed(1)} K`, "off");
-sl("s-g", "o-g", v => `×${v.toFixed(2)}`, "g"); sl("s-k", "o-k", v => `${Math.round(v * 100)} %`, "k");
+sl("s-g", "o-g", v => `×${v.toFixed(2)} · ${(v * G_BASIS).toFixed(1)} W/K`, "g"); sl("s-k", "o-k", v => `${Math.round(v * 100)} %`, "k");
 document.querySelectorAll("[data-age]").forEach(b => b.onclick = () => { S.age = b.dataset.age; document.querySelectorAll("[data-age]").forEach(x => x.setAttribute("aria-pressed", String(x === b))); runMission(); });
 document.querySelectorAll(".tab").forEach(t => t.onclick = () => {
   document.querySelectorAll(".tab").forEach(x => x.setAttribute("aria-selected", String(x === t)));

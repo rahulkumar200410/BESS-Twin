@@ -16,6 +16,12 @@
 
 **Start here (2 minutes):** open the Studio (it starts bench-calibrated; the teal badge says so) → read the verdict beside the 3D module → click **Cold plates** → click **Compare battery age** → *More analyses → Your own cell, mission or bench data → 3* shows the bench values and **Back to data-sheet values** shows the pre-bench reference.
 
+**Final pass, 14 Dec 2026 (details: [`docs/RESEARCH_LOG.md`](docs/RESEARCH_LOG.md), [`docs/CHANGES_ROUND2_FINAL.md`](docs/CHANGES_ROUND2_FINAL.md)).**
+- **Real drone loads.** 196 measured multirotor flights (CMU AirLab, CC BY 4.0) were replayed through R-B, R-C and 2a at M1's mean power. R-B meets the 480 s task on 195, R-C on 170, 2a on 56. The real shape runs 0.7 °C cooler than M1 (median), so M1 is a conservative envelope; 9 flights run hotter (worst +0.63 °C), and we report them. `flight_replay_study.py`, `results_flight_replay.json`.
+- **India, joint check.** The per-city "current %" was heat-only. Checked together with 480 s and 100 Wh, the record day leaves 7 of 17 cities with no workable current (Raipur 47.9 °C: 59.7 % keeps 56.1 °C but gives 81.5 Wh). `india_joint_study.py`, `results_india_joint.json`.
+- **Statistics at the design basis.** R-B vs R-C paired at 10.7 W/K: 33–0 under 60 °C, 79–0 for the 3 °C margin (`results_paired_10p7.json`).
+- **Site and deck agree.** Home, Quick Checker and 3D Lab now open at the 10.7 W/K design basis (`?basis=12.5` for the optimistic case). The deck is 20 pages (A1–A9), with corrected references [7], [9], [12], [21], [22] and new [42], [43]. 177 tests pass; `deck/verify_deck.py` gives 104 PASS, 0 FAIL.
+
 **Proposed next step:** prototype **R-B** (4S5P Molicel P28A, Cu-Ni busbar, liquid cold plates, low-loss BMS) against the cooling interface requirement below, and run the two acceptance tests (plate conductance AT-1, vehicle loop AT-2) before the first module is built. **At the design basis (10.7 W/K, the FEM value for the chosen plates)** R-B meets every selected target for new cells on a 40 °C day: **55.80 °C, 4.20 °C headroom, 748.25 s, 191.1 Wh, every design check PASS**. At the twin's default 12.5 W/K (kept as the optimistic case) it is 54.81 °C; at the FEM's low 8.0 W/K it is 58.03 °C, MARGINAL. With end-of-life cells at the design basis it finishes 600 s at 58.87 °C (MARGINAL); a firmware derate to 79–92 % current, or coolant within 2.68 °C of ambient, keeps 3 °C. The cell model is bench-calibrated; the heat-capacity caveat (sensor lag) is bounded in `bench/t2_sensor_lag_study.py`.
 
 
@@ -260,7 +266,7 @@ Everything below is software-only simulation (engine v3.1). Screenshots `docs/sc
 
 BESS-Twin puts the data that normally lives in separate spreadsheets (cell datasheet, thermal estimate, BMS datasheet, CAD sketch, price list) into **one tagged parameter set**. That set feeds electrical, thermal, cell-variation, end-of-life, protection, balancing, geometry and cost models. A checker then judges **12 requirements and 12 interface rules**, and every result is traced to the requirement, assumption, model and bench test behind it.
 
-Worked example: a 14.4 V burst-power module of Molicel P28A cells for a heavy-lift drone or a hybrid-vehicle auxiliary supply (140 A for 20 s every 300 s on a 60 A base load).
+Worked example: a 14.4 V burst-power module of Molicel P28A cells for a hybrid heavy-lift drone (engine-generator hybrid with its own coolant loop) or a hybrid-vehicle auxiliary supply (140 A for 20 s every 300 s on a 60 A base load).
 
 ---
 
@@ -481,7 +487,7 @@ We do not claim liquid cooling, PCM, or active balancing as new. The contributio
 | Calibration | anyone with cells or logs | ₹25k per cell type |
 
 - **Scaling.** The same parameter store handles larger series and parallel counts; new cells are one library entry; the BQ769x0 variant is chosen from the series count. A 96S pack needs isolation and contactor models this version does not have.
-- **Market and scenario.** India battery-simulation software: US$42.5 M (2025) → US$109 M (2030) (MarketsandMarkets, Aug 2026). Reachable: (222 e-2W + 95 DGCA drone makers) × ₹57k + 90 eBAJA teams × ₹20k ≈ ₹2.0 cr/yr. 3-year scenario (ASM): FY27 3+5+3 paying, ₹2.8 L revenue, ₹0.16 L direct cost, 94 %; FY28 8+12+6, ₹6.7 L, ₹0.32 L, 95 %; FY29 16+20+10, ₹12.3 L, ₹0.54 L, 96 %. FY29 = 16 × ₹42.75k + 20 × ₹15k + 10 × ₹25k ≈ ₹12.3 lakh/yr (seats + team plans + calibrations).
+- **Market and scenario.** India battery-simulation software: US$42.5 M (2025) → US$109 M (2030) ([MarketsandMarkets, India battery simulation software](https://www.marketsandmarkets.com/Market-Reports/geography/battery-simulation-software-market/India)). Reachable: (222 e-2W + 95 DGCA drone makers) × ₹57k + 90 eBAJA teams × ₹20k ≈ ₹2.0 cr/yr. 3-year scenario (ASM): FY27 3+5+3 paying, ₹2.8 L revenue, ₹0.16 L direct cost, 94 %; FY28 8+12+6 paying + 100 design records, ₹8.8 L, ₹0.32 L, 96 %; FY29 16+20+10 paying + 300 design records, ₹18.6 L, ₹0.54 L, 97 % (deck slide 11). Formula, written once: subscriptions FY29 = 16 × ₹42.75k + 20 × ₹15k + 10 × ₹25k ≈ ₹12.3 L; design records via the partner channel = records × ₹3k × 70 % (the partner keeps 30 %), i.e. 100 → ₹2.1 L and 300 → ₹6.3 L; revenue is counted net of the partner share, so the margin deducts only our direct cost (hosting nil, calibration consumables), never the partner share a second time. FY28 = ₹6.7 L + ₹2.1 L = ₹8.8 L; FY29 = ₹12.3 L + ₹6.3 L = ₹18.6 L. Labour and support time are excluded (stated assumption).
 - **Open.** Prices and adoption are hypotheses; a Van Westendorp price test comes next. `INTERVIEW_KIT.md` holds the Van Westendorp questions and decision rules.
 
 ---
@@ -524,7 +530,7 @@ python3 ai_baseline_study.py                               # equal-budget AI: 21
 python3 web/build_dashboard.py                             # rebuild the dashboard after editing web/
 python3 web/build_studio.py                                # rebuild BESS-Twin Studio (inlines web/engine.js)
 python3 -m pip install pytest hypothesis                   # once
-python3 -m pytest tests/                                   # 168 tests (about 7 minutes; they pin the pre-bench reference, see tests/conftest.py)
+python3 -m pytest tests/                                   # 177 tests (about 7 minutes; they pin the pre-bench reference, see tests/conftest.py)
 python3 reuse_study.py                                     # three products, reduced spaces (160 / 240 / 280 designs) -> results_reuse.json
 python3 lfp_study.py                                       # LFP (A123 ANR26650M1-B) on the home-backup mission, 88 designs -> results_lfp.json
 python3 paired_study.py                                    # R-B vs R-C vs the 4S4P candidate on the same 300 draws (exact McNemar, Holm) -> results_paired.json

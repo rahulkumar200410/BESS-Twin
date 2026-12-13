@@ -1,0 +1,28 @@
+{
+ "source": "CMU AirLab package-delivery quadcopter (DJI Matrice 100)",
+ "data_doi": "10.1184/R1/12683453",
+ "version": 1,
+ "paper_doi": "10.1038/s41597-021-00930-x",
+ "licence": "CC BY 4.0",
+ "sha256": {
+  "parameters.csv": "568dffaed11a4d335ef4f8a932b342c836907af2f4aa54da9b4a0e2ffef2108a",
+  "README.txt": "8601dd211d6c297c5411992dc34923bdb98b72cdc287517ed18e479f0e9540fd",
+  "flights.zip": "98f65a1ab54a8b618c169fdf49311a53ff1fefed86fdc3f440d6a0166ce49fb1"
+ },
+ "sessions_by_route": {
+  "R5": 4,
+  "R2": 1,
+  "R3": 1,
+  "R4": 1,
+  "R1": 182,
+  "A1": 3,
+  "A2": 3,
+  "A3": 3,
+  "H": 4,
+  "R6": 5,
+  "R7": 2
+ },
+ "route_flights_used": 196,
+ "sign": "P = V x I, current positive while discharging in flights/*.csv",
+ "binning": "energy-preserving 1-s bins; leading/trailing idle below 50 W trimmed"
+}

@@ -14,6 +14,21 @@ faces = [("Inter", 400, "inter-latin-400-normal.woff2"), ("Inter", 600, "inter-l
 css = "".join("@font-face{font-family:'%s';font-style:normal;font-weight:%d;font-display:swap;src:url(data:font/woff2;base64,%s) format('woff2')}\n"
               % (n, w, base64.b64encode(open(os.path.join(FD, f), "rb").read()).decode()) for n, w, f in faces)
 page = src.replace("/*ENGINE*/", eng).replace("/*FONTS*/", css)
+# search and confidence panel: numbers from the committed 10.7 W/K design-basis study, never typed into the page
+import json
+x = json.load(open(os.path.join(root, "results_design_basis_extras.json"), encoding="utf-8"))
+srch, nom, wid, rc = x["search"], x["nominal_coolant"], x["wider_coolant"], x["R_C_nominal_coolant"]
+pc = lambda v: f"{v * 100:.1f} %"
+names = {"standard": "standard BMS", "lowloss": "low-loss BMS"}
+meet = "; ".join(f"₹{q['inr']:,} ({q['cfg']['bal']} balancing, {names.get(q['cfg']['bms'], q['cfg']['bms'])}{', ' + '/'.join(q['warns']) + ' WARN' if q['warns'] else ''})"
+                 for q in sorted(srch["qualifying"], key=lambda q: q["inr"]))
+fill = {"S_BASIS": f"{x['G_basis_W_per_K']} W/K design basis", "S_SRC": "results_design_basis_extras.json", "S_N": str(srch["n"]),
+        "S_NOHARD": str(srch["budget_and_no_hard_failure"]), "S_MEET": str(srch["meet_every_target"]), "S_MEETLIST": meet,
+        "S_CLEAN": str(srch["meet_every_target_no_warning"]),
+        "U_R3R5R11": " · ".join(f"{k} {pc(nom['p_' + k])}" for k in ("R3", "R5", "R11")), "U_R4": pc(nom["p_R4"]), "U_R4W": pc(wid["p_R4"]),
+        "U_R4M": pc(nom["p_R4_margin"]), "U_R4MW": pc(wid["p_R4_margin"]), "U_RC": pc(rc["p_R4"]) + f" (keeps 3 °C: {pc(rc['p_R4_margin'])})"}
+for k, v in fill.items(): page = page.replace("{{" + k + "}}", v)
+assert "{{S_" not in page and "{{U_" not in page
 import benchcal; page = benchcal.inject(page)   # start in the bench-calibrated state (calib.json)
 os.makedirs(os.path.join(root, "docs"), exist_ok=True)
 for p in ("bess_dashboard.html", os.path.join("docs", "checker.html")):
