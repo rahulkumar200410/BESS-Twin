@@ -18,20 +18,20 @@ Files that go with this document:
 | `INTERVIEW_KIT.md` | Script, timed tasks and pricing questions to test desirability and willingness to pay. |
 | Submission deck (`deck/Arthav_BESS TWIN_NIT Raipur.pdf`) | 20 pages: cover and solution slides 1–11, appendix A1–A9 on pages 12–20. |
 | `results*.json`, `*tables*.md` | Output of the runs quoted here, bench-calibrated (`calib.json`). Sections 5.1–5.17 quote the pre-bench reference (`BESS_CALIB=none`); 5.18 and 9.6 give the calibrated values. |
-| `calib.json`, `calibration_impact_study.py`, `results_calibration_impact.json` | The nine values fitted on cell B-02 (bench report `BESSTwinLabBenchTestReportVerified.pdf`, page 13), applied on import by `bess_platform.py`, and the pre-bench vs calibrated comparison with nine sensitivity variants (5.18). |
+| `calib.json`, `calibration_impact_study.py`, `results_calibration_impact.json` | The nine values fitted on cell B-02 (bench report `BESS-Twin_Bench_Test_Report_T1-T7.pdf`, Section 10), applied on import by `bess_platform.py`, and the pre-bench vs calibrated comparison with nine sensitivity variants (5.18). |
 
 Each number carries a tag. **DS** means it is from a datasheet, **CALC** means we calculated it, **calibrated** means it was fitted to our own bench test (one Molicel P28A, cell B-02, tests T1–T7, section 9.6), and **ASM** means it is our assumption and nobody has measured it yet. Since the bench calibration the cell model is measured; the cooling loop (coolant offset above ambient, cold-plate conductance), the cell-to-cell spread and the end-of-life factors are still ASM. Results that rest on ASM values rank designs against each other; absolute temperatures stay provisional until the cooling-loop tests.
 
 ---
 
 > **Bench calibration (11 Dec 2026). This supersedes every result in the box below and in sections 5.1–5.17.**
-> - `calib.json` = page 13 of the bench report (cell B-02): Q_cell 2.760 Ah, cp_cell 1246 J/kg·K, R25 17.08 mΩ, R_p 3.58 mΩ, τ_p 17.6 s, soc_gain 0.39, R_T_slope 0.0124 /K, R_ic_Ni 3.23 mΩ, R_ic_CuNi 0.81 mΩ. cell_sigma was not written (4 cells); the OCV table is not loaded (generic curve kept). `bess_platform.py` applies it on import; every committed `results_*.json` is regenerated with it.
+> - `calib.json` = Section 10 of the bench report (cell B-02): Q_cell 2.760 Ah, cp_cell 1246 J/kg·K, R25 17.08 mΩ, R_p 3.58 mΩ, τ_p 17.6 s, soc_gain 0.39, R_T_slope 0.0124 /K, R_ic_Ni 3.23 mΩ, R_ic_CuNi 0.81 mΩ. cell_sigma was not written (4 cells); the OCV table is not loaded (generic curve kept). `bess_platform.py` applies it on import; every committed `results_*.json` is regenerated with it.
 > - **R-B, new cells, 40 °C:** 54.81 °C peak, 5.19 °C headroom, 748.25 s, 191.0 Wh; R4 PASS; 14 PASS, 0 MARGINAL, 0 WARN, 0 FAIL (pre-bench 58.19 °C, 760.25 s, R4 MARGINAL). Holds in all nine sensitivity variants (54.8–56.7 °C; 5.18).
 > - **Finder, nominal target (12.5 W/K, the Studio view):** of 640 designs, 440 within budget, 7 with no hard failure, **7 meet every selected target**, 3 of them with no warning; **at the 10.7 W/K design basis 3 meet every target, only R-B with no warning (5.20)**; cheapest ₹16,388 (4S5P P28A, Ni strip, standard BMS, C4 WARN); R-B has the most headroom (pre-bench: 0 meet every target).
 > - **R-B, end of life, 40 °C (stress test):** finishes 600 s at 57.83 °C, MARGINAL (pre-bench: 60 °C at 314.75 s). With cp 950 J/kg·K and the measured 1–2 s resistance it reaches 60 °C at about 320 s, but a two-node refit of T2 (sensor lag 19 s) gives cp 1150 J/kg·K and supports only 1067–1246; across that range and R25 up to 18.8 mΩ it finishes 600 s at 57.8–59.8 °C (`bench/t2_sensor_lag_study.py`). The cooling loop is still ASM.
 > - **Uncertainty** (300 draws; calibrated inputs drawn around their fitted values, cooling loop and spread at ASM ranges): at the 10.7 W/K design basis **94.0 % [91.3–96.7] below the ceiling, 53.0 % keep 3 °C** (44.3 % / 20.7 % with the 3–15 °C coolant range); at the optimistic 12.5 W/K 98.7 % / 75.7 % (56.0 % / 26.7 %). See 5.20.
 > - **Q_cell** is the logger fit (clamp 2.748 Ah: 744.5 s, 54.82 °C, also PASS); energy and run time use the generic OCV curve (OCV rebuilt from T1: 734.5 s, still PASS).
-> - Tests: 141 automated tests (they pin the pre-bench reference, `tests/conftest.py`); 4 parity scripts in the calibrated state (1,048 + 31 + 35 + 165 values, 0 mismatches); `reproduce.py` regenerates every committed result from `calib.json`.
+> - Tests: 168 automated tests (they pin the pre-bench reference, `tests/conftest.py`); 4 parity scripts in the calibrated state (1,048 + 31 + 35 + 165 values, 0 mismatches); `reproduce.py` regenerates every committed result from `calib.json`.
 
 > **Pre-bench reference (Round 2 final, December 2026).** The box below is kept as written before the bench calibration.
 > **Round 2 final corrections (December 2026). These supersede any older wording below.**
@@ -986,7 +986,7 @@ Ageing anchor: the specification guarantees at least 80 % capacity after 500 cyc
 
 ### 9.6 Bench results (T1–T7, cell B-02) and the calibration in force
 
-Source: `BESSTwinLabBenchTestReportVerified.pdf` (lab bench test report, 14 pages; faculty-signed log sheets, logger CSV files and videos archived by the team). Five lab days, ambient 22.9–27.3 °C, one ESP32 + INA226 logger (current reads +0.45 % high against the clamp meter; voltage about 2 mV low against the multimeter).
+Source: `BESS-Twin_Bench_Test_Report_T1-T7.pdf` (lab bench test report, 10 pages; raw logger CSV files archived offline by the team). Five lab days, ambient 22.9–27.3 °C, one ESP32 + INA226 logger (current reads +0.45 % high against the clamp meter; voltage about 2 mV low against the multimeter).
 
 | Test | Frozen prediction | Measured | Outcome |
 |---|---|---|---|
@@ -1000,7 +1000,7 @@ Source: `BESSTwinLabBenchTestReportVerified.pdf` (lab bench test report, 14 page
 | T7 sensor fault | flagged ≤ 15 s | alarm and relay in 0.1 s (open and 100 Ω short) | met |
 | Radiator / coolant offset | +5 °C (ASM) | not run (needs the vehicle-side loop) | pending |
 
-`calibrate.py` wrote nine values (page 13 of the report); they are `calib.json`, in SI units. Not written: cell_sigma (3.4 % from 4 cells, ±41 % confidence) and the OCV table (the report's T1 table is used only in the OCV variant of 5.18).
+`calibrate.py` wrote nine values (Section 10 of the report); they are `calib.json`, in SI units. Not written: cell_sigma (3.4 % from 4 cells, ±41 % confidence) and the OCV table (the report's T1 table is used only in the OCV variant of 5.18).
 
 Caveats the report states and the model carries: the heat-capacity fit (1246 J/kg·K against 950 assumed and 960–1040 J/kg·K published for 18650 cells) includes the lag of the can-mounted NTC, so T2 should be repeated with thermal paste and 20 min of heating; Q_cell 2.760 Ah is the logger figure; every single-cell test ran on B-02, so cell-to-cell variation is not calibrated. Effect of each on the verdicts: section 5.18.
 

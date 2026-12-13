@@ -3,7 +3,7 @@ the inlined engine, so the Studio, the Quick Checker and the 3D Lab start in the
 bess_platform.py (which applies calib.json on import). Without calib.json the pages start on data-sheet values."""
 import json, os
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
-REPORT = "calib.json · bench report BESSTwinLabBenchTestReportVerified.pdf, page 13 (Molicel P28A cell B-02, tests T1–T7)"
+REPORT = "calib.json · bench report BESS-Twin_Bench_Test_Report_T1-T7.pdf, Section 10 (Molicel P28A cell B-02, tests T1–T7)"
 STILL_ASM = ["coolant offset above ambient (radiator test pending)", "cold-plate conductance (plate test pending)",
              "cell-to-cell spread (4 cells tested; at least 30 needed)"]
 

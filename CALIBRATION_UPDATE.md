@@ -1,6 +1,6 @@
 # Bench calibration update (11 Dec 2026)
 
-What changed when the bench results (`BESSTwinLabBenchTestReportVerified.pdf`, page 13, Molicel P28A cell B-02, tests T1–T7) were put into the engine. The full write-up is in the README (*Bench calibration*) and the design document (sections 5.18 and 9.6).
+What changed when the bench results (`BESS-Twin_Bench_Test_Report_T1-T7.pdf`, Section 10, Molicel P28A cell B-02, tests T1–T7) were put into the engine. The full write-up is in the README (*Bench calibration*) and the design document (sections 5.18 and 9.6).
 
 ## The calibration
 

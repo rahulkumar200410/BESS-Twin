@@ -1,7 +1,7 @@
 {
  "tool": "BESS-Twin calibration impact study",
  "engine": "3.2.0",
- "source": "calib.json = BESSTwinLabBenchTestReportVerified.pdf page 13 (cell B-02, T1-T7, calibrate.py)",
+ "source": "calib.json = BESS-Twin_Bench_Test_Report_T1-T7.pdf Section 10 (cell B-02, T1-T7, calibrate.py)",
  "note": "Simulation only. Coolant offset 5 C above ambient and cold-plate conductance stay ASM in every variant.",
  "variants": {
   "prebench": {

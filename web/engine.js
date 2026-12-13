@@ -319,7 +319,7 @@ function chargeCCCV(d, crate = 1.0, Tamb = 25.0, o = {}) {
     t += dt;
     Th = hot(th.Tc, th.Tsink, f); Thmax = Math.max(Thmax, Th);
     if (t80 === null && soc >= 0.80) t80 = t;
-    curve.push([t, Th]);
+    curve.push([t, Th, Ic, soc]);
   }
   return {hours: t / 3600, t80_h: t80 === null ? null : t80 / 3600, t_cv_h: tCv === null ? null : tCv / 3600,
           soc_end: Math.min(soc, 1.0), Thot_max: Thmax, slow_min: tSlow / 60, paused_min: tStop / 60, Ah, Wh_in: Wh,

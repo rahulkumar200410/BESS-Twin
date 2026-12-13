@@ -1,0 +1,348 @@
+{
+ "engine": "3.2.0",
+ "onset_C": 131.0,
+ "energy_kJ": {
+  "avg": 69.3,
+  "max": 81.4
+ },
+ "body_fractions": [
+  0.12,
+  0.21,
+  0.33
+ ],
+ "g_cc_W_per_K": [
+  0.05,
+  0.3,
+  1.0
+ ],
+ "source": "NASA FTRC, Samsung 18650-30Q: avg 69.3 kJ (59.6-81.4), 12 % through the cell body",
+ "cases": {
+  "design_basis_10.7": {
+   "Eavg_body12_gcc0.05": {
+    "body_kJ": 8.316,
+    "peak_neighbour_C": 56.3592,
+    "margin_to_onset_K": 74.6408,
+    "propagates": false,
+    "t_neighbour_onset_s": null,
+    "peak_trigger_C": 224.9578
+   },
+   "Eavg_body12_gcc0.3": {
+    "body_kJ": 8.316,
+    "peak_neighbour_C": 67.5448,
+    "margin_to_onset_K": 63.4552,
+    "propagates": false,
+    "t_neighbour_onset_s": null,
+    "peak_trigger_C": 181.6947
+   },
+   "Eavg_body12_gcc1": {
+    "body_kJ": 8.316,
+    "peak_neighbour_C": 72.7915,
+    "margin_to_onset_K": 58.2085,
+    "propagates": false,
+    "t_neighbour_onset_s": null,
+    "peak_trigger_C": 131.0
+   },
+   "Eavg_body21_gcc0.05": {
+    "body_kJ": 14.553,
+    "peak_neighbour_C": 58.7056,
+    "margin_to_onset_K": 72.2944,
+    "propagates": false,
+    "t_neighbour_onset_s": null,
+    "peak_trigger_C": 315.3734
+   },
+   "Eavg_body21_gcc0.3": {
+    "body_kJ": 14.553,
+    "peak_neighbour_C": 75.2209,
+    "margin_to_onset_K": 55.7791,
+    "propagates": false,
+    "t_neighbour_onset_s": null,
+    "peak_trigger_C": 254.207
+   },
+   "Eavg_body21_gcc1": {
+    "body_kJ": 14.553,
+    "peak_neighbour_C": 82.9154,
+    "margin_to_onset_K": 48.0846,
+    "propagates": false,
+    "t_neighbour_onset_s": null,
+    "peak_trigger_C": 172.7008
+   },
+   "Eavg_body33_gcc0.05": {
+    "body_kJ": 22.869,
+    "peak_neighbour_C": 62.196,
+    "margin_to_onset_K": 68.804,
+    "propagates": false,
+    "t_neighbour_onset_s": null,
+    "peak_trigger_C": 435.9275
+   },
+   "Eavg_body33_gcc0.3": {
+    "body_kJ": 22.869,
+    "peak_neighbour_C": 85.5977,
+    "margin_to_onset_K": 45.4023,
+    "propagates": false,
+    "t_neighbour_onset_s": null,
+    "peak_trigger_C": 350.8901
+   },
+   "Eavg_body33_gcc1": {
+    "body_kJ": 22.869,
+    "peak_neighbour_C": 96.5272,
+    "margin_to_onset_K": 34.4728,
+    "propagates": false,
+    "t_neighbour_onset_s": null,
+    "peak_trigger_C": 234.0756
+   },
+   "Emax_body12_gcc0.05": {
+    "body_kJ": 9.768,
+    "peak_neighbour_C": 56.863,
+    "margin_to_onset_K": 74.137,
+    "propagates": false,
+    "t_neighbour_onset_s": null,
+    "peak_trigger_C": 246.0069
+   },
+   "Emax_body12_gcc0.3": {
+    "body_kJ": 9.768,
+    "peak_neighbour_C": 69.3153,
+    "margin_to_onset_K": 61.6847,
+    "propagates": false,
+    "t_neighbour_onset_s": null,
+    "peak_trigger_C": 198.5758
+   },
+   "Emax_body12_gcc1": {
+    "body_kJ": 9.768,
+    "peak_neighbour_C": 75.1343,
+    "margin_to_onset_K": 55.8657,
+    "propagates": false,
+    "t_neighbour_onset_s": null,
+    "peak_trigger_C": 137.3859
+   },
+   "Emax_body21_gcc0.05": {
+    "body_kJ": 17.094,
+    "peak_neighbour_C": 59.7475,
+    "margin_to_onset_K": 71.2525,
+    "propagates": false,
+    "t_neighbour_onset_s": null,
+    "peak_trigger_C": 352.2094
+   },
+   "Emax_body21_gcc0.3": {
+    "body_kJ": 17.094,
+    "peak_neighbour_C": 78.3819,
+    "margin_to_onset_K": 52.6181,
+    "propagates": false,
+    "t_neighbour_onset_s": null,
+    "peak_trigger_C": 283.7491
+   },
+   "Emax_body21_gcc1": {
+    "body_kJ": 17.094,
+    "peak_neighbour_C": 87.0674,
+    "margin_to_onset_K": 43.9326,
+    "propagates": false,
+    "t_neighbour_onset_s": null,
+    "peak_trigger_C": 191.4542
+   },
+   "Emax_body33_gcc0.05": {
+    "body_kJ": 26.862,
+    "peak_neighbour_C": 63.9271,
+    "margin_to_onset_K": 67.0729,
+    "propagates": false,
+    "t_neighbour_onset_s": null,
+    "peak_trigger_C": 493.8126
+   },
+   "Emax_body33_gcc0.3": {
+    "body_kJ": 26.862,
+    "peak_neighbour_C": 90.6021,
+    "margin_to_onset_K": 40.3979,
+    "propagates": false,
+    "t_neighbour_onset_s": null,
+    "peak_trigger_C": 397.3133
+   },
+   "Emax_body33_gcc1": {
+    "body_kJ": 26.862,
+    "peak_neighbour_C": 103.0788,
+    "margin_to_onset_K": 27.9212,
+    "propagates": false,
+    "t_neighbour_onset_s": null,
+    "peak_trigger_C": 263.5453
+   }
+  },
+  "literature_indicative_5.4": {
+   "Eavg_body12_gcc0.05": {
+    "body_kJ": 8.316,
+    "peak_neighbour_C": 60.3736,
+    "margin_to_onset_K": 70.6264,
+    "propagates": false,
+    "t_neighbour_onset_s": null,
+    "peak_trigger_C": 241.9745
+   },
+   "Eavg_body12_gcc0.3": {
+    "body_kJ": 8.316,
+    "peak_neighbour_C": 72.8449,
+    "margin_to_onset_K": 58.1551,
+    "propagates": false,
+    "t_neighbour_onset_s": null,
+    "peak_trigger_C": 193.6615
+   },
+   "Eavg_body12_gcc1": {
+    "body_kJ": 8.316,
+    "peak_neighbour_C": 76.6456,
+    "margin_to_onset_K": 54.3544,
+    "propagates": false,
+    "t_neighbour_onset_s": null,
+    "peak_trigger_C": 132.8094
+   },
+   "Eavg_body21_gcc0.05": {
+    "body_kJ": 14.553,
+    "peak_neighbour_C": 64.6819,
+    "margin_to_onset_K": 66.3181,
+    "propagates": false,
+    "t_neighbour_onset_s": null,
+    "peak_trigger_C": 338.5168
+   },
+   "Eavg_body21_gcc0.3": {
+    "body_kJ": 14.553,
+    "peak_neighbour_C": 82.5429,
+    "margin_to_onset_K": 48.4571,
+    "propagates": false,
+    "t_neighbour_onset_s": null,
+    "peak_trigger_C": 270.6741
+   },
+   "Eavg_body21_gcc1": {
+    "body_kJ": 14.553,
+    "peak_neighbour_C": 88.0113,
+    "margin_to_onset_K": 42.9887,
+    "propagates": false,
+    "t_neighbour_onset_s": null,
+    "peak_trigger_C": 181.174
+   },
+   "Eavg_body33_gcc0.05": {
+    "body_kJ": 22.869,
+    "peak_neighbour_C": 70.6179,
+    "margin_to_onset_K": 60.3821,
+    "propagates": false,
+    "t_neighbour_onset_s": null,
+    "peak_trigger_C": 467.2398
+   },
+   "Eavg_body33_gcc0.3": {
+    "body_kJ": 22.869,
+    "peak_neighbour_C": 95.5584,
+    "margin_to_onset_K": 35.4416,
+    "propagates": false,
+    "t_neighbour_onset_s": null,
+    "peak_trigger_C": 373.3575
+   },
+   "Eavg_body33_gcc1": {
+    "body_kJ": 22.869,
+    "peak_neighbour_C": 103.2422,
+    "margin_to_onset_K": 27.7578,
+    "propagates": false,
+    "t_neighbour_onset_s": null,
+    "peak_trigger_C": 245.6601
+   },
+   "Emax_body12_gcc0.05": {
+    "body_kJ": 9.768,
+    "peak_neighbour_C": 61.355,
+    "margin_to_onset_K": 69.645,
+    "propagates": false,
+    "t_neighbour_onset_s": null,
+    "peak_trigger_C": 264.45
+   },
+   "Emax_body12_gcc0.3": {
+    "body_kJ": 9.768,
+    "peak_neighbour_C": 75.0929,
+    "margin_to_onset_K": 55.9071,
+    "propagates": false,
+    "t_neighbour_onset_s": null,
+    "peak_trigger_C": 211.5904
+   },
+   "Emax_body12_gcc1": {
+    "body_kJ": 9.768,
+    "peak_neighbour_C": 79.2821,
+    "margin_to_onset_K": 51.7179,
+    "propagates": false,
+    "t_neighbour_onset_s": null,
+    "peak_trigger_C": 144.0689
+   },
+   "Emax_body21_gcc0.05": {
+    "body_kJ": 17.094,
+    "peak_neighbour_C": 66.4821,
+    "margin_to_onset_K": 64.5179,
+    "propagates": false,
+    "t_neighbour_onset_s": null,
+    "peak_trigger_C": 377.8488
+   },
+   "Emax_body21_gcc0.3": {
+    "body_kJ": 17.094,
+    "peak_neighbour_C": 86.514,
+    "margin_to_onset_K": 44.486,
+    "propagates": false,
+    "t_neighbour_onset_s": null,
+    "peak_trigger_C": 302.0496
+   },
+   "Emax_body21_gcc1": {
+    "body_kJ": 17.094,
+    "peak_neighbour_C": 92.6604,
+    "margin_to_onset_K": 38.3396,
+    "propagates": false,
+    "t_neighbour_onset_s": null,
+    "peak_trigger_C": 200.8781
+   },
+   "Emax_body33_gcc0.05": {
+    "body_kJ": 26.862,
+    "peak_neighbour_C": 73.499,
+    "margin_to_onset_K": 57.501,
+    "propagates": false,
+    "t_neighbour_onset_s": null,
+    "peak_trigger_C": 529.0473
+   },
+   "Emax_body33_gcc0.3": {
+    "body_kJ": 26.862,
+    "peak_neighbour_C": 101.8213,
+    "margin_to_onset_K": 29.1787,
+    "propagates": false,
+    "t_neighbour_onset_s": null,
+    "peak_trigger_C": 422.6619
+   },
+   "Emax_body33_gcc1": {
+    "body_kJ": 26.862,
+    "peak_neighbour_C": 110.5662,
+    "margin_to_onset_K": 20.4338,
+    "propagates": false,
+    "t_neighbour_onset_s": null,
+    "peak_trigger_C": 276.6237
+   }
+  }
+ },
+ "summary": {
+  "n_cases": 36,
+  "n_propagate": 0,
+  "fastest_propagation_s": null,
+  "worst_margin_K": 20.4338
+ },
+ "vent_requirement": {
+  "question": "ejecta heat landing on one neighbour that brings it to the 131 C onset (body share 21 %, avg energy)",
+  "thresholds": {
+   "design_basis_10.7_gcc0.05": {
+    "ejecta_on_one_neighbour_kJ": 5.0348,
+    "share_of_ejecta_pct": 9.1964
+   },
+   "design_basis_10.7_gcc0.3": {
+    "ejecta_on_one_neighbour_kJ": 4.8887,
+    "share_of_ejecta_pct": 8.9297
+   },
+   "design_basis_10.7_gcc1": {
+    "ejecta_on_one_neighbour_kJ": 5.7321,
+    "share_of_ejecta_pct": 10.4702
+   },
+   "literature_indicative_5.4_gcc0.05": {
+    "ejecta_on_one_neighbour_kJ": 4.6079,
+    "share_of_ejecta_pct": 8.4168
+   },
+   "literature_indicative_5.4_gcc0.3": {
+    "ejecta_on_one_neighbour_kJ": 4.3624,
+    "share_of_ejecta_pct": 7.9682
+   },
+   "literature_indicative_5.4_gcc1": {
+    "ejecta_on_one_neighbour_kJ": 4.9964,
+    "share_of_ejecta_pct": 9.1264
+   }
+  }
+ }
+}

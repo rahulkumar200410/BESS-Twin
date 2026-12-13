@@ -15,7 +15,7 @@ checker, traceability table and sensitivity sweeps.
 Every value carries a tag: DS = datasheet, ASM = assumption (not yet measured),
 calibrated = replaced by a bench measurement through calib.json (see calibrate.py).
 Calibration (Dec 2026): calib.json holds the 9 values fitted on one Molicel P28A (cell B-02, bench tests T1-T7,
-BESSTwinLabBenchTestReportVerified.pdf, page 13). The coolant offset and cold-plate conductance stay ASM.
+BESS-Twin_Bench_Test_Report_T1-T7.pdf, Section 10). The coolant offset and cold-plate conductance stay ASM.
 The browser dashboard (bess_dashboard.html) runs the same equations; test_parity.js checks it.
 """
 import copy, json, math, os, sys, argparse
@@ -475,7 +475,7 @@ def charge_cccv(d, crate=1.0, Tamb=25.0, soc0=0.10, T0=None, eol=False, dt=1.0, 
         t += dt
         Th = hot(th.Tc, th.Tsink, f); Thmax = max(Thmax, Th)
         if t80 is None and soc >= 0.80: t80 = t
-        curve.append((t, Th))
+        curve.append((t, Th, Ic, soc))
     out = dict(hours=t / 3600, t80_h=None if t80 is None else t80 / 3600, t_cv_h=None if t_cv is None else t_cv / 3600,
                soc_end=min(soc, 1.0), Thot_max=Thmax, slow_min=t_slow / 60, paused_min=t_stop / 60, Ah=Ah, Wh_in=Wh,
                loss_Wh=Qloss / 3600, I_cell_set=I_set, capped_by_cell_limit=capped, rule=rule)
@@ -1019,7 +1019,7 @@ UQ_RANGES = {   # (low, high), uniform; spreads chosen to cover typical datashee
 UQ_RANGES_LIT_CONSERVATIVE = dict(UQ_RANGES, sink_offset_liquid=(3.0, 15.0))
 # Bench calibration (Dec 2026): a parameter that calib.json sets is no longer drawn from its pre-bench ASM range
 # above, but from a range around the fitted value. Factors multiply the fitted value; R25_scale multiplies the
-# calibrated R25. Basis (bench report BESSTwinLabBenchTestReportVerified.pdf, cell B-02):
+# calibrated R25. Basis (bench report BESS-Twin_Bench_Test_Report_T1-T7.pdf, cell B-02):
 #   cp_cell   0.76-1.00  the single-node T2 fit (1246 J/kg/K) includes the lag of the can-mounted NTC, which
 #                        inflates the apparent heat capacity; 0.76 x 1246 = 947, the pre-bench value and the
 #                        published 0.96-1.04 J/g/K of an 18650 (Maleki et al. 1999)

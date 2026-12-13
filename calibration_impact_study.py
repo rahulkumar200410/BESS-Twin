@@ -2,7 +2,7 @@
 """Bench calibration impact: pre-bench reference vs calib.json, and how much the headline results depend on the
 two fitted values the bench report itself questions (cp_cell, Q_cell) and on the measured DC resistance range.
 
-Source of calib.json: BESSTwinLabBenchTestReportVerified.pdf, page 13 (one Molicel P28A, cell B-02, tests T1-T7,
+Source of calib.json: BESS-Twin_Bench_Test_Report_T1-T7.pdf, Section 10 (one Molicel P28A, cell B-02, tests T1-T7,
 calibrate.py on the logger CSV files). Everything here is simulation with those inputs; nothing is a new measurement.
 
 Variants (each starts from calib.json and changes one stated input):
@@ -98,7 +98,7 @@ def study():
                  "measured 1-2 s resistance the 60 C ceiling is reached again, so the aged result stays provisional until T2 is "
                  "repeated with thermal paste (20 min) and the radiator / cold-plate tests are run."))
     return dict(tool="BESS-Twin calibration impact study", engine=bp.ENGINE_VERSION,
-                source="calib.json = BESSTwinLabBenchTestReportVerified.pdf page 13 (cell B-02, T1-T7, calibrate.py)",
+                source="calib.json = BESS-Twin_Bench_Test_Report_T1-T7.pdf Section 10 (cell B-02, T1-T7, calibrate.py)",
                 note="Simulation only. Coolant offset 5 C above ambient and cold-plate conductance stay ASM in every variant.",
                 variants=out, summary=summary)
 

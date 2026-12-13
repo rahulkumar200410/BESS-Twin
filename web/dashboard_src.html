@@ -380,6 +380,11 @@ a.cta.primary:hover{background-image:repeating-linear-gradient(115deg,rgba(255,2
 
   <div class="designs" id="designs"></div>
 
+  <section class="panel" aria-labelledby="race-h">
+    <div class="panel-head"><h2 id="race-h"><span class="n">★</span>Head to head: A and B fly the same mission</h2><span class="sub">replayed from the two runs above · trail coloured by hot-cell temperature · switch 25 °C / 40 °C / end of life with the chart buttons</span></div>
+    <canvas id="raceCv" style="width:100%;height:240px;display:block" role="img" aria-label="Animated race: design A and design B fly the same mission; each stops at its hot-cell limit, cutoff or empty cell"></canvas>
+    <div style="display:flex;gap:10px;align-items:center;margin-top:8px"><button type="button" class="cta" id="racePlay">Pause</button><span class="note" style="margin:0">Simulated. A design stops where its run stops: hot-cell limit, 2.5 V per cell cutoff, or an empty cell. The green tick is the 480 s requirement.</span></div>
+  </section>
   <section class="panel" aria-labelledby="curves-h">
     <div class="panel-head"><h2 id="curves-h"><span class="n">2</span><svg class="hx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M6 16v-5M11 16V6M16 16v-8M20 16v-3"/></svg>Hot-cell temperature and module voltage through the mission</h2>
       <div class="legend" id="legend"></div></div>
@@ -543,9 +548,76 @@ function run() {
   render();
 }
 
+// ---- head-to-head race: A and B fly the same mission, from the runs this page just computed ----
+const RACE = {raf: 0, pos: 0, play: true, last: 0, sig: ""};
+const raceRM = () => { try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } };
+function raceCol(T, lo, hi) { const u = Math.max(0, Math.min(1, (T - lo) / (hi - lo))), st = [[37, 99, 235], [34, 211, 238], [52, 211, 153], [250, 204, 21], [239, 68, 68]];
+  const x = u * 4, i = Math.min(3, Math.floor(x)), f = x - i, a = st[i], b = st[i + 1]; return `rgb(${a.map((v, k) => Math.round(v + (b[k] - v) * f)).join(",")})`; }
+function raceData() {
+  const key = state.view === "25" ? "mission25" : state.view === "40" ? "mission40" : "mission25_eol", m = mission();
+  return ["A", "B"].map(k => { const r = state.res[k], run = r[key]; return {k, label: B.label(r.config), run, curve: run.curve || [], T_MAX: r.T_MAX, col: css(k === "A" ? "--a" : "--b")}; }).concat([{m, amb: state.view === "40" ? 40 : 25}]);
+}
+function raceDraw() {
+  const cv = $("#raceCv"); if (!cv || !state.res.A) return;
+  const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1); cv.width = r.width * dpr; cv.height = r.height * dpr;
+  const g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); const W = r.width, H = r.height;
+  const D = raceData(), lanes = D.slice(0, 2), m = D[2].m, amb = D[2].amb, tMax = Math.max(...lanes.map(L => L.run.t), 1), tNow = RACE.pos * tMax;
+  g.clearRect(0, 0, W, H);
+  const burst = ((tNow % m.period_s) < m.burst_s);
+  g.font = "600 13px system-ui, sans-serif"; g.fillStyle = burst ? "#fbbf24" : "#9fb3cf"; g.textAlign = "left";
+  g.fillText(`mission clock ${fmt(tNow)} s · ${burst ? `${fmt(m.burst)} A BURST` : `${fmt(m.base)} A cruise`} · ${state.view === "eol" ? "end-of-life cells, 25 °C" : amb + " °C day"}`, 14, 20);
+  const x0 = 150, x1 = W - 150, laneH = (H - 50) / 2;
+  lanes.forEach((L, li) => {
+    const y = 40 + li * laneH, cy = y + laneH / 2, done = tNow >= L.run.t - 1e-9, tt = Math.min(tNow, L.run.t);
+    let idx = 0; while (idx < L.curve.length - 1 && L.curve[idx + 1][0] <= tt) idx++;
+    const Th = L.curve.length ? L.curve[idx][1] : amb, V = L.curve.length ? L.curve[idx][2] : 0;
+    g.fillStyle = L.col; g.font = "700 15px system-ui"; g.fillText(`Design ${L.k}`, 14, cy - 6); g.font = "11px system-ui"; g.fillStyle = "#9fb3cf";
+    const lab = L.label.length > 26 ? L.label.slice(0, 25) + "…" : L.label; g.fillText(lab, 14, cy + 10);
+    // track with 480 s requirement mark
+    g.strokeStyle = "rgba(159,179,207,0.25)"; g.lineWidth = 2; g.setLineDash([6, 6]); g.beginPath(); g.moveTo(x0, cy + 14); g.lineTo(x1, cy + 14); g.stroke(); g.setLineDash([]);
+    const X = t => x0 + t / tMax * (x1 - x0), x480 = X(480);
+    if (480 <= tMax) { g.strokeStyle = "#7fd8a4"; g.beginPath(); g.moveTo(x480, cy - 18); g.lineTo(x480, cy + 22); g.stroke(); g.fillStyle = "#7fd8a4"; g.font = "10px system-ui"; g.fillText("480 s", x480 - 12, cy + 34); }
+    // trail coloured by hot-cell temperature
+    for (let i = 1; i <= idx; i++) { g.strokeStyle = raceCol(L.curve[i][1], amb, L.T_MAX); g.lineWidth = 4; g.beginPath(); g.moveTo(X(L.curve[i - 1][0]), cy + 14); g.lineTo(X(L.curve[i][0]), cy + 14); g.stroke(); }
+    // drone: rises on bursts
+    const dx = X(tt), lift = !done && burst ? -10 : 0, spin = performance.now() / 60;
+    g.save(); g.translate(dx, cy + lift - 4);
+    g.fillStyle = done && L.run.reason !== "capacity exhausted" && L.run.reason !== "profile complete" ? "#ef4444" : L.col;
+    g.fillRect(-12, -4, 24, 8); g.strokeStyle = "#e8f0fb"; g.lineWidth = 1.5;
+    for (const sx of [-14, 14]) { g.beginPath(); g.moveTo(sx - 7 * Math.cos(spin), -7); g.lineTo(sx + 7 * Math.cos(spin), -7); g.stroke(); }
+    g.restore();
+    // thermometer
+    const tx = W - 120, th = laneH - 26, ty = y + 10, fill = Math.max(0, Math.min(1, (Th - 20) / (L.T_MAX + 5 - 20)));
+    g.strokeStyle = "#5b7aa6"; g.strokeRect(tx, ty, 14, th); g.fillStyle = raceCol(Th, amb, L.T_MAX); g.fillRect(tx + 2, ty + th - (th - 4) * fill - 2, 10, (th - 4) * fill);
+    const ly = ty + th - (th - 4) * Math.max(0, Math.min(1, (L.T_MAX - 20) / (L.T_MAX + 5 - 20))); g.strokeStyle = "#ef4444"; g.beginPath(); g.moveTo(tx - 4, ly); g.lineTo(tx + 18, ly); g.stroke();
+    g.fillStyle = "#e8f0fb"; g.font = "600 13px system-ui"; g.fillText(`${fmt(Th, 1)} °C`, tx + 22, cy - 2); g.fillStyle = "#9fb3cf"; g.font = "11px system-ui"; g.fillText(`${fmt(V, 1)} V`, tx + 22, cy + 14);
+    if (done) {
+      const ok = L.run.t >= state.req.R5_s && L.run.Wh >= state.req.R5_Wh && L.run.t60 === null;
+      const txt = ok ? `✓ ${fmt(L.run.t)} s, ${fmt(L.run.Wh)} Wh: mission met` : `✕ stopped at ${fmt(L.run.t)} s: ${L.run.reason}`;
+      g.font = "700 13px system-ui"; const w = g.measureText(txt).width + 18, bx = Math.min(x1 - w, Math.max(x0, X(L.run.t) - w / 2)), by = cy - 34;
+      g.fillStyle = ok ? "rgba(34,197,94,0.18)" : "rgba(239,68,68,0.2)"; g.strokeStyle = ok ? "#22c55e" : "#ef4444"; g.lineWidth = 1.5;
+      g.beginPath(); g.roundRect ? g.roundRect(bx, by, w, 22, 11) : g.rect(bx, by, w, 22); g.fill(); g.stroke(); g.fillStyle = ok ? "#86efac" : "#fca5a5"; g.fillText(txt, bx + 9, by + 15);
+    }
+  });
+}
+function raceLoop(ts) {
+  if (RACE.play) { const dtw = RACE.last ? (ts - RACE.last) / 1000 : 0; RACE.pos = Math.min(1, RACE.pos + dtw / 12); if (RACE.pos >= 1) RACE.play = false; }
+  RACE.last = ts; raceDraw(); $("#racePlay").textContent = RACE.play ? "Pause" : (RACE.pos >= 1 ? "Race again" : "Play");
+  if (RACE.play) { if (!document.hidden && !window.__bessHidden) RACE.raf = requestAnimationFrame(raceLoop); else setTimeout(() => { RACE.raf = requestAnimationFrame(raceLoop); }, 400); }
+}
+function raceStart() {
+  if (!$("#raceCv") || !state.res.A) return;
+  const sig = JSON.stringify([state.A, state.B, state.view, mission()]); if (sig === RACE.sig) { raceDraw(); return; }
+  RACE.sig = sig; cancelAnimationFrame(RACE.raf); RACE.pos = raceRM() ? 1 : 0; RACE.play = false; RACE.last = 0;
+  if (RACE.io) RACE.io.disconnect();
+  RACE.io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting && e.intersectionRatio > 0.4)) { RACE.io.disconnect(); RACE.play = !raceRM(); RACE.last = 0; RACE.raf = requestAnimationFrame(raceLoop); } }, {threshold: [0.4]});
+  RACE.io.observe($("#raceCv"));
+}
+
 // ---- render ----
 function pill(level, text) { const s = document.createElement("span"); s.className = "pill " + (level || "NA"); s.textContent = text || level || "n/a"; return s; }
 function render() {
+  setTimeout(() => { try { raceStart(); } catch (e) { console.error(e); } }, 0);
   for (const k of ["A", "B"]) renderCard(k);
   renderChecks(); renderTrace(); renderBom(); renderParams(); drawCharts(); if (typeof renderRuleDetail === "function") { renderRuleDetail(); if (state.scn) showScenario(); }
 }
@@ -1176,6 +1248,7 @@ route();
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { tag(); }); else tag();
   var sched = 0; new MutationObserver(function (m) { if (sched) return; for (var i = 0; i < m.length; i++) if (m[i].addedNodes.length) { sched = setTimeout(function () { sched = 0; tag(); }, 250); break; } }).observe(document.body || document.documentElement, {childList: true, subtree: true});
 })();
+document.addEventListener('click', e => { if (e.target && e.target.id === 'racePlay') { if (RACE.pos >= 1) RACE.pos = 0; RACE.play = !RACE.play; RACE.last = 0; cancelAnimationFrame(RACE.raf); RACE.raf = requestAnimationFrame(raceLoop); } });
 </script>
 </body>
 </html>

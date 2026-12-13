@@ -1,0 +1,436 @@
+{
+ "engine": "3.2.0",
+ "basis_W_per_K": 10.7,
+ "new_cells": {
+  "Molicel P30B": "Molicel INR-18650-P30B product data sheet v1.0: 3.0 Ah typ, DC 17 mOhm (50 % SOC), 30 A continuous (80 C cut-off; 36 A max rating not used), 3 A standard / 9 A max charge, charge 0-60 C, 47 g max.",
+  "Molicel P45B": "Molicel INR-21700-P45B data sheet / cell spec Ver. 0.2: 4.5 Ah typ, DC 15 mOhm (50 % SOC), 45 A continuous (80 C cut-off), 9 A max charge in the cell spec (13.5 A on the short sheet), charge 0-60 C, 70 g max.",
+  "Molicel P50B": "Molicel INR-21700-P50B product data sheet v1.1: 5.0 Ah typ, DC 12.8 mOhm (50 % SOC), 60 A continuous (80 C cut-off), 5 A standard charge (25 A max at 70 C cut-off; 10 A used), 71 g (distributor)."
+ },
+ "published_640": {
+  "n": 640,
+  "no_hard_failure": 7,
+  "meets_every_target": 3,
+  "no_warning": 1,
+  "qualifying": [
+   {
+    "label": "4S5P Molicel P28A, Cu-Ni busbar, passive balancing, liquid cold plates",
+    "inr": 17456,
+    "mass_g": 1424,
+    "margin40": 4.19,
+    "warns": [
+     "C4"
+    ]
+   },
+   {
+    "label": "4S5P Molicel P28A, Cu-Ni busbar, passive balancing, liquid cold plates, low-loss BMS",
+    "inr": 18216,
+    "mass_g": 1434,
+    "margin40": 4.19,
+    "warns": []
+   },
+   {
+    "label": "4S5P Molicel P28A, Cu-Ni busbar, active balancing, liquid cold plates",
+    "inr": 18691,
+    "mass_g": 1439,
+    "margin40": 4.19,
+    "warns": [
+     "C4"
+    ]
+   }
+  ],
+  "fail_count": {
+   "R4 / C1": 400,
+   "C5": 368,
+   "R11": 344,
+   "R6": 322,
+   "C2": 280,
+   "C9": 256,
+   "R3 / C1": 240,
+   "R12": 224,
+   "R7": 200,
+   "R5": 188
+  }
+ },
+ "seventh_parallel_cell_on_published_cells": {
+  "n": 160,
+  "no_hard_failure": 0,
+  "meets_every_target": 0,
+  "no_warning": 0,
+  "qualifying": [],
+  "fail_count": {
+   "R6": 160,
+   "R12": 160,
+   "R7": 146,
+   "C5": 96,
+   "R4 / C1": 64,
+   "C9": 64,
+   "R11": 40,
+   "C2": 40,
+   "R3 / C1": 28
+  }
+ },
+ "new_cells_3_to_7_parallel": {
+  "n": 600,
+  "no_hard_failure": 1,
+  "meets_every_target": 1,
+  "no_warning": 0,
+  "qualifying": [
+   {
+    "label": "4S5P Molicel P30B, Ni busbar, passive balancing, liquid cold plates",
+    "inr": 18288,
+    "mass_g": 1413,
+    "margin40": 3.19,
+    "warns": [
+     "C2",
+     "C4"
+    ]
+   }
+  ],
+  "fail_count": {
+   "R6": 392,
+   "R7": 380,
+   "R4 / C1": 344,
+   "R12": 336,
+   "C9": 240,
+   "R11": 228,
+   "R3 / C1": 192,
+   "C2": 120,
+   "R5": 88
+  }
+ },
+ "extended_total": {
+  "n": 1400,
+  "no_hard_failure": 8,
+  "meets_every_target": 4,
+  "no_warning": 1,
+  "qualifying": [
+   {
+    "label": "4S5P Molicel P28A, Cu-Ni busbar, passive balancing, liquid cold plates",
+    "inr": 17456,
+    "mass_g": 1424,
+    "margin40": 4.19,
+    "warns": [
+     "C4"
+    ]
+   },
+   {
+    "label": "4S5P Molicel P28A, Cu-Ni busbar, passive balancing, liquid cold plates, low-loss BMS",
+    "inr": 18216,
+    "mass_g": 1434,
+    "margin40": 4.19,
+    "warns": []
+   },
+   {
+    "label": "4S5P Molicel P28A, Cu-Ni busbar, active balancing, liquid cold plates",
+    "inr": 18691,
+    "mass_g": 1439,
+    "margin40": 4.19,
+    "warns": [
+     "C4"
+    ]
+   },
+   {
+    "label": "4S5P Molicel P30B, Ni busbar, passive balancing, liquid cold plates",
+    "inr": 18288,
+    "mass_g": 1413,
+    "margin40": 3.19,
+    "warns": [
+     "C2",
+     "C4"
+    ]
+   }
+  ],
+  "fail_count": {
+   "R6": 874,
+   "R4 / C1": 808,
+   "R7": 726,
+   "R12": 720,
+   "R11": 612,
+   "C9": 560,
+   "C5": 464,
+   "R3 / C1": 460,
+   "C2": 440,
+   "R5": 276
+  }
+ },
+ "per_cell": {
+  "Molicel P28A": {
+   "n": 200,
+   "no_hard_failure": 7,
+   "meets_every_target": 3,
+   "no_warning": 1,
+   "top_fails": [
+    [
+     "R11",
+     120
+    ],
+    [
+     "R4 / C1",
+     116
+    ],
+    [
+     "R6",
+     88
+    ]
+   ]
+  },
+  "Molicel P42A": {
+   "n": 200,
+   "no_hard_failure": 0,
+   "meets_every_target": 0,
+   "no_warning": 0,
+   "top_fails": [
+    [
+     "C5",
+     200
+    ],
+    [
+     "R6",
+     152
+    ],
+    [
+     "R12",
+     128
+    ]
+   ]
+  },
+  "Samsung 30Q": {
+   "n": 200,
+   "no_hard_failure": 0,
+   "meets_every_target": 0,
+   "no_warning": 0,
+   "top_fails": [
+    [
+     "C2",
+     200
+    ],
+    [
+     "R4 / C1",
+     136
+    ],
+    [
+     "R11",
+     128
+    ]
+   ]
+  },
+  "Samsung 40T": {
+   "n": 200,
+   "no_hard_failure": 0,
+   "meets_every_target": 0,
+   "no_warning": 0,
+   "top_fails": [
+    [
+     "C5",
+     200
+    ],
+    [
+     "R6",
+     152
+    ],
+    [
+     "R12",
+     120
+    ]
+   ]
+  },
+  "Molicel P30B": {
+   "n": 200,
+   "no_hard_failure": 1,
+   "meets_every_target": 1,
+   "no_warning": 0,
+   "top_fails": [
+    [
+     "R4 / C1",
+     128
+    ],
+    [
+     "R11",
+     96
+    ],
+    [
+     "R7",
+     96
+    ]
+   ]
+  },
+  "Molicel P45B": {
+   "n": 200,
+   "no_hard_failure": 0,
+   "meets_every_target": 0,
+   "no_warning": 0,
+   "top_fails": [
+    [
+     "R6",
+     152
+    ],
+    [
+     "R12",
+     128
+    ],
+    [
+     "R7",
+     123
+    ]
+   ]
+  },
+  "Molicel P50B": {
+   "n": 200,
+   "no_hard_failure": 0,
+   "meets_every_target": 0,
+   "no_warning": 0,
+   "top_fails": [
+    [
+     "R7",
+     161
+    ],
+    [
+     "R6",
+     152
+    ],
+    [
+     "R12",
+     128
+    ]
+   ]
+  }
+ },
+ "drop_one_rule_640": {
+  "R11": {
+   "no_hard_failure": 15,
+   "meets_every_target": 11
+  },
+  "R6": {
+   "no_hard_failure": 9,
+   "meets_every_target": 5
+  },
+  "C2": {
+   "no_hard_failure": 8,
+   "meets_every_target": 3
+  },
+  "R7": {
+   "no_hard_failure": 8,
+   "meets_every_target": 4
+  },
+  "C5": {
+   "no_hard_failure": 7,
+   "meets_every_target": 3
+  },
+  "C9": {
+   "no_hard_failure": 7,
+   "meets_every_target": 3
+  },
+  "R12": {
+   "no_hard_failure": 7,
+   "meets_every_target": 3
+  },
+  "R3 / C1": {
+   "no_hard_failure": 7,
+   "meets_every_target": 3
+  },
+  "R4 / C1": {
+   "no_hard_failure": 7,
+   "meets_every_target": 3
+  },
+  "R5": {
+   "no_hard_failure": 7,
+   "meets_every_target": 3
+  }
+ },
+ "near_miss_640": {
+  "fail_exactly_one_rule": 12,
+  "by_rule": {
+   "R11": 8,
+   "R6": 2,
+   "R7": 1,
+   "C2": 1
+  },
+  "fail_two_rules": 51,
+  "closest": [
+   {
+    "label": "4S5P Samsung 30Q, Cu-Ni busbar, passive balancing, liquid cold plates",
+    "rule": "C2",
+    "by": "",
+    "inr": 18406,
+    "mass_g": 1464
+   },
+   {
+    "label": "4S4P Molicel P28A, Ni busbar, passive balancing, liquid + foam + PCM (47 C)",
+    "rule": "R11",
+    "by": "",
+    "inr": 15295,
+    "mass_g": 1284
+   },
+   {
+    "label": "4S4P Molicel P28A, Ni busbar, passive balancing, liquid + foam + PCM (47 C), low-loss BMS",
+    "rule": "R11",
+    "by": "",
+    "inr": 16055,
+    "mass_g": 1294
+   },
+   {
+    "label": "4S4P Molicel P28A, Cu-Ni busbar, passive balancing, liquid + foam + PCM (47 C)",
+    "rule": "R11",
+    "by": "",
+    "inr": 16150,
+    "mass_g": 1309
+   },
+   {
+    "label": "4S4P Molicel P28A, Ni busbar, active balancing, liquid + foam + PCM (47 C)",
+    "rule": "R11",
+    "by": "",
+    "inr": 16530,
+    "mass_g": 1299
+   },
+   {
+    "label": "4S4P Molicel P28A, Cu-Ni busbar, passive balancing, liquid + foam + PCM (47 C), low-loss BMS",
+    "rule": "R11",
+    "by": "",
+    "inr": 16910,
+    "mass_g": 1319
+   },
+   {
+    "label": "4S4P Molicel P28A, Ni busbar, active balancing, liquid + foam + PCM (47 C), low-loss BMS",
+    "rule": "R11",
+    "by": "",
+    "inr": 17290,
+    "mass_g": 1309
+   },
+   {
+    "label": "4S4P Molicel P28A, Cu-Ni busbar, active balancing, liquid + foam + PCM (47 C)",
+    "rule": "R11",
+    "by": "",
+    "inr": 17385,
+    "mass_g": 1324
+   },
+   {
+    "label": "4S4P Molicel P28A, Cu-Ni busbar, active balancing, liquid + foam + PCM (47 C), low-loss BMS",
+    "rule": "R11",
+    "by": "",
+    "inr": 18145,
+    "mass_g": 1334
+   },
+   {
+    "label": "4S5P Molicel P28A, Ni busbar, passive balancing, liquid + foam + PCM (47 C)",
+    "rule": "R6",
+    "by": "46 g over 1.5 kg",
+    "inr": 18169,
+    "mass_g": 1546
+   },
+   {
+    "label": "4S5P Molicel P28A, Ni busbar, passive balancing, liquid + foam + PCM (47 C), low-loss BMS",
+    "rule": "R6",
+    "by": "56 g over 1.5 kg",
+    "inr": 18929,
+    "mass_g": 1556
+   },
+   {
+    "label": "4S5P Molicel P28A, Cu-Ni busbar, active balancing, liquid cold plates, low-loss BMS",
+    "rule": "R7",
+    "by": "₹451 over ₹19,000",
+    "inr": 19451,
+    "mass_g": 1449
+   }
+  ]
+ }
+}

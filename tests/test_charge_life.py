@@ -88,3 +88,21 @@ def test_plate_literature_check_is_consistent():
     assert p["indicative_W_per_K"]["top+bottom"] < g["under 60 C, coolant +5"]
     fb = p["fallback_at_top_bottom_indicative"]["coolant +2"]
     assert fb["peak"] <= 57.0 + 1e-6 and fb["Wh"] >= 100
+
+
+def test_propagation_screen_results():
+    """Body heat alone does not propagate; the vent-path threshold is a few kJ on one neighbour."""
+    import json
+    here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    r = json.load(open(os.path.join(here, "results_propagation_screening.json")))
+    assert r["summary"]["n_cases"] == 36 and r["summary"]["n_propagate"] == 0 and r["summary"]["worst_margin_K"] > 0
+    th = [v["ejecta_on_one_neighbour_kJ"] for v in r["vent_requirement"]["thresholds"].values()]
+    assert 1.0 < min(th) < max(th) < 20.0
+
+def test_propagation_screen_physics():
+    import importlib.util
+    here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    spec = importlib.util.spec_from_file_location("ps", os.path.join(here, "propagation_screening_study.py")); ps = importlib.util.module_from_spec(spec); spec.loader.exec_module(ps)
+    a = ps.screen(10.7, 0.3, 8.0, t_end=300.0); bb = ps.screen(10.7, 0.3, 25.0, t_end=300.0); c = ps.screen(10.7, 1.0, 25.0, t_end=300.0)
+    assert a["peak_neighbour_C"] < bb["peak_neighbour_C"] < c["peak_neighbour_C"]          # more body heat, more coupling -> hotter neighbour
+    assert ps.screen(10.7, 0.3, 14.6, t_end=600.0, ejecta_on_nb_kJ=15.0)["propagates"]         # a direct ejecta hit can propagate

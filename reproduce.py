@@ -63,6 +63,10 @@ SCRIPTS = [  # (what, script, file it writes, slow?) -- run in a temporary folde
     ("charge and life: thermally coupled CC-CV with the BMS charge window, Arrhenius duty-cycle life (13 Dec)", "charge_life_study.py", "results_charge_life.json", False),
     ("system scope: R6 / R7 with the module carrying its own cooling loop, all 640 designs (13 Dec)", "system_scope_study.py", "results_system_scope.json", False),
     ("literature checks: charge model vs P28A data sheet, plate conductance vs a measured 18650 cooling coefficient, ageing Ea (13 Dec)", "literature_checks_study.py", "results_literature_checks.json", False),
+    ("thermal-propagation screening: one cell in runaway (NASA FTRC 18650 heat), 20-cell network, vent-path threshold (13 Dec)", "propagation_screening_study.py", "results_propagation_screening.json", False),
+    ("widened search (+ Molicel P30B, P45B, P50B, 7 in parallel), drop-one-rule and near misses (13 Dec)", "search_extended_study.py", "results_search_extended.json", False),
+    ("why few of 640 qualify: the same verdicts as an engineering cascade, one design family survives (13 Dec)", "search_explained_study.py", "results_search_explained.json", False),
+    ("six public datasets (LG HG2, Molicel P42A, Panasonic 18650PF, Samsung 20R, NASA randomized usage, TUM VTC5A): cell model, R(T), heat, spread, ageing Ea (13 Dec; raw data optional)", "public_datasets_study.py", "results_public_datasets.json", True),
     ("bench calibration impact: pre-bench vs calib.json, cp / Q / R25 / OCV variants", "calibration_impact_study.py", "results_calibration_impact.json", True),
 ]
 NODE_TESTS = ["test_parity.js", "test_parity_lfp.js", "test_parity_finder.js", "test_parity_decision.js", "test_parity_chargelife.js"]
