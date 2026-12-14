@@ -21,8 +21,8 @@
 - **India, joint check.** The per-city "current %" was heat-only. Checked together with 480 s and 100 Wh, the record day leaves 7 of 17 cities with no workable current (Raipur 47.9 °C: 59.7 % keeps 56.1 °C but gives 81.5 Wh). `india_joint_study.py`, `results_india_joint.json`.
 - **Statistics at the design basis.** R-B vs R-C paired at 10.7 W/K: 33–0 under 60 °C, 79–0 for the 3 °C margin (`results_paired_10p7.json`).
 - **Challenger studies (engine, calib.json and verdicts unchanged; [`docs/RESEARCH_LOG.md`](docs/RESEARCH_LOG.md) section 5).**
-  - 2RC vs 1RC, on the bench T4 tables and on a public HPPC test (Panasonic 18650PF): 2RC is not clearly better, so 1RC stays.
-  - Bench posterior (bootstrap, `calib_posterior.json`): the published 53 % stays.
+  - 2RC vs 1RC, on the bench T4 tables and on a public HPPC test (Panasonic 18650PF): 1RC confirmed, because a 2RC branch adds < 20 % on unseen pulses.
+  - Bench posterior (bootstrap, `calib_posterior.json`): 48–73 % by centre; the published 53 % stands.
   - Stanford measured parallel strings: a ladder network predicts held-out modules within 0.6 percentage points. The engine's independent-branch factor holds only if R-B's busbar takes its terminals from opposite ends; this is now a stated layout requirement.
   - FMI 2.0 FMU: matches the engine in FMPy with 0 difference.
   - BPX-style export: not BPX-compliant, and not claimed.

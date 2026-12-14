@@ -1266,6 +1266,15 @@ tbody tr:hover td{background:rgba(34,211,238,.035)}
   <div class="tiles" id="ds_tiles" style="margin-bottom:18px"></div>
   <div class="panel ecker" style="margin-bottom:18px"><div class="ph"><h3>Seventh dataset: Ecker 2015, Kokam 7.5 Ah pouch (RWTH Aachen)</h3><span class="sub">results_ecker.json · datasets/ecker_check.py</span></div>
     <p class="sub" style="margin:0;max-width:96ch">Fitted on the 1C discharge, scored on the 5C discharge it never saw: the cutoff comes at <b>735 s predicted against 706 s measured (+4.1 %)</b>; voltage error 18 mV RMS on the fit and 115 mV RMS on the held-out 5C run (the model reads high, by 72 mV on average). At five times the fitted current the runtime still holds; the voltage error shows where a single-resistance model stops being enough.</p></div>
+  <div class="panel" id="challengers" style="margin-bottom:18px"><div class="ph"><h3>Further checks, 14 Dec 2026: other models and measured data</h3><span class="sub">docs/RESEARCH_LOG.md section 5 · results_*.json</span></div>
+    <p class="sub" style="margin:0 0 8px;max-width:96ch">Each check was set up to try to beat our default model, with its pass rule written down before it ran. All of them confirm the engine, calib.json and every verdict, and one gives a layout rule for R-B's busbar.</p>
+    <div class="scroll"><table class="dtab"><tr><th>Check</th><th>Data</th><th>Result</th><th>What it confirms</th></tr>
+      <tr><td>Second RC branch (2RC vs 1RC)</td><td>Our bench pulses (T4), and a public HPPC test (Panasonic 18650PF, Wisconsin)</td><td>On unseen pulses a 2RC branch adds less than our pre-set 20 % accuracy gain</td><td><b>1RC confirmed</b>: the simpler model is enough</td></tr>
+      <tr><td>Bench posterior</td><td>Bootstrap of the bench report tables (T1–T5)</td><td>Hot days that keep 3 °C: 48–73 %, depending on whether the tables or calib.json set the centre</td><td><b>The published 53 % stands.</b> Bench noise moves the peak by under 0.4 K.</td></tr>
+      <tr><td>Parallel current sharing, measured</td><td>Stanford, 6 four-cell ladder modules (Piombo et al. 2024, CC BY 4.0)</td><td>The ladder model predicts the held-out modules within 0.6 percentage points</td><td><b>R-B's busbar takes its terminals from opposite ends</b>: f ≈ 1.09, inside the 1.177 we use (one-side terminals would give 1.47)</td></tr>
+      <tr><td>FMI 2.0 FMU export</td><td>Engine, run in FMPy</td><td>0 difference from the engine, also in a separate Python</td><td>The module model plugs into co-simulation tools</td></tr>
+      <tr><td>BPX-style parameter file</td><td>P28A values in BPX field names, plus an ECM block</td><td>Loaded back into the engine, it gives an identical run. PyBaMM's own ECM agrees within 0.18 K and 1.06 mV.</td><td>Parameters can be exchanged with other battery tools</td></tr>
+    </table></div></div>
   <div class="panel" style="margin-bottom:18px">
     <div class="ph"><h3>Replay: model vs measurement on data it never saw</h3><span class="sub" id="ds_src"></span></div>
     <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px" role="tablist" aria-label="Which replay">
