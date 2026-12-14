@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BESS-Twin: 10-minute user test</title>
+<link rel="icon" href="data:,">
 <style>
   :root { --blue:#1A5FB4; --ink:#14213d; --mut:#5b6475; --ok:#1e7b4f; --bg:#f6f8fb; --line:#d9e0ea; }
   * { box-sizing:border-box; }
@@ -30,6 +31,17 @@
   .likert { display:flex; gap:6px; flex-wrap:wrap; }
   .likert label { border:1px solid var(--line); border-radius:8px; padding:6px 12px; cursor:pointer; }
   small { color:var(--mut); }
+
+  /* dark theme, matching the rest of BESS-Twin */
+  :root { --blue:#22D3EE; --ink:#E6EEF8; --mut:#9FB3CC; --ok:#34D399; --bg:#08111F; --line:#1F3250; }
+  .card { background:#0D182A; }
+  .how { background:#0F2036; }
+  .step { background:#0E7490; }
+  .pri { background:linear-gradient(90deg,#14B8A6,#22D3EE); color:#04121A; }
+  .sec { background:#12263F; color:#7DD3FC; }
+  textarea, select, input[type=text] { background:#0A1424; color:var(--ink); }
+  label.opt:hover { border-color:#22D3EE; }
+  a { color:#7DD3FC; }
 </style>
 </head>
 <body>

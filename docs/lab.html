@@ -1722,8 +1722,8 @@ window.BESS_XC = {"note":"Cross-checks of the BESS-Twin lumped model. None of th
 const B = window.BESS, XC = window.BESS_XC || null;
 if (window.BESS_BENCH_CAL && !/[?&]cal=none(&|$)/.test(location.search)) B.loadCalibration(window.BESS_BENCH_CAL.values, window.BESS_BENCH_CAL.file);   // bench-calibrated start (calib.json, cell B-02), as in the Studio
 // Cooling basis, shared with the Studio and the Quick Checker: 10.7 W/K design basis (3D FEM, deck headline) by default,
-// 12.5 W/K optimistic with ?basis=12.5 or the Studio's switch (remembered in this browser). The G slider multiplies this basis.
-const BASIS = (() => { let v = new URLSearchParams(location.search).get("basis"); if (!v) { try { v = localStorage.getItem("bess_basis"); } catch (e) {} } return v === "12.5" ? "12.5" : "10.7"; })();
+// 12.5 W/K optimistic with ?basis=12.5. The G slider multiplies this basis.
+const BASIS = (() => { const v = new URLSearchParams(location.search).get("basis"); return v === "12.5" ? "12.5" : "10.7"; })();
 const G_BASIS = BASIS === "10.7" ? 10.7 : 12.5;
 B.P.cool_scale = G_BASIS / 12.5;
 { const _lc = B.loadCalibration; B.loadCalibration = (o, src) => { _lc(o, src); B.P.cool_scale = G_BASIS / 12.5; }; }
@@ -1757,9 +1757,9 @@ function ripple(e) {
 document.querySelectorAll(".tb,.run").forEach(b => b.addEventListener("pointerdown", ripple));
 const pres = $("presets");
 Object.keys(PRESETS).forEach(n => { const b = document.createElement("button"); b.className = "chip cellbtn"; b.type = "button"; b.dataset.p = n;
-  try { const d = B.build(PRESETS[n], B.DEFAULT_MISSION), r = B.sim(d, B.missionProfile(d.mission), 40, {dt: 0.5, temp_stop: false}), head = d.T_MAX - r.Thot_max;
+  try { const [d, r] = withG(() => { const d = B.build(PRESETS[n], B.DEFAULT_MISSION); return [d, B.sim(d, B.missionProfile(d.mission), 40, {dt: 0.25, temp_stop: false})]; }), head = d.T_MAX - r.Thot_max;
     b.classList.add(head >= B.MARGIN_K ? "ok" : head > 0 ? "mid" : "bad"); b.style.setProperty("--lvl", Math.max(6, Math.min(100, head / 6 * 100)) + "%");
-    b.innerHTML = `${n}<small>${head > 0 ? head.toFixed(1) + " K left" : "over 60 °C"}</small>`; b.title = `${n}: hot-day peak ${r.Thot_max.toFixed(1)} °C at 40 °C ambient; the fill is the headroom to 60 °C (full = 6 K)`; }
+    b.innerHTML = `${n}<small>${head > 0 ? head.toFixed(1) + " °C spare" : "over 60 °C"}</small>`; b.title = `${n}: hot-day peak ${r.Thot_max.toFixed(1)} °C at 40 °C ambient; the fill is the headroom to 60 °C (full = 6 K)`; }
   catch (e) { b.textContent = n; } b.onclick = () => { S.preset = n; S.cfg = Object.assign({}, PRESETS[n]); syncForm(); rebuild(); runMission(); }; pres.appendChild(b); });
 B.SEARCH_CELLS.concat(Object.keys(B.CELLS).filter(c => !B.SEARCH_CELLS.includes(c))).forEach(c => $("s-cell").add(new Option(c, c)));
 [[4, 4], [4, 5], [4, 6], [4, 3]].forEach(([s, p]) => $("s-layout").add(new Option(`${s}S${p}P · ${s * p} cells`, `${s},${p}`)));
@@ -2325,7 +2325,7 @@ function makeScene() {
   // adaptive quality: if frames are slow, drop resolution, then shadows
   let slow = 0;
   function perf(ms) { if (ms > 45 && ms < 1000) slow++; else slow = Math.max(0, slow - 1); if (slow > 12) { slow = 0; if (DPR > 1) { DPR = 1; renderer.setPixelRatio(1); resize(); } else if (renderer.shadowMap.enabled) { renderer.shadowMap.enabled = false; scene.traverse(o => { if (o.material) o.material.needsUpdate = true; }); } } }
-  function resize() { const r = cv.getBoundingClientRect(); if (r.width < 2 || r.height < 2) return; renderer.setSize(r.width, r.height, false); cam.aspect = r.width / Math.max(1, r.height); cam.updateProjectionMatrix(); const old = FIT.r; computeFit(); if (old && FIT.r && Math.abs(FIT.r - old) > 1) { const k = FIT.r / old; orb.r *= k; if (orb.goal) orb.goal.r *= k; } renderer.shadowMap.needsUpdate = true; kick(); }
+  let lastWH = ""; function resize() { const r = cv.getBoundingClientRect(); if (r.width < 2 || r.height < 2) return; const wh = Math.round(r.width) + "x" + Math.round(r.height) + "@" + DPR; if (wh === lastWH) { dirty = Math.max(dirty, 1); return; } lastWH = wh; renderer.setSize(r.width, r.height, false); cam.aspect = r.width / Math.max(1, r.height); cam.updateProjectionMatrix(); const old = FIT.r; computeFit(); if (old && FIT.r && Math.abs(FIT.r - old) > 1) { const k = FIT.r / old; orb.r *= k; if (orb.goal) orb.goal.r *= k; } renderer.shadowMap.needsUpdate = true; kick(); }
   new ResizeObserver(() => { resize(); drawStrip(); }).observe(cv);
   build(); FIT.r = 0; resize(); orb.r = FIT.r; orb.target.set(0, FIT.cy + FIT.rad * .2, 0);
   if (!REDUCED) { orb.theta = 2.2; orb.phi = .5; orb.r = FIT.r * 2.3; orb.goal = {theta: .78, phi: 1.02, r: FIT.r, target: new T.Vector3(0, FIT.cy + FIT.rad * .2, 0)}; }

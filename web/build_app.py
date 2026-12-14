@@ -9,8 +9,9 @@ import os, re, gzip, base64
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 BRIDGE = r"""<script>
 // Inside the one-page site: links to the other tools switch tabs instead of loading a missing file.
+(function () { try { var A = CanvasRenderingContext2D.prototype.arc; CanvasRenderingContext2D.prototype.arc = function (x, y, r, a, b, c) { return A.call(this, x, y, Math.max(0, r || 0), a, b, c); }; var G = CanvasRenderingContext2D.prototype.createRadialGradient; CanvasRenderingContext2D.prototype.createRadialGradient = function (x0, y0, r0, x1, y1, r1) { return G.call(this, x0, y0, Math.max(0, r0 || 0), x1, y1, Math.max(0, r1 || 0)); }; } catch (e) {} })();
 (function () { if (window.parent === window) return; document.documentElement.classList.add("in-app");
-  function go(u) { var m = String(u).match(/^(?:\.\/|(studio|checker|lab|index)\.html)(?:\?[^#]*)?(#.*)?$/); if (!m) return false;
+  function go(u) { var m = String(u).match(/^(?:\.\/|(studio|checker|lab|usertest|index)\.html)(?:\?[^#]*)?(#.*)?$/); if (!m) return false;
     parent.postMessage({bessApp: (m[1] === "index" || !m[1]) ? "studio" : m[1], hash: m[2] || ""}, "*"); return true; }
   window.__bessGo = function (u) { if (!go(u)) location.href = u; };
   document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("a[href]"); if (!a) return;
@@ -18,7 +19,12 @@ BRIDGE = r"""<script>
     if (go(h)) { e.preventDefault(); e.stopPropagation(); return; }
     // in-page anchors: a srcdoc page would resolve "#x" against the outer page, so move the fragment by hand
     if (h.charAt(0) === "#" && !e.defaultPrevented && a.target !== "_blank") { e.preventDefault(); if (location.hash !== h) location.hash = h; else { var t = document.getElementById(h.slice(1)); if (t) t.scrollIntoView(); } } }, true);
-  addEventListener("message", function (e) { if (!e.data) return; if (e.data.bessSetHash) location.hash = e.data.bessSetHash; if ("bessVisible" in e.data) window.__bessHidden = !e.data.bessVisible; });
+  addEventListener("message", function (e) { if (!e.data) return; if (e.data.bessSetHash) location.hash = e.data.bessSetHash; if ("bessVisible" in e.data) { window.__bessHidden = !e.data.bessVisible; if (!window.__bessHidden && __rq.length) { var q = __rq; __rq = []; q.forEach(function (cb) { if (cb) __raf(cb); }); } } });
+  // a page behind another tab draws nothing: its animation frames wait until it is shown again
+  try { window.__bessHidden = !!(window.frameElement && !window.frameElement.classList.contains("on")); } catch (e) {}
+  var __raf = window.requestAnimationFrame.bind(window), __caf = window.cancelAnimationFrame.bind(window), __rq = [];
+  window.requestAnimationFrame = function (cb) { if (window.__bessHidden) { __rq.push(cb); return -__rq.length; } return __raf(cb); };
+  window.cancelAnimationFrame = function (id) { if (id < 0) __rq[-id - 1] = null; else __caf(id); };
 })();
 </script>"""
 LINKS = {"studio.html": "#app-studio", "./": "#app-studio", "checker.html": "#app-checker", "lab.html": "#app-lab"}
@@ -79,7 +85,7 @@ def fill_home(out):
 def main():
     shell = open(os.path.join(HERE, "app_src.html"), encoding="utf-8").read()
     blocks = "\n".join(f'<script type="application/octet-stream" id="pg-{n}">{pack(os.path.join(ROOT, "docs", f))}</script>'
-                       for n, f in (("studio", "studio.html"), ("checker", "checker.html"), ("lab", "lab.html")))
+                       for n, f in (("studio", "studio.html"), ("checker", "checker.html"), ("lab", "lab.html"), ("usertest", "usertest.html")))
     assert shell.count("<!--PAGES-->") == 1
     out = shell.replace("<!--PAGES-->", blocks)
     FD = os.path.join(HERE, "vendor", "fonts")

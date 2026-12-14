@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head><script>(function(){var P=CanvasRenderingContext2D.prototype,a=P.arc,r=P.createRadialGradient;P.arc=function(x,y,R,s,e,c){return a.call(this,x,y,Math.max(0,R),s,e,c)};P.createRadialGradient=function(x0,y0,r0,x1,y1,r1){return r.call(this,x0,y0,Math.max(0,r0),x1,y1,Math.max(0,r1))};})();</script>
+
 <meta charset="utf-8">
 <link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -351,7 +352,8 @@ nav.mainnav a:hover,nav.mainnav summary:hover,nav.mainnav details[open] summary{
 .vpread b{font:500 15px var(--mono);color:#fff;margin-left:4px;display:inline-block;min-width:4.2em;text-align:right}
 .vpread .stop{color:#f0c987}
 .rvside{display:flex;flex-direction:column;gap:10px}
-.herofind{border:1px solid var(--rule);background:var(--panel);border-radius:12px;padding:12px 16px;margin:0;max-width:none}
+.rvleft{display:flex;flex-direction:column;gap:14px;min-width:0}.rvleft>.panel{margin:0}
+.herofind{border:1px solid var(--rule);background:var(--panel);border-radius:12px;padding:12px 16px;margin:0;max-width:none;min-height:300px}
 .herofind .hfbig{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .herofind .n0{font:600 60px/1 var(--disp);color:var(--ink)}
 .herofind .n0.zero{color:var(--crit)} .herofind .n0.some{color:var(--good)}
@@ -363,6 +365,8 @@ nav.mainnav a:hover,nav.mainnav summary:hover,nav.mainnav details[open] summary{
 .herofind .hfst{font-size:13px;margin-top:6px}
 .rvacts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .rvacts .btn{min-height:46px;width:100%}
+.rvacts .btn{min-height:42px;white-space:nowrap;font-size:14.5px;padding-inline:10px}.rvacts .btn:nth-child(3){grid-column:1/-1}
+@media(min-width:1101px){.rv{align-items:stretch}.rvside>.insp{flex:1 1 auto}.rvleft .vp{flex:1 1 auto;height:auto;min-height:clamp(400px,calc(100vh - 300px),640px)}}
 .rvchart{padding:10px 12px}
 .rvfig{min-height:210px}
 .rvlow{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(330px,1fr);gap:14px;margin-top:14px;align-items:start}
@@ -483,7 +487,7 @@ a{color:var(--rose)}
 nav a.lablink{color:#fff;background:linear-gradient(135deg,#087E83,#1E63B8);border-radius:9px;margin-left:6px;font-weight:600;transition:transform .18s cubic-bezier(.2,.8,.2,1),filter .2s}
 nav a.lablink:hover,nav a.lablink:focus-visible{color:#fff;background:linear-gradient(135deg,#0A9399,#2A74CC);transform:translateY(-1px)}
 nav a.lablink .new{font-size:10.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;background:#F5B544;color:#0E2A4A;border-radius:5px;padding:1px 5px;margin-left:6px}
-.vplab{position:absolute;right:12px;bottom:12px;z-index:4;padding:8px 12px;border-radius:9px;background:linear-gradient(135deg,#22D3EE,#14B8A6);color:#04121A;font:600 13px/1 var(--sans);text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.25);transition:transform .18s cubic-bezier(.2,.8,.2,1),filter .2s}
+.vplab{position:absolute;right:12px;bottom:104px;z-index:4;padding:8px 12px;border-radius:9px;background:linear-gradient(135deg,#22D3EE,#14B8A6);color:#04121A;font:600 13px/1 var(--sans);text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.25);transition:transform .18s cubic-bezier(.2,.8,.2,1),filter .2s}
 .vplab:hover{transform:translateY(-2px);filter:brightness(1.07)}
 button,.btn,a.btn{transition:transform .15s cubic-bezier(.2,.8,.2,1),box-shadow .2s,background-color .2s,border-color .2s,color .2s}
 button:not(:disabled):hover{transform:translateY(-1px)}
@@ -537,7 +541,7 @@ h2#lifeh::before{content:"";display:inline-block;width:.92em;height:.92em;margin
 .menu a[href="#life"]::before{content:"";display:inline-block;width:16px;height:16px;margin-right:0;vertical-align:-.12em;background:var(--lgreen,#1A5FB4);-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2012h4l2-5%204%2010%202-5h6%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2012h4l2-5%204%2010%202-5h6%22/%3E%3C/svg%3E") center/contain no-repeat;position:absolute;left:10px;top:11px}
 
 /* ---- judge tour ---- */
-#tourcard{position:fixed;right:18px;bottom:18px;z-index:9999;width:min(400px,calc(100vw - 36px));background:var(--panel);color:var(--ink);border:2px solid var(--blue);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.35);padding:14px 16px 12px;font-size:15px;line-height:1.45}
+#tourcard{position:fixed;right:18px;bottom:18px;transition:left .2s ease,right .2s ease,top .2s ease,bottom .2s ease;z-index:9999;width:min(400px,calc(100vw - 36px));background:var(--panel);color:var(--ink);border:2px solid var(--blue);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.35);padding:14px 16px 12px;font-size:15px;line-height:1.45}
 #tourcard[hidden]{display:none}
 #tourcard .tstep{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
 #tourcard h3{margin:4px 0 6px;font-size:18px}
@@ -547,28 +551,127 @@ h2#lifeh::before{content:"";display:inline-block;width:.92em;height:.92em;margin
 #tourcard .tact{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
 #tourcard .tact .auto{margin-right:auto;font-size:13px;display:flex;align-items:center;gap:6px;color:var(--mute)}
 .tourhi{outline:3px solid var(--blue)!important;outline-offset:4px;border-radius:10px;transition:outline-color .3s}
+html.in-app .mainnav .lablink{display:none}
+
+/* ---- header spacing + active tab as a filled pill ---- */
+header.top .topbar{padding:10px 0 8px;row-gap:8px}
+header.top .brand{align-items:center}
+.basisw{margin-left:14px!important}
+nav.mainnav{margin-left:0!important;width:100%;justify-content:flex-start;gap:6px;padding-top:2px}
+nav.mainnav a,nav.mainnav summary{border-radius:999px;padding:7px 14px;min-height:36px;display:inline-flex;align-items:center}
+nav.mainnav a[aria-current=true]{background:linear-gradient(90deg,#14B8A6,#22D3EE)!important;color:#04121A!important;font-weight:700;box-shadow:0 0 0 1px rgba(34,211,238,.6),0 4px 14px rgba(34,211,238,.35)!important}
+nav.mainnav a[aria-current=true] .nvi{color:#04121A;opacity:1}
+nav.mainnav a.tourlink{border:1px solid rgba(255,255,255,.28)}
+header.top .wrap.topbar{padding-left:16px;padding-right:16px}
+nav.mainnav + #more, header.top #more{margin-left:2px!important}
+header.top #more summary{border-radius:999px}
+
+
+/* ---- More menu: grouped, left-aligned, scrollable ---- */
+header.top #more{position:relative}
+header.top #more .menu{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;width:min(640px,94vw);max-height:min(72vh,620px);overflow:auto;padding:12px;right:0;left:auto;text-align:left;background:#0B1628;border:1px solid #23406A;border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.55);z-index:50}
+header.top #more .mgrp{display:flex;flex-direction:column;gap:2px}
+header.top #more .mh{font:700 11px/1.2 Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#5EEAD4;padding:6px 10px 4px}
+header.top #more .menu a{position:relative;display:flex!important;flex-direction:column;align-items:flex-start!important;justify-content:flex-start!important;text-align:left!important;width:100%;min-height:0!important;padding:8px 10px 8px 34px!important;border-radius:10px!important;font-size:14.5px;color:#E6EEF8;line-height:1.25}
+header.top #more .menu a small{display:block;text-align:left!important;color:#93A9C6;font-size:12px;margin-top:2px;line-height:1.3}
+header.top #more .menu a:hover{background:rgba(34,211,238,.12)!important}
+header.top #more .menu a::before{position:absolute;left:10px;top:10px;width:15px;height:15px}
+header.top #more .menu a:not([href="#target"]):not([href="#design"]):not([href="#compare"]):not([href="#confidence"]):not([href="#pack"]):not([href="#space"]):not([href="#ai"]):not([href="#india"]):not(#tochecker):not([href="#passport"]):not([href="#ais"]):not([href="#life"])::before{content:"";width:8px;height:8px;left:14px;top:14px;border-radius:50%;background:#22D3EE}
+@media (max-width:760px){header.top #more .menu{position:fixed;left:8px;right:8px;top:96px;width:auto;grid-template-columns:1fr;max-height:calc(100vh - 110px)}}
+
+
+/* ===== Home colour scheme: deep navy, cyan and teal accents (same as the Home page); PASS / MARGINAL / FAIL colours unchanged ===== */
+:root{--bg:#070C14;--panel:#0F1A2B;--panel2:#13233A;--rule:#1E3150;--ink:#E8F0FB;--mute:#9FB3CF;--dim:#7F95B3;
+--rose:#22D3EE;--blue:#14B8A6;--sky:#22D3EE;--green:#14B8A6;--green2:#22D3EE;--lgreen:#22D3EE;--teal:#14B8A6;--act:#14B8A6;--act2:#22D3EE;--navy:#0B1424;--deep:#04080F}
+html{background:#070C14}
+body{background:radial-gradient(1200px 600px at 85% -10%,rgba(34,211,238,.10),transparent 60%),radial-gradient(900px 500px at -10% 10%,rgba(20,184,166,.08),transparent 60%),#070C14!important;color:var(--ink)}
+header.top{background:rgba(9,16,28,.92)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #1E3150!important;box-shadow:0 2px 14px rgba(0,0,0,.5)!important}
+.panel,.mbar,.herofind,.tgcount>div,.hc,.ppcard,.selbox{background:#0F1A2B;border-color:#1E3150}
+.mbar{background:linear-gradient(180deg,#112036,#0F1A2B)!important}
+section.band{border-color:#1E3150}
+input,select,.unit{background:#0B1424!important;border-color:#2A4268!important}
+.btn{background:#13233A;border-color:#2A4268;color:var(--ink)}.btn:hover{border-color:#22D3EE}
+.btn.pri,.btn.pri:disabled{background:linear-gradient(90deg,#14B8A6,#22D3EE)!important;border-color:transparent!important;color:#04121A!important}
+.btn.pri:hover{filter:brightness(1.08)}
+.chips button,.seg button{border-color:#2A4268}
+.chips button[aria-pressed=true],.seg button[aria-pressed=true]{background:linear-gradient(90deg,#14B8A6,#22D3EE)!important;border-color:transparent!important;color:#04121A!important}
+.vptools button[aria-pressed=true]{background:#22D3EE!important;color:#04121A!important;border-color:#22D3EE!important}
+.vp{background:radial-gradient(120% 90% at 50% 35%,#16304F 0%,#0C1A2E 58%,#070C14 100%)!important;border:1px solid #1E3150!important}
+.herofind{border-top:3px solid #22D3EE}
+.insp .why{border-left-color:#22D3EE;background:#0E2433}
+.tip{background:#0F1A2B;border-color:#2A4268}
+a{color:#22D3EE}
+:focus-visible{outline-color:#22D3EE!important}
+.tourhi{outline-color:#22D3EE!important}
+#tourcard{border-color:#22D3EE!important;background:#0F1A2B!important;box-shadow:0 14px 40px rgba(0,0,0,.55),0 0 0 1px rgba(34,211,238,.15)}
+#tourcard .tstep{color:#22D3EE}
+#tourcard .tbar i{background:linear-gradient(90deg,#14B8A6,#22D3EE)}
+/* auto-play countdown: a thin line that fills until the next step */
+#tourcard .tnextw{display:flex;align-items:center;gap:10px;margin:-2px 0 10px}#tourcard .tnext{flex:1;height:6px;border-radius:3px;background:rgba(34,211,238,.14);overflow:hidden}#tourcard .tnextt{font:600 12px var(--sans);color:#9FE8F5;white-space:nowrap;min-width:9.5em;text-align:right;font-variant-numeric:tabular-nums}
+#tourcard .tnext i{display:block;height:100%;width:0;background:linear-gradient(90deg,#14B8A6,#22D3EE);border-radius:3px}
+
+/* default view: the same module drawing as the Home page (glass lid, coolant in/out, per-cell colour, heat glow) */
+.v3iso{position:absolute;left:8px;right:236px;top:84px;bottom:96px;width:auto;height:auto;pointer-events:none;overflow:visible}
+@media(max-width:700px){.v3iso{left:6px;right:6px;top:168px;bottom:150px}
+  .vp .vptools{top:86px!important;bottom:auto!important;left:10px!important;right:10px!important;max-width:none!important;justify-content:flex-start}
+  .vp .vptools button{min-height:30px;min-width:30px;padding:0 8px;font-size:12.5px}
+  .vp{height:min(78vh,600px)!important}}
+
+#tourcard .tmodew{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#tourcard .tmode{display:inline-flex;border:1px solid #2A4268;border-radius:999px;padding:2px;background:#0B1424}
+#tourcard .tmode button{font:600 11.5px var(--sans);color:#9FB3CF;background:transparent;border:0;border-radius:999px;padding:4px 10px;cursor:pointer}
+#tourcard .tmode button[aria-pressed=true]{background:linear-gradient(90deg,#14B8A6,#22D3EE);color:#04121A}
+h2#strh::before{content:"";display:inline-block;width:.92em;height:.92em;margin-right:.4em;vertical-align:-.12em;background:var(--lgreen,#22D3EE);-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%203h6%22%2F%3E%3Cpath%20d%3D%22M10%203v6L4.5%2019a1.5%201.5%200%200%200%201.3%202h12.4a1.5%201.5%200%200%200%201.3-2L14%209V3%22%2F%3E%3Cpath%20d%3D%22M7%2015h10%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%203h6%22%2F%3E%3Cpath%20d%3D%22M10%203v6L4.5%2019a1.5%201.5%200%200%200%201.3%202h12.4a1.5%201.5%200%200%200%201.3-2L14%209V3%22%2F%3E%3Cpath%20d%3D%22M7%2015h10%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+h2#clh::before{content:"";display:inline-block;width:.92em;height:.92em;margin-right:.4em;vertical-align:-.12em;background:var(--lgreen,#22D3EE);-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%222%22%20y%3D%227%22%20width%3D%2217%22%20height%3D%2210%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M22%2011v2%22%2F%3E%3Cpath%20d%3D%22M11%208.5%208.5%2012h4L10%2015.5%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%222%22%20y%3D%227%22%20width%3D%2217%22%20height%3D%2210%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M22%2011v2%22%2F%3E%3Cpath%20d%3D%22M11%208.5%208.5%2012h4L10%2015.5%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+h2#dsh::before{content:"";display:inline-block;width:.92em;height:.92em;margin-right:.4em;vertical-align:-.12em;background:var(--lgreen,#22D3EE);-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cellipse%20cx%3D%2212%22%20cy%3D%225%22%20rx%3D%228%22%20ry%3D%223%22%2F%3E%3Cpath%20d%3D%22M4%205v14c0%201.7%203.6%203%208%203s8-1.3%208-3V5%22%2F%3E%3Cpath%20d%3D%22M4%2012c0%201.7%203.6%203%208%203s8-1.3%208-3%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cellipse%20cx%3D%2212%22%20cy%3D%225%22%20rx%3D%228%22%20ry%3D%223%22%2F%3E%3Cpath%20d%3D%22M4%205v14c0%201.7%203.6%203%208%203s8-1.3%208-3V5%22%2F%3E%3Cpath%20d%3D%22M4%2012c0%201.7%203.6%203%208%203s8-1.3%208-3%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+h2#mineh::before{content:"";display:inline-block;width:.92em;height:.92em;margin-right:.4em;vertical-align:-.12em;background:var(--lgreen,#22D3EE);-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203v12%22%2F%3E%3Cpath%20d%3D%22m7%208%205-5%205%205%22%2F%3E%3Cpath%20d%3D%22M5%2015v4a2%202%200%200%200%202%202h10a2%202%200%200%200%202-2v-4%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203v12%22%2F%3E%3Cpath%20d%3D%22m7%208%205-5%205%205%22%2F%3E%3Cpath%20d%3D%22M5%2015v4a2%202%200%200%200%202%202h10a2%202%200%200%200%202-2v-4%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+
+/* ===== design polish: one rhythm for every section ===== */
+.band{padding-block:clamp(36px,4.5vw,64px)!important}
+section.band>.wrap>h2,section>.wrap>h2,.review h2{letter-spacing:-.01em}
+section.band>.wrap>h2::after,#evidence h2::after{content:"";display:block;width:56px;height:3px;margin-top:10px;border-radius:2px;background:linear-gradient(90deg,#14B8A6,#22D3EE)}
+.lede{color:#AFC2DA!important;line-height:1.6}
+.panel{border-radius:14px!important;border-color:#1E3150!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.03),0 10px 28px rgba(0,0,0,.28)!important}
+.panel h3,.ph h3{color:#F1F6FD;letter-spacing:.005em}
+th{color:#8FA6C4!important;font-size:12px!important;text-transform:uppercase;letter-spacing:.05em;border-bottom-color:#22385A!important}
+td{border-bottom-color:#172A45!important}
+tbody tr:hover td{background:rgba(34,211,238,.035)}
+.tiles>*{border-radius:12px!important}
+
+/* on long steps the card steps aside: 5 s visible, 10 s out of the way (a small pill keeps the countdown), back for the last 5 s */
+#tourcard{transition:opacity .35s ease,transform .35s ease,left .2s ease,right .2s ease,top .2s ease,bottom .2s ease}
+#tourcard.tmin{opacity:0;transform:translateY(24px) scale(.98);pointer-events:none}
+#tourpill{position:fixed;right:18px;bottom:18px;z-index:9999;display:flex;align-items:center;gap:10px;padding:9px 14px;border-radius:999px;border:1px solid #22D3EE;background:rgba(11,22,40,.95);color:#CFFAFE;font:600 13px var(--sans);box-shadow:0 10px 30px rgba(0,0,0,.5);cursor:pointer}
+#tourpill[hidden]{display:none}
+#tourpill b{color:#04121A;background:linear-gradient(90deg,#14B8A6,#22D3EE);border-radius:999px;padding:3px 10px;font-size:12px}
+#tourpill .pdot{width:8px;height:8px;border-radius:50%;background:#22D3EE;box-shadow:0 0 0 0 rgba(34,211,238,.6);animation:tpulse 1.6s infinite}
+@keyframes tpulse{0%{box-shadow:0 0 0 0 rgba(34,211,238,.6)}70%{box-shadow:0 0 0 8px rgba(34,211,238,0)}100%{box-shadow:0 0 0 0 rgba(34,211,238,0)}}
+
+/* phones: each section after the design review opens on tap, so the page is a short list of headings */
+@media(max-width:700px){
+  section.mcol:not(.mopen)>.wrap>*:not(h2){display:none!important}
+  section.mcol>.wrap>h2{cursor:pointer;position:relative;padding-right:34px}
+  section.mcol>.wrap>h2::after{content:"Tap to open ▾"!important;display:block;width:auto!important;height:auto!important;background:none!important;margin-top:6px;font:600 12px var(--sans);color:#22D3EE;letter-spacing:.02em}
+  section.mcol.mopen>.wrap>h2::after{content:"Tap to close ▴"!important}
+  section.mcol:not(.mopen){padding-block:18px!important}
+}
+
+/* motion: panels rise in once, tour text slides in on each step */
+.rvl{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+.rvl.in{opacity:1;transform:none}
+@keyframes tswap{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#tourcard.tswap #tourh,#tourcard.tswap #tourp{animation:tswap .35s ease both}
+#tourcard.tswap #tourp{animation-delay:.05s}
+@media (prefers-reduced-motion: reduce){.rvl{opacity:1;transform:none;transition:none}#tourcard.tswap #tourh,#tourcard.tswap #tourp{animation:none}}
 </style>
 </head>
 <body>
+
 <a class="skip" href="#review">Skip to the design review</a>
 <header class="top"><div class="wrap topbar">
   <div class="brand"><b>BESS-Twin Studio</b><span class="pp" id="hdrprod">Drone / hybrid module</span></div><div class="basisw" role="group" aria-label="Cooling basis" style="display:flex;gap:4px;align-items:center;margin-left:10px;font-size:12px"><span style="opacity:.75">Plates:</span><button type="button" class="btn" id="bs107" style="min-height:26px;padding:0 9px;font-size:12px">10.7 W/K design basis</button><button type="button" class="btn" id="bs125" style="min-height:26px;padding:0 9px;font-size:12px">12.5 W/K optimistic</button></div>
-  <nav class="mainnav" aria-label="Main"><a href="#review" aria-current="true"><svg class="nvi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>Design review</a><a href="#decide"><svg class="nvi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Decide</a><a href="#compare-age"><svg class="nvi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M6 16v-5M11 16V6M16 16v-8M20 16v-3"/></svg>Compare</a><a href="#stress"><svg class="nvi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/></svg>Stress tests</a><a href="#chargelife"><svg class="nvi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 11v2M11 9l-2 3h4l-2 3"/></svg>Charge &amp; life</a><a href="#datasets"><svg class="nvi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Datasets</a><a href="#evidence"><svg class="nvi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Evidence</a><a href="#" id="tourbtn" role="button" class="tourlink"><svg class="nvi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z"/></svg>Judge tour &middot; 2 min</a><a href="lab.html" class="lablink" id="tolab"><svg class="nvi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>3D Lab <span class="new">new</span></a>
-  <details id="more"><summary><span class="m-full">More analyses</span><span class="m-short">More</span></summary><div class="menu">
-    <a href="#mine">Your own cell, mission or bench data<small>add a cell, describe your product, calibrate the twin</small></a>
-    <a href="#target">Target finder details<small>counts, cost against headroom, what-ifs</small></a>
-    <a href="#design">Design console<small>edit cell, layout, cooling and mission</small></a>
-    <a href="#compare">R-B against R-C<small>two designs on one mission</small></a>
-    <a href="#confidence">Confidence<small>cooling-assumption uncertainty</small></a>
-    <a href="#pack">Pack &amp; Cost<small>cell layout and bill of materials</small></a>
-    <a href="#space">Design Search<small>all 640 designs on cost and mass</small></a>
-    <a href="#ai">AI Co-pilot<small>learns where cooling meets the simulated target</small></a>
-    <a href="#india">India Climate<small>17 cities, hottest-month and record days</small></a>
-    <a href="checker.html" id="tochecker">Quick module checker<small>separate page: one or two designs side by side</small></a>
-    <a href="#passport">Battery Passport<small>BPAN-ready data sheet and QR</small></a>
-    <a href="#ais">AIS-156 readiness<small>India safety items, FEM-bounded cooling</small></a>
-    <a href="#life">Life &amp; Safety<small>cycle life and runaway context</small></a>
-  </div></details>
+  <nav class="mainnav" aria-label="Main"><a href="#" id="tourbtn" role="button" class="tourlink"><svg class="nvi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z"/></svg>Judge tour &middot; 1 min</a><a href="#review" aria-current="true"><svg class="nvi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>Design review</a><a href="#decide"><svg class="nvi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Decide</a><a href="#stress"><svg class="nvi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/></svg>Stress tests</a><a href="#evidence"><svg class="nvi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Evidence</a><a href="lab.html" class="lablink" id="tolab"><svg class="nvi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>3D Lab <span class="new">new</span></a>
+  <details id="more"><summary><span class="m-full">More ▾</span><span class="m-short">More ▾</span></summary><div class="menu"><div class="mgrp"><div class="mh">Design & cost</div><a href="#design">Design console<small>edit cell, layout, cooling and mission</small></a><a href="#pack">Pack &amp; Cost<small>cell layout and bill of materials</small></a><a href="#mine">Your own cell, mission or bench data<small>add a cell, describe your product, calibrate the twin</small></a><a href="checker.html" id="tochecker">Quick module checker<small>separate page: one or two designs side by side</small></a></div><div class="mgrp"><div class="mh">Search, AI & confidence</div><a href="#space">Design Search<small>all 640 designs on cost and mass</small></a><a href="#target">Target finder details<small>counts, cost against headroom, what-ifs</small></a><a href="#confidence">Confidence<small>cooling-assumption uncertainty</small></a><a href="#ai">AI Co-pilot<small>learns where cooling meets the simulated target</small></a></div><div class="mgrp"><div class="mh">Compare & ageing</div><a href="#compare">R-B against R-C<small>two designs on one mission</small></a><a href="#compare-age">Compare<small>compare two designs side by side, new and aged</small></a><a href="#chargelife">Charge &amp; life<small>recharge, BMS fast-charge window, cycle life</small></a><a href="#life">Life &amp; Safety<small>cycle life and runaway context</small></a></div><div class="mgrp"><div class="mh">India, safety & data</div><a href="#india">India Climate<small>17 cities, hottest-month and record days</small></a><a href="#ais">AIS-156 readiness<small>India safety items, FEM-bounded cooling</small></a><a href="#passport">Battery Passport<small>BPAN-ready data sheet and QR</small></a><a href="#datasets">Datasets<small>our equations on 7 public datasets</small></a></div></div></details>
   </nav>
 </div></header>
 <main>
@@ -594,8 +697,10 @@ h2#lifeh::before{content:"";display:inline-block;width:.92em;height:.92em;margin
   <p class="err" id="tgerr" role="alert"></p>
   <p class="note" id="tgstale" hidden>The inputs changed. The result below is being updated.</p>
   <div class="rv">
+    <div class="rvleft">
     <div class="vp" id="vp">
       <canvas id="v3d" tabindex="0" role="img" aria-label="3D module"></canvas>
+      <svg id="v3iso" class="v3iso" role="img" aria-label="Module, coloured by the estimated temperature of each cell"></svg>
       <svg id="v2d" class="plan" hidden role="img" aria-label="2D plan view of the module"></svg>
       <div class="vpid" id="vpid"></div>
       <a class="vplab" href="lab.html" title="Open the full 3D Lab: exploded parts, live heat map, cross-checks and 3D FEM">Open 3D Lab ↗</a>
@@ -608,25 +713,24 @@ h2#lifeh::before{content:"";display:inline-block;width:.92em;height:.92em;margin
       <div class="vpplay"><button type="button" id="rvplay" aria-label="Play the mission replay">▶ Play</button><input type="range" id="rvscrub" min="0" max="0" value="0" step="1" aria-label="Mission time">
         <div class="vpread" id="rvread"></div></div>
     </div>
-    <div class="rvside">
-      <div class="herofind" id="herofind" role="status" aria-live="polite"><div class="cond">Searching every design for the nominal target…</div></div>
-      <div class="panel deccard" id="deccard" aria-live="polite"><p class="sub">Calculating the decision for this design…</p></div>
-      <div class="rvacts"><button type="button" class="btn pri" id="goage">Compare new vs aged R-B</button><button type="button" class="btn" id="gowi">Explore a what-if</button><button type="button" class="btn" id="gomine">Try your own cell or mission</button></div>
-      <div class="panel rvchart"><div class="ph" style="margin-bottom:4px"><h3 id="rvch" style="font-size:17px">Mission temperature</h3><span class="sub" id="rvchsub"></span></div>
+    <div class="panel rvchart"><div class="ph" style="margin-bottom:4px"><h3 id="rvch" style="font-size:17px">Mission temperature</h3><span class="sub" id="rvchsub"></span></div>
         <div class="fig rvfig"><svg id="rvfig" role="img" aria-label="Estimated hottest-cell temperature over the mission"></svg><div class="tip"></div></div>
         <div class="legend" id="rvleg" style="font-size:13px"></div>
         <details><summary>Values as a table</summary><div class="scroll"><table class="stack" id="rvtab"></table></div></details>
       </div>
-    </div>
-  </div>
-  <div class="rvlow">
-    <div class="panel insp" id="insp"><div class="ph"><h3>Component</h3><div class="chips" id="insparts" role="group" aria-label="Select a component"></div></div><div id="inspbody"><p class="sub">Select a part in the 3D view, or use the buttons above. Each part shows its role, its parameters with units and where each value comes from.</p></div></div>
     <div class="panel rvdesign"><div class="ph"><h3>Design under review</h3><span class="sub" id="dlabel2"></span></div>
       <p class="case" id="case">Product <b>Drone / hybrid module</b> · ambient <b>40 °C</b></p>
       <p class="verdict busy" id="verdict" role="status" aria-live="polite">Calculating the 40 °C mission…</p>
       <p class="status" id="vconf" role="status"><span class="state">Calculating</span> Hot-day confidence is being simulated.</p>
       <div class="actions"><button type="button" class="btn" id="cmpbtn">Compare R-B and R-C</button><button type="button" class="btn" id="findbtn">Finder details</button><button type="button" class="btn" id="edit">Edit design</button></div>
       <div id="vd" hidden></div>
+    </div>
+    </div>
+    <div class="rvside">
+      <div class="herofind" id="herofind" role="status" aria-live="polite"><div class="cond">Searching every design for the nominal target…</div></div>
+      <div class="panel deccard" id="deccard" aria-live="polite"><p class="sub">Calculating the decision for this design…</p></div>
+      <div class="rvacts"><button type="button" class="btn pri" id="goage">Compare new vs aged R-B</button><button type="button" class="btn" id="gowi">Explore a what-if</button><button type="button" class="btn" id="gomine">Try your own cell or mission</button></div>
+      <div class="panel insp" id="insp"><div class="ph"><h3>Component</h3><div class="chips" id="insparts" role="group" aria-label="Select a component"></div></div><div id="inspbody"><p class="sub">Select a part in the 3D view, or use the buttons above. Each part shows its role, its parameters with units and where each value comes from.</p></div></div>
     </div>
   </div>
 </div></section>
@@ -1105,7 +1209,7 @@ h2#lifeh::before{content:"";display:inline-block;width:.92em;height:.92em;margin
 </div></section>
 
 <section id="chargelife" class="band"><div class="wrap">
-  <h2 id="clh">Charge and life: what cooling buys after the flight <span class="chip PASS" style="margin-left:6px">NEW · 13 Dec</span></h2>
+  <h2 id="clh">Charge and life: what cooling buys after the flight</h2>
   <p class="lede">The pass/fail sheet times a charge with a fixed planning rule and gives one cycle-life number per cell, so neither moves when you change the cooling. This panel integrates the same cell model while charging (CC, then CV at 4.2&nbsp;V, ending at C/20) with the BMS charge window, and turns the temperature over one full sortie (mission, then an immediate recharge) into an ageing rate with the Arrhenius law. Simulation, not measurement.</p>
   <div class="panel" style="margin-bottom:18px">
     <div class="ph"><h3>Run it</h3><span class="sub">uses the design and mission selected above</span></div>
@@ -1153,9 +1257,11 @@ h2#lifeh::before{content:"";display:inline-block;width:.92em;height:.92em;margin
 </div></section>
 
 <section id="datasets" class="band"><div class="wrap">
-  <h2 id="dsh">Tested on six public datasets <span class="chip PASS" style="margin-left:6px">NEW · 13 Dec</span></h2>
-  <p class="lede">Our model was calibrated on one bench cell. Here its own equations run on <b>six public datasets</b> from McMaster (Canada), Stanford, Wisconsin, Maryland and NASA (USA) and TUM (Germany): three NMC cells (one from Molicel, the maker of our P28A), one NCA, one LCO and one older Samsung NMC. Each model is fitted on one cycle and scored on cycles it never saw. We also looked for Indian cell data: the two public sets we found are a simulation and a re-packaging of NASA cells, so we do not count them. Nothing on this page changes a verdict. It shows whether the cell model, the heat equation and the ageing law hold on other cells, and which way they err.</p>
+  <h2 id="dsh">Tested on seven public datasets</h2>
+  <p class="lede">Our model was calibrated on one bench cell. Here its own equations run on <b>seven public datasets</b> from McMaster (Canada), Stanford, Wisconsin, Maryland and NASA (USA), and TUM and RWTH Aachen (Germany): three NMC cells (one from Molicel, the maker of our P28A), one NCA, one LCO, one older Samsung NMC and a 7.5 Ah Kokam pouch cell. Each model is fitted on one cycle and scored on cycles it never saw. We also looked for Indian cell data: the two public sets we found are a simulation and a re-packaging of NASA cells, so we do not count them. Nothing on this page changes a verdict. It shows whether the cell model, the heat equation and the ageing law hold on other cells, and which way they err.</p>
   <div class="tiles" id="ds_tiles" style="margin-bottom:18px"></div>
+  <div class="panel ecker" style="margin-bottom:18px"><div class="ph"><h3>Seventh dataset: Ecker 2015, Kokam 7.5 Ah pouch (RWTH Aachen)</h3><span class="sub">results_ecker.json · datasets/ecker_check.py</span></div>
+    <p class="sub" style="margin:0;max-width:96ch">Fitted on the 1C discharge, scored on the 5C discharge it never saw: the cutoff comes at <b>735 s predicted against 706 s measured (+4.1 %)</b>; voltage error 18 mV RMS on the fit and 115 mV RMS on the held-out 5C run (the model reads high, by 72 mV on average). At five times the fitted current the runtime still holds; the voltage error shows where a single-resistance model stops being enough.</p></div>
   <div class="panel" style="margin-bottom:18px">
     <div class="ph"><h3>Replay: model vs measurement on data it never saw</h3><span class="sub" id="ds_src"></span></div>
     <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px" role="tablist" aria-label="Which replay">
@@ -1213,7 +1319,7 @@ h2#lifeh::before{content:"";display:inline-block;width:.92em;height:.92em;margin
 </div></section>
 
 <section id="stress" class="band"><div class="wrap">
-  <h2>Extra stress tests on R-B</h2>
+  <h2 id="strh">Extra stress tests on R-B</h2>
   <p class="lede">Four questions the main checks do not ask, run with the same engine (v3.2) and committed as <code>results_extra.json</code> (<code>python3 extra_studies.py</code>). All are simulation, not measurement. Verdicts use the first 480 s, which is what R5 asks for.</p>
   <div class="cols even">
     <div class="panel" id="st-fault"></div>
@@ -1245,7 +1351,7 @@ h2#lifeh::before{content:"";display:inline-block;width:.92em;height:.92em;margin
 <div class="toast" id="toast" role="status"></div>
 
 
-<div id="tourcard" role="dialog" aria-modal="false" aria-labelledby="tourh" hidden><div class="tstep" id="tourn"></div><h3 id="tourh"></h3><div class="tbar"><i id="tourbar"></i></div><p id="tourp"></p><div class="tact"><label class="auto"><input type="checkbox" id="tourauto" checked> Auto-play</label><button type="button" class="btn" id="tourlang" aria-label="Switch tour language">हिंदी</button><button type="button" class="btn" id="tourback">Back</button><button type="button" class="btn pri" id="tournext">Next</button><button type="button" class="btn" id="tourx" aria-label="Close the tour">Close</button></div></div>
+<button type="button" id="tourpill" hidden aria-label="Show the tour card"><span class="pdot"></span><span id="tourpillt">Tour</span><b>Show</b></button><div id="tourcard" role="dialog" aria-modal="false" aria-labelledby="tourh" hidden><div class="tmodew"><div class="tstep" id="tourn"></div><div class="tmode" id="tourmode" role="group" aria-label="Tour length"><button type="button" data-m="short" aria-pressed="true">Short · 1 min</button><button type="button" data-m="full" aria-pressed="false">Full · 3 min</button></div></div><h3 id="tourh"></h3><div class="tbar"><i id="tourbar"></i></div><p id="tourp"></p><div class="tnextw" id="tournextw"><div class="tnext" id="tournextbar" aria-hidden="true"><i></i></div><span id="tournextt" class="tnextt"></span></div><div class="tact"><label class="auto"><input type="checkbox" id="tourauto" checked> Auto-play</label><button type="button" class="btn" id="tourlang" aria-label="Switch tour language">हिंदी</button><button type="button" class="btn" id="tourback">Back</button><button type="button" class="btn pri" id="tournext">Next</button><button type="button" class="btn" id="tourx" aria-label="Close the tour">Close</button></div></div>
 <script id="engine">/*ENGINE*/</script>
 <script id="qrlib">/*QRLIB*/</script>
 <script id="results">/*RESULTS*/</script>
@@ -1255,12 +1361,14 @@ h2#lifeh::before{content:"";display:inline-block;width:.92em;height:.92em;margin
 const B = window.BESS;
 // Cooling basis: the 3D FEM's 10.7 W/K design basis (default, deck headline) or the twin's 12.5 W/K optimistic case (matches the film).
 // Chosen with ?basis=10.7 or the header switch; kept for this browser. Re-applied after every calibration load and sent to the workers.
-const BASIS = (() => { let v = new URLSearchParams(location.search).get("basis"); if (!v) { try { v = localStorage.getItem("bess_basis"); } catch (e) {} } return v === "12.5" ? "12.5" : "10.7"; })();
+// always opens on the 10.7 W/K design basis; the 12.5 W/K choice lasts only for the reload that the click itself starts
+const BASIS = (() => { let v = new URLSearchParams(location.search).get("basis"); try { localStorage.removeItem("bess_basis"); } catch (e) {}
+  if (!v) { try { v = sessionStorage.getItem("bess_basis_once"); sessionStorage.removeItem("bess_basis_once"); } catch (e) {} } return v === "12.5" ? "12.5" : "10.7"; })();
 const BASIS_CS = BASIS === "10.7" ? 10.7 / 12.5 : 1.0;
 B.P.cool_scale = BASIS_CS;
 { const _lc = B.loadCalibration; B.loadCalibration = (o, src) => { _lc(o, src); B.P.cool_scale = BASIS_CS; }; }
 function setBasis(v) {
-  try { localStorage.setItem("bess_basis", v); } catch (e) {}
+  try { sessionStorage.setItem("bess_basis_once", v); } catch (e) {}
   if (window.parent !== window || location.protocol === "about:") {   // inside the one-page site: reload the shell on the Studio tab
     try { parent.location.hash = "#app-studio"; parent.location.reload(); return; } catch (e) {}
   }
@@ -1432,7 +1540,7 @@ function job(name, fn, args) {
 const quiet = e => { if (e !== "cancelled") console.error(e); };
 // ---------- chart helpers ----------
 const figs = new Map();
-const ro = new ResizeObserver(es => { for (const e of es) { const f = figs.get(e.target); if (f) f(); } });
+const ro = new ResizeObserver(es => { for (const e of es) { const f = figs.get(e.target); if (f) try { f(); } catch (x) { /* chart not ready yet; it draws when its data arrives */ } } });
 const mount = (svg, fn) => { const had = figs.has(svg); figs.set(svg, fn); if (!had) ro.observe(svg); fn(); };
 function ticks(a, b, n) {
   if (!(b > a)) return [a];
@@ -2108,7 +2216,7 @@ function clRun() {
     `Life model: ageing rate ∝ exp(−E<sub>a</sub>/k<sub>B</sub>T) on the hottest cell, averaged over the sortie, applied to the data-sheet anchor. No credit below 25 °C, where other ageing mechanisms take over.`,
     ...B.LIFE_SOURCES.map(esc),
     `Python and browser engines agree on 576 compared values (<code>web/test_parity_chargelife.js</code>); tests in <code>tests/test_charge_life.py</code>. The 14 verdicts above do not use this panel.`].map(t => `<li>${t}</li>`).join("");
-  $("clh").innerHTML = `Charge and life: ${fx(L.charge_h * 60)} min recharge, about ${fx(L.cycles_nom)} cycles at ${fx(amb)} °C <span class="chip PASS" style="margin-left:6px">NEW · 13 Dec</span>`;
+  $("clh").innerHTML = `Charge and life: ${fx(L.charge_h * 60)} min recharge, about ${fx(L.cycles_nom)} cycles at ${fx(amb)} °C`;
 }
 // ---------- animations: one sortie (mission + recharge) and the propagation screen; both driven by the engine ----------
 const RM = () => { try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } };
@@ -2172,11 +2280,12 @@ function sortieDraw() {
   g.fillStyle = "#6b7f9e"; g.fillText(`${fx(D.tEnd / 60)} min`, cx + cw - 40, cy + ch + 16); g.fillText("0", cx, cy + ch + 16);
   $("so_read").textContent = `${D.rate} C requested · recharge ${fx(D.chH * 60)} min · mission ended: ${D.reason}`;
 }
+function onScreen(id) { const e = document.getElementById(id); if (!e) return false; const r = e.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight && r.width > 0; }
 function sortieLoop(ts) {
   if (!SORTIE.data) return;
   if (SORTIE.play) { const dtw = SORTIE.last ? (ts - SORTIE.last) / 1000 : 0; SORTIE.pos = Math.min(1, SORTIE.pos + dtw / (24 / SORTIE.speed)); if (SORTIE.pos >= 1) SORTIE.play = false; }
   SORTIE.last = ts; sortieDraw(); $("so_play").textContent = SORTIE.play ? "Pause" : (SORTIE.pos >= 1 ? "Replay" : "Play"); $("so_scrub").value = Math.round(SORTIE.pos * 1000);
-  if (!document.hidden && !window.__bessHidden) SORTIE.raf = requestAnimationFrame(sortieLoop); else setTimeout(() => { SORTIE.raf = requestAnimationFrame(sortieLoop); }, 400);
+  if (!document.hidden && !window.__bessHidden && onScreen("so_cv") && SORTIE.play) SORTIE.raf = requestAnimationFrame(sortieLoop); else { SORTIE.last = 0; setTimeout(() => { SORTIE.raf = requestAnimationFrame(sortieLoop); }, 400); }
 }
 function sortieStart() {
   if (!$("so_cv")) return; cancelAnimationFrame(SORTIE.raf);
@@ -2244,7 +2353,7 @@ function propLoop(ts) {
   if (!PROP.R) return;
   if (PROP.play) { const dtw = PROP.last ? (ts - PROP.last) / 1000 : 0; PROP.pos = Math.min(1, PROP.pos + dtw / 18); if (PROP.pos >= 1) PROP.play = false; }
   PROP.last = ts; propDraw(); $("pp_play").textContent = PROP.play ? "Pause" : (PROP.pos >= 1 ? "Replay" : "Play");
-  if (!document.hidden && !window.__bessHidden) PROP.raf = requestAnimationFrame(propLoop); else setTimeout(() => { PROP.raf = requestAnimationFrame(propLoop); }, 400);
+  if (!document.hidden && !window.__bessHidden && onScreen("pp_cv")) PROP.raf = requestAnimationFrame(propLoop); else { PROP.last = 0; setTimeout(() => { PROP.raf = requestAnimationFrame(propLoop); }, 400); }
 }
 function propStart() {
   if (!$("pp_cv")) return; cancelAnimationFrame(PROP.raf);
@@ -2307,7 +2416,7 @@ function dsTiles() {
   const h = X.hg2, p25 = h.per_temp["25"], th = h.thermal.variants.engine_heat.tests.Dis_2C, u = X.tum, n = X.nasa;
   let hrs = 0, cyc = 0; for (const blk of [X.hg2, X.panasonic, X.calce].filter(Boolean)) for (const t of Object.values(blk.per_temp)) { hrs += t.test_hours || Object.values(t.tests || {}).reduce((a, x) => a + (x.hours || 0), 0); cyc += t.n_test || 0; }
   const tile = (k, v, s, cls) => `<div class="tile"><div class="k">${k}</div><div class="v ${cls || ""}">${v}</div><div class="s">${s}</div></div>`;
-  el.innerHTML = tile("Datasets", "6", "NMC ×3 (one Molicel), NCA, LCO · Canada, USA, Germany; India checked") +
+  el.innerHTML = tile("Datasets", "7", "NMC ×3 (one Molicel), NCA, LCO, Kokam pouch · Canada, USA, Germany; India checked") +
     tile("Held-out drive data", `${fx(hrs)} h`, `${cyc} cycles the model never saw`) +
     tile("Voltage error, 25 °C", `${fx(p25.test_rmse_mV_median, 1)} mV`, `median RMSE, LG HG2 · ${fx(p25.test_rmse20_mV_median, 1)} mV above 20 % SOC`, "ok") +
     tile("2C heating", `${th.rise_err_pct > 0 ? "+" : ""}${fx(th.rise_err_pct, 0)} %`, `model ${fx(th.rise_model_K, 1)} K vs measured ${fx(th.rise_meas_K, 1)} K · errs hot`, "ok") +
@@ -2609,8 +2718,8 @@ if ($("cl_run")) { $("cl_run").onclick = () => { clRun(); sortieStart(); }; $("c
   on("bs107", BASIS === "10.7"); on("bs125", BASIS !== "10.7");
   if (document.getElementById("bs107")) { document.getElementById("bs107").onclick = () => { if (BASIS !== "10.7") setBasis("10.7"); }; document.getElementById("bs125").onclick = () => { if (BASIS === "10.7") setBasis("12.5"); }; }
   if (BASIS === "10.7") { const d = document.createElement("div"); d.setAttribute("role", "status");
-    d.style.cssText = "position:sticky;top:0;z-index:60;background:#14532d;color:#fff;padding:7px 14px;font-size:13px;text-align:center";
-    d.textContent = "Design-basis view: cold plates at the 3D FEM's 10.7 W/K (deck headline: R-B 55.80 °C, 4.20 °C headroom). Every live result uses 10.7 W/K; panels labelled as committed results, and sentences that name 12.5 W/K, describe the optimistic case.";
+    d.style.cssText = "position:relative;z-index:60;background:linear-gradient(90deg,rgba(20,184,166,.22),rgba(34,211,238,.18));border-bottom:1px solid rgba(34,211,238,.35);color:#CFFAFE;padding:5px 14px;font-size:12.5px;text-align:center";
+    d.textContent = "Design basis: cold plates 10.7 W/K, the numbers in our deck (R-B 55.80 °C, 4.20 °C spare). The 12.5 W/K optimistic case is one click away, top left.";
     document.body.insertBefore(d, document.body.firstChild);  const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;
     while ((n = tw.nextNode())) { const t = n.nodeValue; if (t.indexOf("this page runs the twin") >= 0) n.nodeValue = t.replace(/this page runs the twin.s 12\.5.W\/K plate conductance, the optimistic case\./, "this view runs the 3D FEM's 10.7 W/K design basis (the twin's 12.5 W/K optimistic case is one click away, above).").replace(/this page runs the twin.s 12\.5.W\/K as the optimistic case/, "this view runs the 10.7 W/K design basis"); } }
 })();
@@ -2659,6 +2768,14 @@ function renderTgHead() {
   const sp = FSPACE[product];
   $("tgscope").textContent = `Search space: ${B.SEARCH_CELLS.length} cells × ${sp.NP.length} parallel counts (${sp.NP.join(", ")}) × 2 busbars × 5 cooling options × 2 balancing × 2 BMS stages = ${fx(B.SEARCH_CELLS.length * sp.NP.length * 2 * 5 * 2 * 2)} ${sp.NS}S designs${Object.keys(USERCELLS).length ? " (incl. your cell, user-entered)" : ""}.`;
 }
+// finder results are kept per exact input (and calibration/cooling), so going back to a search shows it at once
+const TGC = new Map(), tgCK = k => [k, B.P.cool_scale, calV].join("|");
+// search a battery condition in the background (its own worker), so the tour can switch to it instantly later
+function tgPrefetch(age) {
+  const i = Object.assign({}, tgInputs(), {age}), k = tgKey(product, i), ck = tgCK(k); if (tgValid(i) || TGC.has(ck)) return;
+  const m = Object.assign({}, mission), q = Object.assign({}, REQ, {R7_inr: i.bud});
+  job("finderpre", "finder", [FSPACE[product], m, q, i.amb, i.head, i.age, HZ]).then(res => TGC.set(ck, res)).catch(() => {});
+}
 function tgRun(opts = {}) {
   const i = tgInputs(), err = tgValid(i); $("tgerr").textContent = err; if (err) return;
   tgOpen = true; $("tgbody").hidden = false; clearWI();
@@ -2666,7 +2783,9 @@ function tgRun(opts = {}) {
   $("target").classList.add("pending"); $("tgbusy").textContent = `Searching ${fx(B.SEARCH_CELLS.length * FSPACE[p].NP.length * 2 * 5 * 2 * 2)} designs with the engine and checker, ${AGE_TXT[i.age]}…`;
   $("tgverdict").textContent = ""; TG = null;
   $("tgcount").innerHTML = ""; renderHeroFind();
-  const hz = HZ; job("finder", "finder", [FSPACE[p], m, q, i.amb, i.head, i.age, hz]).then(res => {
+  const hz = HZ, ck = tgCK(k), hit = TGC.get(ck);
+  (hit ? Promise.resolve(hit) : job("finder", "finder", [FSPACE[p], m, q, i.amb, i.head, i.age, hz])).then(res => {
+    TGC.set(ck, res);
     if (tok !== tgTok || p !== product) return;
     TG = {k, res, inp: i, product: p, mission: m, REQ: q, cfgs: null, horizon: hz}; $("target").classList.remove("pending"); renderTg();
     if (opts.scroll) { goTo($("tgverdict")); $("tgh").focus({preventScroll: true}); }
@@ -2930,11 +3049,8 @@ function wiChart(c, orig, rev, revName) {
   $("wifig").setAttribute("aria-label", `Hottest-cell temperature at ${c.i.amb} °C ambient. Original design peaks at ${fx(orig.Thot_max, 2)} °C; ${revName} peaks at ${fx(rev.Thot_max, 2)} °C. Limit ${fx(c.T)} °C, target ceiling ${fx(c.ceil, 1)} °C.`);
 }
 const rowW = (n, a, b, cls) => `<tr><td data-l="Measure">${n}</td><td class="num" data-l="Original">${a}</td><td class="num" data-l="Revised">${b}</td></tr>`;
-function runWI(kind) {
-  if (!TG || !wiSubject()) return;
-  const tok = ++wiTok, k0 = TG.k; $("wibody").hidden = false; $("wibusy").textContent = "Running the simulator…"; $("wires").innerHTML = ""; $("wibody").classList.add("pending");
-  setTimeout(() => {
-    if (tok !== wiTok || !TG || TG.k !== k0) return;
+// the what-if itself (pure: reads TG, returns the HTML and the data record)
+function wiCompute(kind) {
     const c = whatCtx(), amb = c.i.amb;
     let html = "", data = {};
     const orig = runAt(c, 1, amb, {trace: true}), ro = B.evaluate(c.cfg, c.m, c.q), vo = verdictMap(ro), oco = ocOf(c, orig), AG = AGE_SHORT[c.age].toLowerCase();
@@ -2998,9 +3114,29 @@ function runWI(kind) {
           original: {peak_C: orig.Thot_max, runtime_s: orig.t, energy_Wh: orig.Wh, outcome: oco.text}, revised: {peak_C: rev.Thot_max, runtime_s: rev.t, energy_Wh: rev.Wh, outcome: ocOf(c, rev).text}, cost_of_cooling_change: "unknown", budget_feasibility: "unverified"};
       }
     }
+    return {html, data};
+}
+function wiWarm(age, kind) {
+  try {
+    const i = Object.assign({}, tgInputs(), {age}), k = tgKey(product, i), res = TGC.get(tgCK(k)); if (!res) return false;
+    const wk = [k, kind, B.P.cool_scale, calV].join("|"); if (WIC.has(wk)) return true;
+    const saved = TG; TG = {k, res, inp: i, product, mission: Object.assign({}, mission), REQ: Object.assign({}, REQ, {R7_inr: i.bud}), cfgs: null, horizon: HZ};
+    try { if (wiSubject()) WIC.set(wk, wiCompute(kind)); } finally { TG = saved; }
+    return true;
+  } catch (e) { return false; }
+}
+const WIC = new Map();  // what-if results per design, condition and action, so a second look is instant
+function runWI(kind) {
+  if (!TG || !wiSubject()) return;
+  const tok = ++wiTok, k0 = TG.k, wk = [k0, kind, B.P.cool_scale, calV].join("|"), hit = WIC.get(wk); $("wibody").hidden = false;
+  if (hit) { $("wibody").classList.remove("pending"); $("wibusy").textContent = ""; $("wires").innerHTML = hit.html; $("wichartbox").hidden = hit.data.reachable !== true; WI = {kind, data: hit.data, k: k0}; return; }
+  $("wibusy").textContent = "Running the simulator…"; $("wires").innerHTML = ""; $("wibody").classList.add("pending");
+  setTimeout(() => {
+    if (tok !== wiTok || !TG || TG.k !== k0) return;
+    const {html, data} = wiCompute(kind);
     $("wibody").classList.remove("pending"); $("wibusy").textContent = ""; $("wires").innerHTML = html;
     $("wichartbox").hidden = data.reachable !== true;
-    WI = {kind, data, k: k0};
+    WI = {kind, data, k: k0}; WIC.set(wk, {html, data});
   }, 30);
 }
 $("wi_cur").onclick = () => runWI("cur"); $("wi_cool").onclick = () => runWI("cool");
@@ -3242,12 +3378,13 @@ const RV = {yaw: -0.72, elev: 0.6, zoom: 1, ex: 0, exT: 0, sel: null, mode2d: fa
 const RVVIEWS = {iso: [-0.72, 0.6], front: [0, 0.12], top: [0, 1.52]};
 const rvInp = () => { const i = tgInputs(); return {amb: isFinite(i.amb) ? i.amb : 40, age: i.age || "new", head: isFinite(i.head) && i.head >= 0 ? i.head : B.MARGIN_K, bud: i.bud}; };
 const AGE_LBL = {new: "new cells", eol: "end-of-life cells"};
+// same colour scale as the Home page: from the ambient temperature (cool blue) to the 60 °C ceiling (red)
+const HSTOPS = [[0, [43, 89, 232]], [.2, [34, 211, 238]], [.42, [61, 186, 114]], [.64, [242, 194, 48]], [.82, [240, 138, 36]], [1, [229, 72, 77]]];
+const tLo = () => Math.min(50, isFinite(RV.amb) ? RV.amb : 40);
 function tempRGB(T) {
-  const st = [[25, [70, 120, 200]], [40, [56, 160, 120]], [50, [222, 168, 52]], [57, [224, 112, 52]], [60, [200, 48, 48]]];
-  if (T <= st[0][0]) return st[0][1];
-  for (let i = 0; i < st.length - 1; i++) { const [t0, c0] = st[i], [t1, c1] = st[i + 1];
-    if (T <= t1) { const f = (T - t0) / (t1 - t0); return c0.map((v, j) => Math.round(v + (c1[j] - v) * f)); } }
-  return st[st.length - 1][1];
+  const lo = tLo(), u = Math.max(0, Math.min(1, (T - lo) / (60 - lo)));
+  for (let i = 1; i < HSTOPS.length; i++) if (u <= HSTOPS[i][0]) { const [a, ca] = HSTOPS[i - 1], [b, cb] = HSTOPS[i], k = (u - a) / (b - a); return ca.map((v, j) => Math.round(v + (cb[j] - v) * k)); }
+  return HSTOPS[HSTOPS.length - 1][1];
 }
 const rgbS = (c, k = 1, a = 1) => `rgba(${Math.min(255, Math.round(c[0] * k))},${Math.min(255, Math.round(c[1] * k))},${Math.min(255, Math.round(c[2] * k))},${a})`;
 function netT(ci, Thot, Tavg, t) {   // a cell's temperature: per-cell network pattern scaled to the record (or the two-temperature view)
@@ -3294,10 +3431,84 @@ function rvSetup(cv) {
   const ctx = cv.getContext("2d"); if (!ctx) return null; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); return [ctx, w, h];
 }
 const COPPER = [164, 81, 45];
+
+// ---------- Home-style module drawing (default view). Drag, zoom, Front/Top, Explode or picking a part switches to the free 3D view ----------
+RV.isoView = true;
+const ISO = {k: "", cells: [], pulses: [], bus: [], cool: null, coolOut: null, tag: null, tagBox: null};
+function isoBuild() {
+  const svg = $("v3iso"), NSs = "http://www.w3.org/2000/svg", mk = (n, a, p) => { const e = document.createElementNS(NSs, n); for (const k in a) e.setAttribute(k, a[k]); (p || svg).appendChild(e); return e; };
+  while (svg.firstChild) svg.removeChild(svg.firstChild);
+  const g = B.geometry(RV.d), COLS = g.cols, ROWS = g.rows, liquid = !!RV.sc.sink, N = RV.d.N;
+  const P = 30, Rr = 13, H = 92, C = .866, Sn = .5, OX = 0, OY = 0, iso = (x, y, z) => [OX + (x - y) * C, OY + (x + y) * Sn - z];
+  ISO.cells = []; ISO.pulses = []; ISO.bus = [];
+  const defs = mk("defs", {}), sh = mk("linearGradient", {id: "isoshade", x1: 0, x2: 1, y1: 0, y2: 0}, defs);
+  [[0, "#000", .45], [.25, "#fff", .18], [.45, "#fff", 0], [1, "#000", .5]].forEach(([o, c, a]) => mk("stop", {offset: o, "stop-color": c, "stop-opacity": a}, sh));
+  const glow = mk("filter", {id: "isoglow", x: "-50%", y: "-50%", width: "200%", height: "200%"}, defs); mk("feGaussianBlur", {stdDeviation: 3}, glow);
+  const W = COLS * P, L = ROWS * P, poly = (pts, a) => mk("polygon", Object.assign({points: pts.map(q => q.join(",")).join(" ")}, a));
+  const slab = (x0, y0, x1, y1, z0, z1, top, s1, s2, ex) => { poly([iso(x0, y1, z0), iso(x1, y1, z0), iso(x1, y1, z1), iso(x0, y1, z1)], Object.assign({fill: s1}, ex));
+    poly([iso(x1, y0, z0), iso(x1, y1, z0), iso(x1, y1, z1), iso(x1, y0, z1)], Object.assign({fill: s2}, ex)); poly([iso(x0, y0, z1), iso(x1, y0, z1), iso(x1, y1, z1), iso(x0, y1, z1)], Object.assign({fill: top}, ex)); };
+  mk("ellipse", {cx: (W - L) * C / 2, cy: (W + L) * Sn / 2 + 18, rx: 34 * Math.max(COLS, ROWS) + 10, ry: 11 * Math.max(COLS, ROWS) + 10, fill: "rgba(0,0,0,.35)", filter: "url(#isoglow)"});
+  const lbl = (x, y, t, c) => { const e = mk("text", {x, y, fill: c, "font-size": 11, "font-family": "Inter,sans-serif", "font-weight": 600}); e.textContent = t; };
+  ISO.cool = null; ISO.coolOut = null;
+  if (liquid) {
+    slab(-8, -8, W + 8, L + 8, -14, -2, "#8FA3B8", "#5E6F82", "#71839A");
+    const pts = [iso(-2, 4, -2)]; for (let r = 0; r < ROWS; r++) { pts.push(iso(r % 2 ? -2 : W + 2, r * P + P / 2, -2)); pts.push(iso(r % 2 ? -2 : W + 2, Math.min(L - 4, (r + 1) * P + P / 2), -2)); }
+    const d = "M" + pts.map(q => q.join(",")).join(" L");
+    mk("path", {d, fill: "none", stroke: "#1E3A5F", "stroke-width": 5, "stroke-linejoin": "round", opacity: .6});
+    const cg = mk("linearGradient", {id: "isocoolg", gradientUnits: "userSpaceOnUse", x1: iso(0, L, 0)[0], y1: iso(0, L, 0)[1], x2: iso(W, 0, 0)[0], y2: iso(W, 0, 0)[1]}, defs);
+    mk("stop", {offset: 0, "stop-color": "#38BDF8"}, cg); ISO.coolOut = mk("stop", {offset: 1, "stop-color": "#38BDF8"}, cg);
+    ISO.cool = mk("path", {d, fill: "none", stroke: "url(#isocoolg)", "stroke-width": 2.6, "stroke-dasharray": "6 10", "stroke-linecap": "round"});
+    const pin = iso(10, L + 8, -8), pout = iso(W + 8, L - 10, -8);
+    mk("line", {x1: pin[0] - 34, y1: pin[1] + 20, x2: pin[0], y2: pin[1], stroke: "#2563EB", "stroke-width": 7, "stroke-linecap": "round"});
+    mk("line", {x1: pout[0] + 34, y1: pout[1] + 20, x2: pout[0], y2: pout[1], stroke: "#DC2626", "stroke-width": 7, "stroke-linecap": "round"});
+    lbl(pin[0] - 70, pin[1] + 38, "coolant in", "#60A5FA"); lbl(pout[0] + 10, pout[1] + 38, "out, warmer", "#F87171");
+  } else { slab(-6, -6, W + 6, L + 6, -8, -2, "#14B8A6", "#253244", "#1E4A5E"); const q = iso(W / 2, L + 14, -8); lbl(q[0] - 40, q[1] + 26, RV.cfg.cooling === "air" ? "still air, no cold plate" : B.COOL_LABEL[RV.cfg.cooling], "#94A3B8"); }
+  const order = []; for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) if (y * COLS + x < N) order.push([x, y]);
+  order.sort((a, b) => (a[0] + a[1]) - (b[0] + b[1]) || a[0] - b[0]);
+  const RX = Rr * 1.2247, RY = Rr * .7071;
+  order.forEach(([x, y]) => { const ci = y * COLS + x, cx = x * P + P / 2, cy = y * P + P / 2, [bx, by] = iso(cx, cy, 0), [tx, ty] = iso(cx, cy, H), gg = mk("g", {});
+    const dd = `M${bx - RX},${ty} L${bx - RX},${by} A${RX},${RY} 0 0 0 ${bx + RX},${by} L${bx + RX},${ty} Z`;
+    const body = mk("path", {d: dd}, gg); mk("path", {d: dd, fill: "url(#isoshade)"}, gg);
+    const top = mk("ellipse", {cx: tx, cy: ty, rx: RX, ry: RY}, gg); mk("ellipse", {cx: tx, cy: ty, rx: RX * .45, ry: RY * .45, fill: "#E5EAF0", opacity: .85}, gg);
+    const [mx, my] = iso(cx, cy, H * .55), [px, py] = iso(cx, cy, -2), ht = mk("circle", {r: 3.2, fill: "#FFB070", filter: "url(#isoglow)", opacity: 0}, gg), ht2 = mk("circle", {r: 2, fill: "#FFE2C2", opacity: 0}, gg);
+    ISO.cells.push({ci, body, top, tx, ty, mx, my, px, py, ht, ht2, ph: ((x * 7 + y * 3) % 10) / 10}); });
+  for (let y = 0; y < ROWS; y++) { const a = iso(4, y * P + P / 2, H + 2), b = iso(W - 4, y * P + P / 2, H + 2);
+    mk("line", {x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: "#D98A5A", "stroke-width": 6, "stroke-linecap": "round", opacity: .92});
+    ISO.bus.push([a, b]); for (let k = 0; k < 3; k++) ISO.pulses.push({y, u0: k / 3, el: mk("circle", {r: 3, fill: "#FDE68A", filter: "url(#isoglow)"})}); }
+  if (liquid) slab(-8, -8, W + 8, L + 8, H + 6, H + 12, "rgba(160,190,220,.16)", "rgba(120,150,185,.25)", "rgba(140,170,205,.22)", {stroke: "rgba(170,205,240,.35)", "stroke-width": .8});
+  const hc = ISO.cells.find(c => c.ci === RV.sc.hot) || ISO.cells[0];
+  mk("ellipse", {cx: hc.tx, cy: hc.ty, rx: RX + 6, ry: RY + 4, fill: "none", stroke: "#fff", "stroke-width": 1.6, "stroke-dasharray": "3 3"});
+  mk("line", {x1: hc.tx, y1: hc.ty - RY - 4, x2: hc.tx + 70, y2: hc.ty - 62, stroke: "#fff", "stroke-width": 1, opacity: .7});
+  ISO.tagBox = mk("rect", {x: hc.tx + 70, y: hc.ty - 78, width: 124, height: 24, rx: 6, fill: "#0B1626", stroke: "#2A4268"});
+  ISO.tag = mk("text", {x: hc.tx + 132, y: hc.ty - 61, "text-anchor": "middle", fill: "#E8F0FB", "font-size": 12, "font-family": "Inter,sans-serif", "font-weight": 600});
+  // fit the drawing: corners of the tray, lid and pipe labels, plus the label box
+  const ext = [iso(-8, -8, H + 12), iso(W + 8, -8, H + 12), iso(-8, L + 8, -14), iso(W + 8, L + 8, -14), iso(-8, L + 8, H + 12), iso(W + 8, -8, -14), [iso(10, L + 8, -8)[0] - 76, iso(10, L + 8, -8)[1] + 44], [iso(W + 8, L - 10, -8)[0] + 84, iso(W + 8, L - 10, -8)[1] + 44], [hc.tx + 196, hc.ty - 82]];
+  const xs = ext.map(q => q[0]), ys = ext.map(q => q[1]), x0 = Math.min(...xs) - 6, y0 = Math.min(...ys) - 6;
+  svg.setAttribute("viewBox", `${x0} ${y0} ${Math.max(...xs) - x0 + 6} ${Math.max(...ys) - y0 + 6}`); svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+  ISO.k = RV.k + "|" + RV.sc.hot;
+}
+function isoDraw() {
+  const svg = $("v3iso"); if (ISO.k !== RV.k + "|" + RV.sc.hot) isoBuild();
+  const pt = RV.curve[Math.max(0, Math.min(RV.idx, RV.curve.length - 1))] || [0, RV.amb, 0, 0, 0], t = pt[0], Thot = pt[1], Tavg = avgFromHot(Thot, RV.Tsink, RV.sc.f);
+  const Ts = ISO.cells.map(c => netT(c.ci, Thot, Tavg, t)), lo = Math.min(...Ts), hi = Math.max(...Ts), I = pt[4] || 0, sp = Math.min(1.4, I / 140);
+  ISO.cells.forEach((c, j) => { const col = rgbS(RV.colour ? tempRGB(Ts[j]) : [60, 110, 160]); c.body.setAttribute("fill", col); c.top.setAttribute("fill", col);
+    const f = hi - lo > 1e-6 ? (Ts[j] - lo) / (hi - lo) : .5, u = (t * (.02 + .05 * f) + c.ph) % 1, up = !RV.sc.sink;
+    const x = c.mx + (up ? 0 : (c.px - c.mx) * u), y = up ? c.ty - 6 - u * 46 : c.my + (c.py - c.my) * u, a = (Thot > RV.amb + .5 ? (0.15 + 0.85 * f) : 0) * Math.sin(Math.PI * u);
+    c.ht.setAttribute("cx", x); c.ht.setAttribute("cy", y); c.ht.setAttribute("opacity", a.toFixed(3)); c.ht.setAttribute("r", (2 + 2.6 * f).toFixed(2));
+    c.ht2.setAttribute("cx", x); c.ht2.setAttribute("cy", y); c.ht2.setAttribute("opacity", (a * .9).toFixed(3)); });
+  ISO.pulses.forEach(p => { const u = (p.u0 + t * (.004 + .03 * sp)) % 1, [a, b] = ISO.bus[p.y]; p.el.setAttribute("cx", a[0] + (b[0] - a[0]) * u); p.el.setAttribute("cy", a[1] + (b[1] - a[1]) * u); p.el.setAttribute("r", (2 + 2.5 * sp).toFixed(2)); });
+  if (ISO.cool) ISO.cool.setAttribute("stroke-dashoffset", (-t * 0.8).toFixed(1));
+  if (ISO.coolOut) { const k = Math.max(0, Math.min(1, (Thot - RV.amb) / 20)); ISO.coolOut.setAttribute("stop-color", `rgb(${Math.round(56 + 184 * k)},${Math.round(189 - 69 * k)},${Math.round(248 - 188 * k)})`); }
+  ISO.tag.textContent = `est. hottest ${fx(Thot, 1)} °C`;
+}
+function isoOff() { if (!RV.isoView) return; RV.isoView = false; $("v3iso").style.display = "none"; }
+function isoOn() { RV.isoView = true; }
 function rvDraw() {
-  const cv = $("v3d"); if (!RV.sc || RV.mode2d) return;
+  const cv = $("v3d"); if (!RV.sc || RV.mode2d) { $("v3iso").style.display = "none"; return; }
   const S = rvSetup(cv); if (!S) { RV.mode2d = true; rvPlan(); return; }
   const [ctx, w, h] = S, sc = RV.sc; ctx.clearRect(0, 0, w, h);
+  if (RV.isoView && RV.ex === 0 && !RV.exT && RV.zoom === 1) { $("v3iso").style.display = ""; RV.hits = []; isoDraw(); return; }
+  $("v3iso").style.display = "none";
   const e = Math.max(0.1, Math.min(1.52, RV.elev)), ce = Math.cos(e), se = Math.sin(e), cyw = Math.cos(RV.yaw), syw = Math.sin(RV.yaw), ex = RV.ex;
   const ztop = sc.H + 8 + (sc.sink ? 4 : 0) + ex * (sc.sink ? 74 : 44) * Math.max(1, Math.sqrt(sc.d.N / 20)), zbot = -5 - (sc.sink ? 4 : 0) - ex * 26;
   const rot = (x, y) => [x * cyw - y * syw, x * syw + y * cyw];
@@ -3459,7 +3670,7 @@ function renderReview(force) {
   $("rvmission").innerHTML = `<b>Mission:</b> ${esc(ms)}, at least ${fx(RV.REQ.R5_s)} s and ${fx(RV.REQ.R5_Wh)} Wh · ${esc(AGE_LBL[i.age])} · coolant assumed ${fx(B.P.sink_offset_liquid)} °C above ambient (ASM)`;
   const chem = c0 => (B.CELLS[c0.cell].chem || "NMC") + (B.CELLS[c0.cell].chem ? "" : " (Li-ion)");
   $("vpid").innerHTML = `<b>${esc(nh(rvName() === "this design" ? "Custom design" : rvName()))}</b>${c.NS}S${c.NP}P · ${c.NS * c.NP} × ${esc(c.cell)} · ${esc(chem(c))}<br>${esc(B.COOL_LABEL[c.cooling])} · ${c.busbar === "CuNi" ? "Cu-Ni" : "Ni"} busbar · ${c.bms === "lowloss" ? "low-loss" : "standard"} BMS<br><span class="mono">ID ${esc(B.designId(c))} · ${fx(i.amb)} °C · ${esc(AGE_LBL[i.age])}</span>`;
-  $("vplegend").innerHTML = RV.colour ? `Estimated cell temperature<div class="gbar" style="background:linear-gradient(90deg,${[25, 40, 50, 57, 60].map(t => rgbS(tempRGB(t))).join(",")})"></div><div class="gl"><span>25 °C</span><span>40</span><span>50</span><span>57</span><span>60 °C</span></div><div class="ill">${RV.net ? "Per-cell colouring from the cell network (each cell's own resistance, current share and polarisation; one seeded spread draw), scaled to the twin's average and hottest cell. Which physical cell runs hottest depends on the real spread, so the ringed position is one example." : "Illustrative spatial colouring: the model has one lumped thermal node plus a hot-cell factor. Only two temperatures are computed (hottest cell, the rest); the ringed cell's position is not predicted."}</div>` : `Material view: cells in neutral blue, copper = selected part.`;
+  $("vplegend").innerHTML = RV.colour ? `Estimated cell temperature<div class="gbar" style="background:linear-gradient(90deg,${[0, .2, .42, .64, .82, 1].map(u => rgbS(tempRGB(tLo() + u * (60 - tLo())))).join(",")})"></div><div class="gl"><span>${fx(tLo())} °C</span><span>${fx((tLo() + 60) / 2)}</span><span>60 °C</span></div><div class="ill">${RV.net ? "Per-cell colouring from the cell network (each cell's own resistance, current share and polarisation; one seeded spread draw), scaled to the twin's average and hottest cell. Which physical cell runs hottest depends on the real spread, so the ringed position is one example." : "Illustrative spatial colouring: the model has one lumped thermal node plus a hot-cell factor. Only two temperatures are computed (hottest cell, the rest); the ringed cell's position is not predicted."}</div>` : `Material view: cells in neutral blue, copper = selected part.`;
   $("rvscrub").max = Math.max(0, RV.curve.length - 1); $("rvscrub").value = RV.idx;
   rvReadout(); if (RV.mode2d) rvPlan(); else rvDraw(); rvChart(); rvInspector();
   $("dlabel2").textContent = `${c.NS}S${c.NP}P, ${c.NS * c.NP} cells`;
@@ -3502,7 +3713,7 @@ function rvChart() {
     g += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(pref)}" y2="${Y(pref)}" stroke="var(--warn)" stroke-width="1.6" stroke-dasharray="2 4"/><text x="${m.l + 4}" y="${Y(pref) + 14}" style="fill:var(--warn)">${fx(pref, 1)} °C preferred ceiling</text>`;
     g += `<line x1="${X(need)}" x2="${X(need)}" y1="${m.t}" y2="${H - m.b}" stroke="var(--dim)" stroke-width="1.4" stroke-dasharray="5 3"/><text x="${X(need) + 4}" y="${H - m.b - 6}" class="ax">${fx(need)} s minimum</text>`;
     const d = RV.curve.map((p, i) => `${i ? "L" : "M"}${X(p[0]).toFixed(1)} ${Y(p[1]).toFixed(1)}`).join("");
-    g += `<path d="${d}" fill="none" stroke="var(--teal)" stroke-width="2.4"/>`;
+    g += `<path d="${d}" fill="none" stroke="var(--teal)" stroke-width="2" opacity=".28"/><path class="prog" fill="none" stroke="var(--teal)" stroke-width="2.6"/>`;
     const e = RV.curve[RV.curve.length - 1]; g += `<path d="M${X(e[0]) - 5} ${Y(e[1]) - 5}l10 10m0 -10l-10 10" stroke="${run.t60 !== null ? "var(--crit)" : "var(--ink)"}" stroke-width="2.4"/><text x="${Math.min(X(e[0]) + 7, W - m.r - 4)}" y="${Y(e[1]) - 8}" text-anchor="${X(e[0]) > W * 0.75 ? "end" : "start"}" class="lab">${run.t60 !== null ? "thermal cutoff" : "stop"} ${fx(run.t, 2)} s</text>`;
     g += `<g class="cur"></g><rect class="hit" x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="transparent" style="cursor:crosshair"/>`;
     svg.innerHTML = g; RVC = {X, Y, m, W, H, xmax};
@@ -3518,12 +3729,13 @@ function rvChart() {
 function rvCursor() {
   const svg = $("rvfig"), g = svg.querySelector(".cur"); if (!g || !RVC) return;
   const p = RV.curve[Math.max(0, Math.min(RV.idx, RV.curve.length - 1))]; if (!p) return;
+  const pr = svg.querySelector(".prog"); if (pr) pr.setAttribute("d", RV.curve.slice(0, Math.max(1, Math.min(RV.idx, RV.curve.length - 1)) + 1).map((q, j) => `${j ? "L" : "M"}${RVC.X(q[0]).toFixed(1)} ${RVC.Y(q[1]).toFixed(1)}`).join(""));
   g.innerHTML = `<line x1="${RVC.X(p[0])}" x2="${RVC.X(p[0])}" y1="${RVC.m.t}" y2="${RVC.H - RVC.m.b}" stroke="var(--ink)" stroke-width="1"/><circle cx="${RVC.X(p[0])}" cy="${RVC.Y(p[1])}" r="5" fill="var(--teal)" stroke="#fff" stroke-width="2"/>`;
 }
 // --- 3D interaction: orbit, zoom, views, explode, select ---
 (() => {
   const cv = $("v3d"); let drag = null;
-  cv.addEventListener("pointerdown", e => { drag = {x: e.clientX, y: e.clientY, yaw: RV.yaw, elev: RV.elev, moved: false}; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener("pointerdown", e => { isoOff(); drag = {x: e.clientX, y: e.clientY, yaw: RV.yaw, elev: RV.elev, moved: false}; cv.setPointerCapture(e.pointerId); });
   cv.addEventListener("pointermove", e => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 3) drag.moved = true;
     RV.yaw = drag.yaw + dx * 0.011; RV.elev = Math.max(0.1, Math.min(1.52, drag.elev + dy * 0.008)); rvViewBtn(null); rvDraw(); });
   cv.addEventListener("pointerup", e => { if (drag && !drag.moved) { const b = cv.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top, ctx = cv.getContext("2d"), dpr = window.devicePixelRatio || 1;
@@ -3534,10 +3746,10 @@ function rvCursor() {
   cv.addEventListener("keydown", e => { const k = e.key; let h = true;
     if (k === "ArrowLeft") RV.yaw -= 0.12; else if (k === "ArrowRight") RV.yaw += 0.12; else if (k === "ArrowUp") RV.elev = Math.min(1.52, RV.elev + 0.08); else if (k === "ArrowDown") RV.elev = Math.max(0.1, RV.elev - 0.08);
     else if (k === "+" || k === "=") return rvZoom(1.12); else if (k === "-") return rvZoom(1 / 1.12); else if (k === "e") return rvExplode(); else h = false;
-    if (h) { e.preventDefault(); rvViewBtn(null); rvDraw(); } });
+    if (h) { e.preventDefault(); isoOff(); rvViewBtn(null); rvDraw(); } });
   $("vp").querySelector(".vptools").onclick = e => { const b = e.target.closest("button"); if (!b) return; const a = b.dataset.a;
-    if (a === "zin") rvZoom(1.15); else if (a === "zout") rvZoom(1 / 1.15); else if (RVVIEWS[a]) { [RV.yaw, RV.elev] = RVVIEWS[a]; rvViewBtn(a); rvDraw(); }
-    else if (a === "explode") rvExplode(); else if (a === "reset") { [RV.yaw, RV.elev] = RVVIEWS.iso; RV.zoom = 1; RV.exT = 0; RV.ex = 0; syncTool("explode", false); rvViewBtn("iso"); rvSelect(null); if (RV.mode2d) rvMode2d(false); rvDraw(); }
+    if (a === "zin") { isoOff(); rvZoom(1.15); } else if (a === "zout") { isoOff(); rvZoom(1 / 1.15); } else if (RVVIEWS[a]) { [RV.yaw, RV.elev] = RVVIEWS[a]; if (a === "iso") isoOn(); else isoOff(); rvViewBtn(a); rvDraw(); }
+    else if (a === "explode") { isoOff(); rvExplode(); } else if (a === "reset") { isoOn(); [RV.yaw, RV.elev] = RVVIEWS.iso; RV.zoom = 1; RV.exT = 0; RV.ex = 0; syncTool("explode", false); rvViewBtn("iso"); rvSelect(null); if (RV.mode2d) rvMode2d(false); rvDraw(); }
     else if (a === "colour") { RV.colour = !RV.colour; syncTool("colour", RV.colour); renderReview(true); }
     else if (a === "2d") rvMode2d(!RV.mode2d); };
   new ResizeObserver(() => { if (RV.mode2d) rvPlan(); else rvDraw(); }).observe($("vp"));
@@ -3551,7 +3763,7 @@ function rvExplode() {
   const t0 = performance.now(), from = RV.ex; const step = ts => { const f = Math.min(1, (ts - t0) / 420); RV.ex = from + (RV.exT - from) * (1 - (1 - f) ** 3); rvDraw(); if (f < 1) requestAnimationFrame(step); }; requestAnimationFrame(step);
 }
 function rvMode2d(on) { RV.mode2d = on; syncTool("2d", on); $("v2d").toggleAttribute("hidden", !on); /* SVG elements have no .hidden property */ $("v3d").style.visibility = on ? "hidden" : "visible"; if (on) rvPlan(); else rvDraw(); }
-function rvSelect(part) { RV.sel = part; if (RV.mode2d) rvPlan(); else rvDraw(); rvInspector(); }
+function rvSelect(part) { if (part) isoOff(); RV.sel = part; if (RV.mode2d) rvPlan(); else rvDraw(); rvInspector(); }
 // --- inspector: role, parameters with units and evidence tags ---
 const tagOf = k => (B.PARAMS[k] || [0, "ASM"])[1];
 const cellTag = (c, k) => (c.asm || []).includes(k) ? "ASM" : "DS";
@@ -3642,7 +3854,7 @@ function renderAge(force) {
     g += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(pref)}" y2="${Y(pref)}" stroke="var(--warn)" stroke-width="1.6" stroke-dasharray="2 4"/><text x="${m.l + 6}" y="${Y(pref) - 5}" style="fill:var(--warn)">${fx(pref, 1)} °C preferred ceiling</text>`;
     g += `<line x1="${X(need)}" x2="${X(need)}" y1="${m.t}" y2="${H - m.b}" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="5 3"/><text x="${X(need) + 5}" y="${m.t + 12}" class="lab" style="fill:var(--ink)">${fx(need)} s mission minimum</text>`;
     const line = (cv, col, dash) => `<path d="${cv.map((p, i) => `${i ? "L" : "M"}${X(p[0]).toFixed(1)} ${Y(p[1]).toFixed(1)}`).join("")}" fill="none" stroke="${col}" stroke-width="2.6" ${dash ? `stroke-dasharray="${dash}"` : ""}/>`;
-    g += line(rn.run.curve, "var(--teal)", "") + line(re.run.curve, "var(--copper)", "9 5");
+    g += `<g opacity=".28">${line(rn.run.curve, "var(--teal)", "") + line(re.run.curve, "var(--copper)", "9 5")}</g><path class="pgn" fill="none" stroke="var(--teal)" stroke-width="2.6"/><path class="pge" fill="none" stroke="var(--copper)" stroke-width="2.6" stroke-dasharray="9 5"/>`;
     for (const [z, col, lab] of [[rn, "var(--teal)", "new"], [re, "var(--copper)", "end-of-life"]]) { const e = z.run.curve[z.run.curve.length - 1], cut = z.run.t60 !== null;
       g += `<path d="M${X(e[0]) - 6} ${Y(e[1]) - 6}l12 12m0 -12l-12 12" stroke="${cut ? "var(--crit)" : col}" stroke-width="2.6"/><text x="${X(e[0]) + (X(e[0]) > W * 0.7 ? -9 : 9)}" y="${Y(e[1]) + 24}" text-anchor="${X(e[0]) > W * 0.7 ? "end" : "start"}" class="lab" style="fill:${cut ? "var(--crit)" : "var(--ink)"}">${lab}: ${cut ? "thermal cutoff" : tx(z.run.reason)} at ${fx(z.run.t, 2)} s</text>`; }
     g += `<g class="cur"></g><rect class="hit" x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="transparent" style="cursor:crosshair"/>`;
@@ -3662,7 +3874,9 @@ function ageCursor() {
   if (!AGE.runs) return;
   const svg = $("agefig"), g = svg.querySelector(".cur"), t = AGE.t;
   $("agetime").textContent = `${fx(t)} s`;
-  if (g && AGE.X) { let s = `<line x1="${AGE.X(t)}" x2="${AGE.X(t)}" y1="${AGE.m.t}" y2="${AGE.H - AGE.m.b}" stroke="var(--ink)" stroke-width="1"/>`;
+  if (g && AGE.X) { // the drawn part of each curve follows the replay time; the rest stays faint
+    for (const [cls, z] of [[".pgn", AGE.runs.new], [".pge", AGE.runs.eol]]) { const el = svg.querySelector(cls); if (el) el.setAttribute("d", z.run.curve.filter((q, j) => j === 0 || q[0] <= t).map((q, j) => `${j ? "L" : "M"}${AGE.X(q[0]).toFixed(1)} ${AGE.Y(q[1]).toFixed(1)}`).join("")); }
+    let s = `<line x1="${AGE.X(t)}" x2="${AGE.X(t)}" y1="${AGE.m.t}" y2="${AGE.H - AGE.m.b}" stroke="var(--ink)" stroke-width="1"/>`;
     for (const [z, col] of [[AGE.runs.new, "var(--teal)"], [AGE.runs.eol, "var(--copper)"]]) { const a = ageAt(z, t); if (!a.end) s += `<circle cx="${AGE.X(a.p[0])}" cy="${AGE.Y(a.p[1])}" r="5" fill="${col}" stroke="#fff" stroke-width="2"/>`; }
     g.innerHTML = s; }
   const col = (z) => { const a = ageAt(z, t), r = z.run; return a.end ? {time: `${fx(r.t, 2)} s (ended)`, T: `${fx(r.Thot_max, 2)} °C peak`, Tn: `${fx(a.p[1], 2)} °C at the stop`, E: `${fx(r.Wh, 2)} Wh total`, V: `${fx(a.p[2], 2)} V`, st: `<b>stopped</b>: ${esc(tx(r.reason))}`, oc: z.oc} :
@@ -4252,45 +4466,127 @@ setTimeout(() => { update(); tgRun({}); if (hashLoaded) setTimeout(() => $("pass
 (function () {
   const T = {i: -1, timer: null, hi: null, lang: false};
   const press = (segId, v) => { const b = document.querySelector(`#${segId} button[data-v="${v}"]`); if (b && b.getAttribute("aria-pressed") !== "true") b.click(); };
-  const mark = el => { if (T.hi) T.hi.classList.remove("tourhi"); T.hi = el || null; if (el) { el.classList.add("tourhi"); goTo(el); } };
+  // the card goes to the corner of the screen where it hides the least of the panel the step is about
+  const place = () => {
+    const c = $("tourcard"); if (c.hidden) return;
+    const W = innerWidth, H = innerHeight, m = 18;
+    if (W <= 760 || !T.hi) { c.style.left = "auto"; c.style.right = m + "px"; c.style.top = "auto"; c.style.bottom = m + "px"; return; }
+    const cw = c.offsetWidth, ch = c.offsetHeight, hd = document.querySelector("header.top"), top0 = (hd ? Math.max(0, hd.getBoundingClientRect().bottom) : 0) + 12;
+    const r = T.hi.getBoundingClientRect(), vx0 = Math.max(0, r.left), vx1 = Math.min(W, r.right), vy0 = Math.max(top0, r.top), vy1 = Math.min(H, r.bottom);
+    let best = null, bc = Infinity;
+    for (const [sx, sy, pen] of [["r", "b", 0], ["r", "t", 3000]]) {  // always on the right
+      const x0 = sx === "r" ? W - m - cw : m, y0 = sy === "b" ? H - m - ch : top0;
+      const ov = Math.max(0, Math.min(vx1, x0 + cw) - Math.max(vx0, x0)) * Math.max(0, Math.min(vy1, y0 + ch) - Math.max(vy0, y0)), cost = ov + pen;
+      if (cost < bc) { bc = cost; best = [sx, sy]; }
+    }
+    c.style.left = best[0] === "l" ? m + "px" : "auto"; c.style.right = best[0] === "r" ? m + "px" : "auto";
+    c.style.top = best[1] === "t" ? top0 + "px" : "auto"; c.style.bottom = best[1] === "b" ? m + "px" : "auto";
+  };
+  let placeQ = 0; addEventListener("scroll", () => { if (!placeQ) placeQ = setTimeout(() => { placeQ = 0; place(); }, 120); }, {passive: true}); addEventListener("resize", () => place());
+  const mark = (el, stay) => { if (T.hi) T.hi.classList.remove("tourhi"); T.hi = el || null; if (el) { el.classList.add("tourhi"); if (!stay) el.scrollIntoView({behavior: "auto", block: "start"}); } setTimeout(place, 30); setTimeout(place, 700); };
   const later = (fn, ms) => setTimeout(fn, reduceMotion() ? 0 : ms);
-  const STEPS = [
-    {hh: "सवाल", ph: "क्या 4S5P बैटरी मॉड्यूल 40 °C की भारतीय गर्मी में ड्रोन मिशन पूरा कर सकता है, सेल को 60 °C से नीचे रखते हुए और ₹19,000 के मॉड्यूल बजट में? इस पेज का हर नंबर सिमुलेशन है; सेल मॉडल एक बेंच-टेस्टेड Molicel P28A (सेल B-02) से कैलिब्रेट किया गया है, कूलिंग लूप अभी भी एक अनुमान है।", h: "The question", p: "Can a 4S5P battery module carry a drone mission on a 40 °C Indian summer day, stay below the 60 °C cell limit and stay inside the ₹19,000 module budget? Every number here is a simulation; the cell model is calibrated with one bench-tested Molicel P28A (cell B-02), cooling is sized at the 3D FEM's 10.7 W/K and handed to suppliers as a spec (acceptance tests AT-1 / AT-2).",
-      go: () => { press("prodseg", "drone"); press("tg_age", "new"); mark($("rvq").closest(".qrow")); }},
-    {hh: "1 · टारगेट फाइंडर", ph: "फाइंडर हर समर्थित डिज़ाइन (सेल, बसबार, कूलिंग, BMS) को एक ही सिमुलेटर और नियम-जाँच से चलाता है और हर लक्ष्य पूरा करने वाला सबसे सस्ता डिज़ाइन दिखाता है। बेंच कैलिब्रेशन के बाद सबसे सस्ता डिज़ाइन Ni बसबार और स्टैंडर्ड BMS वाला 4S5P P28A है, जिस पर BMS-हीट की चेतावनी (C4) है; हमारी पसंद R-B (Cu-Ni बसबार, लो-लॉस BMS) ही है: कोई चेतावनी नहीं और सबसे ज़्यादा हेडरूम।", h: "1 · Target finder", p: "The finder runs every supported design (cell, busbar, cooling, BMS) through the same simulator and rule checker, then shows the cheapest design that meets every target. With the bench calibration that is 4S5P P28A with a Ni busbar and the standard BMS, which carries a BMS-heat warning (C4); our pick stays R-B (Cu-Ni busbar, low-loss BMS): no warning and the most headroom.",
-      go: () => { tgRun({}); later(() => mark($("herofind")), 150); }},
-    {hh: "2 · गर्म दिन पर R-B", ph: "Play दबाइए: 3D मॉड्यूल हर सेल को मिशन के दौरान उसके सिमुलेटेड तापमान से रंगता है। नया R-B 40 °C के दिन मिशन लगभग 55 °C पर पूरा करता है, 60 °C की सीमा से 5 °C से ज़्यादा नीचे, और बजट में लगभग ₹780 बचते हैं।", h: "2 · R-B on a hot day", p: "Press play: the 3D module colours each cell by its simulated temperature through the mission. New R-B finishes the mission on a 40 °C day at about 55 °C, more than 5 °C under the 60 °C ceiling, with about ₹780 of budget left.",
-      go: () => { mark($("deccard")); later(() => { if (!RV.playing) $("rvplay").click(); }, 700); }},
-    {hh: "3 · वही पैक, पुराना होने पर", ph: "अब सेल अपनी उम्र के अंत पर हैं: 80 % क्षमता और 1.5× रेज़िस्टेंस। 40 °C के दिन पुराना पैक अब मिशन 60 °C से नीचे पूरा करता है, पर 3 °C मार्जिन के अंदर (MARGINAL)। यह नतीजा अभी अस्थायी है: बेंच से मिली हीट कैपेसिटी में सेंसर की देरी शामिल है, और कूलेंट ऑफ़सेट अभी भी अनुमान है।", h: "3 · The same pack, aged", p: "Now the cells are at end of life: 80 % capacity and 1.5× resistance. On the 40 °C day the aged pack now finishes the mission below 60 °C, but inside the 3 °C margin (MARGINAL). This result is provisional: the bench heat capacity includes sensor lag, and the coolant offset is still assumed.",
-      go: () => { if (RV.playing) $("rvplay").click(); $("goage").click(); later(() => { mark($("compare-age")); $("agecut").click(); }, 500); }},
-    {hh: "4 · समाधान", ph: "फर्मवेयर का डिरेट शेड्यूल पैक के पुराने होने के साथ बर्स्ट करंट घटाता है (कोई अतिरिक्त हार्डवेयर खर्च नहीं)। फाइंडर वह सबसे ऊँचा करंट खोजता है जिस पर 3 °C मार्जिन बना रहे; पुराने पैक के लिए यह पूरे करंट से कुछ प्रतिशत कम है। पुराने पैक की खोज अभी चल रही है।", h: "4 · The fix", p: "A firmware derate schedule lowers the burst current step by step as the pack ages (no extra hardware cost). The finder searches for the highest current that keeps the 3 °C margin; for the aged pack that is a few per cent below full current. The aged-pack search is running now.",
-      go: () => { press("tg_age", "eol"); tgRun({}); later(() => { const wp = $("wipanel"); if (wp && !wp.hidden) { $("wi_cur").click(); mark(wp); } else mark($("stress")); }, 1600); }},
+  const ALL = [
+    {s: 1, ds: 7000, hh: "सवाल", ph: "क्या 4S5P बैटरी मॉड्यूल 40 °C की भारतीय गर्मी में ड्रोन मिशन पूरा कर सकता है, सेल को 60 °C से नीचे रखते हुए और ₹19,000 के मॉड्यूल बजट में? इस पेज का हर नंबर सिमुलेशन है; सेल मॉडल एक बेंच-टेस्टेड Molicel P28A (सेल B-02) से कैलिब्रेट किया गया है, कूलिंग लूप अभी भी एक अनुमान है।", h: "The question", p: "Can a 4S5P battery module carry a drone mission on a 40 °C Indian summer day, stay below the 60 °C cell limit and stay inside the ₹19,000 module budget? Every number here is a simulation; the cell model is calibrated with one bench-tested Molicel P28A (cell B-02), cooling is sized at the 3D FEM's 10.7 W/K and handed to suppliers as a spec (acceptance tests AT-1 / AT-2).",
+      go: () => { press("prodseg", "drone"); press("tg_age", "new"); mark($("rvq").closest(".qrow"), true); scrollTo({top: 0, behavior: "auto"}); }},
+    {s: 1, ds: 7000, hh: "1 · टारगेट फाइंडर", ph: "फाइंडर हर समर्थित डिज़ाइन (सेल, बसबार, कूलिंग, BMS) को एक ही सिमुलेटर और नियम-जाँच से चलाता है और हर लक्ष्य पूरा करने वाला सबसे सस्ता डिज़ाइन दिखाता है। 10.7 W/K डिज़ाइन बेसिस पर सबसे सस्ता Cu-Ni बसबार वाला 4S5P P28A है (₹17,456); हमारी पसंद R-B (Cu-Ni बसबार, लो-लॉस BMS, ₹18,216) का पीक भी 55.8 °C और हेडरूम 4.2 °C है।", h: "1 · Target finder", p: "The finder runs every supported design (cell, busbar, cooling, BMS) through the same simulator and rule checker, then shows the cheapest design that meets every target. On the 10.7 W/K design basis that is a 4S5P P28A with a Cu-Ni busbar (₹17,456); our pick R-B (Cu-Ni busbar, low-loss BMS, ₹18,216) has the same 55.8 °C peak and 4.2 °C headroom.",
+      go: () => { if (!/of \d+ designs/.test($("herofind").textContent)) tgRun({}); mark($("herofind")); }},
+    {s: 1, ds: 20000, d: 20000, hh: "2 · गर्म दिन पर R-B", ph: "Play दबाइए: 3D मॉड्यूल हर सेल को मिशन के दौरान उसके सिमुलेटेड तापमान से रंगता है। नया R-B 40 °C के दिन मिशन 55.8 °C पर पूरा करता है, 60 °C की सीमा से 4.2 °C नीचे, और मॉड्यूल बजट में लगभग ₹780 बचते हैं।", h: "2 · R-B on a hot day", p: "Press play: the 3D module colours each cell by its simulated temperature through the mission. New R-B finishes the mission on a 40 °C day at 55.8 °C, 4.2 °C under the 60 °C ceiling, with about ₹780 of the module budget left.",
+      go: () => { rvPlay(false); rvSeek(0); const ch = document.querySelector(".rvchart"); mark(ch, true);
+        // the 3D model and the whole temperature chart on screen together, then the replay draws the chart from 0 s
+        const vt = $("vp").getBoundingClientRect().top + scrollY, cb = ch.getBoundingClientRect().bottom + scrollY, hd = (document.querySelector("header.top") || {offsetHeight: 64}).offsetHeight;
+        scrollTo({top: Math.max(0, cb - vt <= innerHeight - hd - 24 ? vt - hd - 10 : cb - innerHeight + 16), behavior: "auto"});
+        later(() => { if (!RV.playing) rvPlay(true); }, 400); }},
+    {s: 1, ds: 20000, d: 20000, hh: "3 · वही पैक, पुराना होने पर", ph: "अब सेल अपनी उम्र के अंत पर हैं: 80 % क्षमता और 1.5× रेज़िस्टेंस। 40 °C के दिन पुराना पैक अब मिशन 60 °C से नीचे पूरा करता है, पर 3 °C मार्जिन के अंदर (MARGINAL)। यह नतीजा अभी अस्थायी है: बेंच से मिली हीट कैपेसिटी में सेंसर की देरी शामिल है, और कूलेंट ऑफ़सेट अभी भी अनुमान है।", h: "3 · The same pack, aged", p: "Now the cells are at end of life: 80 % capacity and 1.5× resistance. On the 40 °C day the aged pack now finishes the mission below 60 °C, but inside the 3 °C margin (MARGINAL). This result is provisional: the bench heat capacity includes sensor lag, and the coolant offset is still assumed.",
+      go: () => { if (RV.playing) rvPlay(false); $("goage").click(); later(() => { mark($("compare-age")); agePlay(false); ageSeek(0); later(() => { if (!AGE.playing) agePlay(true); }, 400); const warm = (n) => { if (T.i === step4 && !wiWarm("eol", "cur") && n < 20) setTimeout(() => warm(n + 1), 500); }; const step4 = T.i; setTimeout(() => warm(0), 1500); }, 300); }},
+    {s: 1, ds: 8000, hh: "4 · समाधान", ph: "फर्मवेयर का डिरेट शेड्यूल पैक के पुराने होने के साथ बर्स्ट करंट घटाता है (कोई अतिरिक्त हार्डवेयर खर्च नहीं)। फाइंडर वह सबसे ऊँचा करंट खोजता है जिस पर 3 °C मार्जिन बना रहे; पुराने पैक के लिए यह पूरे करंट का लगभग 88 % है (140 A की जगह 123 A बर्स्ट)।", h: "4 · The fix", p: "A firmware derate schedule lowers the burst current step by step as the pack ages (no extra hardware cost). The finder searches for the highest current that keeps the 3 °C margin; for the aged pack that is about 88 % of full current (123 A burst instead of 140 A).",
+      go: () => { press("tg_age", "eol"); const t0 = Date.now(), step = T.i;
+        const wait = () => { if (T.i !== step) return; const wp = $("wipanel"); if (TG && wp && !wp.hidden) { $("wi_cur").click(); mark(wp); } else if (TG || Date.now() - t0 > 8000) mark($("stress")); else setTimeout(wait, 60); };
+        wait(); }},
     {hh: "5 · स्ट्रेस टेस्ट", ph: "डिज़ाइन को तोड़ने की कोशिश करने वाले अतिरिक्त रन: एक ग्रुप में एक सेल खुला (open), पूरी उम्र का रास्ता, चार्ज के तुरंत बाद गर्म शुरुआत, और हर मॉडल अनुमान का ±20 % स्वीप (टॉरनेडो चार्ट)।", h: "5 · Stress tests", p: "Extra runs that try to break the design: one open cell in a group, the full ageing path, a hot start right after charging, and a ±20 % sweep of every model assumption (tornado chart).",
       go: () => { mark($("stress")); }},
-    {hh: "6 · सबूत", ph: "हर नंबर अपने स्रोत से जुड़ा है: डेटा शीट, एक Molicel P28A पर बेंच टेस्ट T1–T7 (calibrated लिखा), स्वतंत्र सेल टेस्ट, या ASM लिखा अनुमान। रेडिएटर और कोल्ड-प्लेट टेस्ट अभी बाकी हैं और “अभी सत्यापित नहीं” में लिखे हैं।", h: "6 · Evidence", p: "Every number links to its source: the data sheet, the bench tests T1–T7 on one Molicel P28A (marked calibrated), the independent cell tests, or an assumption marked ASM. The radiator and cold-plate tests are still pending and are listed as not yet validated.",
+    {s: 1, ds: 7000, hh: "6 · सबूत", ph: "हर नंबर अपने स्रोत से जुड़ा है: डेटा शीट, एक Molicel P28A पर बेंच टेस्ट T1–T7 (calibrated लिखा), स्वतंत्र सेल टेस्ट, या ASM लिखा अनुमान। रेडिएटर और कोल्ड-प्लेट टेस्ट अभी बाकी हैं और “अभी सत्यापित नहीं” में लिखे हैं।", h: "6 · Evidence", p: "Every number links to its source: the data sheet, the bench tests T1–T7 on one Molicel P28A (marked calibrated), the independent cell tests, or an assumption marked ASM. The radiator and cold-plate tests are still pending and are listed as not yet validated.",
       go: () => { mark($("evidence")); }},
-    {hh: "टूर समाप्त", ph: "पेज वापस नए R-B डिज़ाइन पर है। ऊपर की पट्टी में प्रोडक्ट, तापमान या बैटरी की उम्र बदलिए, हर पैनल दोबारा गणना करेगा। या अपना सेल, अपना मिशन या अपना बेंच डेटा जोड़िए: More analyses → Your own cell, mission or bench data।", h: "End of tour", p: "The page is back to the new R-B design. Change the product, the ambient temperature or the battery age in the bar at the top and every panel recalculates. Or add your own cell or your own mission: More analyses → Your own cell or mission.",
+    {d: 6000, hh: "7 · फ़ैसला", ph: "डिसाइड दिखाता है कि क्या फेल हुआ और नतीजा क्या बदल सकता है: करंट की रेंज, पास होने वाला सबसे छोटा बदलाव, कौन सा अनुमान सबसे ज़्यादा मायने रखता है, लागत की सीमा और प्रिंट होने वाला फ़ैसला रिकॉर्ड।", h: "7 · Decide", p: "Decide shows what failed and what could change the verdict: the current range, the smallest change that passes, which assumption matters most, the cost boundary and a printable decision record.",
+      go: () => { mark($("decide")); }},
+    {d: 6000, hh: "8 · डिज़ाइन कंसोल", ph: "सेल, लेआउट, बसबार, कूलिंग और मिशन खुद बदलिए; हर टाइल और नतीजा तुरंत दोबारा गणना होता है।", h: "8 · Design console", p: "Edit the cell, layout, busbar, cooling and mission yourself; every tile and the verdict recalculate at once.",
+      go: () => { mark($("design")); }},
+    {d: 6000, hh: "9 · पैक और लागत", ph: "मॉड्यूल की लागत के पीछे का सेल लेआउट और सामान की सूची (BOM)।", h: "9 · Pack and cost", p: "The cell layout and the bill of materials behind the module cost.",
+      go: () => { mark($("pack")); }},
+    {d: 6000, hh: "10 · आपका अपना डेटा", ph: "अपना सेल जोड़िए, अपना प्रोडक्ट या मिशन बताइए, या ट्विन को कैलिब्रेट करने के लिए बेंच डेटा डालिए।", h: "10 · Your own data", p: "Add your own cell, describe your own product or mission, or load bench data to calibrate the twin.",
+      go: () => { mark($("mine")); }},
+    {d: 6000, hh: "11 · डिज़ाइन खोज", ph: "सभी 640 डिज़ाइन लागत और वज़न पर, हर एक के फेल होने का कारण साथ में। किसी पॉइंट पर क्लिक करके उसे लोड कीजिए।", h: "11 · Design search", p: "All 640 designs on cost and mass, with the reason each one fails. Click a point to load it.",
+      go: () => { mark($("space")); }},
+    {d: 6000, hh: "12 · टारगेट फाइंडर विवरण", ph: "कितने डिज़ाइन हर लक्ष्य पूरा करते हैं, लागत बनाम हेडरूम, और what-if कदम।", h: "12 · Target finder details", p: "How many designs meet each target, cost against headroom, and the what-if actions.",
+      go: () => { mark($("target")); }},
+    {d: 6000, hh: "13 · भरोसा", ph: "कूलिंग के अनुमान की अनिश्चितता सीमा के नीचे रहने की संभावना को कैसे बदलती है।", h: "13 · Confidence", p: "How the cooling assumption's uncertainty changes the chance of staying under the limit.",
+      go: () => { mark($("confidence")); }},
+    {d: 6000, hh: "14 · AI सह-पायलट", ph: "एक मॉडल जो सीखता है कि कूलिंग कहाँ सिमुलेटेड लक्ष्य पूरा करती है और जाँचने के लिए अगला डिज़ाइन सुझाता है। हर सुझाव पूरे सिमुलेटर पर दोबारा चलता है।", h: "14 · AI co-pilot", p: "A model that learns where cooling meets the simulated target and points to the next design to check. Every pick is re-run on the full simulator.",
+      go: () => { mark($("ai")); }},
+    {d: 6000, hh: "15 · R-B बनाम R-C", ph: "दोनों चुने हुए डिज़ाइन एक ही मिशन पर, आमने-सामने।", h: "15 · R-B against R-C", p: "The two shortlisted designs on the same mission, side by side.",
+      go: () => { mark($("compare")); }},
+    {d: 6000, hh: "16 · चार्ज और उम्र", ph: "रीचार्ज का समय, BMS फ़ास्ट-चार्ज विंडो और साइकल लाइफ़।", h: "16 · Charge and life", p: "Recharge time, the BMS fast-charge window and cycle life.",
+      go: () => { mark($("chargelife")); }},
+    {d: 6000, hh: "17 · उम्र और सुरक्षा", ph: "चुने हुए डिज़ाइन की साइकल लाइफ़ और थर्मल रनअवे का संदर्भ।", h: "17 · Life and safety", p: "Cycle life and thermal runaway context for the selected design.",
+      go: () => { mark($("life")); }},
+    {d: 6000, hh: "18 · भारत का मौसम", ph: "डिज़ाइन की जाँच 17 भारतीय शहरों पर, सबसे गर्म महीने और रिकॉर्ड दिनों पर।", h: "18 · India climate", p: "The design checked against 17 Indian cities, on the hottest month and on record days.",
+      go: () => { mark($("india")); }},
+    {d: 6000, hh: "19 · AIS-156 तैयारी", ph: "भारतीय बैटरी सुरक्षा के बिंदु और हर बिंदु पर डिज़ाइन की स्थिति।", h: "19 · AIS-156 readiness", p: "Indian battery safety items and where the design stands on each.",
+      go: () => { mark($("ais")); }},
+    {d: 6000, hh: "20 · बैटरी पासपोर्ट", ph: "डिज़ाइन की BPAN-तैयार डेटा शीट, QR कोड के साथ।", h: "20 · Battery passport", p: "A BPAN-ready data sheet for the design, with a QR code.",
+      go: () => { mark($("passport")); }},
+    {d: 6000, hh: "21 · डेटासेट", ph: "हमारे समीकरण 7 सार्वजनिक बैटरी डेटासेट पर जाँचे गए।", h: "21 · Datasets", p: "Our equations checked against 7 public battery datasets.",
+      go: () => { mark($("datasets")); }},
+    {d: 6000, hh: "22 · 3D लैब और क्विक चेकर", ph: "ऊपर 3D Lab में मॉड्यूल को खोलकर हर हिस्सा, लाइव हीट मैप और 3D FEM देखिए। More → Quick module checker में एक या दो डिज़ाइन आमने-सामने जाँचिए।", h: "22 · 3D Lab and quick checker", p: "Open 3D Lab at the top for the exploded module, a live heat map and the 3D FEM. More → Quick module checker compares one or two designs side by side.",
+      go: () => { goTo($("review")); mark(document.querySelector('nav.mainnav a[href*="lab"]') || $("review")); }},
+    {s: 1, hh: "टूर समाप्त", ph: "पेज वापस नए R-B डिज़ाइन पर है। ऊपर की पट्टी में प्रोडक्ट, तापमान या बैटरी की उम्र बदलिए, हर पैनल दोबारा गणना करेगा। या अपना सेल, अपना मिशन या अपना बेंच डेटा जोड़िए: More analyses → Your own cell, mission or bench data। हर सेक्शन देखने के लिए इस कार्ड में ऊपर Full · 3 min चुनिए।", h: "End of tour", p: "The page is back to the new R-B design. Change the product, the ambient temperature or the battery age in the bar at the top and every panel recalculates. Or add your own cell or your own mission: More analyses → Your own cell or mission. To see every section, choose Full · 3 min at the top of this card.",
       go: () => { press("tg_age", "new"); tgRun({}); if (T.hi) T.hi.classList.remove("tourhi"); T.hi = null; goTo($("review")); }}
   ];
-  const DWELL = 15000;
+  // two tours: Short (7 stops, about a minute, the default) and Full (every section, about 3 minutes)
+  T.short = true; let STEPS = ALL.filter(x => x.s);
+  const dur = x => (T.short ? (x.ds || x.d) : x.d) || DWELL;
+  const setMode = sh => { const cur = STEPS[T.i]; T.short = sh; STEPS = sh ? ALL.filter(x => x.s) : ALL;
+    document.querySelectorAll("#tourmode button").forEach(b => b.setAttribute("aria-pressed", String((b.dataset.m === "short") === sh)));
+    if (T.i >= 0) { let j = STEPS.indexOf(cur); if (j < 0) j = Math.min(STEPS.length - 1, STEPS.findIndex(x => ALL.indexOf(x) > ALL.indexOf(cur))); show(Math.max(0, j)); } };
+  const DWELL = 9000;
+  // auto-play timeline: a bar that fills and a live "next step in N s" count, so judges see when the page will move
+  let cdTick = 0;
+  const cd = ms => { const w = $("tournextw"), b = $("tournextbar"), i = b && b.firstChild, t = $("tournextt"); if (!i) return; clearInterval(cdTick);
+    w.style.visibility = ms ? "visible" : "hidden"; i.style.transition = "none"; i.style.width = "0"; if (!ms) return;
+    void i.offsetWidth; i.style.transition = `width ${ms}ms linear`; i.style.width = "100%";
+    const end = Date.now() + ms, last = T.i >= STEPS.length - 2, upd = () => { const left = Math.max(0, Math.ceil((end - Date.now()) / 1000)); t.textContent = T.lang ? `अगला चरण ${left} s में` : (last ? `Last step in ${left} s` : `Next step in ${left} s`); const pt = $("tourpillt"); if (pt) pt.textContent = `Step ${T.i + 1} of ${STEPS.length} · ${t.textContent.toLowerCase()}`; if (left <= 0) clearInterval(cdTick); };
+    upd(); cdTick = setInterval(upd, 250); };
+  let asideT = [];
+  const cardBack = () => { asideT.forEach(clearTimeout); asideT = []; $("tourcard").classList.remove("tmin"); $("tourpill").hidden = true; };
+  const aside = st => { cardBack(); const ms = dur(st); if (!$("tourauto").checked || ms < 12000 || T.i >= STEPS.length - 1) return;
+    asideT.push(setTimeout(() => { $("tourcard").classList.add("tmin"); $("tourpill").hidden = false; }, 7000)); };  // card for the first 7 s, then out of the way until the next step
+  const next = () => { if (window.__bessHidden || document.hidden) { T.timer = setTimeout(next, 800); return; } show(T.i + 1); };
   const show = i => {
     clearTimeout(T.timer); T.i = Math.max(0, Math.min(STEPS.length - 1, i)); const s = STEPS[T.i];
-    $("tourn").textContent = T.lang ? `चरण ${T.i + 1} / ${STEPS.length}` : `Step ${T.i + 1} of ${STEPS.length}`; $("tourh").textContent = T.lang ? s.hh : s.h; $("tourp").textContent = T.lang ? s.ph : s.p; $("tourlang").textContent = T.lang ? "English" : "हिंदी"; $("tourcard").lang = T.lang ? "hi" : "en";
+    $("tourn").textContent = T.lang ? `चरण ${T.i + 1} / ${STEPS.length}` : `Step ${T.i + 1} of ${STEPS.length}`; $("tourh").textContent = (T.lang ? s.hh : s.h).replace(/^\d+ · /, ""); $("tourp").textContent = T.lang ? s.ph : s.p; $("tourlang").textContent = T.lang ? "English" : "हिंदी"; $("tourcard").lang = T.lang ? "hi" : "en";
     $("tourbar").style.width = ((T.i + 1) / STEPS.length * 100).toFixed(0) + "%";
+    { const c = $("tourcard"); c.classList.remove("tswap"); void c.offsetWidth; c.classList.add("tswap"); }
     $("tourback").disabled = T.i === 0; $("tournext").textContent = T.i === STEPS.length - 1 ? "Finish" : "Next";
     try { s.go(); } catch (e) { console.warn("tour step", e); }
-    if ($("tourauto").checked && T.i < STEPS.length - 1) T.timer = setTimeout(() => show(T.i + 1), DWELL);
+    if ($("tourauto").checked && T.i < STEPS.length - 1) { T.timer = setTimeout(next, dur(s)); cd(dur(s)); } else cd(0);
+    aside(s);
   };
-  const close = () => { clearTimeout(T.timer); if (T.hi) T.hi.classList.remove("tourhi"); T.hi = null; $("tourcard").hidden = true; T.i = -1; $("tourbtn").focus({preventScroll: true}); };
-  const open = () => { $("tourcard").hidden = false; show(0); $("tournext").focus({preventScroll: true}); };
+  const close = () => { clearTimeout(T.timer); clearInterval(cdTick); cardBack(); if (T.hi) T.hi.classList.remove("tourhi"); T.hi = null; $("tourcard").hidden = true; T.i = -1; $("tourbtn").focus({preventScroll: true}); };
+  const open = () => { try { tgPrefetch("eol"); } catch (e) {} $("tourcard").hidden = false; show(0); $("tournext").focus({preventScroll: true}); };
   $("tourbtn").onclick = e => { e.preventDefault(); open(); };
   $("tournext").onclick = () => { if (T.i >= STEPS.length - 1) close(); else show(T.i + 1); };
   $("tourback").onclick = () => show(T.i - 1);
+  $("tourpill").onclick = () => cardBack();
+  document.querySelectorAll("#tourmode button").forEach(b => b.onclick = () => setMode(b.dataset.m === "short"));
   $("tourx").onclick = close;
-  $("tourlang").onclick = () => { T.lang = !T.lang; if (T.i >= 0) { const s = STEPS[T.i]; $("tourh").textContent = T.lang ? s.hh : s.h; $("tourp").textContent = T.lang ? s.ph : s.p; $("tourn").textContent = T.lang ? `चरण ${T.i + 1} / ${STEPS.length}` : `Step ${T.i + 1} of ${STEPS.length}`; $("tourlang").textContent = T.lang ? "English" : "हिंदी"; $("tourcard").lang = T.lang ? "hi" : "en"; } };
-  $("tourauto").onchange = () => { clearTimeout(T.timer); if ($("tourauto").checked && T.i >= 0 && T.i < STEPS.length - 1) T.timer = setTimeout(() => show(T.i + 1), DWELL); };
+  $("tourlang").onclick = () => { T.lang = !T.lang; if (T.i >= 0) { const s = STEPS[T.i]; $("tourh").textContent = (T.lang ? s.hh : s.h).replace(/^\d+ · /, ""); $("tourp").textContent = T.lang ? s.ph : s.p; $("tourn").textContent = T.lang ? `चरण ${T.i + 1} / ${STEPS.length}` : `Step ${T.i + 1} of ${STEPS.length}`; $("tourlang").textContent = T.lang ? "English" : "हिंदी"; $("tourcard").lang = T.lang ? "hi" : "en"; } };
+  $("tourauto").onchange = () => { clearTimeout(T.timer); cardBack(); if ($("tourauto").checked && T.i >= 0 && T.i < STEPS.length - 1) { T.timer = setTimeout(next, dur(STEPS[T.i])); cd(dur(STEPS[T.i])); } else cd(0); };
   document.addEventListener("keydown", e => { if (T.i < 0) return; if (e.key === "Escape") close(); });
-  if (/[#&]tour\b/.test(location.hash)) setTimeout(open, 2500);
+  // opens by itself, from the top, the moment the Studio is first on screen (it may have loaded earlier, behind Home)
+  try { history.scrollRestoration = "manual"; } catch (e) {}
+  let autoDone = false;
+  const autoOpen = () => { if (autoDone || T.i >= 0 || window.__bessHidden || document.hidden) return; autoDone = true; if (!(/^#?(review|tour)?$/.test(location.hash) || /[#&]tour\b/.test(location.hash))) return; scrollTo(0, 0); open(); };
+  setTimeout(autoOpen, 300);
+  addEventListener("message", e => { if (e.data && e.data.bessVisible) setTimeout(autoOpen, 0); });
   window.BESS_TOUR = {open, close, show};
 })();
 
@@ -4345,6 +4641,63 @@ setTimeout(() => { update(); tgRun({}); if (hashLoaded) setTimeout(() => $("pass
     if (t.dataset.tip) { t.title = t.dataset.tip; return; }
     for (const k of Object.keys(TIP)) if (t.classList.contains(k)) { t.title = TIP[k]; return; }
   });
+})();
+</script>
+
+<script>
+// keep the highlighted tab in step with where the reader is
+(function () {
+  var links = [].slice.call(document.querySelectorAll('nav.mainnav a[href^="#"]')).filter(function (a) { return a.getAttribute("href").length > 1; });
+  function mark(h) { links.forEach(function (a) { a.setAttribute("aria-current", String(a.getAttribute("href") === h)); }); }
+  links.forEach(function (a) { a.addEventListener("click", function () { mark(a.getAttribute("href")); }); });
+  addEventListener("hashchange", function () { if (links.some(function (a) { return a.getAttribute("href") === location.hash; })) mark(location.hash); });
+  try {
+    var secs = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); }).filter(Boolean);
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) mark("#" + e.target.id); }); }, {rootMargin: "-30% 0px -60% 0px"});
+    secs.forEach(function (x) { io.observe(x); });
+  } catch (e) {}
+})();
+</script><script>
+// phones: collapse the long sections into tappable headings; anything that jumps to a section opens it first
+(function () {
+  const mq = matchMedia("(max-width:700px)"); if (!mq.matches) return;
+  const secs = [...document.querySelectorAll("main section[id]")].filter(x => x.id !== "review" && x.querySelector(":scope > .wrap > h2"));
+  secs.forEach(x => x.classList.add("mcol"));
+  const open = x => { if (x && x.classList.contains("mcol") && !x.classList.contains("mopen")) { x.classList.add("mopen"); setTimeout(() => dispatchEvent(new Event("resize")), 30); } };
+  secs.forEach(x => x.querySelector(":scope > .wrap > h2").addEventListener("click", () => { if (x.classList.toggle("mopen")) setTimeout(() => dispatchEvent(new Event("resize")), 30); }));
+  const up = el => { let x = el && el.closest ? el.closest("section.mcol") : null; open(x); };
+  const SIV = Element.prototype.scrollIntoView; Element.prototype.scrollIntoView = function (o) { up(this); return SIV.call(this, o); };
+  addEventListener("hashchange", () => up(document.getElementById(location.hash.slice(1))));
+  document.addEventListener("click", e => { const a = e.target.closest && e.target.closest('a[href^="#"]'); if (a) up(document.getElementById(a.getAttribute("href").slice(1))); }, true);
+})();
+</script>
+<script>
+
+// numbers count up from zero the first time they come into view (the final text is restored exactly; a re-render stops it)
+(function () {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  const SEL = ".tile .v, .fact .v, .herofind .big, .tgcount b", done = new WeakSet();
+  const run = el => { if (done.has(el)) return; done.add(el);
+    const node = [...el.childNodes].find(n => n.nodeType === 3 && /\d/.test(n.nodeValue)) || (el.childNodes.length === 1 && el.firstChild.nodeType === 3 ? el.firstChild : null); if (!node) return;
+    const full = node.nodeValue, m = full.match(/-?\d[\d,]*(\.\d+)?/); if (!m) return;
+    const tgt = parseFloat(m[0].replace(/,/g, "")); if (!isFinite(tgt) || Math.abs(tgt) < 2) return;
+    const dec = m[1] ? m[1].length - 1 : 0, comma = m[0].includes(","), pre = full.slice(0, m.index), post = full.slice(m.index + m[0].length);
+    const fmt = v => { let s = Math.abs(v).toFixed(dec); if (comma) { const [a, b] = s.split("."); s = a.replace(/\B(?=(\d{3})+(?!\d))/g, ",") + (b ? "." + b : ""); } return (v < 0 ? "-" : "") + s; };
+    const t0 = performance.now(), D = 900; let last = null;
+    const step = now => { if (last !== null && node.nodeValue !== last) return; const k = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - k, 3);
+      last = k < 1 ? pre + fmt(tgt * e) + post : full; node.nodeValue = last; if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step); };
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); run(e.target); } }), {threshold: .6});
+  const scan = () => document.querySelectorAll(SEL).forEach(el => { if (!el.__cu) { el.__cu = 1; io.observe(el); } });
+  scan(); new MutationObserver(() => { clearTimeout(scan.t); scan.t = setTimeout(scan, 200); }).observe(document.body, {childList: true, subtree: true});
+})();
+
+// panels below the first screen rise in gently the first time they scroll into view
+(function () {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  const els = [...document.querySelectorAll("main section:not(#review) .panel, main section:not(#review) .tile, main section:not(#review) .fact")].filter(e => !e.closest("#review"));
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {rootMargin: "0px 0px -6% 0px"});
+  els.forEach(e => { const sib = e.parentElement ? [...e.parentElement.children].indexOf(e) : 0; e.style.transitionDelay = Math.min(4, sib) * 60 + "ms"; e.classList.add("rvl"); io.observe(e); });
 })();
 </script>
 </body>

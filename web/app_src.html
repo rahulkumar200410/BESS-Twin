@@ -26,8 +26,8 @@ nav button[aria-selected="true"]{color:#04121A;background:linear-gradient(135deg
 .lk{color:var(--mute);text-decoration:none;font-size:13px;padding:8px 10px;border-radius:8px;border:1px solid var(--line)}
 .lk:hover{color:var(--ink);background:#13223A}
 main{position:relative;min-height:0}
-iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:none;background:#fff}
-iframe.on{display:block}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;visibility:hidden;pointer-events:none;background:#0B1424}
+iframe.on{visibility:visible;pointer-events:auto}
 .load{position:absolute;inset:0;display:none;place-items:center;color:var(--mute);gap:12px;z-index:3;background:var(--bg)}
 .load.on{display:grid}
 .ring{width:42px;height:42px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--cyan);animation:sp 1s linear infinite;margin:0 auto 10px}
@@ -47,8 +47,8 @@ nav button[aria-selected="true"]::after{background:#22D3EE}
 @keyframes fill{0%{width:8%}100%{width:100%}}
 
 /* ---- Home page ---- */
-#home{position:absolute;inset:0;overflow:auto;display:none;background:radial-gradient(1200px 600px at 85% -10%,rgba(34,211,238,.10),transparent 60%),radial-gradient(900px 500px at -10% 10%,rgba(20,184,166,.10),transparent 60%),var(--bg)}
-#home.on{display:block}
+#home{position:absolute;inset:0;overflow:auto;visibility:hidden;pointer-events:none;background:radial-gradient(1200px 600px at 85% -10%,rgba(34,211,238,.10),transparent 60%),radial-gradient(900px 500px at -10% 10%,rgba(20,184,166,.10),transparent 60%),var(--bg)}
+#home.on{visibility:visible;pointer-events:auto}
 .hw{max-width:1180px;margin:0 auto;padding:44px 24px 60px}
 .eyebrow{display:inline-flex;gap:8px;align-items:center;font:600 12px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--cyan);border:1px solid #1E4A5E;background:rgba(34,211,238,.06);padding:6px 12px;border-radius:999px}
 .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
@@ -71,7 +71,9 @@ nav button[aria-selected="true"]::after{background:#22D3EE}
 .vcard .say{font-size:14px;line-height:1.5;color:#D5E1F1;margin:12px 0 0}
 .kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:40px 0 10px}
 .kpi{background:#0D182A;border:1px solid var(--line);border-radius:14px;padding:14px}
-.kpi .l{color:var(--mute);font-size:12px}
+.kpi .l{color:var(--mute);font-size:12px;padding-right:42px;min-height:30px}
+.judge{margin:12px 0 4px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:14px;color:#C9D8EC;background:rgba(34,211,238,.07);border:1px solid rgba(34,211,238,.28);border-radius:12px;padding:9px 14px}
+.judge b{color:#fff}.judge a{color:var(--cyan);text-decoration:none;cursor:pointer;text-transform:uppercase;font-weight:700;letter-spacing:.04em;font-size:13px}.judge a:hover{color:#fff}
 .kpi .v{font:600 24px "Barlow Semi Condensed",Inter,sans-serif;margin:4px 0 2px}
 .kpi .r{font-size:12px;color:#8FE0AE}
 .kpi .r.w{color:#F3C871}
@@ -289,6 +291,17 @@ nav button[aria-selected="true"]::after{background:#22D3EE}
 .newpill:hover{border-color:var(--cyan)}
 @keyframes npulse{0%,100%{box-shadow:0 0 0 0 rgba(34,211,238,.0)}50%{box-shadow:0 0 0 6px rgba(34,211,238,.12)}}
 @media (prefers-reduced-motion: reduce){.newpill{animation:none}}
+
+/* ---- performance: decorative loops off; motion only where it carries information ---- */
+.hero h1 em{animation:none!important}
+.vcard::before{animation:none!important}
+.meter .pin::after{animation:none!important}
+#iso{animation:none!important}
+.brand svg path{animation:none!important}
+.cta.pri .cta-face>.sweep{animation:none!important;opacity:0}
+.cta.pri:hover .cta-face>.sweep{animation:shine 1.2s ease-out 1!important;opacity:1}
+.cta::before{animation-play-state:paused!important}
+.cta:hover::before{animation-play-state:running!important}
 </style>
 </head>
 <body>
@@ -299,6 +312,7 @@ nav button[aria-selected="true"]::after{background:#22D3EE}
     <button role="tab" data-app="studio" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2.5" width="12" height="11" rx="2"/><path d="M2 6h12M6 6v7.5"/></svg><span>Studio</span></button>
     <button role="tab" data-app="checker" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8.5l3 3 7-7"/></svg><span>Quick Checker</span></button>
     <button role="tab" data-app="lab" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 1.5l6 3.3v6.4L8 14.5 2 11.2V4.8z"/><path d="M2 4.8l6 3.3 6-3.3M8 8.1v6.4"/></svg><span>3D Lab</span></button>
+    
   </nav>
   <div class="sp"></div>
   <a class="lk" href="https://github.com/rahulkumar200410/BESS-Twin" target="_blank" rel="noopener"><svg class="ri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="9" r="2.5"/><path d="M6 8.5v7M18 11.5c0 4-5 3-10 5"/></svg>GitHub</a>
@@ -308,6 +322,7 @@ nav button[aria-selected="true"]::after{background:#22D3EE}
   <section class="hero">
     <div>
       <span class="eyebrow"><svg class="ei" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg>TELIPORT S4 · Case Study 2 · NIT Raipur</span>
+      <div class="judge"><b>JUDGES, 2 MINUTES IS ENOUGH:</b> <span>① READ THE VERDICT CARD (55.8 °C, PASS)</span> <span>② <a data-go="studio">open the recommended design</a></span> <span>③ <a data-go="lab">watch it in 3D</a></span></div>
       <h1>Design a battery module once.<br><em>Check heat, energy, size, cost and safety together.</em></h1>
       <p class="lead">BESS-Twin is a free, offline digital twin for students and engineers. Change a cell, the cooling or the BMS, and it reruns the electrical, thermal, ageing and cost models, checks every requirement and safety rule, and tells you what breaks and why, before any part is ordered.</p>
       <div class="ctas">
@@ -315,13 +330,13 @@ nav button[aria-selected="true"]::after{background:#22D3EE}
         <a class="cta big " data-go="checker"><span class="cta-face"><span class="cta-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span class="cta-tx"><b>Check your own design</b><small>Any design, instant verdict</small></span><span class="cta-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a>
         <a class="cta big " data-go="lab"><span class="cta-face"><span class="cta-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></span><span class="cta-tx"><b>Watch it in 3D</b><small>Heat, current and coolant, live</small></span><span class="cta-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a>
       </div>
-      <a class="newpill" data-go="studio#chargelife"><b>NEW</b> Animated, engine-driven: fly the mission and recharge, watch the BMS fast-charge window, cycle life by coolant, and a cell-to-cell thermal-runaway screen <span aria-hidden="true">→</span></a>
+      
     </div>
     <div class="vcard" aria-label="Recommended design verdict">
       <div class="k">Recommended design · R-B</div>
       <h3>4S5P · 20 × Molicel P28A</h3>
       <div class="sub">Liquid cold plates under and over the cells · Cu-Ni busbar · low-loss BMS</div>
-      <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><span class="badge green"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>25 °C: PASS</span><span class="badge {{B40CLS}}"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>{{B40TXT}}</span><span class="badge grey"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L4 20h16L14 9V3"/><path d="M7 15h10"/></svg>Cell bench-measured · cooling to spec, 10.7 W/K</span></div>
+      <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><span class="badge green"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>25 °C: PASS</span><span class="badge {{B40CLS}}"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>{{B40TXT}}</span><span class="badge grey"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L4 20h16L14 9V3"/><path d="M7 15h10"/></svg>Cell bench-measured · cooling to spec, 10.7 W/K</span></div>
       <div class="meter" aria-label="Hottest cell on a 40 °C day: {{PEAK40}} °C against a 60 °C ceiling">
         <div class="bar"><div class="lim" style="left:{{LIMPCT}}%"></div><div class="pin" style="left:{{PINPCT}}%"></div></div>
         <div class="lbls"><span>40 °C</span><span><svg class="ri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14V4a2 2 0 1 1 4 0v10a4 4 0 1 1-4 0z"/><path d="M12 9v7"/></svg>hottest cell <b style="color:#fff">{{PEAK40}} °C</b></span><span>60 °C ceiling</span></div>
@@ -333,7 +348,7 @@ nav button[aria-selected="true"]::after{background:#22D3EE}
   <div class="kpis">
     <div class="kpi rv"><div class="kic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><div class="l">Full-run energy, new cells, 25&nbsp;°C</div><div class="v"><span class="cnt" data-to="{{WH}}">{{WH}}</span> Wh</div><div class="r"><svg class="ri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>requirement: ≥ 100 Wh in the first 480 s</div></div>
     <div class="kpi rv"><div class="kic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20c8 0 14-6 16-16C10 6 4 10 4 20z"/><path d="M4 20l8-8"/></svg></div><div class="l">Full-run energy, end of life, 25&nbsp;°C</div><div class="v"><span class="cnt" data-to="{{WHEOL}}">{{WHEOL}}</span> Wh</div><div class="r"><svg class="ri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>80 % capacity, 1.5× resistance</div></div>
-    <div class="kpi rv"><div class="kic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14V4a2 2 0 1 1 4 0v10a4 4 0 1 1-4 0z"/><path d="M12 9v7"/></svg></div><div class="l">Hottest cell, 40 °C</div><div class="v"><span class="cnt" data-to="{{PEAK40}}" data-dp="1">{{PEAK40}}</span> °C</div><div class="r w"><svg class="ri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>ceiling 60 °C, margin {{MARGIN}} °C</div></div>
+    <div class="kpi rv"><div class="kic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14V4a2 2 0 1 1 4 0v10a4 4 0 1 1-4 0z"/><path d="M12 9v7"/></svg></div><div class="l">Hottest cell, 40 °C</div><div class="v"><span class="cnt" data-to="{{PEAK40}}" data-dp="1">{{PEAK40}}</span> °C</div><div class="r"><svg class="ri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>ceiling 60 °C, margin {{MARGIN}} °C</div></div>
     <div class="kpi rv"><div class="kic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-2 12H7z"/><circle cx="12" cy="5" r="2"/></svg></div><div class="l">Module mass</div><div class="v"><span class="cnt" data-to="{{KG}}" data-dp="3">{{KG}}</span> kg</div><div class="r"><svg class="ri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>limit 1.5 kg</div></div>
     <div class="kpi rv"><div class="kic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10M7 8h10M9 4c4 0 6 2 6 4s-2 4-6 4H7l8 8"/></svg></div><div class="l">Module cost</div><div class="v">₹{{INR}}</div><div class="r"><svg class="ri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>budget ₹19,000</div></div>
     <div class="kpi rv"><div class="kic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></div><div class="l">Size</div><div class="v"><span class="cnt" data-to="{{VOL}}" data-dp="2">{{VOL}}</span> L</div><div class="r"><svg class="ri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>limit 1 L · {{WHL}} Wh/L</div></div>
@@ -363,7 +378,7 @@ nav button[aria-selected="true"]::after{background:#22D3EE}
         <div class="sf"><span class="sl"><svg class="ri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 10v4"/><path d="M6 10v4M10 10v4"/></svg>Design</span><div class="seg3" id="sim-design" role="group" aria-label="Design"><button type="button" data-v="R-B" aria-pressed="true"><b>R-B</b><small>4S5P · Cu-Ni · liquid</small></button><button type="button" data-v="R-C" aria-pressed="false"><b>R-C</b><small>4S5P · Ni · liquid</small></button><button type="button" data-v="2a" aria-pressed="false"><b>2a</b><small>4S4P · liquid</small></button><button type="button" data-v="Baseline" aria-pressed="false"><b>Baseline</b><small>4S4P · air</small></button></div></div>
         <div class="sf"><label class="sl" for="sim-amb"><svg class="ri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Ambient <output id="o-amb">40 °C</output></label><input type="range" id="sim-amb" min="15" max="50" step="1" value="40"></div>
         <div class="sf"><span class="sl"><svg class="ri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Battery age</span><div class="seg3" id="sim-age" role="group" aria-label="Battery age"><button type="button" data-v="new" aria-pressed="true"><b>New</b></button><button type="button" data-v="eol" aria-pressed="false"><b>End of life</b><small>80 % cap · 1.5× R</small></button></div></div>
-        <div class="sf"><span class="sl"><svg class="ri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Cold-plate conductance</span><div class="seg3" id="sim-cool" role="group" aria-label="Cold-plate conductance"><button type="button" data-v="femhi" aria-pressed="true"><b>Design basis</b><small>10.7 W/K (3D FEM)</small></button><button type="button" data-v="twin" aria-pressed="false"><b>Optimistic</b><small>12.5 W/K (ASM)</small></button><button type="button" data-v="femlo" aria-pressed="false"><b>FEM low</b><small>8.0 W/K</small></button></div></div>
+        <div class="sf"><span class="sl"><svg class="ri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Cold-plate conductance</span><div class="seg3" id="sim-cool" role="group" aria-label="Cold-plate conductance"><button type="button" data-v="femhi" aria-pressed="true"><b>Design basis</b><small>10.7 W/K (FEM)</small></button><button type="button" data-v="twin" aria-pressed="false"><b>Optimistic</b><small>12.5 W/K</small></button><button type="button" data-v="femlo" aria-pressed="false"><b>FEM low</b><small>8.0 W/K</small></button></div></div>
         <div class="sf"><label class="sl" for="sim-k"><svg class="ri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Mission current <output id="o-k">100 %</output></label><input type="range" id="sim-k" min="0.5" max="1.2" step="0.01" value="1"></div>
         <div class="sf"><label class="sl" for="sim-off"><svg class="ri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg>Coolant above ambient <output id="o-off">5.0 °C</output></label><input type="range" id="sim-off" min="2" max="15" step="0.5" value="5"></div>
         <div class="sf"><span class="sl"><svg class="ri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Try a scenario</span><div class="chipsrow" id="simpresets">
@@ -424,7 +439,7 @@ nav button[aria-selected="true"]::after{background:#22D3EE}
     <p class="lede">Click a card to jump to the evidence.</p>
     <div class="crit rvg">
       <a data-go="studio#review"><span class="w">15 %</span><div class="n"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>Problem understanding</div><div class="d">Mission, 12 requirements and limits on the first screen of the Studio.</div></a>
-      <a data-go="studio#decide"><span class="w">15 %</span><div class="n"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14c3 0 5 2 5 5"/></svg>Desirability</div><div class="d">The decision a user actually needs: does it meet my mission, and what is the smallest change if not.</div></a>
+      <a data-go="usertest"><span class="w">15 %</span><div class="n"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14c3 0 5 2 5 5"/></svg>Desirability</div><div class="d">Two external testers found the verdict unaided in 1.5–2 min (4/5 would use it). Open the user test.</div></a>
       <a data-go="studio#pack"><span class="w">20 %</span><div class="n"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Technical feasibility</div><div class="d">Real parts, bill of materials in rupees, size and mass, runs offline with no licence.</div></a>
       <a data-go="studio#evidence"><span class="w">15 %</span><div class="n"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Engineering quality</div><div class="d">Every value traced and tagged; interface conflicts found by rules C1–C12.</div></a>
       <a data-go="lab"><span class="w">15 %</span><div class="n"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>Prototype &amp; evidence</div><div class="d">Bench test T1–T7 calibrates the model; 3D Lab plays the mission; results are seeded and repeatable in Python and the browser.</div></a>
@@ -435,9 +450,10 @@ nav button[aria-selected="true"]::after{background:#22D3EE}
 
   <div class="hfoot"><span><svg class="ri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14c3 0 5 2 5 5"/></svg>Team BESS TWIN, NIT Raipur: Arthav (lead), Rahul Kumar Sao, Samiksha Sahu</span><span><a href="https://github.com/rahulkumar200410/BESS-Twin" target="_blank" rel="noopener"><svg class="ri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="9" r="2.5"/><path d="M6 8.5v7M18 11.5c0 4-5 3-10 5"/></svg>Code, design document and results on GitHub</a></span></div>
 </div></div>
-  <iframe id="f-studio" title="BESS-Twin Studio" allow="fullscreen *" allowfullscreen></iframe>
+  <iframe id="f-studio" title="BESS-Twin Studio" allow="fullscreen *"></iframe>
   <iframe id="f-checker" title="BESS-Twin Quick Checker"></iframe>
-  <iframe id="f-lab" title="BESS-Twin 3D Lab" allow="fullscreen *" allowfullscreen></iframe>
+  <iframe id="f-lab" title="BESS-Twin 3D Lab" allow="fullscreen *"></iframe>
+  <iframe id="f-usertest" title="BESS-Twin user test"></iframe>
   <div class="load" id="load"><div><div class="batt"><i></i></div><div id="loadtxt">Opening…</div></div></div>
 </main>
 
@@ -604,7 +620,10 @@ nav button[aria-selected="true"]::after{background:#22D3EE}
     else if (end) { st.textContent = "mission done"; st.className = "ok"; }
     else if (Th >= 60) { st.textContent = "over ceiling"; st.className = "bad"; } else if (Th >= 57) { st.textContent = "in headroom"; st.className = "warn"; } else { st.textContent = "within limits"; st.className = "ok"; }
     return I; }
-  function loop(now) { requestAnimationFrame(loop); if (!home.classList.contains("on")) { last = now; return; } const dt = Math.min(.05, (now - (last || now)) / 1000); last = now;
+  // the replay starts from 0 s every time it comes into view (scrolled to, or back on the Home tab)
+  let simVis = false, away = true; try { new IntersectionObserver(es => { simVis = es[0].isIntersecting; }, {root: home}).observe(document.querySelector(".replay")); } catch (e) { simVis = true; }
+  function loop(now) { requestAnimationFrame(loop); if (!home.classList.contains("on") || !simVis || document.hidden || (now - (last || 0)) < 32) { if (!home.classList.contains("on") || !simVis || document.hidden) { last = now; away = true; } return; }
+    if (away) { away = false; t = 0; pulses.forEach(p => p.u = 0); } const dt = Math.min(.05, (now - (last || now)) / 1000); last = now;
     const tEnd = R.D[R.D.length - 1][0];
     if (playing) { t += dt * 40; if (t > tEnd + 60) t = 0; }
     const I = draw(), sp = I / 140;
@@ -683,15 +702,30 @@ nav button[aria-selected="true"]::after{background:#22D3EE}
 <script>
 "use strict";
 (function () {
-  const NAMES = {home: "Home", studio: "Studio", checker: "Quick Checker", lab: "3D Lab"};
-  const loaded = {}, frames = {studio: f("studio"), checker: f("checker"), lab: f("lab")};
+  const NAMES = {home: "Home", studio: "Studio", checker: "Quick Checker", lab: "3D Lab", usertest: "User test"};
+  const loaded = {}, frames = {studio: f("studio"), checker: f("checker"), lab: f("lab"), usertest: f("usertest")};
   function f(n) { return document.getElementById("f-" + n); }
   async function unpack(n) {
-    const b64 = document.getElementById("pg-" + n).textContent.trim(), bin = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+    const b64 = document.getElementById("pg-" + n).textContent.trim(), raw = atob(b64), bin = new Uint8Array(raw.length); for (let i = 0; i < raw.length; i++) bin[i] = raw.charCodeAt(i);
     if ("DecompressionStream" in window) return await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
     throw new Error("This browser cannot unpack the page; open the live site instead.");
   }
   let current = null;
+  // each tool is unpacked once; a click during a background preload just waits for it
+  const ready = {}, pend = {};
+  function load(n) {
+    if (pend[n]) return pend[n];
+    pend[n] = (async () => {
+      loaded[n] = true;
+      try { const html = await unpack(n); await new Promise(r => { frames[n].addEventListener("load", r, {once: true}); frames[n].srcdoc = html; }); ready[n] = true; }
+      catch (e) { document.getElementById("loadtxt").textContent = e.message; loaded[n] = false; pend[n] = null; }
+    })();
+    return pend[n];
+  }
+  // while the judge reads Home, the other tools load quietly behind it, so each tab opens at once
+  const idle = fn => ("requestIdleCallback" in window) ? requestIdleCallback(fn, {timeout: 2500}) : setTimeout(fn, 400);
+  function preload(list) { const n = list.shift(); if (!n) return; if (pend[n]) return preload(list); idle(() => load(n).then(() => setTimeout(() => preload(list), n === "checker" ? 5000 : 600))); }
+  addEventListener("load", () => setTimeout(() => preload(["studio", "checker", "lab"]), 1500));
   async function show(n, hash) {
     if (!NAMES[n]) n = "home";
     document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.app === n)));
@@ -700,21 +734,20 @@ nav button[aria-selected="true"]::after{background:#22D3EE}
     current = n; document.title = `BESS-Twin · ${NAMES[n]}`;
     try { history.replaceState(null, "", "#" + n); } catch (e) {}
     if (n === "home") { document.getElementById("load").classList.remove("on"); document.getElementById("home").scrollTop = 0; return; }
-    if (!loaded[n]) {
-      loaded[n] = true; const ld = document.getElementById("load"); ld.classList.add("on"); document.getElementById("loadtxt").textContent = `Opening ${NAMES[n]}…`;
-      try { const html = await unpack(n); frames[n].srcdoc = html;
-        frames[n].addEventListener("load", () => { ld.classList.remove("on"); if (hash) setTimeout(() => frames[n].contentWindow.postMessage({bessSetHash: hash}, "*"), 50); }, {once: true}); }
-      catch (e) { document.getElementById("loadtxt").textContent = e.message; loaded[n] = false; }
-    } else if (hash) frames[n].contentWindow.postMessage({bessSetHash: hash}, "*");
+    const ld = document.getElementById("load");
+    if (!ready[n]) { ld.classList.add("on"); document.getElementById("loadtxt").textContent = `Opening ${NAMES[n]}…`; }
+    await load(n);
+    if (current === n) { ld.classList.remove("on"); frames[n].contentWindow.postMessage({bessVisible: true}, "*"); if (hash) setTimeout(() => frames[n].contentWindow.postMessage({bessSetHash: hash}, "*"), 50); }
     frames[n].focus();
   }
   document.querySelectorAll("nav button").forEach(b => b.onclick = () => show(b.dataset.app));
   document.querySelectorAll("[data-go]").forEach(a => { a.setAttribute("href", "#" + a.dataset.go.split("#")[0]); a.onclick = e => { e.preventDefault(); const [n, h] = a.dataset.go.split("#"); show(n, h ? "#" + h : ""); }; });
   addEventListener("message", e => { const d = e.data; if (d && d.bessApp) show(d.bessApp, d.hash); });
-  addEventListener("keydown", e => { if (e.altKey && ["0", "1", "2", "3"].includes(e.key)) show(["home", "studio", "checker", "lab"][+e.key]); });
+  addEventListener("keydown", e => { if (e.altKey && ["0", "1", "2", "3", "4"].includes(e.key)) show(["home", "studio", "checker", "lab", "usertest"][+e.key]); });
   // first tab: #lab, #checker, #studio; a Studio scenario or passport link (#s=, #p=) opens the Studio with it
   const h = location.hash;
-  if (/^#(home|studio|checker|lab)$/.test(h)) show(h.slice(1));
+  if (/^#(home|studio|checker|lab|usertest)$/.test(h)) show(h.slice(1));
+  else if (/^#app-(studio|checker|lab|usertest)$/.test(h)) show(h.slice(5));
   else if (/^#(s|p|r)=/.test(h)) show("studio", h);
   else if (h === "#check") show("checker", h);
   else show("home");
@@ -731,6 +764,10 @@ nav button[aria-selected="true"]::after{background:#22D3EE}
 .fx3d:active,.fx3d.pressed{--d:1px;--ty:3px;--rx:0deg!important;--ry:0deg!important}
 .fx3d>*{position:relative;z-index:2}
 @media (prefers-reduced-motion:reduce){.fx3d{transform:none!important}}
+
+/* tab fill: quick and smooth; the old tab empties at once so nothing drags */
+nav button,nav button.fx3d{transition:transform .12s cubic-bezier(.2,.8,.2,1),box-shadow .12s cubic-bezier(.2,.8,.2,1),color .15s,border-color .15s,background-size .12s linear!important}
+nav button[aria-selected="true"],nav button.fx3d[aria-selected="true"]{transition:transform .12s cubic-bezier(.2,.8,.2,1),box-shadow .12s cubic-bezier(.2,.8,.2,1),color .15s,border-color .15s,background-size .22s ease-out!important}
 </style>
 <script id="fx3d-js">
 (function () {

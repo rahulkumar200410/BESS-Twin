@@ -243,6 +243,13 @@ a.cta.primary:hover{background-image:repeating-linear-gradient(115deg,rgba(255,2
 .topnav .navlinks a[aria-current]{background-size:100% 100%!important;color:#04121A!important;border-color:#22D3EE!important}
 .topnav .navlinks a[aria-current]::after{background:#22D3EE}
 @media (max-width:760px){.topnav .navlinks a{padding:0 9px}.topnav .navlinks a span{display:none}}
+
+/* hero model: same drawing as the Home page */
+#heroiso{display:block;width:100%;height:100%;min-height:360px;padding:34px 8px 34px}
+.stage .viewport{background:radial-gradient(120% 90% at 50% 35%,#16304F 0%,#0C1A2E 58%,#070C14 100%)!important}
+.hisolg{position:absolute;left:14px;bottom:10px;display:flex;align-items:center;gap:8px;font:600 11px Inter,sans-serif;color:#9FB3CF}
+.hisolg i{display:block;width:120px;height:6px;border-radius:3px;background:linear-gradient(90deg,rgb(43,89,232),rgb(34,211,238) 20%,rgb(61,186,114) 42%,rgb(242,194,48) 64%,rgb(240,138,36) 82%,rgb(229,72,77))}
+.hisolg .hq{margin-left:10px;font-weight:500}
 </style>
 </head>
 <body>
@@ -263,8 +270,10 @@ a.cta.primary:hover{background-image:repeating-linear-gradient(115deg,rgba(255,2
     </div>
     <figure class="stage" style="margin:0">
       <div class="viewport">
-        <canvas id="hero3d" aria-label="Rotating 3D model of module R-B, with cells coloured by simulated temperature during a 40 °C mission"></canvas>
-        <div class="vlabel">R-B · 4S5P Molicel P28A · Cu-Ni busbar · liquid cold plates<br>40 °C ambient · duty cycle M1 · drag to rotate</div>
+        <canvas id="hero3d" style="display:none" aria-hidden="true"></canvas>
+        <svg id="heroiso" viewBox="40 -48 450 400" role="img" aria-label="Module R-B, 20 cells coloured by simulated temperature during a 40 °C mission"></svg>
+        <div class="vlabel">R-B · 4S5P Molicel P28A · Cu-Ni busbar · liquid cold plates<br>40 °C ambient · duty cycle M1</div>
+        <div class="hisolg"><span>40 °C</span><i></i><span>60 °C</span><span class="hq">estimated cell temperature</span></div>
       </div>
       <div class="instr" aria-live="off">
         <div><span>time</span><b id="ro-t">0</b> s</div>
@@ -1829,12 +1838,13 @@ const B = window.BESS;
 // start in the bench-calibrated state (calib.json: Molicel P28A cell B-02, T1-T7), as bess_platform.py does; "Back to assumptions" = pre-bench
 const BENCH = window.BESS_BENCH_CAL || null; if (BENCH && !/[?&]cal=none(&|$)/.test(location.search)) B.loadCalibration(BENCH.values, BENCH.file);   // ?cal=none: pre-bench reference
 // Cooling basis, shared with the Studio: the 3D FEM's 10.7 W/K design basis (default, deck headline) or the twin's 12.5 W/K
-// optimistic case (?basis=12.5, or the Studio's header switch, remembered in this browser). Re-applied after every calibration load.
-const BASIS = (() => { let v = new URLSearchParams(location.search).get("basis"); if (!v) { try { v = localStorage.getItem("bess_basis"); } catch (e) {} } return v === "12.5" ? "12.5" : "10.7"; })();
+// optimistic case (?basis=12.5, or the link in the banner, for one reload). Re-applied after every calibration load.
+const BASIS = (() => { let v = new URLSearchParams(location.search).get("basis");   // opens on 10.7; a 12.5 click lasts one reload, like the Studio
+  if (!v) { try { v = sessionStorage.getItem("bess_basis_checker_once"); sessionStorage.removeItem("bess_basis_checker_once"); } catch (e) {} } return v === "12.5" ? "12.5" : "10.7"; })();
 const BASIS_CS = BASIS === "10.7" ? 10.7 / 12.5 : 1.0;
 B.P.cool_scale = BASIS_CS;
 { const _lc = B.loadCalibration; B.loadCalibration = (o, src) => { _lc(o, src); B.P.cool_scale = BASIS_CS; }; }
-function setBasis(v) { try { localStorage.setItem("bess_basis", v); } catch (e) {}
+function setBasis(v) { try { sessionStorage.setItem("bess_basis_checker_once", v); } catch (e) {}
   if (window.parent !== window || location.protocol === "about:") { try { parent.location.hash = "#app-checker"; parent.location.reload(); return; } catch (e) {} }
   const u = new URL(location.href); u.searchParams.set("basis", v); location.href = u.toString(); }
 document.addEventListener("DOMContentLoaded", () => { const el = document.getElementById("basisnote"); if (!el) return;
@@ -2378,19 +2388,78 @@ function heroInit() {
     const t4 = document.createElement("td"); t4.textContent = led;
     tr.append(t0, t1, t2, t3, t4); lb.appendChild(tr);
   }
-  enableDrag($("#hero3d"), () => HERO, heroDraw);
   const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduce) { HERO.i = HERO.curve.reduce((bi, p, i, a) => p[1] > a[bi][1] ? i : bi, 0); heroDraw(); }
   else HERO.raf = requestAnimationFrame(heroTick);
 }
+
+// ---- hero: the Home page's module drawing (glass lid, coolant in and out, per-cell colour, heat glow) ----
+const HISO = {cells: [], pulses: [], bus: [], cool: null, coolOut: null, tag: null};
+function heroIsoBuild() {
+  const svg = document.getElementById("heroiso"), NSs = "http://www.w3.org/2000/svg", mk = (n, a, p) => { const e = document.createElementNS(NSs, n); for (const k in a) e.setAttribute(k, a[k]); (p || svg).appendChild(e); return e; };
+  while (svg.firstChild) svg.removeChild(svg.firstChild);
+  const COLS = 5, ROWS = 4, P = 30, Rr = 13, H = 92, C = .866, Sn = .5, OX = 260, OY = 120, iso = (x, y, z) => [OX + (x - y) * C, OY + (x + y) * Sn - z];
+  const defs = mk("defs", {}), sh = mk("linearGradient", {id: "hshade", x1: 0, x2: 1, y1: 0, y2: 0}, defs);
+  [[0, "#000", .45], [.25, "#fff", .18], [.45, "#fff", 0], [1, "#000", .5]].forEach(([o, c, a]) => mk("stop", {offset: o, "stop-color": c, "stop-opacity": a}, sh));
+  const glow = mk("filter", {id: "hglow", x: "-50%", y: "-50%", width: "200%", height: "200%"}, defs); mk("feGaussianBlur", {stdDeviation: 3}, glow);
+  const W = COLS * P, L = ROWS * P, poly = (pts, a) => mk("polygon", Object.assign({points: pts.map(q => q.join(",")).join(" ")}, a));
+  const slab = (x0, y0, x1, y1, z0, z1, top, s1, s2, ex) => { poly([iso(x0, y1, z0), iso(x1, y1, z0), iso(x1, y1, z1), iso(x0, y1, z1)], Object.assign({fill: s1}, ex));
+    poly([iso(x1, y0, z0), iso(x1, y1, z0), iso(x1, y1, z1), iso(x1, y0, z1)], Object.assign({fill: s2}, ex)); poly([iso(x0, y0, z1), iso(x1, y0, z1), iso(x1, y1, z1), iso(x0, y1, z1)], Object.assign({fill: top}, ex)); };
+  mk("ellipse", {cx: OX + (W - L) * C / 2, cy: OY + (W + L) * Sn / 2 + 18, rx: 170, ry: 55, fill: "rgba(0,0,0,.35)", filter: "url(#hglow)"});
+  const lbl = (x, y, t, c) => { const e = mk("text", {x, y, fill: c, "font-size": 11, "font-family": "Inter,sans-serif", "font-weight": 600}); e.textContent = t; };
+  slab(-8, -8, W + 8, L + 8, -14, -2, "#8FA3B8", "#5E6F82", "#71839A");
+  const pts = [iso(-2, 4, -2)]; for (let r = 0; r < ROWS; r++) { pts.push(iso(r % 2 ? -2 : W + 2, r * P + P / 2, -2)); pts.push(iso(r % 2 ? -2 : W + 2, Math.min(L - 4, (r + 1) * P + P / 2), -2)); }
+  const d = "M" + pts.map(q => q.join(",")).join(" L");
+  mk("path", {d, fill: "none", stroke: "#1E3A5F", "stroke-width": 5, "stroke-linejoin": "round", opacity: .6});
+  const cg = mk("linearGradient", {id: "hcoolg", gradientUnits: "userSpaceOnUse", x1: iso(0, L, 0)[0], y1: iso(0, L, 0)[1], x2: iso(W, 0, 0)[0], y2: iso(W, 0, 0)[1]}, defs);
+  mk("stop", {offset: 0, "stop-color": "#38BDF8"}, cg); HISO.coolOut = mk("stop", {offset: 1, "stop-color": "#38BDF8"}, cg);
+  HISO.cool = mk("path", {d, fill: "none", stroke: "url(#hcoolg)", "stroke-width": 2.6, "stroke-dasharray": "6 10", "stroke-linecap": "round"});
+  const pin = iso(10, L + 8, -8), pout = iso(W + 8, L - 10, -8);
+  mk("line", {x1: pin[0] - 34, y1: pin[1] + 20, x2: pin[0], y2: pin[1], stroke: "#2563EB", "stroke-width": 7, "stroke-linecap": "round"});
+  mk("line", {x1: pout[0] + 34, y1: pout[1] + 20, x2: pout[0], y2: pout[1], stroke: "#DC2626", "stroke-width": 7, "stroke-linecap": "round"});
+  lbl(pin[0] - 70, pin[1] + 38, "coolant in", "#60A5FA"); lbl(pout[0] + 10, pout[1] + 38, "out, warmer", "#F87171");
+  const order = []; for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) order.push([x, y]);
+  order.sort((a, b) => (a[0] + a[1]) - (b[0] + b[1]) || a[0] - b[0]);
+  const RX = Rr * 1.2247, RY = Rr * .7071, hx = Math.floor(COLS / 2), hy = 1;
+  HISO.cells = []; HISO.pulses = []; HISO.bus = [];
+  order.forEach(([x, y]) => { const cx = x * P + P / 2, cy = y * P + P / 2, [bx, by] = iso(cx, cy, 0), [tx, ty] = iso(cx, cy, H), g = mk("g", {});
+    const dd = `M${bx - RX},${ty} L${bx - RX},${by} A${RX},${RY} 0 0 0 ${bx + RX},${by} L${bx + RX},${ty} Z`;
+    const body = mk("path", {d: dd}, g); mk("path", {d: dd, fill: "url(#hshade)"}, g);
+    const top = mk("ellipse", {cx: tx, cy: ty, rx: RX, ry: RY}, g); mk("ellipse", {cx: tx, cy: ty, rx: RX * .45, ry: RY * .45, fill: "#E5EAF0", opacity: .85}, g);
+    const isHot = x === hx && y === hy, dist = Math.hypot(x - hx, (y - hy) * 1.2), w = isHot ? 1 : Math.max(0, .62 - dist * .17);
+    const [mx, my] = iso(cx, cy, H * .55), [px, py] = iso(cx, cy, -2), ht = mk("circle", {r: 3.2, fill: "#FFB070", filter: "url(#hglow)", opacity: 0}, g), ht2 = mk("circle", {r: 2, fill: "#FFE2C2", opacity: 0}, g);
+    HISO.cells.push({body, top, w, hot: isHot, tx, ty, mx, my, px, py, ht, ht2, ph: ((x * 7 + y * 3) % 10) / 10}); });
+  for (let y = 0; y < ROWS; y++) { const a = iso(4, y * P + P / 2, H + 2), b = iso(W - 4, y * P + P / 2, H + 2);
+    mk("line", {x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: "#D98A5A", "stroke-width": 6, "stroke-linecap": "round", opacity: .92});
+    HISO.bus.push([a, b]); for (let k = 0; k < 3; k++) HISO.pulses.push({y, u0: k / 3, el: mk("circle", {r: 3, fill: "#FDE68A", filter: "url(#hglow)"})}); }
+  slab(-8, -8, W + 8, L + 8, H + 6, H + 12, "rgba(160,190,220,.16)", "rgba(120,150,185,.25)", "rgba(140,170,205,.22)", {stroke: "rgba(170,205,240,.35)", "stroke-width": .8});
+  const hc = HISO.cells.find(c => c.hot); mk("ellipse", {cx: hc.tx, cy: hc.ty, rx: RX + 6, ry: RY + 4, fill: "none", stroke: "#fff", "stroke-width": 1.6, "stroke-dasharray": "3 3"});
+  mk("line", {x1: hc.tx, y1: hc.ty - RY - 4, x2: hc.tx + 70, y2: hc.ty - 62, stroke: "#fff", "stroke-width": 1, opacity: .7});
+  mk("rect", {x: hc.tx + 70, y: hc.ty - 78, width: 110, height: 24, rx: 6, fill: "#0B1626", stroke: "#2A4268"});
+  HISO.tag = mk("text", {x: hc.tx + 125, y: hc.ty - 61, "text-anchor": "middle", fill: "#E8F0FB", "font-size": 12, "font-family": "Inter,sans-serif", "font-weight": 600});
+}
+const HSTOP = [[0, [43, 89, 232]], [.2, [34, 211, 238]], [.42, [61, 186, 114]], [.64, [242, 194, 48]], [.82, [240, 138, 36]], [1, [229, 72, 77]]];
+const hcmap = T => { const u = Math.max(0, Math.min(1, (T - 40) / 20)); for (let i = 1; i < HSTOP.length; i++) if (u <= HSTOP[i][0]) { const [a, ca] = HSTOP[i - 1], [b, cb] = HSTOP[i], k = (u - a) / (b - a); return `rgb(${ca.map((v, j) => Math.round(v + (cb[j] - v) * k)).join(",")})`; } return "rgb(229,72,77)"; };
+function heroIsoDraw(p) {
+  if (!HISO.cells.length) heroIsoBuild();
+  const t = p[0], Th = p[1], Ta = avgFromHot(Th, HERO.tsink, HERO.f), I = (t % 300) < 20 ? 140 : 60, sp = I / 140;
+  HISO.cells.forEach(c => { const T = Ta + (Th - Ta) * c.w + (c.w === 0 ? -(Th - Ta) * .2 : 0), col = hcmap(T); c.body.setAttribute("fill", col); c.top.setAttribute("fill", col);
+    const f = c.hot ? 1 : c.w / .62, u = (t * (.02 + .05 * f) + c.ph) % 1, x = c.mx + (c.px - c.mx) * u, y = c.my + (c.py - c.my) * u, a = (0.15 + 0.85 * f) * Math.sin(Math.PI * u) * (Th > 40.5 ? 1 : 0);
+    c.ht.setAttribute("cx", x); c.ht.setAttribute("cy", y); c.ht.setAttribute("opacity", a.toFixed(3)); c.ht.setAttribute("r", (2 + 2.6 * f).toFixed(2));
+    c.ht2.setAttribute("cx", x); c.ht2.setAttribute("cy", y); c.ht2.setAttribute("opacity", (a * .9).toFixed(3)); });
+  HISO.pulses.forEach(q => { const u = (q.u0 + t * (.004 + .03 * sp)) % 1, [a, b] = HISO.bus[q.y]; q.el.setAttribute("cx", a[0] + (b[0] - a[0]) * u); q.el.setAttribute("cy", a[1] + (b[1] - a[1]) * u); q.el.setAttribute("r", (2 + 2.5 * sp).toFixed(2)); });
+  HISO.cool.setAttribute("stroke-dashoffset", (-t * 0.8).toFixed(1));
+  const k = Math.max(0, Math.min(1, (Th - 40) / 20)); HISO.coolOut.setAttribute("stop-color", `rgb(${Math.round(56 + 184 * k)},${Math.round(189 - 69 * k)},${Math.round(248 - 188 * k)})`);
+  HISO.tag.textContent = `hottest ${fmt(Th, 1)} °C`;
+}
 function heroDraw() {
   const p = HERO.curve[Math.max(0, Math.min(Math.floor(HERO.i), HERO.curve.length - 1))] || [0, 40, 0];
-  render3D($("#hero3d"), HERO.sc, {yaw: HERO.yaw, elev: 0.78, legendY: $("#hero3d").clientHeight - 30, Thot: p[1], Tavg: avgFromHot(p[1], HERO.tsink, HERO.f), legend: true});
+  heroIsoDraw(p);
   $("#ro-t").textContent = fmt(p[0]); $("#ro-T").textContent = fmt(p[1], 1); $("#ro-V").textContent = fmt(p[2], 2);
   $("#ro-bar").style.width = (100 * p[0] / HERO.curve[HERO.curve.length - 1][0]) + "%";
 }
 let heroVisible = true;
-if ("IntersectionObserver" in window) new IntersectionObserver(es => { heroVisible = es[0].isIntersecting; }).observe(document.getElementById("hero3d"));
+if ("IntersectionObserver" in window) new IntersectionObserver(es => { heroVisible = es[0].isIntersecting; }).observe(document.getElementById("heroiso"));
 function heroTick(ts) {
   if (HERO.last && ts - HERO.last < 45) { HERO.raf = requestAnimationFrame(heroTick); return; }   // about 20 frames a second is plenty for a slow spin
   if (!$("#view-home").hidden && !document.hidden && heroVisible && !window.__bessHidden) {
