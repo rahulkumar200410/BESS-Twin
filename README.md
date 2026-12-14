@@ -27,7 +27,7 @@
   - FMI 2.0 FMU: matches the engine in FMPy with 0 difference.
   - BPX-style export: not BPX-compliant, and not claimed.
   - Tests: 190.
-- **Site and deck agree.** Home, Quick Checker and 3D Lab now open at the 10.7 W/K design basis (`?basis=12.5` for the optimistic case). The deck is 20 pages (A1–A9), with corrected references [7], [9], [12], [21], [22] and new [42], [43]. 177 tests pass; `deck/verify_deck.py` gives 104 PASS, 0 FAIL.
+- **Site and deck agree.** Home, Quick Checker and 3D Lab now open at the 10.7 W/K design basis (`?basis=12.5` for the optimistic case). The deck is 20 pages (A1–A9), with corrected references [7], [9], [12], [21], [22] and new [42], [43]. 177 tests passed at that milestone (190 now); `deck/verify_deck.py` gives 104 PASS, 0 FAIL.
 
 **Proposed next step:** prototype **R-B** (4S5P Molicel P28A, Cu-Ni busbar, liquid cold plates, low-loss BMS) against the cooling interface requirement below, and run the two acceptance tests (plate conductance AT-1, vehicle loop AT-2) before the first module is built. **At the design basis (10.7 W/K, the FEM value for the chosen plates)** R-B meets every selected target for new cells on a 40 °C day: **55.80 °C, 4.20 °C headroom, 748.25 s, 191.1 Wh, every design check PASS**. At the twin's default 12.5 W/K (kept as the optimistic case) it is 54.81 °C; at the FEM's low 8.0 W/K it is 58.03 °C, MARGINAL. With end-of-life cells at the design basis it finishes 600 s at 58.87 °C (MARGINAL); a firmware derate to 79–92 % current, or coolant within 2.68 °C of ambient, keeps 3 °C. The cell model is bench-calibrated; the heat-capacity caveat (sensor lag) is bounded in `bench/t2_sensor_lag_study.py`.
 
@@ -229,7 +229,7 @@ Everything below is software-only simulation (engine v3.1). Screenshots `docs/sc
 - **Which assumption would change this decision?** Coolant rise above ambient: new R-B, full run, crosses at 3.63 °C (model assumes 5 °C); first 480 s at 4.19 °C; aged R-B has no supported solution in 2–15 °C.
 - **Cost boundary:** module ₹18,216 / 1.434 kg; with a dedicated loop ₹21,541 / 1.744 kg (pump ₹1,425 / 60 g + radiator ₹1,900 / 250 g); host-supplied loop: incremental cost and parasitic power unknown. R7 stays module-only.
 - **Decision record:** *Print / Save PDF* (one page) and *Download review (JSON)* come from the same evaluated scenario. A versioned scenario (v2) and its ID (e.g. `S2-f0ccd769` for the nominal case) are identical in the Studio, the Quick Checker and `python3 decision_study.py`. The Studio opens the same scenario in the checker (`checker.html#s=…`), which shows the limiting rule with actual value, threshold, unit, signed margin, component and evidence, and links back. Old `#p=` passport links and older exports still open, with every filled default disclosed.
-- **Evidence:** `results_decision.json`; `node web/test_parity_decision.js` (139 comparisons, 0 mismatches); `tests/test_decision.py` (23 tests). Sample review and its printed sheet: `docs/prep/sample_review_S2-f0ccd769.json`, `docs/prep/sample_review_S2-f0ccd769.pdf`.
+- **Evidence:** `results_decision.json`; `node web/test_parity_decision.js` (139 comparisons at that milestone, 165 now; 0 mismatches); `tests/test_decision.py` (23 tests). Sample review and its printed sheet: `docs/prep/sample_review_S2-f0ccd769.json`, `docs/prep/sample_review_S2-f0ccd769.pdf`.
 
 ![Decision card beside the 3D module](docs/screenshots/23-decision-hero.png)
 

@@ -56,7 +56,7 @@ The calibration service is not the same product as Batemo's full characterisatio
 
 * **Demand:** User test, 11 Dec (2 external testers): both would use it (4/5); verdict found unaided in 1.5–2 min.
 * Informal walkthroughs, Dec 2026: 13 more eBAJA team members, professors, faculty and batchmates tried the live site and said they would use it (verbal, not recorded).
-* **Go-to-market:** First pilot: NIT Raipur eBAJA team (W7) → 90 eBAJA teams via SAEINDIA → paid Team / Start-up tiers.
+* **Go-to-market:** First unpaid pilot: NIT Raipur eBAJA / drone teams (W3–W4) → 90 eBAJA teams via SAEINDIA → paid Team / Start-up tiers. First paid offer (pilot price, a hypothesis): ₹7,500 to review two supplier battery-module proposals; ₹4,250 assumed delivery cost → ₹3,250 (43 %) contribution.
 * **3-year scenario (ASM):** FY27 3+5+3 paying, ₹2.8 L revenue, ₹0.16 L direct cost, 94 %; FY28 8+12+6 paying + 100 design records, ₹8.8 L, ₹0.32 L, 96 %; FY29 16+20+10 paying + 300 design records, ₹18.6 L, ₹0.54 L, 97 % (deck slide 11). Formula, written once: subscriptions FY29 = 16 × ₹42.75k + 20 × ₹15k + 10 × ₹25k ≈ ₹12.3 L; design records via the partner channel = records × ₹3k × 70 % (the partner keeps 30 %), i.e. 100 → ₹2.1 L and 300 → ₹6.3 L; revenue is counted net of the partner share, so the margin deducts only our direct cost (hosting nil, calibration consumables), never the partner share a second time. FY28 = ₹6.7 L + ₹2.1 L = ₹8.8 L; FY29 = ₹12.3 L + ₹6.3 L = ₹18.6 L. Labour and support time are excluded (stated assumption).
 * Prices and adoption are hypotheses; a Van Westendorp price test comes next.
 
@@ -67,4 +67,4 @@ The calibration service is not the same product as Batemo's full characterisatio
 | No supplier quote | Ask two Indian distributors for a written quote for 20 and 200 P28A cells (price, GST, lead time) | before the finale |
 | User evidence thin (2 testers + 13 informal walkthroughs) | Remote test (`docs/usertest.html`) with 5–10 users; report raw counts | before the finale |
 | Price acceptance unknown | Van Westendorp questions (slide 11, step 3) | W6 |
-| Calibration demand unknown | One pilot calibration with an eBAJA or drone team | W7 |
+| Calibration demand unknown | One pilot calibration with an eBAJA or drone team | W3–W4 |
