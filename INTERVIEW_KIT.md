@@ -42,7 +42,7 @@ Afterwards, ask: "What confused you? What would make you use this on your next p
 
 ## Part 2b: the approval decision, 10 minutes (Round 2 usability exercise, three participants)
 
-**Status: planned.** Do not fill it from memory or estimates.
+**Status: planned for the next sessions (the 11 Dec user test with 2 testers is reported in `DESIRABILITY.md`). The table below stays blank until then.** Do not fill it from memory or estimates.
 
 Participants: three people who did not build the tool, for example one eBAJA member, one drone-team member and one lab reviewer. Open `bess_studio.html` offline. Say only this, then start the timer and do not help:
 
@@ -68,7 +68,7 @@ After the sessions, list what changed in the interface because of them. Until th
 
 ## Part 2c: unassisted verdict with evidence and one uncertainty, 8 minutes (final release)
 
-**Status: planned.**
+**Status: planned for the next sessions (the 11 Dec user test is reported in `DESIRABILITY.md`). The table stays blank until then.**
 
 Open `bess_studio.html` offline. Say only: *"Give me your verdict on R-B for the drone mission on a 40 °C day, the evidence on screen that supports it, and one uncertainty that could change it."* Do not help. Score each item yes/no.
 

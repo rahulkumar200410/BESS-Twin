@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """List every hyperlink in a PDF with HTTP status and page title (a reviewer's aid; bot-protected sites answer 403).
-    python3 tools/check_links.py "Submission_Files/Arthav_BESS TWIN_NIT Raipur.pdf" > docs/link_check_final.txt"""
+    python3 tools/check_links.py "deck/Arthav_BESS TWIN_NIT Raipur.pdf" > link_check.txt"""
 import re, sys, urllib.request
 import pdfplumber
 seen = {}

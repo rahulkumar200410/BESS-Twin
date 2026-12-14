@@ -3,8 +3,7 @@
 
     python3 deck/make_deck_figures.py            # -> deck/figures/*.png (bench-calibrated, calib.json)
 
-Each figure replaces one picture in "deck/Arthav_BESS TWIN_NIT Raipur.pptx" (deck/update_deck.py inserts them at the
-same size and position). Simulation results only; the calibration in force is printed on every figure's source line.
+Each figure is one picture in "deck/Arthav_BESS TWIN_NIT Raipur.pptx" (same size and position). Simulation results only; the calibration in force is printed on every figure's source line.
 Needs matplotlib and Pillow.
 """
 import json, os, subprocess, sys, tempfile

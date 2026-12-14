@@ -18,7 +18,7 @@ Rules compared:
      neighbouring positions on both rails, terminals at position 1. Only rho = r / R_c matters for the shares; rho is
      FITTED on the two R1 modules (one per chemistry) and PREDICTS the R3 modules with rho x 3 and the R0 modules with
      rho = 0 (held out). R_c implied by the fit = r / rho with r = the added 1 mOhm; stated, not measured.
-Criterion (written before running; RESEARCH_LOG section 4, item 3): mean absolute share error on held-out modules, and no
+Criterion (written before running): mean absolute share error on held-out modules, and no
 under-prediction of the peak factor by the rule used for design.
 """
 import json, math, os

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Deck figure for the round-6 research result: real drone flight loads replayed through R-B / R-C (results_flight_replay.json).
-    python3 deck/make_round6_figures.py  ->  deck/figures/s10_flight_replay.png"""
+"""Deck figure: real drone flight loads replayed through R-B / R-C (results_flight_replay.json).
+    python3 deck/make_appendix_figures.py  ->  deck/figures/s10_flight_replay.png"""
 import json, os
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt

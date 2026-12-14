@@ -60,10 +60,10 @@ async def main():
         # export, print, reload from export
         await pg.click("#dt-rec")
         async with pg.expect_download() as dl: await pg.click("#recjson")
-        d = await dl.value; jp = os.path.join(ROOT, "docs", "prep", "sample_review_S2-f0ccd769.json"); await d.save_as(jp); r = json.load(open(jp))
+        d = await dl.value; jp = os.path.join(ROOT, "exports", "sample_review_S2-f0ccd769.json"); await d.save_as(jp); r = json.load(open(jp))
         ok("JSON export: scenario, ID, both horizons, range, assumption, challenge", r["scenario_id"] == "S2-f0ccd769" and r["horizons"]["task"]["energy_Wh"] > 126 and r["assumption"]["crossing"] and r["challenge"] and r["engine_version"] == "3.2.0")
         await pg.evaluate("() => { window.print = () => {}; }"); await pg.click("#recprint"); await pg.emulate_media(media="print")
-        pdfp = os.path.join(ROOT, "docs", "prep", "sample_review_S2-f0ccd769.pdf"); await pg.pdf(path=pdfp, format="A4", print_background=True); await pg.emulate_media(media="screen")
+        pdfp = os.path.join(ROOT, "exports", "sample_review_S2-f0ccd769.pdf"); await pg.pdf(path=pdfp, format="A4", print_background=True); await pg.emulate_media(media="screen")
         pages = int(subprocess.check_output(["pdfinfo", pdfp]).decode().split("Pages:")[1].split()[0]); txt = subprocess.check_output(["pdftotext", pdfp, "-"]).decode()
         ok("print sheet: one A4 page, verdict, scenario ID, units, no canvas needed", pages == 1 and "S2-f0ccd769" in txt and "°C" in txt and "SIMULATION ONLY" in txt, f"{pages} page(s)")
         # import the exported review into a fresh page: same ID

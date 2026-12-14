@@ -14,4 +14,5 @@ _to_delete/
 fmu/*.fmu
 .cache_ecm2rc_public_*.json
 _work_outputs/
-deck/final/backup_pre_fix/*_pre_challengers.pptx
+_video_src/
+Submission_Files/
